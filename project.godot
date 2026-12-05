@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Gamejam Template"
+config/name="Secret Santa"
 run/main_scene="uid://dngrto4qu8516"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/show_image=false
@@ -30,6 +30,7 @@ SceneMusicManager="*uid://dv1plvrt7vbkr"
 SceneManager="*uid://b0vdhyf20u0ed"
 EventBus="*uid://il5fmhhrx06d"
 InputSettings="*uid://cxr1nueelnml5"
+GlobalVariables="*uid://dhbg5ph2a26w1"
 
 [display]
 
@@ -41,6 +42,14 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[file_customization]
+
+folder_colors={
+"res://Resources/": "yellow",
+"res://Scenes/": "orange",
+"res://Scripts/": "red"
+}
 
 [global_group]
 

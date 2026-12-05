@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c614161gddjcp"]
+
+[ext_resource type="Script" uid="uid://cnhy5if2ekq3o" path="res://Scripts/Items/UniversalItemCode/item_node.gd" id="1_o1h1k"]
+[ext_resource type="Script" uid="uid://cgy2tov5pwqq3" path="res://Scripts/Logic/InteractableAreas/interactable_area_pickup.gd" id="2_o4s2x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="Item" type="Node2D" unique_id=1703919631]
+script = ExtResource("1_o1h1k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1783382775]
+
+[node name="InteractableAreaPickup" type="Area2D" parent="." unique_id=16348101]
+script = ExtResource("2_o4s2x")
+metadata/_custom_type_script = "uid://cgy2tov5pwqq3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableAreaPickup" unique_id=697606598]
+shape = SubResource("RectangleShape2D_g4v7s")

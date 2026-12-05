@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c8owcyvid3x6a"]
+
+[ext_resource type="PackedScene" uid="uid://dnlbbo761lomk" path="res://Scenes/Characters/MainCharacter/main_character.tscn" id="1_v04wc"]
+[ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/TestObject/test_objecty.tscn" id="2_fgbpn"]
+[ext_resource type="Resource" uid="uid://dkg76rlnxswvg" path="res://Resources/Items/sword_resource.tres" id="3_j3gnv"]
+[ext_resource type="Resource" uid="uid://ci0anjymcjmlr" path="res://Resources/Items/mace_resource.tres" id="5_dpdjy"]
+[ext_resource type="Resource" uid="uid://bv11402s276gr" path="res://Resources/Items/purple_sword.tres" id="6_wbr7r"]
+
+[node name="Playground" type="Node2D" unique_id=1386512355]
+
+[node name="Item" parent="." unique_id=1703919631 instance=ExtResource("2_fgbpn")]
+position = Vector2(58, 3)
+item_resource = ExtResource("3_j3gnv")
+
+[node name="MainCharacterBody2D" parent="." unique_id=1168722903 instance=ExtResource("1_v04wc")]
+
+[node name="Item2" parent="." unique_id=1901691525 instance=ExtResource("2_fgbpn")]
+position = Vector2(34, -48)
+item_resource = ExtResource("6_wbr7r")
+
+[node name="Item3" parent="." unique_id=718215312 instance=ExtResource("2_fgbpn")]
+position = Vector2(-72, -32)
+item_resource = ExtResource("5_dpdjy")
