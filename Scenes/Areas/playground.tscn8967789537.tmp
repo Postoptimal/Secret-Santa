@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c8owcyvid3x6a"]
+
+[ext_resource type="PackedScene" uid="uid://dnlbbo761lomk" path="res://Scenes/Characters/MainCharacter/main_character.tscn" id="1_v04wc"]
+[ext_resource type="Script" uid="uid://cnhy5if2ekq3o" path="res://Scripts/Items/UniversalItemCode/item_node.gd" id="2_fgbpn"]
+[ext_resource type="Resource" uid="uid://dkg76rlnxswvg" path="res://Resources/Items/poop_resource.tres" id="3_j3gnv"]
+
+[node name="Playground" type="Node2D" unique_id=1386512355]
+
+[node name="MainCharacterBody2D" parent="." unique_id=1168722903 instance=ExtResource("1_v04wc")]
+
+[node name="ItemNode" type="Node2D" parent="." unique_id=1509900130]
+script = ExtResource("2_fgbpn")
+item_resource = ExtResource("3_j3gnv")
+metadata/_custom_type_script = "uid://cnhy5if2ekq3o"
