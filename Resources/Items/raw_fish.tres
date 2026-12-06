@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dhcrlpw7edqsh"]
+
+[ext_resource type="Script" uid="uid://daoggem176bsa" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="1_kpcpb"]
+[ext_resource type="Texture2D" uid="uid://dunafvdcbtr2q" path="res://Assets/TestSprites/lemming_weapons_mace.png" id="2_tli2k"]
+
+[resource]
+script = ExtResource("1_kpcpb")
+item_id = &"raw_fish"
+name = "Raw Fish"
+category = 1
+texture = ExtResource("2_tli2k")
+edible_by_cats = true
+can_be_cooked = true
+metadata/_custom_type_script = "uid://daoggem176bsa"

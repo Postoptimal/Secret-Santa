@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cywyf28yb616o"]
+
+[ext_resource type="Script" uid="uid://cwlkklppgnfo" path="res://Scenes/Interactables/door.gd" id="1_83irr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
+
+[node name="Door" type="Area2D" unique_id=1975151513]
+script = ExtResource("1_83irr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1938371566]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1526777639]
+shape = SubResource("RectangleShape2D_715ky")

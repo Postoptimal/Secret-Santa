@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://cbo4p2pha5wf0"]
+
+[ext_resource type="Script" uid="uid://daoggem176bsa" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="1_d4n21"]
+[ext_resource type="Texture2D" uid="uid://dunafvdcbtr2q" path="res://Assets/TestSprites/lemming_weapons_mace.png" id="2_4eift"]
+
+[resource]
+script = ExtResource("1_d4n21")
+item_id = &"shed_key"
+name = "Shed Key"
+category = 4
+texture = ExtResource("2_4eift")
+metadata/_custom_type_script = "uid://daoggem176bsa"

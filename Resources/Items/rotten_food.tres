@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://cwgeht0vh7kqt"]
+
+[ext_resource type="Script" uid="uid://daoggem176bsa" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="1_oas2n"]
+[ext_resource type="Texture2D" uid="uid://ck6g78shhwdnt" path="res://Assets/TestSprites/lemming_weapons_purple_sword.png" id="2_g5a0v"]
+
+[resource]
+script = ExtResource("1_oas2n")
+item_id = &"rotten_food"
+name = "Rotten Food"
+category = 1
+texture = ExtResource("2_g5a0v")
+edible_by_cats = true
+sanity_on_feeding_cat = -10
+metadata/_custom_type_script = "uid://daoggem176bsa"

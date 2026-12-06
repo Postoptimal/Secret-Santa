@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://be7aqackv8fxj"]
+
+[ext_resource type="Script" uid="uid://daoggem176bsa" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="1_7q4qo"]
+[ext_resource type="Texture2D" uid="uid://cub7bfg21xlne" path="res://Assets/TestSprites/lemming_weapons_sword.png" id="2_hkij0"]
+
+[resource]
+script = ExtResource("1_7q4qo")
+item_id = &"firewood"
+name = "Firewood"
+category = 2
+texture = ExtResource("2_hkij0")
+metadata/_custom_type_script = "uid://daoggem176bsa"
