@@ -4,6 +4,7 @@ class_name InteractableArea
 signal interacted(inventory_node: Inventory)
 
 @export var enabled: bool = true
+@export var required_item_id: StringName = &""
 
 func _ready() -> void:
 	set_collision_mask_value(1, false)
@@ -11,8 +12,17 @@ func _ready() -> void:
 	set_collision_layer_value(GlobalVariables.interactable_layer_value, true)
 
 
-func can_interact(_inventory_node: Inventory) -> bool:
-	return enabled
+func can_interact(inventory_node: Inventory) -> bool:
+	if not enabled:
+		return false
+
+	if required_item_id == &"":
+		return true
+
+	if inventory_node == null:
+		return false
+
+	return inventory_node.has_item_id(required_item_id)
 
 
 func do_interactable_interaction(inventory_node: Inventory) -> bool:

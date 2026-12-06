@@ -145,15 +145,20 @@ pause={
 , Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":6,"pressure":0.0,"pressed":false,"script":null)
 ]
 }
+action_secondary={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194325,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
 
 [layer_names]
 
 2d_physics/layer_1="World"
 2d_physics/layer_2="Player (Sophia)"
 2d_physics/layer_3="NPCs (Fisherman and cats)"
-2d_physics/layer_4="Interactables (Furniture, doors and resource collection points.)"
-2d_physics/layer_5="Items (Portable items such as fish, firewood and tools.)"
 2d_physics/layer_6="Triggers (Narrative triggers, horror events and location detection.)"
+2d_physics/layer_10="Items (Portable items such as fish, firewood and tools.)"
+2d_physics/layer_11="Interactables (Furniture, doors and resource collection points.)"
 
 [physics]
 

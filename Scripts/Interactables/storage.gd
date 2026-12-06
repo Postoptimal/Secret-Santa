@@ -1,0 +1,96 @@
+extends InteractableArea
+class_name Storage
+
+signal storage_changed
+
+@export var capacity: int = 12
+@export var accepted_category: ItemResource.Category = ItemResource.Category.FOOD
+
+var stored_items: Array[ItemInstance] = []
+
+
+func is_full() -> bool:
+	return capacity >= 0 and stored_items.size() >= capacity
+
+
+func is_empty() -> bool:
+	return stored_items.is_empty()
+
+
+func get_item_count() -> int:
+	return stored_items.size()
+
+
+func can_deposit(instance: ItemInstance) -> bool:
+	if instance == null:
+		return false
+
+	if is_full():
+		return false
+
+	return instance.definition.category == accepted_category
+
+
+func can_interact(inventory_node: Inventory) -> bool:
+	if not super.can_interact(inventory_node):
+		return false
+
+	if inventory_node == null:
+		return false
+
+	if inventory_node.is_empty():
+		return can_retrieve(inventory_node)
+
+	return can_deposit(inventory_node.get_top_instance())
+
+
+func _on_interact(inventory_node: Inventory) -> void:
+	if inventory_node.is_empty():
+		retrieve(inventory_node)
+	else:
+		deposit(inventory_node)
+
+
+func deposit(inventory_node: Inventory) -> bool:
+	if inventory_node == null:
+		return false
+
+	var instance := inventory_node.get_top_instance()
+
+	if not can_deposit(instance):
+		return false
+
+	instance = inventory_node.take_top_instance()
+	instance.mark_moved()
+	stored_items.append(instance)
+
+	storage_changed.emit()
+	
+	print("Stored items: ", get_item_count())
+	return true
+
+func can_retrieve(inventory_node: Inventory) -> bool:
+	if inventory_node == null or is_empty():
+		return false
+
+	if not inventory_node.is_empty():
+		return false
+
+	return inventory_node.can_hold(stored_items.back().definition)
+
+
+func retrieve(inventory_node: Inventory) -> bool:
+	if not can_retrieve(inventory_node):
+		return false
+
+	var instance: ItemInstance = stored_items.back()
+
+	if not inventory_node.add_item_instance(instance):
+		return false
+
+	stored_items.pop_back()
+
+	storage_changed.emit()
+	print("Stored items: ", get_item_count())
+	print("Retrieved item ID: ", instance.get_instance_id())
+	return true

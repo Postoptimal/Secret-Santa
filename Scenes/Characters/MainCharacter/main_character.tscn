@@ -13,7 +13,8 @@
 [ext_resource type="Script" uid="uid://dhq6y5kfhp3eo" path="res://Scripts/Characters/MainCharacter/States/idle.gd" id="8_idsfg"]
 [ext_resource type="Script" uid="uid://b1cb8pygmne7j" path="res://Scripts/Characters/MainCharacter/States/walking.gd" id="9_apu14"]
 [ext_resource type="Script" uid="uid://dhk5im0ror16r" path="res://Scripts/Logic/InteractionArea/interaction_area.gd" id="10_apu14"]
-[ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/TestObject/test_objecty.tscn" id="11_dropitm"]
+[ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="11_dropitm"]
+[ext_resource type="Script" uid="uid://f5202d8iv13g" path="res://Scripts/Characters/MainCharacter/States/activity.gd" id="15_x14of"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_glf1k"]
 atlas = ExtResource("6_pqrnd")
@@ -77,11 +78,13 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(68, 38)
+[sub_resource type="CircleShape2D" id="CircleShape2D_5yls4"]
 
-[node name="MainCharacterBody2D" type="CharacterBody2D" unique_id=1168722903]
+[node name="MainCharacterBody2D" type="CharacterBody2D" unique_id=1168722903 node_paths=PackedStringArray("animation_engine")]
+collision_layer = 2
+motion_mode = 1
 script = ExtResource("1_a0s8v")
+animation_engine = NodePath("CharacterBodyStateEngine")
 
 [node name="StatisticList" type="Node" parent="." unique_id=1764006958]
 script = ExtResource("3_4euun")
@@ -106,7 +109,7 @@ metadata/_custom_type_script = "uid://m8clerky6nmt"
 
 [node name="InventorySize" type="Node" parent="StatisticList" unique_id=1368276547]
 script = ExtResource("4_apu14")
-statistic_value = 2.0
+statistic_value = 1.0
 locked = false
 metadata/_custom_type_script = "uid://bi405jf26703l"
 
@@ -132,8 +135,8 @@ inventory = NodePath("../../Inventory")
 metadata/_custom_type_script = "uid://dhk5im0ror16r"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NodesToFlip/InteractionArea" unique_id=836212353]
-position = Vector2(51, -1)
-shape = SubResource("RectangleShape2D_g4v7s")
+position = Vector2(27, 6)
+shape = SubResource("CircleShape2D_5yls4")
 
 [node name="Neck" type="Node2D" parent="." unique_id=1537329447]
 
@@ -171,3 +174,6 @@ metadata/_custom_type_script = "uid://corrh6unt5pe0"
 [node name="Walking" type="Node" parent="CharacterBodyStateEngine" unique_id=1919446762]
 script = ExtResource("9_apu14")
 metadata/_custom_type_script = "uid://corrh6unt5pe0"
+
+[node name="Activity" type="Node" parent="CharacterBodyStateEngine" unique_id=1304523446]
+script = ExtResource("15_x14of")

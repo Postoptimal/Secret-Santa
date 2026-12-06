@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://nbq7wu6tmcbu"]
+
+[ext_resource type="Script" uid="uid://m0jo8noloiqw" path="res://Scripts/Interactables/storage.gd" id="1_qp6gx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
+
+[node name="Storage" type="Area2D" unique_id=2072150379]
+script = ExtResource("1_qp6gx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=372401983]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=19639207]
+shape = SubResource("RectangleShape2D_715ky")
