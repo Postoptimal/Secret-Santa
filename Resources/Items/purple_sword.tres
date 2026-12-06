@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://bv11402s276gr"]
+
+[ext_resource type="Script" uid="uid://bagmg3osrb6dh" path="res://Scripts/Items/purple_sword.gd" id="1_3x8nn"]
+[ext_resource type="Texture2D" uid="uid://ck6g78shhwdnt" path="res://Assets/TestSprites/lemming_weapons_purple_sword.png" id="2_epwj1"]
+
+[resource]
+script = ExtResource("1_3x8nn")
+texture = ExtResource("2_epwj1")
+name = "purple sword"

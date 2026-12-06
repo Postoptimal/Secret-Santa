@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ki0vuromsm62"]
+
+[ext_resource type="Script" uid="uid://dkos1e5ejshv6" path="res://Scripts/Inventory/InventoryBarItem/inventory_bar_item.gd" id="1_exsw1"]
+
+[node name="TextureRect" type="TextureRect" unique_id=227313783]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_exsw1")
+
+[node name="AmountLabel" type="Label" parent="." unique_id=1042593329]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 14.0

@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://dnlbbo761lomk"]
+
+[ext_resource type="Script" uid="uid://ipxl53j238pn" path="res://Scripts/Characters/MainCharacter/main_character.gd" id="1_a0s8v"]
+[ext_resource type="Script" uid="uid://butxpb03fjp7b" path="res://Scripts/Logic/StateEngine/state_engine_script.gd" id="1_a4upt"]
+[ext_resource type="Script" uid="uid://btpvsalbso710" path="res://Scripts/Logic/Inventory/inventory.gd" id="2_rxqa4"]
+[ext_resource type="Script" uid="uid://d3qr47m0eltso" path="res://Scripts/Logic/StatisticsList/statistics_list_scr.gd" id="3_4euun"]
+[ext_resource type="Script" uid="uid://e8unvn1lpxnh" path="res://Scripts/Logic/Statistics/statistic_vector_DD.gd" id="3_idsfg"]
+[ext_resource type="Script" uid="uid://bi405jf26703l" path="res://Scripts/Logic/Statistics/statistic_number.gd" id="4_apu14"]
+[ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="5_rxqa4"]
+[ext_resource type="Texture2D" uid="uid://cka6c0xlqvmx3" path="res://Assets/Art/Characters/Chinchilla_2-Sheet (1).png" id="6_pqrnd"]
+[ext_resource type="Script" uid="uid://wp14baupkta3" path="res://Scripts/Characters/MainCharacter/inventory_bar.gd" id="7_pqrnd"]
+[ext_resource type="PackedScene" uid="uid://ki0vuromsm62" path="res://Scenes/UI/Inventory/InventoryBarItem/inventory_bar_item.tscn" id="8_glf1k"]
+[ext_resource type="Script" uid="uid://dhq6y5kfhp3eo" path="res://Scripts/Characters/MainCharacter/States/idle.gd" id="8_idsfg"]
+[ext_resource type="Script" uid="uid://b1cb8pygmne7j" path="res://Scripts/Characters/MainCharacter/States/walking.gd" id="9_apu14"]
+[ext_resource type="Script" uid="uid://dhk5im0ror16r" path="res://Scripts/Logic/InteractionArea/interaction_area.gd" id="10_apu14"]
+[ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/TestObject/test_objecty.tscn" id="11_dropitm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glf1k"]
+atlas = ExtResource("6_pqrnd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4d8j"]
+atlas = ExtResource("6_pqrnd")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x14of"]
+atlas = ExtResource("6_pqrnd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm4eb"]
+atlas = ExtResource("6_pqrnd")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kgk2"]
+atlas = ExtResource("6_pqrnd")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15rr6"]
+atlas = ExtResource("6_pqrnd")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7kom"]
+atlas = ExtResource("6_pqrnd")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glf1k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4d8j")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x14of")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mm4eb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kgk2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15rr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7kom")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(68, 38)
+
+[node name="MainCharacterBody2D" type="CharacterBody2D" unique_id=1168722903]
+script = ExtResource("1_a0s8v")
+
+[node name="StatisticList" type="Node" parent="." unique_id=1764006958]
+script = ExtResource("3_4euun")
+metadata/_custom_type_script = "uid://d3qr47m0eltso"
+
+[node name="InputDirection" type="Node" parent="StatisticList" unique_id=373816065]
+script = ExtResource("3_idsfg")
+hide_in_list = true
+locked = false
+metadata/_custom_type_script = "uid://e8unvn1lpxnh"
+
+[node name="WalkSpeed" type="Node" parent="StatisticList" unique_id=763008486]
+script = ExtResource("4_apu14")
+statistic_value = 100.0
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="CanMove" type="Node" parent="StatisticList" unique_id=321727842]
+script = ExtResource("5_rxqa4")
+statistic_value = true
+metadata/_custom_type_script = "uid://m8clerky6nmt"
+
+[node name="InventorySize" type="Node" parent="StatisticList" unique_id=1368276547]
+script = ExtResource("4_apu14")
+statistic_value = 2.0
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="Inventory" type="Node" parent="." unique_id=157927435 node_paths=PackedStringArray("held_items_anchor")]
+script = ExtResource("2_rxqa4")
+held_items_anchor = NodePath("../HoldingPoint")
+default_item_scene = ExtResource("11_dropitm")
+metadata/_custom_type_script = "uid://btpvsalbso710"
+
+[node name="HoldingPoint" type="Node2D" parent="." unique_id=1384867733]
+position = Vector2(0, -15)
+
+[node name="NodesToFlip" type="Node2D" parent="." unique_id=1465840822]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NodesToFlip" unique_id=1982432910]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"walking"
+frame_progress = 0.56519735
+
+[node name="InteractionArea" type="Area2D" parent="NodesToFlip" unique_id=586412066 node_paths=PackedStringArray("inventory")]
+script = ExtResource("10_apu14")
+inventory = NodePath("../../Inventory")
+metadata/_custom_type_script = "uid://dhk5im0ror16r"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NodesToFlip/InteractionArea" unique_id=836212353]
+position = Vector2(51, -1)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Neck" type="Node2D" parent="." unique_id=1537329447]
+
+[node name="Head" type="Node2D" parent="Neck" unique_id=351100031]
+
+[node name="Camera2D" type="Camera2D" parent="Neck/Head" unique_id=1233967953]
+
+[node name="UI" type="Control" parent="Neck/Head/Camera2D" unique_id=1498679467]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="InventoryBar" type="GridContainer" parent="Neck/Head/Camera2D/UI" unique_id=1090682126 node_paths=PackedStringArray("inventory_node")]
+visible = false
+layout_mode = 0
+offset_left = -217.0
+offset_top = -114.0
+offset_right = -177.0
+offset_bottom = -74.0
+script = ExtResource("7_pqrnd")
+inventory_node = NodePath("../../../../../Inventory")
+inventory_bar_item_scene = ExtResource("8_glf1k")
+
+[node name="CharacterBodyStateEngine" type="Node" parent="." unique_id=1507921994 node_paths=PackedStringArray("initial_state", "actor")]
+script = ExtResource("1_a4upt")
+initial_state = NodePath("Idle")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://butxpb03fjp7b"
+
+[node name="Idle" type="Node" parent="CharacterBodyStateEngine" unique_id=2042989411]
+script = ExtResource("8_idsfg")
+metadata/_custom_type_script = "uid://corrh6unt5pe0"
+
+[node name="Walking" type="Node" parent="CharacterBodyStateEngine" unique_id=1919446762]
+script = ExtResource("9_apu14")
+metadata/_custom_type_script = "uid://corrh6unt5pe0"

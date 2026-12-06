@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://dkg76rlnxswvg"]
+
+[ext_resource type="Script" uid="uid://dpbpdg80js1v5" path="res://Scripts/Items/sword.gd" id="1_y1kpv"]
+[ext_resource type="Texture2D" uid="uid://cub7bfg21xlne" path="res://Assets/TestSprites/lemming_weapons_sword.png" id="2_1heyv"]
+
+[resource]
+script = ExtResource("1_y1kpv")
+texture = ExtResource("2_1heyv")
+name = "sword"
