@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cytjdqw5ay2rt"]
+
+[ext_resource type="Script" uid="uid://b3ryxpa2u6qlv" path="res://Scripts/Interactables/dining_table.gd" id="1_qk75u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
+
+[node name="DiningTable" type="Area2D" unique_id=1803890707]
+script = ExtResource("1_qk75u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=906820955]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=760376406]
+shape = SubResource("RectangleShape2D_715ky")

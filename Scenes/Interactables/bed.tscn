@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c4765iqo6nmsi"]
+
+[ext_resource type="Script" uid="uid://dr6mwco5yl2gu" path="res://Scripts/Interactables/bed.gd" id="1_fc4x2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
+
+[node name="Bed" type="Area2D" unique_id=177940112]
+script = ExtResource("1_fc4x2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=931403992]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1849794602]
+shape = SubResource("RectangleShape2D_715ky")
