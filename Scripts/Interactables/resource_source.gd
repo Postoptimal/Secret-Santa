@@ -5,9 +5,16 @@ signal resource_generated(item: ItemNode)
 
 @export var output_item: ItemResource
 @export var output_parent: Node
+@export var source_texture: Texture2D
 
 @onready var output_point: Marker2D = $OutputPoint
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
+func _ready() -> void:
+	super._ready()
+
+	if source_texture != null:
+		sprite_2d.texture = source_texture
 
 func can_interact(inventory_node: Inventory) -> bool:
 	if not super.can_interact(inventory_node):

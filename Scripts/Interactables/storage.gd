@@ -3,11 +3,18 @@ class_name Storage
 
 signal storage_changed
 
+@export var storage_texture: Texture2D
 @export var capacity: int = 12
 @export var accepted_category: ItemResource.Category = ItemResource.Category.FOOD
 
 var stored_items: Array[ItemInstance] = []
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
+func _ready() -> void:
+	super._ready()
+
+	if storage_texture != null:
+		sprite_2d.texture = storage_texture
 
 func is_full() -> bool:
 	return capacity >= 0 and stored_items.size() >= capacity

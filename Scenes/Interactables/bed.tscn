@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c4765iqo6nmsi"]
+
+[ext_resource type="Script" uid="uid://dr6mwco5yl2gu" path="res://Scripts/Interactables/bed.gd" id="1_fc4x2"]
+[ext_resource type="Texture2D" uid="uid://cg2tc8hniopy0" path="res://Assets/Art/Environment/tileset.png" id="2_uj86s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86tac"]
+atlas = ExtResource("2_uj86s")
+region = Rect2(0, 112, 32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
+
+[node name="Bed" type="Area2D" unique_id=177940112]
+script = ExtResource("1_fc4x2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=931403992]
+texture = SubResource("AtlasTexture_86tac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1849794602]
+shape = SubResource("RectangleShape2D_715ky")
