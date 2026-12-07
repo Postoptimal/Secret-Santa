@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://drikwqasgp8y0"]
 
 [ext_resource type="Script" uid="uid://m6yhdd2yk8iq" path="res://Scripts/Interactables/hearth.gd" id="1_e304t"]
+[ext_resource type="Texture2D" uid="uid://cg2tc8hniopy0" path="res://Assets/Art/Environment/tileset.png" id="2_230c2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73ihl"]
+atlas = ExtResource("2_230c2")
+region = Rect2(0, 208, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
 
@@ -12,6 +17,7 @@ script = ExtResource("1_e304t")
 required_item_id = &"firewood"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2125554785]
+texture = SubResource("AtlasTexture_73ihl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1150425753]
 shape = SubResource("RectangleShape2D_715ky")

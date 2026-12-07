@@ -9,17 +9,29 @@
 [ext_resource type="Resource" uid="uid://be7aqackv8fxj" path="res://Resources/Items/firewood.tres" id="4_hfg1r"]
 [ext_resource type="Resource" uid="uid://dhcrlpw7edqsh" path="res://Resources/Items/raw_fish.tres" id="5_4e4y2"]
 [ext_resource type="PackedScene" uid="uid://beejrddddia74" path="res://Scenes/Interactables/resource_source.tscn" id="7_hryqi"]
+[ext_resource type="Texture2D" uid="uid://c78elftvhngui" path="res://Assets/Art/Environment/TreeNormal.png" id="7_tdwxr"]
 [ext_resource type="PackedScene" uid="uid://drikwqasgp8y0" path="res://Scenes/Interactables/hearth.tscn" id="8_2ok46"]
+[ext_resource type="Texture2D" uid="uid://g1wxoafu3q51" path="res://Assets/Art/Environment/Grass and water v1.png" id="9_4o5wv"]
 [ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="9_6t3k2"]
 [ext_resource type="PackedScene" uid="uid://pk7oh06lw0x8" path="res://Scenes/Interactables/stove.tscn" id="9_koken"]
 [ext_resource type="Resource" uid="uid://5mi7qiurtfr4" path="res://Resources/Items/cooked_fish.tres" id="10_es6iu"]
 [ext_resource type="Resource" uid="uid://crysqeaur5vyo" path="res://Resources/Items/axe.tres" id="10_vk4q2"]
 [ext_resource type="PackedScene" uid="uid://cytjdqw5ay2rt" path="res://Scenes/Interactables/dining_table.tscn" id="11_es6iu"]
+[ext_resource type="Texture2D" uid="uid://0dwqhsp7urmh" path="res://Assets/Art/Environment/Logpile.png" id="11_ifk88"]
 [ext_resource type="Resource" uid="uid://iguqcj5puyrt" path="res://Resources/Items/fishing_rod.tres" id="11_wliom"]
 [ext_resource type="PackedScene" uid="uid://cywyf28yb616o" path="res://Scenes/Interactables/door.tscn" id="12_4e4y2"]
 [ext_resource type="Resource" uid="uid://cbo4p2pha5wf0" path="res://Resources/Items/shed_key.tres" id="12_6t3k2"]
+[ext_resource type="Texture2D" uid="uid://cg2tc8hniopy0" path="res://Assets/Art/Environment/tileset.png" id="12_8sujb"]
 [ext_resource type="PackedScene" uid="uid://c4765iqo6nmsi" path="res://Scenes/Interactables/bed.tscn" id="12_c4b4r"]
 [ext_resource type="PackedScene" uid="uid://d3cafpq0cyuo2" path="res://Scenes/Interactables/typewriter.tscn" id="14_wliom"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gobsh"]
+atlas = ExtResource("9_4o5wv")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qp6gx"]
+atlas = ExtResource("12_8sujb")
+region = Rect2(48, 128, 16, 16)
 
 [node name="main" type="Node" unique_id=1907013364]
 script = ExtResource("1_lixft")
@@ -48,23 +60,33 @@ hunger_manager = NodePath("../../World/Characters/MainCharacterBody2D/HungerMana
 position = Vector2(543, 55)
 output_item = ExtResource("4_hfg1r")
 output_parent = NodePath("../../Items")
+source_texture = ExtResource("7_tdwxr")
 required_item_id = &"axe"
 
 [node name="FishingSpot" parent="World/Exterior" unique_id=1674920351 node_paths=PackedStringArray("output_parent") instance=ExtResource("7_hryqi")]
 position = Vector2(495, 167)
 output_item = ExtResource("5_4e4y2")
 output_parent = NodePath("../../Items")
+source_texture = SubResource("AtlasTexture_gobsh")
 required_item_id = &"fishing_rod"
 
 [node name="Cottage" type="Node2D" parent="World" unique_id=100388319]
 
 [node name="Log Storage" parent="World/Cottage" unique_id=2072150379 instance=ExtResource("3_2a143")]
 position = Vector2(41, 113)
+storage_texture = ExtResource("11_ifk88")
 capacity = 2
+accepted_category = 2
+
+[node name="Log Storage Shed" parent="World/Cottage" unique_id=1832069629 instance=ExtResource("3_2a143")]
+position = Vector2(674, -110)
+storage_texture = ExtResource("11_ifk88")
+capacity = 10
 accepted_category = 2
 
 [node name="Food Storage" parent="World/Cottage" unique_id=2086823828 instance=ExtResource("3_2a143")]
 position = Vector2(292, 117)
+storage_texture = SubResource("AtlasTexture_qp6gx")
 
 [node name="Hearth" parent="World/Cottage" unique_id=909953727 node_paths=PackedStringArray("day_manager", "warmth_manager", "sanity_manager") instance=ExtResource("8_2ok46")]
 position = Vector2(183, 132)

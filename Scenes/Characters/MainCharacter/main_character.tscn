@@ -178,6 +178,7 @@ shape = SubResource("CircleShape2D_5yls4")
 [node name="Head" type="Node2D" parent="Neck" unique_id=351100031]
 
 [node name="Camera2D" type="Camera2D" parent="Neck/Head" unique_id=1233967953]
+zoom = Vector2(1.2, 1.2)
 
 [node name="UI" type="Control" parent="Neck/Head/Camera2D" unique_id=1498679467]
 layout_mode = 3
