@@ -9,7 +9,7 @@ signal door_unlocked
 @export_group("Lock settings")
 @export var locked: bool = false
 @export var key_id: StringName = &""
-
+@export var destination_location: WarmthManager.Location
 
 func can_interact(inventory_node: Inventory) -> bool:
 	if not super.can_interact(inventory_node):
@@ -41,6 +41,13 @@ func _on_interact(inventory_node: Inventory) -> void:
 
 	player.velocity = Vector2.ZERO
 	player.global_position = destination.global_position
+	
+	var warmth_manager := player.get_node_or_null(
+	"WarmthManager"
+	) as WarmthManager
+
+	if warmth_manager != null:
+		warmth_manager.set_location(destination_location)
 
 	door_used.emit()
 

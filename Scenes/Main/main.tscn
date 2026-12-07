@@ -4,17 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://dafxpj0c1t616" path="res://Scenes/UI/Pause Menu/pause_menu.tscn" id="2_76geb"]
 [ext_resource type="PackedScene" uid="uid://nbq7wu6tmcbu" path="res://Scenes/Interactables/storage.tscn" id="3_2a143"]
 [ext_resource type="PackedScene" uid="uid://dnlbbo761lomk" path="res://Scenes/Characters/MainCharacter/main_character.tscn" id="3_qw60k"]
-[ext_resource type="Script" uid="uid://tbgn8pi2hbfp" path="res://Temp/test_interactable.gd" id="4_5yls4"]
+[ext_resource type="Script" uid="uid://c17husjr4ba06" path="res://Scripts/Logic/Systems/day_manager.gd" id="3_vk4q2"]
 [ext_resource type="Resource" uid="uid://be7aqackv8fxj" path="res://Resources/Items/firewood.tres" id="4_hfg1r"]
 [ext_resource type="Resource" uid="uid://dhcrlpw7edqsh" path="res://Resources/Items/raw_fish.tres" id="5_4e4y2"]
 [ext_resource type="PackedScene" uid="uid://beejrddddia74" path="res://Scenes/Interactables/resource_source.tscn" id="7_hryqi"]
+[ext_resource type="PackedScene" uid="uid://drikwqasgp8y0" path="res://Scenes/Interactables/hearth.tscn" id="8_2ok46"]
 [ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="9_6t3k2"]
 [ext_resource type="Resource" uid="uid://crysqeaur5vyo" path="res://Resources/Items/axe.tres" id="10_vk4q2"]
 [ext_resource type="Resource" uid="uid://iguqcj5puyrt" path="res://Resources/Items/fishing_rod.tres" id="11_wliom"]
 [ext_resource type="PackedScene" uid="uid://cywyf28yb616o" path="res://Scenes/Interactables/door.tscn" id="12_4e4y2"]
 [ext_resource type="Resource" uid="uid://cbo4p2pha5wf0" path="res://Resources/Items/shed_key.tres" id="12_6t3k2"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
+[ext_resource type="PackedScene" uid="uid://d3cafpq0cyuo2" path="res://Scenes/Interactables/typewriter.tscn" id="14_wliom"]
 
 [node name="main" type="Node" unique_id=1907013364]
 script = ExtResource("1_lixft")
@@ -25,12 +25,15 @@ z_index = 100
 
 [node name="Systems" type="Node" parent="." unique_id=430862146]
 
+[node name="DayManager" type="Node" parent="Systems" unique_id=690602193]
+script = ExtResource("3_vk4q2")
+
 [node name="World" type="Node2D" parent="." unique_id=691201433]
 
 [node name="Exterior" type="Node2D" parent="World" unique_id=601655404]
 
 [node name="WoodCollectionPoint" parent="World/Exterior" unique_id=657073006 node_paths=PackedStringArray("output_parent") instance=ExtResource("7_hryqi")]
-position = Vector2(0, 55)
+position = Vector2(543, 55)
 output_item = ExtResource("4_hfg1r")
 output_parent = NodePath("../../Items")
 required_item_id = &"axe"
@@ -48,6 +51,12 @@ position = Vector2(41, 113)
 capacity = 2
 accepted_category = 2
 
+[node name="Hearth" parent="World/Cottage" unique_id=909953727 node_paths=PackedStringArray("day_manager", "warmth_manager", "sanity_manager") instance=ExtResource("8_2ok46")]
+position = Vector2(183, 132)
+day_manager = NodePath("../../../Systems/DayManager")
+warmth_manager = NodePath("../../Characters/MainCharacterBody2D/WarmthManager")
+sanity_manager = NodePath("../../Characters/MainCharacterBody2D/SanityManager")
+
 [node name="Shed" type="Node2D" parent="World" unique_id=1803459584]
 
 [node name="Characters" type="Node2D" parent="World" unique_id=1230904573]
@@ -57,17 +66,16 @@ accepted_category = 2
 [node name="Inventory" parent="World/Characters/MainCharacterBody2D" index="1" unique_id=157927435 node_paths=PackedStringArray("drop_parent")]
 drop_parent = NodePath("../../../Items")
 
+[node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="6" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
+day_manager = NodePath("../../../../Systems/DayManager")
+
+[node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
+day_manager = NodePath("../../../../Systems/DayManager")
+
 [node name="Items" type="Node2D" parent="World" unique_id=196072319]
 
-[node name="Hearth" type="Area2D" parent="World/Items" unique_id=24905101]
-position = Vector2(96, 57)
-script = ExtResource("4_5yls4")
-required_item_id = &"Firewood"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Items/Hearth" unique_id=814590013]
-shape = SubResource("CircleShape2D_715ky")
-
 [node name="Axe" parent="World/Items" unique_id=1703919631 instance=ExtResource("9_6t3k2")]
+position = Vector2(0, -2)
 item_resource = ExtResource("10_vk4q2")
 
 [node name="FishingRod" parent="World/Items" unique_id=821719142 instance=ExtResource("9_6t3k2")]
@@ -77,6 +85,10 @@ item_resource = ExtResource("11_wliom")
 [node name="ShedKey" parent="World/Items" unique_id=878586567 instance=ExtResource("9_6t3k2")]
 position = Vector2(570, -23)
 item_resource = ExtResource("12_6t3k2")
+
+[node name="Typewriter" parent="World/Items" unique_id=125278821 node_paths=PackedStringArray("day_manager") instance=ExtResource("14_wliom")]
+position = Vector2(94, 113)
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 
@@ -90,6 +102,7 @@ position = Vector2(233, 0)
 [node name="OutsideDoorToInside" parent="World/Doors" unique_id=1192249356 node_paths=PackedStringArray("destination") instance=ExtResource("12_4e4y2")]
 position = Vector2(500, 0)
 destination = NodePath("../InsideDestination")
+destination_location = 1
 
 [node name="OutsideDestinationFromIn" type="Marker2D" parent="World/Doors" unique_id=224953209]
 position = Vector2(524, 0)
@@ -99,6 +112,7 @@ position = Vector2(647, -10)
 destination = NodePath("../ShedDestinationFromOutside")
 locked = true
 key_id = &"shed_key"
+destination_location = 2
 
 [node name="ShedToOutside" parent="World/Doors" unique_id=1238481560 node_paths=PackedStringArray("destination") instance=ExtResource("12_4e4y2")]
 position = Vector2(642, -112)

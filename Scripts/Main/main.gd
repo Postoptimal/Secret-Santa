@@ -12,3 +12,4 @@ func _ready() -> void:
 	# Saves this scene as the current level in GameData.
 	# Retry/continue systems can then know which scene to load.
 	GameData.set_current_level(current_level_scene)
+	

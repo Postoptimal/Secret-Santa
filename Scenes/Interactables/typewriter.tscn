@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d3cafpq0cyuo2"]
+
+[ext_resource type="Script" uid="uid://dw7tc1wvbilhm" path="res://Scripts/Interactables/typewriter.gd" id="1_xglsx"]
+[ext_resource type="Texture2D" uid="uid://b5t0xcpm8x13p" path="res://Placeholders/PngItem_4184328.png" id="2_b7x3v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
+
+[node name="Typewriter" type="Area2D" unique_id=125278821]
+script = ExtResource("1_xglsx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=586082485]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_b7x3v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=749541033]
+shape = SubResource("RectangleShape2D_715ky")

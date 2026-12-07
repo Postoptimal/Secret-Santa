@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://drikwqasgp8y0"]
+
+[ext_resource type="Script" uid="uid://m6yhdd2yk8iq" path="res://Scripts/Interactables/hearth.gd" id="1_e304t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_prkih"]
+radius = 32.0
+
+[node name="Hearth" type="Area2D" unique_id=909953727]
+script = ExtResource("1_e304t")
+required_item_id = &"firewood"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2125554785]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1150425753]
+shape = SubResource("RectangleShape2D_715ky")
+
+[node name="RestArea" type="Area2D" parent="." unique_id=1653644836]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RestArea" unique_id=752443601]
+shape = SubResource("CircleShape2D_prkih")

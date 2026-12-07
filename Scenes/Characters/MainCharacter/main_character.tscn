@@ -15,6 +15,9 @@
 [ext_resource type="Script" uid="uid://dhk5im0ror16r" path="res://Scripts/Logic/InteractionArea/interaction_area.gd" id="10_apu14"]
 [ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="11_dropitm"]
 [ext_resource type="Script" uid="uid://f5202d8iv13g" path="res://Scripts/Characters/MainCharacter/States/activity.gd" id="15_x14of"]
+[ext_resource type="Script" uid="uid://8y26ie2vgrs2" path="res://Scripts/Characters/MainCharacter/warmth_manager.gd" id="16_5kgk2"]
+[ext_resource type="Script" uid="uid://cgaji0l0uerh3" path="res://Scripts/Characters/MainCharacter/sanity_manager.gd" id="16_mm4eb"]
+[ext_resource type="Script" uid="uid://ctrdg7qfnuefk" path="res://Scripts/Characters/MainCharacter/hunger_manager.gd" id="18_15rr6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_glf1k"]
 atlas = ExtResource("6_pqrnd")
@@ -80,6 +83,8 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5yls4"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
+
 [node name="MainCharacterBody2D" type="CharacterBody2D" unique_id=1168722903 node_paths=PackedStringArray("animation_engine")]
 collision_layer = 2
 motion_mode = 1
@@ -99,6 +104,36 @@ metadata/_custom_type_script = "uid://e8unvn1lpxnh"
 [node name="WalkSpeed" type="Node" parent="StatisticList" unique_id=763008486]
 script = ExtResource("4_apu14")
 statistic_value = 100.0
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="Sanity" type="Node" parent="StatisticList" unique_id=1191714779]
+script = ExtResource("4_apu14")
+statistic_value = 100.0
+stat_id = &"sanity"
+check_limits = true
+minimum_statistic_value = 0.0
+maximum_statistic_value = 100.0
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="Warmth" type="Node" parent="StatisticList" unique_id=1637626056]
+script = ExtResource("4_apu14")
+statistic_value = 100.0
+stat_id = &"warmth"
+check_limits = true
+minimum_statistic_value = 0.0
+maximum_statistic_value = 100.0
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="Hunger" type="Node" parent="StatisticList" unique_id=1680967920]
+script = ExtResource("4_apu14")
+statistic_value = 100.0
+stat_id = &"hunger"
+check_limits = true
+minimum_statistic_value = 0.0
+maximum_statistic_value = 100.0
 locked = false
 metadata/_custom_type_script = "uid://bi405jf26703l"
 
@@ -177,3 +212,16 @@ metadata/_custom_type_script = "uid://corrh6unt5pe0"
 
 [node name="Activity" type="Node" parent="CharacterBodyStateEngine" unique_id=1304523446]
 script = ExtResource("15_x14of")
+
+[node name="WarmthManager" type="Node" parent="." unique_id=723618904]
+script = ExtResource("16_5kgk2")
+
+[node name="SanityManager" type="Node" parent="." unique_id=1096817564]
+script = ExtResource("16_mm4eb")
+
+[node name="HungerManager" type="Node" parent="." unique_id=1709156380]
+script = ExtResource("18_15rr6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2090355236]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_715ky")
