@@ -8,8 +8,11 @@
 [ext_resource type="Script" uid="uid://3evfpkm2tav" path="res://Scripts/Logic/Systems/death_manager.gd" id="4_1t20g"]
 [ext_resource type="Resource" uid="uid://be7aqackv8fxj" path="res://Resources/Items/firewood.tres" id="4_hfg1r"]
 [ext_resource type="Resource" uid="uid://dhcrlpw7edqsh" path="res://Resources/Items/raw_fish.tres" id="5_4e4y2"]
+[ext_resource type="Script" uid="uid://d2v0jj5bnsfho" path="res://Scripts/Logic/Systems/responsibility_manager.gd" id="5_8oboy"]
+[ext_resource type="Script" uid="uid://c5wfvuw6gfwpi" path="res://Scripts/Logic/Systems/end_of_day_manager.gd" id="6_ah3if"]
 [ext_resource type="PackedScene" uid="uid://beejrddddia74" path="res://Scenes/Interactables/resource_source.tscn" id="7_hryqi"]
 [ext_resource type="Texture2D" uid="uid://c78elftvhngui" path="res://Assets/Art/Environment/TreeNormal.png" id="7_tdwxr"]
+[ext_resource type="Script" uid="uid://6ld8v6uw54ri" path="res://Scripts/Debug/jeroxia_happy_buttons.gd" id="7_v4agm"]
 [ext_resource type="PackedScene" uid="uid://drikwqasgp8y0" path="res://Scenes/Interactables/hearth.tscn" id="8_2ok46"]
 [ext_resource type="Texture2D" uid="uid://g1wxoafu3q51" path="res://Assets/Art/Environment/Grass and water v1.png" id="9_4o5wv"]
 [ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="9_6t3k2"]
@@ -36,6 +39,12 @@ region = Rect2(64, 32, 16, 16)
 atlas = ExtResource("12_8sujb")
 region = Rect2(48, 128, 16, 16)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
+size = Vector2(511.5, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8oboy"]
+size = Vector2(106.75, 208)
+
 [node name="main" type="Node" unique_id=1907013364]
 script = ExtResource("1_lixft")
 
@@ -54,6 +63,32 @@ day_manager = NodePath("../DayManager")
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
 warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
 hunger_manager = NodePath("../../World/Characters/MainCharacterBody2D/HungerManager")
+
+[node name="ResponsibilityManager" type="Node" parent="Systems" unique_id=1724833230 node_paths=PackedStringArray("day_manager", "typewriter", "hunger_manager", "hearth", "bed", "cats", "player_inventory", "safe_item_zones", "sanity_manager")]
+script = ExtResource("5_8oboy")
+day_manager = NodePath("../DayManager")
+typewriter = NodePath("../../World/Items/Typewriter")
+hunger_manager = NodePath("../../World/Characters/MainCharacterBody2D/HungerManager")
+hearth = NodePath("../../World/Cottage/Hearth")
+bed = NodePath("../../World/Cottage/Bed")
+cats = [NodePath("../../World/Characters/Cat1_George"), NodePath("../../World/Characters/Cat2_Jorge")]
+player_inventory = NodePath("../../World/Characters/MainCharacterBody2D/Inventory")
+safe_item_zones = [NodePath("../../World/Shed/SafeItemAreaShed/CollisionShape2D"), NodePath("../../World/Cottage/SafeItemAreaCottage/CollisionShape2D")]
+sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
+
+[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed")]
+script = ExtResource("6_ah3if")
+day_manager = NodePath("../DayManager")
+responsibility_manager = NodePath("../ResponsibilityManager")
+hunger_manager = NodePath("../../World/Characters/MainCharacterBody2D/HungerManager")
+warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
+death_manager = NodePath("../DeathManager")
+bed = NodePath("../../World/Cottage/Bed")
+
+[node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager")]
+script = ExtResource("7_v4agm")
+enabled = false
+end_of_day_manager = NodePath("../EndOfDayManager")
 
 [node name="World" type="Node2D" parent="." unique_id=691201433]
 
@@ -81,12 +116,6 @@ storage_texture = ExtResource("11_ifk88")
 capacity = 2
 accepted_category = 2
 
-[node name="Log Storage Shed" parent="World/Cottage" unique_id=1832069629 instance=ExtResource("3_2a143")]
-position = Vector2(674, -110)
-storage_texture = ExtResource("11_ifk88")
-capacity = 10
-accepted_category = 2
-
 [node name="Food Storage" parent="World/Cottage" unique_id=2086823828 instance=ExtResource("3_2a143")]
 position = Vector2(292, 117)
 storage_texture = SubResource("AtlasTexture_qp6gx")
@@ -108,12 +137,39 @@ day_manager = NodePath("../../../Systems/DayManager")
 hunger_manager = NodePath("../../Characters/MainCharacterBody2D/HungerManager")
 sanity_manager = NodePath("../../Characters/MainCharacterBody2D/SanityManager")
 
-[node name="Bed" parent="World/Cottage" unique_id=177940112 node_paths=PackedStringArray("day_manager", "warmth_manager") instance=ExtResource("12_c4b4r")]
+[node name="Bed" parent="World/Cottage" unique_id=177940112 node_paths=PackedStringArray("day_manager") instance=ExtResource("12_c4b4r")]
 position = Vector2(-160, 160)
 day_manager = NodePath("../../../Systems/DayManager")
-warmth_manager = NodePath("../../Characters/MainCharacterBody2D/WarmthManager")
+
+[node name="SafeItemAreaCottage" type="Area2D" parent="World/Cottage" unique_id=220550839]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Cottage/SafeItemAreaCottage" unique_id=1277431325]
+position = Vector2(45.75, 94)
+shape = SubResource("RectangleShape2D_715ky")
+debug_color = Color(0.55287325, 0.5514633, 0.32726258, 0.41960785)
 
 [node name="Shed" type="Node2D" parent="World" unique_id=1803459584]
+
+[node name="Log Storage Shed" parent="World/Shed" unique_id=1832069629 instance=ExtResource("3_2a143")]
+position = Vector2(674, -110)
+storage_texture = ExtResource("11_ifk88")
+capacity = 10
+accepted_category = 2
+
+[node name="SafeItemAreaShed" type="Area2D" parent="World/Shed" unique_id=1760475901]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Shed/SafeItemAreaShed" unique_id=215672072]
+position = Vector2(676.625, -101)
+shape = SubResource("RectangleShape2D_8oboy")
+debug_color = Color(0.55287325, 0.5514633, 0.32726258, 0.41960785)
 
 [node name="Characters" type="Node2D" parent="World" unique_id=1230904573]
 

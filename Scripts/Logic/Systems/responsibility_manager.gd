@@ -1,0 +1,210 @@
+extends Node
+class_name ResponsibilityManager
+
+signal responsibilities_evaluated(day: int, penalty: float)
+
+@export var day_manager: DayManager
+@export var typewriter: Typewriter
+@export var hunger_manager: HungerManager
+@export var hearth: Hearth
+@export var bed: Bed
+@export var cats: Array[Cat] = []
+@export var player_inventory: Inventory
+@export var safe_item_zones: Array[CollisionShape2D] = []
+@export var sanity_manager: SanityManager
+
+var last_slept_day: int = -1
+var last_evaluated_day: int = -1
+
+
+func _ready() -> void:
+	bed.player_slept.connect(_on_player_slept)
+
+
+func has_slept_today() -> bool:
+	return last_slept_day == day_manager.current_day
+
+
+func get_daily_checklist() -> Dictionary:
+	var checklist: Dictionary = {
+		"writing": typewriter.has_written_today(),
+		"eating": hunger_manager.has_eaten_today(),
+		"heating": hearth.is_lit(),
+		"sleeping": has_slept_today(),
+		"items": has_secured_all_items(),
+	}
+
+	for cat in cats:
+		var id := String(cat.cat_id)
+
+		checklist["feeding_" + id] = cat.has_eaten_today()
+		checklist["petting_" + id] = cat.has_been_petted_today()
+
+	return checklist
+
+
+func _on_player_slept(day: int) -> void:
+	last_slept_day = day
+
+
+func print_daily_checklist() -> void:
+	print("===== RESPONSIBILITIES: DAY ", day_manager.current_day, " =====")
+
+	var checklist := get_daily_checklist()
+	var exemptions := get_exempt_responsibilities()
+
+	for responsibility in checklist:
+		var status: String
+
+		if responsibility in exemptions:
+			status = "EXEMPT"
+		elif checklist[responsibility]:
+			status = "COMPLETE"
+		else:
+			status = "INCOMPLETE"
+
+		print(responsibility, ": ", status)
+
+	var unsafe_items := get_unsafe_items()
+
+	print("Unsecured items: ", unsafe_items.size())
+
+	for instance in unsafe_items:
+		print(
+			"Unsecured: ",
+			instance.definition.name,
+			" | ID: ", instance.get_instance_id()
+		)
+
+func is_safe_position(world_position: Vector2) -> bool:
+	for zone in safe_item_zones:
+		if zone == null:
+			continue
+
+		var rectangle := zone.shape as RectangleShape2D
+
+		if rectangle == null:
+			continue
+
+		var local_position := zone.to_local(world_position)
+
+		var bounds := Rect2(
+			-rectangle.size / 2.0,
+			rectangle.size
+		)
+
+		if bounds.has_point(local_position):
+			return true
+
+	return false
+
+
+func get_unsafe_items() -> Array[ItemInstance]:
+	var unsafe_items: Array[ItemInstance] = []
+
+	for node in get_tree().get_nodes_in_group(&"world_items"):
+		var item := node as ItemNode
+
+		if item == null or item.is_queued_for_deletion():
+			continue
+
+		var instance := item.item_instance
+
+		if instance == null:
+			continue
+
+		if not instance.has_ever_moved:
+			continue
+
+		if not is_safe_position(item.global_position):
+			unsafe_items.append(instance)
+
+	if player_inventory != null:
+		var player := player_inventory.get_parent() as Node2D
+		var held_instance := player_inventory.get_top_instance()
+
+		if player != null and held_instance != null:
+			if not is_safe_position(player.global_position):
+				unsafe_items.append(held_instance)
+
+	return unsafe_items
+
+
+func has_secured_all_items() -> bool:
+	return get_unsafe_items().is_empty()
+
+
+func get_exempt_responsibilities() -> Array[String]:
+	var exemptions: Array[String] = []
+
+	if day_manager.current_day < GameData.HEATING_REQUIRED_DAY:
+		exemptions.append("heating")
+
+	for cat in cats: #For later. Cat going missing is not MVG
+		if not cat.is_available():
+			var id := String(cat.cat_id)
+
+			exemptions.append("feeding_" + id)
+			exemptions.append("petting_" + id)
+
+	return exemptions
+
+#Preserves orgiinal but filters it.
+func get_applicable_checklist() -> Dictionary:
+	var checklist := get_daily_checklist()
+
+	for responsibility in get_exempt_responsibilities():
+		checklist.erase(responsibility)
+
+	return checklist
+
+
+func get_negligence_penalties() -> Dictionary:
+	var penalties: Dictionary = {}
+	var checklist := get_applicable_checklist()
+
+	for responsibility in checklist:
+		if checklist[responsibility]:
+			continue
+
+		if responsibility == "writing":
+			penalties[responsibility] = GameData.WRITING_NEGLECT_PENALTY
+		else:
+			penalties[responsibility] = GameData.NEGLIGENCE_PENALTY
+
+	return penalties
+
+
+func get_total_negligence_penalty() -> float:
+	var total: float = 0.0
+
+	for penalty in get_negligence_penalties().values():
+		total += float(penalty)
+
+	return total
+
+func evaluate_responsibilities() -> void:
+	if last_evaluated_day == day_manager.current_day:
+		return
+
+	if sanity_manager == null:
+		return
+
+	last_evaluated_day = day_manager.current_day
+
+	var penalties := get_negligence_penalties()
+	var total_penalty := get_total_negligence_penalty()
+
+	print("===== NEGLIGENCE EVALUATION =====")
+
+	for responsibility in penalties:
+		print(responsibility, ": ", penalties[responsibility])
+
+	print("Total sanity penalty: ", total_penalty)
+
+	sanity_manager.change_sanity(total_penalty)
+
+	responsibilities_evaluated.emit(
+		last_evaluated_day,
+		total_penalty
+	)

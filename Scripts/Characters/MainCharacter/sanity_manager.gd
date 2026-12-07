@@ -60,26 +60,3 @@ func _on_sanity_changed(old_value: float, new_value: float) -> void:
 	if new_value <= 0.0 and old_value > 0.0:
 		sanity_depleted.emit()
 		print("Sanity depleted!")
-
-
-# Temporary debug controls
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey:
-		return
-
-	if not event.pressed or event.echo:
-		return
-
-	match event.keycode:
-		KEY_KP_4:
-			change_sanity(-25.0)
-
-		KEY_KP_6:
-			change_sanity(25.0)
-
-		KEY_KP_5:
-			print(
-				"Sanity: ", get_sanity(),
-				" | Level: ", SanityLevel.keys()[get_sanity_level()],
-				" | Ratio: ", get_sanity_ratio()
-			)

@@ -69,28 +69,3 @@ func _on_hunger_changed(old_value: float, new_value: float) -> void:
 		if old_value < GameData.PLAYER_STARVATION_DAYS:
 			player_starved.emit()
 			print("Sophia has starved!")
-
-
-# Temporary debug controls
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey:
-		return
-
-	if not event.pressed or event.echo:
-		return
-
-	match event.keycode:
-		KEY_U:
-			print(
-				"Hunger: ", get_hunger(),
-				" | Eaten today: ", has_eaten_today(),
-				" | Starving: ", is_starving()
-			)
-
-		KEY_I:
-			register_meal()
-			print("Sophia has eaten.")
-
-		KEY_O:
-			evaluate_daily_hunger()
-			print("Hunger after evaluation: ", get_hunger())

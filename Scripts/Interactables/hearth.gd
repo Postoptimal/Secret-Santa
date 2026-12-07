@@ -115,15 +115,3 @@ func can_restore_sanity() -> bool:
 
 func _on_day_started(_day: int) -> void:
 	extinguish()
-
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey:
-		return
-
-	if not event.pressed or event.echo:
-		return
-
-	match event.keycode:
-		KEY_KP_2:
-			extinguish()
