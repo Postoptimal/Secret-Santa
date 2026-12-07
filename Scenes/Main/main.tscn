@@ -24,6 +24,9 @@
 [ext_resource type="Texture2D" uid="uid://cg2tc8hniopy0" path="res://Assets/Art/Environment/tileset.png" id="12_8sujb"]
 [ext_resource type="PackedScene" uid="uid://c4765iqo6nmsi" path="res://Scenes/Interactables/bed.tscn" id="12_c4b4r"]
 [ext_resource type="PackedScene" uid="uid://d3cafpq0cyuo2" path="res://Scenes/Interactables/typewriter.tscn" id="14_wliom"]
+[ext_resource type="PackedScene" uid="uid://gn0p3qtnu5yx" path="res://Scenes/Characters/Cats/cat.tscn" id="19_4ohmo"]
+[ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="20_8oboy"]
+[ext_resource type="SpriteFrames" uid="uid://cgle34jm6yk7m" path="res://Scenes/Characters/Cats/cat1.tres" id="21_ah3if"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gobsh"]
 atlas = ExtResource("9_4o5wv")
@@ -124,6 +127,22 @@ day_manager = NodePath("../../../../Systems/DayManager")
 
 [node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
+
+[node name="Cat1_George" parent="World/Characters" unique_id=1423264786 node_paths=PackedStringArray("day_manager", "sanity_manager") instance=ExtResource("19_4ohmo")]
+position = Vector2(146, 63)
+day_manager = NodePath("../../../Systems/DayManager")
+sanity_manager = NodePath("../MainCharacterBody2D/SanityManager")
+cat_id = &"cat_1"
+cat_name = "George"
+cat_sprite_frames = ExtResource("20_8oboy")
+
+[node name="Cat2_Jorge" parent="World/Characters" unique_id=1167368135 node_paths=PackedStringArray("day_manager", "sanity_manager") instance=ExtResource("19_4ohmo")]
+position = Vector2(66, 14)
+day_manager = NodePath("../../../Systems/DayManager")
+sanity_manager = NodePath("../MainCharacterBody2D/SanityManager")
+cat_id = &"cat_2"
+cat_name = "Jorge"
+cat_sprite_frames = ExtResource("21_ah3if")
 
 [node name="Items" type="Node2D" parent="World" unique_id=196072319]
 

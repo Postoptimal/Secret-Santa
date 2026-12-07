@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://gn0p3qtnu5yx"]
+
+[ext_resource type="Script" uid="uid://c1n5ctktnunt6" path="res://Scripts/Characters/cats/cat.gd" id="1_r32nd"]
+[ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="2_ib81p"]
+[ext_resource type="Script" uid="uid://d3qr47m0eltso" path="res://Scripts/Logic/StatisticsList/statistics_list_scr.gd" id="2_r32nd"]
+[ext_resource type="Script" uid="uid://bi405jf26703l" path="res://Scripts/Logic/Statistics/statistic_number.gd" id="4_ib81p"]
+[ext_resource type="Script" uid="uid://b4a7gvxrqvqy6" path="res://Scripts/Logic/InteractableAreas/cat_interaction.gd" id="5_vs0b0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prkih"]
+
+[node name="Cat" type="CharacterBody2D" unique_id=1423264786]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_r32nd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1167496566]
+sprite_frames = ExtResource("2_ib81p")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1084718045]
+shape = SubResource("CircleShape2D_715ky")
+
+[node name="StatisticList" type="Node" parent="." unique_id=57913305]
+script = ExtResource("2_r32nd")
+metadata/_custom_type_script = "uid://d3qr47m0eltso"
+
+[node name="Hunger" type="Node" parent="StatisticList" unique_id=445086396]
+script = ExtResource("4_ib81p")
+stat_id = &"hunger"
+check_limits = true
+minimum_statistic_value = 0.0
+maximum_statistic_value = 5.0
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="CatInteraction" type="Area2D" parent="." unique_id=2082268808]
+script = ExtResource("5_vs0b0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CatInteraction" unique_id=445763652]
+shape = SubResource("RectangleShape2D_prkih")
+debug_color = Color(0.6060054, 0.5131395, 0.47906768, 0.41960785)
