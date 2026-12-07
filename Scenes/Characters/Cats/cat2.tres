@@ -1,0 +1,30 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bbejb2gc6j0xt"]
+
+[ext_resource type="Texture2D" uid="uid://chgip1uwsoi4s" path="res://Assets/Art/Characters/cat_concept2.png" id="1_y2wdy"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_y2wdy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_y2wdy")
+}],
+"loop": 1,
+"name": &"sleep",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_y2wdy")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

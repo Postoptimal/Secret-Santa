@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cgle34jm6yk7m"]
+
+[ext_resource type="Texture2D" uid="uid://uckwi0plabn0" path="res://Assets/Art/Characters/cat_concept1.png" id="1_4g13i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ib81p"]
+atlas = ExtResource("1_4g13i")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ib81p")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ib81p")
+}],
+"loop": 1,
+"name": &"sleep",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ib81p")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

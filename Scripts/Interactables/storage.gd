@@ -98,6 +98,4 @@ func retrieve(inventory_node: Inventory) -> bool:
 	stored_items.pop_back()
 
 	storage_changed.emit()
-	print("Stored items: ", get_item_count())
-	print("Retrieved item ID: ", instance.get_instance_id())
 	return true

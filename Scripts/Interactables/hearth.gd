@@ -127,11 +127,3 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	match event.keycode:
 		KEY_KP_2:
 			extinguish()
-
-		KEY_P:
-			print("Hearth lit: ", is_lit())
-			print("Overlapping bodies: ", rest_area.get_overlapping_bodies())
-			print("Day manager assigned: ", day_manager != null)
-			print("Sanity manager assigned: ", sanity_manager != null)
-			print("Can restore sanity: ", can_restore_sanity())
-			print("Rest time: ", rest_time)
