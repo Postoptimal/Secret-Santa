@@ -17,5 +17,5 @@ func _ready() -> void:
 		item_instance = ItemInstance.new(item_resource)
 	else:
 		item_resource = item_instance.definition
-
+	add_to_group(&"world_items")
 	sprite_2d.texture = item_resource.texture

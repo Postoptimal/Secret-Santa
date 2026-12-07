@@ -36,6 +36,7 @@ var last_eaten_day: int = -1
 var last_evaluated_day: int = -1
 var last_petted_day: int = -1
 var is_being_petted: bool = false
+var is_missing: bool = false
 
 func _ready() -> void:
 	if cat_sprite_frames != null:
@@ -48,9 +49,6 @@ func _ready() -> void:
 	hunger.statistic_changed.connect(_on_hunger_changed)
 	hunger.statistic_value = 0.0
 	
-
-
-
 func _physics_process(delta: float) -> void:
 	if not is_alive or not movement_enabled:
 		velocity = Vector2.ZERO
@@ -192,31 +190,7 @@ func starve() -> void:
 	print(cat_id, " has starved!")
 
 
-# Temporary debug controls
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey:
-		return
 
-	if not event.pressed or event.echo:
-		return
-
-	match event.keycode:
-		KEY_J:
-			print(
-				cat_id,
-				" | Hunger: ", get_hunger(),
-				" | Eaten today: ", has_eaten_today(),
-				" | Petted today: ", has_been_petted_today(),
-				" | Alive: ", is_alive
-			)
-
-		KEY_K:
-			evaluate_daily_hunger()
-
-		KEY_L:
-			if cat_id == &"cat_1":
-				register_meal()
-				print(cat_id, " has eaten.")
 
 func has_been_petted_today() -> bool:
 	if day_manager == null:
@@ -239,3 +213,7 @@ func register_petting() -> void:
 	cat_petted.emit()
 
 	print(cat_id, " was petted.")
+	
+	#For later.
+func is_available() -> bool:
+	return is_alive and not is_missing

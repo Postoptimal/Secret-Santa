@@ -91,31 +91,3 @@ func _on_warmth_changed(old_value: float, new_value: float) -> void:
 	if new_value <= 0.0 and old_value > 0.0:
 		warmth_depleted.emit()
 		print("Warmth depleted!")
-
-
-# Temporary debug controls
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey:
-		return
-
-	if not event.pressed or event.echo:
-		return
-
-	match event.keycode:
-		KEY_KP_1:
-			print(
-				"Warmth: ", get_warmth(),
-				" | Rate: ", get_warmth_rate(),
-				" | Location: ", Location.keys()[current_location],
-				" | Hearth lit: ", hearth_lit
-			)
-
-		KEY_KP_3:
-			set_warmth(50.0)
-
-		KEY_KP_7:
-			set_warmth(100.0)
-
-		KEY_KP_9:
-			apply_sleeping_penalty()
-			print("Warmth after sleeping: ", get_warmth())
