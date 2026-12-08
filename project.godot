@@ -154,8 +154,11 @@ action_secondary={
 [layer_names]
 
 2d_physics/layer_1="World"
+2d_navigation/layer_1="Shared"
 2d_physics/layer_2="Player (Sophia)"
+2d_navigation/layer_2="Animals only"
 2d_physics/layer_3="NPCs (Fisherman and cats)"
+2d_navigation/layer_3="Characters only"
 2d_physics/layer_6="Triggers (Narrative triggers, horror events and location detection.)"
 2d_physics/layer_10="Items (Portable items such as fish, firewood and tools.)"
 2d_physics/layer_11="Interactables (Furniture, doors and resource collection points.)"

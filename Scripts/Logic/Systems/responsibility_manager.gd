@@ -35,7 +35,7 @@ func get_daily_checklist() -> Dictionary:
 	}
 
 	for cat in cats:
-		var id := String(cat.cat_id)
+		var id := String(cat.npc_id)
 
 		checklist["feeding_" + id] = cat.has_eaten_today()
 		checklist["petting_" + id] = cat.has_been_petted_today()
@@ -142,7 +142,7 @@ func get_exempt_responsibilities() -> Array[String]:
 
 	for cat in cats: #For later. Cat going missing is not MVG
 		if not cat.is_available():
-			var id := String(cat.cat_id)
+			var id := String(cat.npc_id)
 
 			exemptions.append("feeding_" + id)
 			exemptions.append("petting_" + id)

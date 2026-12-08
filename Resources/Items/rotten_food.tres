@@ -9,6 +9,6 @@ item_id = &"rotten_food"
 name = "Rotten Food"
 category = 1
 texture = ExtResource("2_g5a0v")
-edible_by_cats = true
+food_tags = Array[StringName]([&"cat_food"])
 sanity_on_feeding_cat = -10
 metadata/_custom_type_script = "uid://daoggem176bsa"

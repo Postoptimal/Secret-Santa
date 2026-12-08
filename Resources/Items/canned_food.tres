@@ -10,6 +10,6 @@ name = "Canned Food"
 category = 1
 texture = ExtResource("2_s8832")
 edible_by_sophia = true
-edible_by_cats = true
+food_tags = Array[StringName]([&"cat_food"])
 sanity_on_eating = 10
 metadata/_custom_type_script = "uid://daoggem176bsa"

@@ -14,6 +14,10 @@
 collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_r32nd")
+sprite_faces_left = true
+walk_animation = &"walk"
+walkable_zones = 3
+food_tags = Array[StringName]([&"cat_food"])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1167496566]
 sprite_frames = ExtResource("2_ib81p")

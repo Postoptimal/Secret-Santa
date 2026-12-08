@@ -284,7 +284,7 @@ func toggle_hearth() -> void:
 func print_cats() -> void:
 	for cat in responsibilities.cats:
 		print(
-			cat.cat_id,
+			cat.npc_id,
 			" | Hunger: ", cat.get_hunger(),
 			" | Eaten today: ", cat.has_eaten_today(),
 			" | Petted today: ", cat.has_been_petted_today(),
@@ -298,7 +298,7 @@ func complete_cat_responsibility(
 	petting: bool
 ) -> void:
 	for cat in responsibilities.cats:
-		if cat.cat_id != cat_id:
+		if cat.npc_id != cat_id:
 			continue
 
 		if not cat.is_available():

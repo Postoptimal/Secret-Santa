@@ -20,7 +20,7 @@ enum Category {
 
 @export_group("Food properties")
 @export var edible_by_sophia: bool = false
-@export var edible_by_cats: bool = false
+@export var food_tags: Array[StringName] = []
 @export var can_be_cooked: bool = false
 @export var sanity_on_eating: int = 0
 @export var sanity_on_feeding_cat: int = 0

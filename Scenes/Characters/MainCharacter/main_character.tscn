@@ -85,7 +85,7 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
 
-[node name="MainCharacterBody2D" type="CharacterBody2D" unique_id=1168722903 node_paths=PackedStringArray("animation_engine")]
+[node name="MainCharacterBody2D" type="CharacterBody2D" unique_id=1168722903 node_paths=PackedStringArray("animation_engine") groups=["Player"]]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_a0s8v")
