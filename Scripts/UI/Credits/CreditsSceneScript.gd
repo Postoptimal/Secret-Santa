@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 # Animation and label used by the intro / fallback scene.
 # get_node_or_null() keeps the scene from exploding if one of these nodes is missing.
@@ -112,7 +112,6 @@ func _set_label_alpha(alpha: float) -> void:
 	var new_modulate: Color = label.modulate
 	new_modulate.a = alpha
 	label.modulate = new_modulate
-
 
 # Stops the label fade tween if it is currently running.
 func _stop_label_fade() -> void:
