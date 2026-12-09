@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bosuxxqu7ihfu" path="res://Scripts/Main/main.gd" id="1_lixft"]
 [ext_resource type="PackedScene" uid="uid://dafxpj0c1t616" path="res://Scenes/UI/Pause Menu/pause_menu.tscn" id="2_76geb"]
+[ext_resource type="Script" uid="uid://d3qr47m0eltso" path="res://Scripts/Logic/StatisticsList/statistics_list_scr.gd" id="2_js8sm"]
 [ext_resource type="PackedScene" uid="uid://nbq7wu6tmcbu" path="res://Scenes/Interactables/storage.tscn" id="3_2a143"]
 [ext_resource type="PackedScene" uid="uid://dnlbbo761lomk" path="res://Scenes/Characters/MainCharacter/main_character.tscn" id="3_qw60k"]
+[ext_resource type="Script" uid="uid://yjvqx8ns8qjt" path="res://Scripts/Logic/Statistics/statistic_enum.gd" id="3_u244o"]
 [ext_resource type="Script" uid="uid://c17husjr4ba06" path="res://Scripts/Logic/Systems/day_manager.gd" id="3_vk4q2"]
 [ext_resource type="Script" uid="uid://3evfpkm2tav" path="res://Scripts/Logic/Systems/death_manager.gd" id="4_1t20g"]
 [ext_resource type="Resource" uid="uid://be7aqackv8fxj" path="res://Resources/Items/firewood.tres" id="4_hfg1r"]
@@ -17,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://g1wxoafu3q51" path="res://Assets/Art/Environment/Grass and water v1.png" id="9_4o5wv"]
 [ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="9_6t3k2"]
 [ext_resource type="PackedScene" uid="uid://pk7oh06lw0x8" path="res://Scenes/Interactables/stove.tscn" id="9_koken"]
+[ext_resource type="Script" uid="uid://bx8vwdpefrg8p" path="res://Scripts/Areas/MainWorld/MainWorld.gd" id="10_1j4pb"]
 [ext_resource type="Resource" uid="uid://5mi7qiurtfr4" path="res://Resources/Items/cooked_fish.tres" id="10_es6iu"]
 [ext_resource type="Resource" uid="uid://crysqeaur5vyo" path="res://Resources/Items/axe.tres" id="10_vk4q2"]
 [ext_resource type="PackedScene" uid="uid://cytjdqw5ay2rt" path="res://Scenes/Interactables/dining_table.tscn" id="11_es6iu"]
@@ -26,9 +29,10 @@
 [ext_resource type="Resource" uid="uid://cbo4p2pha5wf0" path="res://Resources/Items/shed_key.tres" id="12_6t3k2"]
 [ext_resource type="Texture2D" uid="uid://cg2tc8hniopy0" path="res://Assets/Art/Environment/tileset.png" id="12_8sujb"]
 [ext_resource type="PackedScene" uid="uid://c4765iqo6nmsi" path="res://Scenes/Interactables/bed.tscn" id="12_c4b4r"]
-[ext_resource type="TileSet" uid="uid://oltiw87j7m0w" path="res://Resources/Tilesets/ExteriorTileset.tres" id="13_wbulw"]
+[ext_resource type="TileSet" uid="uid://oltiw87j7m0w" path="res://Resources/Tilesets/SwitchableTerrain.tres" id="13_wbulw"]
 [ext_resource type="Script" uid="uid://b7kyk1t13qsrd" path="res://Scripts/Logic/TilesetSwitchingTiles/tileset_switching_tiles.gd" id="14_js8sm"]
 [ext_resource type="PackedScene" uid="uid://d3cafpq0cyuo2" path="res://Scenes/Interactables/typewriter.tscn" id="14_wliom"]
+[ext_resource type="Texture2D" uid="uid://bibr5g8c4uand" path="res://Assets/Art/Environment/Tilesets/ExteriorSwitchableTerrainElementsTileset.png" id="18_0uxpu"]
 [ext_resource type="PackedScene" uid="uid://gn0p3qtnu5yx" path="res://Scenes/Characters/Cats/cat.tscn" id="19_4ohmo"]
 [ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="20_8oboy"]
 [ext_resource type="SpriteFrames" uid="uid://cgle34jm6yk7m" path="res://Scenes/Characters/Cats/cat1.tres" id="21_ah3if"]
@@ -36,6 +40,50 @@
 [sub_resource type="AtlasTexture" id="AtlasTexture_gobsh"]
 atlas = ExtResource("9_4o5wv")
 region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fy12w"]
+texture = ExtResource("18_0uxpu")
+1:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+1:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+1:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_0uxpu"]
+sources/0 = SubResource("TileSetAtlasSource_fy12w")
+
+[sub_resource type="TileSet" id="TileSet_rskvb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qp6gx"]
 atlas = ExtResource("12_8sujb")
@@ -49,6 +97,16 @@ size = Vector2(106.75, 208)
 
 [node name="main" type="Node" unique_id=1907013364]
 script = ExtResource("1_lixft")
+
+[node name="StatisticList" type="Node" parent="." unique_id=999060598]
+script = ExtResource("2_js8sm")
+metadata/_custom_type_script = "uid://d3qr47m0eltso"
+
+[node name="SnowAmount" type="Node" parent="StatisticList" unique_id=1305696932]
+script = ExtResource("3_u244o")
+options = PackedStringArray("no snow", "half snow", "full snow")
+statistic_value = 1
+metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
 
 [node name="PauseMenu" parent="." unique_id=624797746 instance=ExtResource("2_76geb")]
 visible = false
@@ -93,6 +151,7 @@ enabled = false
 end_of_day_manager = NodePath("../EndOfDayManager")
 
 [node name="World" type="Node2D" parent="." unique_id=691201433]
+script = ExtResource("10_1j4pb")
 
 [node name="Exterior" type="Node2D" parent="World" unique_id=601655404]
 
@@ -110,11 +169,20 @@ output_parent = NodePath("../../Items")
 source_texture = SubResource("AtlasTexture_gobsh")
 required_item_id = &"fishing_rod"
 
-[node name="ExteriorNoSnowTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=569105729]
+[node name="SwitchableTerrainTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=569105729]
 tile_map_data = PackedByteArray("AAD+//z/AgAEAAIAAAD///z/AgAEAAIAAAAAAPz/AgAEAAIAAAABAPz/AgAEAAIAAAABAP3/AgAEAAIAAAAAAP3/AgAEAAIAAAD///3/AgAEAAIAAAD+//3/AgAEAAIAAAD+//7/AgAEAAIAAAD///7/AgAEAAIAAAAAAP7/AgAEAAIAAAABAP7/AgAEAAIAAAD+//v/AgAEAAIAAAD///v/AgAEAAIAAAAAAPv/AgAEAAIAAAABAPv/AgAEAAIAAAACAPv/AgAEAAIAAAD9//v/AgAEAAIAAAD9//z/AgAEAAIAAAD9//3/AgAEAAIAAAD9//7/AgAEAAIAAAACAP7/AgAEAAIAAAACAP3/AgAEAAIAAAACAPz/AgAEAAIAAAD8//7/AgAEAAEAAAD8//3/AgAEAAEAAAD8//z/AgAEAAEAAAD8//v/AgAEAAEAAAD8//r/AgACAAEAAAD9//r/AgAAAAIAAAD+//r/AgAAAAIAAAD///r/AgAAAAIAAAAAAPr/AgAAAAIAAAABAPr/AgAAAAIAAAACAPr/AgAAAAIAAAADAPv/AgAFAAAAAAADAPz/AgAFAAAAAAADAP3/AgAFAAAAAAADAP7/AgAFAAAAAAADAP//AgADAAEAAAACAP//AgADAAAAAAABAP//AgADAAAAAAAAAP//AgADAAAAAAD/////AgADAAAAAAD+////AgADAAAAAAD9////AgADAAAAAAD8////AgACAAAAAAD8/wAAAgAAAAAAAAD7/wAAAgAAAAAAAAD7////AgAAAAAAAAD7//7/AgAAAAAAAAD7//3/AgAAAAAAAAD7//z/AgAAAAAAAAD7//v/AgAAAAAAAAD7//r/AgAAAAAAAAD7//n/AgAAAAAAAAD8//n/AgAAAAAAAAD9//n/AgAAAAAAAAD+//n/AgAAAAAAAAD///n/AgAAAAAAAAAAAPn/AgAAAAAAAAABAPn/AgAAAAAAAAACAPn/AgAAAAAAAAAEAPz/AgAAAAAAAAAFAPz/AgAAAAAAAAAGAPz/AgAAAAAAAAAHAPz/AgAAAAAAAAAIAPz/AgAAAAAAAAAJAPz/AgAAAAAAAAAKAPz/AgAAAAAAAAAKAPv/AgAAAAAAAAAKAPr/AgAAAAAAAAAKAPn/AgAAAAAAAAD7//j/AgAAAAAAAAD8//j/AgAAAAAAAAD9//j/AgAAAAAAAAD+//j/AgAAAAAAAAD///j/AgAAAAAAAAAAAPj/AgAAAAAAAAABAPj/AgAAAAAAAAACAPj/AgAAAAAAAAD7//f/AgAAAAAAAAD6//f/AgAAAAAAAAD6//j/AgAAAAAAAAD6//n/AgAAAAAAAAD8//f/AgAAAAAAAAD9//f/AgAAAAAAAAD+//f/AgAAAAAAAAD///f/AgAAAAAAAAAAAPf/AgAAAAAAAAABAPf/AgAAAAAAAAACAPf/AgAAAAAAAAD5//f/AgAAAAAAAAD5//j/AgAAAAAAAAD5//n/AgAAAAAAAAD4//n/AgAAAAAAAAD4//r/AgAAAAAAAAD4//v/AgAAAAAAAAD5//v/AgAAAAAAAAD5//r/AgAAAAAAAAD6//r/AgAAAAAAAAD6//v/AgAAAAAAAAD6//z/AgAAAAAAAAD6//3/AgAAAAAAAAD6//7/AgAAAAAAAAD6////AgAAAAAAAAD6/wAAAgAAAAAAAAD5////AgAAAAAAAAD5//7/AgAAAAAAAAD5//3/AgAAAAAAAAD5//z/AgAAAAAAAAD4//z/AgAAAAAAAAD4//3/AgAAAAAAAAD4//7/AgAAAAAAAAD5/wAAAgAAAAAAAAD4/wAAAgAAAAAAAAD3/wAAAgAAAAAAAAD3////AgAAAAAAAAD4////AgAAAAAAAAD4//j/AgAAAAAAAAADAPf/AgAAAAAAAAADAPj/AgAAAAAAAAADAPn/AgAAAAAAAAADAPr/AgAFAAEAAAAEAPv/AgAAAAAAAAAFAPv/AgAAAAAAAAAGAPv/AgAAAAAAAAAHAPv/AgAAAAAAAAAIAPv/AgAAAAAAAAAJAPv/AgAAAAAAAAAJAPr/AgAAAAAAAAAIAPr/AgAAAAAAAAAHAPr/AgAAAAAAAAAGAPr/AgAAAAAAAAAFAPr/AgAAAAAAAAAEAPr/AgAAAAAAAAAEAPn/AgAAAAAAAAAFAPn/AgAAAAAAAAAGAPn/AgAAAAAAAAAHAPn/AgAAAAAAAAAIAPn/AgAAAAAAAAAJAPn/AgAAAAAAAAAJAPj/AgAAAAAAAAAIAPj/AgAAAAAAAAAHAPj/AgAAAAAAAAAGAPj/AgAAAAAAAAAFAPj/AgAAAAAAAAAEAPj/AgAAAAAAAAAEAPf/AgAAAAAAAAAFAPf/AgAAAAAAAAAGAPf/AgAAAAAAAAAHAPf/AgAAAAAAAAAIAPf/AgAAAAAAAAAJAPf/AgAAAAAAAAAKAPf/AgAAAAAAAAAKAPj/AgAAAAAAAAD4//f/AgAAAAAAAAD2/wAAAgAAAAAAAAD9/wAAAgAAAAAAAAD+/wAAAgAAAAAAAAD//wAAAgAAAAAAAAAAAAAAAgAAAAAAAAABAAAAAgAAAAAAAAACAAAAAgAAAAAAAAADAAAAAgAAAAAAAAAEAAAAAgAAAAAAAAAEAP//AgAAAAAAAAAEAP7/AgAAAAAAAAAEAP3/AgAAAAAAAAAFAP3/AgAAAAAAAAAFAP7/AgAAAAAAAAAFAP//AgAAAAAAAAAFAAAAAgAAAAAAAAAGAAAAAgAAAAAAAAAGAP//AgAAAAAAAAAGAP7/AgAAAAAAAAAGAP3/AgAAAAAAAAD3//7/AgAAAAAAAAD3//3/AgAAAAAAAAD3//z/AgAAAAAAAAD3//v/AgAAAAAAAAD3//r/AgAAAAAAAAD3//n/AgAAAAAAAAD3//j/AgAAAAAAAAD3//f/AgAAAAAAAAD2//f/AgAAAAAAAAD2//j/AgAAAAAAAAD2//n/AgAAAAAAAAD2//r/AgAAAAAAAAD2//v/AgAAAAAAAAD2//z/AgAAAAAAAAD2//3/AgAAAAAAAAD2//7/AgAAAAAAAAD2////AgAAAAAAAAAHAAAAAgAAAAAAAAAHAP//AgAAAAAAAAAHAP7/AgAAAAAAAAAHAP3/AgAAAAAAAAAIAP3/AgAAAAAAAAAJAP3/AgAAAAAAAAAKAP3/AgAAAAAAAAAKAP7/AgAAAAAAAAAKAP//AgAAAAAAAAAKAAAAAgAAAAAAAAAJAAAAAgAAAAAAAAAIAAAAAgAAAAAAAAAIAP//AgAAAAAAAAAIAP7/AgAAAAAAAAAJAP7/AgAAAAAAAAAJAP//AgAAAAAAAAD1//f/AgAAAAAAAAD1//j/AgAAAAAAAAD1//n/AgAAAAAAAAD1//r/AgAAAAAAAAD1//v/AgAAAAAAAAD1//z/AgAAAAAAAAD1//3/AgAAAAAAAAD1//7/AgAAAAAAAAD1////AgAAAAAAAAD1/wAAAgAAAAAAAAD1/wEAAgAAAAAAAAD2/wEAAgAAAAAAAAD3/wEAAgAAAAAAAAD4/wEAAgAAAAAAAAD5/wEAAgAAAAAAAAD6/wEAAgAAAAAAAAD7/wEAAgAAAAAAAAD8/wEAAgAAAAAAAAD9/wEAAgAAAAAAAAD+/wEAAgAAAAAAAAD//wEAAgAAAAAAAAAAAAEAAgAAAAAAAAABAAEAAgAAAAAAAAACAAEAAgAAAAAAAAADAAEAAgAAAAAAAAAEAAEAAgAAAAAAAAAFAAEAAgAAAAAAAAAGAAEAAgAAAAAAAAAHAAEAAgAAAAAAAAAIAAEAAgAAAAAAAAAJAAEAAgAAAAAAAAAKAAEAAgAAAAAAAAAKAAIAAgAAAAAAAAAJAAIAAgAAAAAAAAAIAAIAAgAAAAAAAAAHAAIAAgAAAAAAAAAGAAIAAgAAAAAAAAAFAAIAAgAAAAAAAAAEAAIAAgAAAAAAAAADAAIAAgAAAAAAAAACAAIAAgAAAAAAAAABAAIAAgAAAAAAAAAAAAIAAgAAAAAAAAD//wIAAgAAAAAAAAD+/wIAAgAAAAAAAAD9/wIAAgAAAAAAAAD8/wIAAgAAAAAAAAD7/wIAAgAAAAAAAAD6/wIAAgAAAAAAAAD5/wIAAgAAAAAAAAD4/wIAAgAAAAAAAAD3/wIAAgAAAAAAAAD2/wIAAgAAAAAAAAD1/wIAAgAAAAAAAAA=")
 tile_set = ExtResource("13_wbulw")
 script = ExtResource("14_js8sm")
-cell_style = 2
+switch_distance = 3
+
+[node name="SwitchableWorldElementsTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=1957039911]
+tile_map_data = PackedByteArray("AAD1//j/AAAAAAEAAAD1//n/AAAAAAIAAAD2//f/AAABAAAAAAD2//j/AAABAAEAAAD2//n/AAABAAIAAAD3//j/AAACAAEAAAD3//n/AAACAAIAAAD4//n/AAADAAAAAAD5//n/AAAEAAAAAAD6//n/AAAFAAAAAAD8//n/AAADAAEAAAD9//n/AAAEAAEAAAA=")
+tile_set = SubResource("TileSet_0uxpu")
+script = ExtResource("14_js8sm")
+switch_distance = 3
+
+[node name="WorldElementsTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=916757985]
+tile_set = SubResource("TileSet_rskvb")
 
 [node name="Cottage" type="Node2D" parent="World" unique_id=100388319]
 
