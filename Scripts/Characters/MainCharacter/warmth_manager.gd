@@ -11,16 +11,40 @@ enum Location {
 }
 
 @export var day_manager: DayManager
-@export var current_location: Location = Location.COTTAGE
+@export var starting_location: Location = Location.COTTAGE
 
+@onready var player_stats: StatisticList = $"../StatisticList"
 @onready var warmth: StatisticNumber = $"../StatisticList/Warmth"
 
-var hearth_lit: bool = false
+var current_location: Location:
+	get:
+		return int(player_stats.get_value_of(Stats.LOCATION)) as Location
+	set(value):
+		player_stats.set_value_of(Stats.LOCATION, value)
+
+var hearth_lit: bool:
+	get:
+		var world_stats := _get_world_stats()
+
+		if world_stats == null:
+			return false
+
+		return world_stats.get_value_of(Stats.HEARTH_LIT) == true
+	set(value):
+		var world_stats := _get_world_stats()
+
+		if world_stats != null:
+			world_stats.set_value_of(Stats.HEARTH_LIT, value)
 
 
 func _ready() -> void:
+	var config := get_config()
+
+	warmth.maximum_statistic_value = config.maximum_warmth
 	warmth.statistic_changed.connect(_on_warmth_changed)
-	warmth.statistic_value = GameData.STARTING_WARMTH
+	warmth.statistic_value = config.starting_warmth
+
+	current_location = starting_location
 
 
 func _process(delta: float) -> void:
@@ -31,6 +55,17 @@ func _process(delta: float) -> void:
 		return
 
 	change_warmth(get_warmth_rate() * delta)
+
+
+func get_config() -> WarmthConfig:
+	return GameBalance.get_active().warmth
+
+
+func _get_world_stats() -> StatisticList:
+	if day_manager == null:
+		return null
+
+	return day_manager.get_world_stats()
 
 
 func get_warmth() -> float:
@@ -57,32 +92,40 @@ func set_hearth_lit(value: bool) -> void:
 	hearth_lit = value
 
 
+func is_heating_required() -> bool:
+	if day_manager == null:
+		return false
+
+	return day_manager.get_calendar().is_heating_required(day_manager.current_day)
+
+
 func get_warmth_rate() -> float:
 	if day_manager == null:
 		return 0.0
 
+	var config := get_config()
+
 	if current_location == Location.OUTDOORS:
 		if day_manager.is_night:
-			return GameData.OUTDOOR_NIGHT_WARMTH_RATE
+			return config.outdoor_night_rate
 
-		return GameData.OUTDOOR_DAY_WARMTH_RATE
+		return config.outdoor_day_rate
 
 	if current_location == Location.COTTAGE and hearth_lit:
-		return GameData.INDOOR_HEATED_RATE
+		return config.indoor_heated_rate
 
-	if day_manager.current_day >= GameData.HEATING_REQUIRED_DAY:
-		return GameData.INDOOR_UNHEATED_LATE_RATE
+	if is_heating_required():
+		return config.indoor_unheated_late_rate
 
-	return GameData.INDOOR_UNHEATED_EARLY_RATE
+	return config.indoor_unheated_early_rate
 
 
 func apply_sleeping_penalty() -> void:
-	if day_manager == null:
+	if not is_heating_required():
 		return
 
-	if day_manager.current_day >= GameData.HEATING_REQUIRED_DAY:
-		if not hearth_lit:
-			change_warmth(GameData.SLEEPING_UNHEATED_PENALTY)
+	if not hearth_lit:
+		change_warmth(get_config().sleeping_unheated_penalty)
 
 
 func _on_warmth_changed(old_value: float, new_value: float) -> void:

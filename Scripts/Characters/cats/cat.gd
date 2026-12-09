@@ -164,7 +164,7 @@ func _on_hunger_changed(
 	_old_value: float,
 	new_value: float
 ) -> void:
-	if new_value >= GameData.CAT_STARVATION_DAYS:
+	if new_value >= GameBalance.get_active().cats.starvation_days:
 		starve()
 
 
@@ -182,7 +182,7 @@ func starve() -> void:
 
 	if sanity_manager != null:
 		sanity_manager.change_sanity(
-			GameData.CAT_STARVATION_PENALTY
+			GameBalance.get_active().cats.starvation_penalty
 		)
 
 	cat_starved.emit()
@@ -207,7 +207,7 @@ func register_petting() -> void:
 
 	if sanity_manager != null:
 		sanity_manager.change_sanity(
-			GameData.PETTING_SANITY_GAIN
+			GameBalance.get_active().cats.petting_sanity_gain
 		)
 
 	cat_petted.emit()

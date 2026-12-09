@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://c17husjr4ba06" path="res://Scripts/Logic/Systems/day_manager.gd" id="3_vk4q2"]
 [ext_resource type="Script" uid="uid://3evfpkm2tav" path="res://Scripts/Logic/Systems/death_manager.gd" id="4_1t20g"]
 [ext_resource type="Resource" uid="uid://be7aqackv8fxj" path="res://Resources/Items/firewood.tres" id="4_hfg1r"]
+[ext_resource type="Script" uid="uid://bi405jf26703l" path="res://Scripts/Logic/Statistics/statistic_number.gd" id="4_hvw5u"]
+[ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
 [ext_resource type="Resource" uid="uid://dhcrlpw7edqsh" path="res://Resources/Items/raw_fish.tres" id="5_4e4y2"]
 [ext_resource type="Script" uid="uid://d2v0jj5bnsfho" path="res://Scripts/Logic/Systems/responsibility_manager.gd" id="5_8oboy"]
 [ext_resource type="Script" uid="uid://c5wfvuw6gfwpi" path="res://Scripts/Logic/Systems/end_of_day_manager.gd" id="6_ah3if"]
@@ -32,58 +34,15 @@
 [ext_resource type="TileSet" uid="uid://oltiw87j7m0w" path="res://Resources/Tilesets/SwitchableTerrain.tres" id="13_wbulw"]
 [ext_resource type="Script" uid="uid://b7kyk1t13qsrd" path="res://Scripts/Logic/TilesetSwitchingTiles/tileset_switching_tiles.gd" id="14_js8sm"]
 [ext_resource type="PackedScene" uid="uid://d3cafpq0cyuo2" path="res://Scenes/Interactables/typewriter.tscn" id="14_wliom"]
-[ext_resource type="Texture2D" uid="uid://bibr5g8c4uand" path="res://Assets/Art/Environment/Tilesets/ExteriorSwitchableTerrainElementsTileset.png" id="18_0uxpu"]
 [ext_resource type="PackedScene" uid="uid://gn0p3qtnu5yx" path="res://Scenes/Characters/Cats/cat.tscn" id="19_4ohmo"]
+[ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="19_go6uc"]
 [ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="20_8oboy"]
+[ext_resource type="TileSet" uid="uid://dk4q5amgyv7l2" path="res://Resources/Tilesets/WorldElements.tres" id="20_m6uf5"]
 [ext_resource type="SpriteFrames" uid="uid://cgle34jm6yk7m" path="res://Scenes/Characters/Cats/cat1.tres" id="21_ah3if"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gobsh"]
 atlas = ExtResource("9_4o5wv")
 region = Rect2(64, 32, 16, 16)
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fy12w"]
-texture = ExtResource("18_0uxpu")
-1:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-1:3/0 = 0
-3:3/0 = 0
-4:3/0 = 0
-5:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-2:4/0 = 0
-3:4/0 = 0
-4:4/0 = 0
-0:5/0 = 0
-1:5/0 = 0
-2:5/0 = 0
-1:6/0 = 0
-3:6/0 = 0
-4:6/0 = 0
-5:6/0 = 0
-0:7/0 = 0
-1:7/0 = 0
-2:7/0 = 0
-3:7/0 = 0
-4:7/0 = 0
-0:8/0 = 0
-1:8/0 = 0
-2:8/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_0uxpu"]
-sources/0 = SubResource("TileSetAtlasSource_fy12w")
-
-[sub_resource type="TileSet" id="TileSet_rskvb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qp6gx"]
 atlas = ExtResource("12_8sujb")
@@ -106,6 +65,48 @@ metadata/_custom_type_script = "uid://d3qr47m0eltso"
 script = ExtResource("3_u244o")
 options = PackedStringArray("no snow", "half snow", "full snow")
 statistic_value = 1
+stat_id = &"snowamount"
+metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
+
+[node name="Day" type="Node" parent="StatisticList" unique_id=184931666]
+script = ExtResource("4_hvw5u")
+stat_id = &"day"
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="DayDuration" type="Node" parent="StatisticList" unique_id=1402115701]
+script = ExtResource("4_hvw5u")
+stat_id = &"dayduration"
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="RemainingTime" type="Node" parent="StatisticList" unique_id=1402115702]
+script = ExtResource("4_hvw5u")
+stat_id = &"remainingtime"
+hide_in_list = true
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="TimerRunning" type="Node" parent="StatisticList" unique_id=1402115703]
+script = ExtResource("30_statb")
+stat_id = &"timerrunning"
+metadata/_custom_type_script = "uid://m8clerky6nmt"
+
+[node name="DayPhase" type="Node" parent="StatisticList" unique_id=1402115704]
+script = ExtResource("3_u244o")
+options = PackedStringArray("Day", "Night")
+stat_id = &"dayphase"
+metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
+
+[node name="HearthLit" type="Node" parent="StatisticList" unique_id=1402115705]
+script = ExtResource("30_statb")
+stat_id = &"hearthlit"
+metadata/_custom_type_script = "uid://m8clerky6nmt"
+
+[node name="GameState" type="Node" parent="StatisticList" unique_id=1402115706]
+script = ExtResource("3_u244o")
+options = PackedStringArray("Playing", "Evaluating day", "Dead", "Won")
+stat_id = &"gamestate"
 metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
 
 [node name="PauseMenu" parent="." unique_id=624797746 instance=ExtResource("2_76geb")]
@@ -114,8 +115,9 @@ z_index = 100
 
 [node name="Systems" type="Node" parent="." unique_id=430862146]
 
-[node name="DayManager" type="Node" parent="Systems" unique_id=690602193]
+[node name="DayManager" type="Node" parent="Systems" unique_id=690602193 node_paths=PackedStringArray("world_stats")]
 script = ExtResource("3_vk4q2")
+world_stats = NodePath("../../StatisticList")
 
 [node name="DeathManager" type="Node" parent="Systems" unique_id=2083289209 node_paths=PackedStringArray("day_manager", "sanity_manager", "warmth_manager", "hunger_manager")]
 script = ExtResource("4_1t20g")
@@ -177,12 +179,12 @@ switch_distance = 3
 
 [node name="SwitchableWorldElementsTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=1957039911]
 tile_map_data = PackedByteArray("AAD1//j/AAAAAAEAAAD1//n/AAAAAAIAAAD2//f/AAABAAAAAAD2//j/AAABAAEAAAD2//n/AAABAAIAAAD3//j/AAACAAEAAAD3//n/AAACAAIAAAD4//n/AAADAAAAAAD5//n/AAAEAAAAAAD6//n/AAAFAAAAAAD8//n/AAADAAEAAAD9//n/AAAEAAEAAAA=")
-tile_set = SubResource("TileSet_0uxpu")
+tile_set = ExtResource("19_go6uc")
 script = ExtResource("14_js8sm")
 switch_distance = 3
 
 [node name="WorldElementsTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=916757985]
-tile_set = SubResource("TileSet_rskvb")
+tile_set = ExtResource("20_m6uf5")
 
 [node name="Cottage" type="Node2D" parent="World" unique_id=100388319]
 

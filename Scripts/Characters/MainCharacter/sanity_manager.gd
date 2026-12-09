@@ -12,12 +12,22 @@ enum SanityLevel {
 	DEPLETED
 }
 
+@onready var player_stats: StatisticList = $"../StatisticList"
 @onready var sanity: StatisticNumber = $"../StatisticList/Sanity"
 
 
 func _ready() -> void:
+	var config := get_config()
+
+	sanity.maximum_statistic_value = config.maximum_sanity
 	sanity.statistic_changed.connect(_on_sanity_changed)
-	sanity.statistic_value = GameData.STARTING_SANITY
+	sanity.statistic_value = config.starting_sanity
+
+	_update_sanity_level()
+
+
+func get_config() -> SanityConfig:
+	return GameBalance.get_active().sanity
 
 
 func get_sanity() -> float:
@@ -38,23 +48,44 @@ func get_sanity_ratio() -> float:
 
 func get_sanity_level() -> SanityLevel:
 	var value := get_sanity()
+	var config := get_config()
 
 	if value <= 0.0:
 		return SanityLevel.DEPLETED
 
-	if value <= GameData.CRITICAL_SANITY_THRESHOLD:
+	if value <= config.critical_threshold:
 		return SanityLevel.CRITICAL
 
-	if value <= GameData.LOW_SANITY_THRESHOLD:
+	if value <= config.low_threshold:
 		return SanityLevel.LOW
 
-	if value <= GameData.MEDIUM_SANITY_THRESHOLD:
+	if value <= config.medium_threshold:
 		return SanityLevel.MEDIUM
 
 	return SanityLevel.HIGH
 
 
+func get_event_range() -> Vector2i:
+	var config := get_config()
+
+	match get_sanity_level():
+		SanityLevel.MEDIUM:
+			return config.medium_event_range
+		SanityLevel.LOW:
+			return config.low_event_range
+		SanityLevel.CRITICAL, SanityLevel.DEPLETED:
+			return config.critical_event_range
+
+	return Vector2i.ZERO
+
+
+func _update_sanity_level() -> void:
+	player_stats.set_value_of(Stats.SANITY_LEVEL, get_sanity_level())
+
+
 func _on_sanity_changed(old_value: float, new_value: float) -> void:
+	_update_sanity_level()
+
 	sanity_changed.emit(old_value, new_value)
 
 	if new_value <= 0.0 and old_value > 0.0:

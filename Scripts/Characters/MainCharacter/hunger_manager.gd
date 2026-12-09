@@ -7,15 +7,24 @@ signal player_ate
 
 @export var day_manager: DayManager
 
+@onready var player_stats: StatisticList = $"../StatisticList"
 @onready var hunger: StatisticNumber = $"../StatisticList/Hunger"
 
-var last_eaten_day: int = -1
 var last_evaluated_day: int = -1
 
 
 func _ready() -> void:
 	hunger.statistic_changed.connect(_on_hunger_changed)
 	hunger.statistic_value = 0.0
+
+	player_stats.set_value_of(Stats.ATE_TODAY, false)
+
+	if day_manager != null:
+		day_manager.day_started.connect(_on_day_started)
+
+
+func get_config() -> HungerConfig:
+	return GameBalance.get_active().hunger
 
 
 func get_hunger() -> int:
@@ -27,17 +36,14 @@ func get_hunger_ratio() -> float:
 
 
 func has_eaten_today() -> bool:
-	if day_manager == null:
-		return false
-
-	return last_eaten_day == day_manager.current_day
+	return player_stats.get_value_of(Stats.ATE_TODAY) == true
 
 
 func register_meal() -> void:
 	if day_manager == null:
 		return
 
-	last_eaten_day = day_manager.current_day
+	player_stats.set_value_of(Stats.ATE_TODAY, true)
 	hunger.statistic_value = 0.0
 
 	player_ate.emit()
@@ -59,13 +65,18 @@ func evaluate_daily_hunger() -> void:
 
 
 func is_starving() -> bool:
-	return get_hunger() >= GameData.PLAYER_STARVATION_DAYS
+	return get_hunger() >= get_config().player_starvation_days
+
+
+func _on_day_started(_day: int) -> void:
+	player_stats.set_value_of(Stats.ATE_TODAY, false)
 
 
 func _on_hunger_changed(old_value: float, new_value: float) -> void:
 	hunger_changed.emit(old_value, new_value)
 
-	if new_value >= GameData.PLAYER_STARVATION_DAYS:
-		if old_value < GameData.PLAYER_STARVATION_DAYS:
-			player_starved.emit()
-			print("Sophia has starved!")
+	var starvation_days := get_config().player_starvation_days
+
+	if new_value >= starvation_days and old_value < starvation_days:
+		player_starved.emit()
+		print("Sophia has starved!")

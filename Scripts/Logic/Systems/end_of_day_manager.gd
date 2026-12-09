@@ -10,14 +10,36 @@ signal day_completed(day: int)
 @export var death_manager: DeathManager
 @export var bed: Bed
 
-var evaluation_running: bool = false
 var last_completed_day: int = -1
-var game_completed: bool = false
+
+var evaluation_running: bool:
+	get:
+		return _get_game_state() == Stats.GameState.EVALUATING_DAY
+	set(value):
+		if value:
+			_set_game_state(Stats.GameState.EVALUATING_DAY)
+		elif _get_game_state() == Stats.GameState.EVALUATING_DAY:
+			_set_game_state(Stats.GameState.PLAYING)
+
+var game_completed: bool:
+	get:
+		return _get_game_state() == Stats.GameState.WON
+	set(value):
+		if value:
+			_set_game_state(Stats.GameState.WON)
 
 func _ready() -> void:
 	bed.player_slept.connect(_on_player_slept)
 	day_manager.timer_expired.connect(_on_timer_expired)
 	day_manager.final_day_completed.connect(_on_final_day_completed)
+
+
+func _get_game_state() -> int:
+	return int(day_manager.get_world_stats().get_value_of(Stats.GAME_STATE))
+
+
+func _set_game_state(state: Stats.GameState) -> void:
+	day_manager.get_world_stats().set_value_of(Stats.GAME_STATE, state)
 
 
 func _on_player_slept(day: int) -> void:

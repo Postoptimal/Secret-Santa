@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WarmthConfig" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/Balance/warmth_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+starting_warmth = 100.0
+maximum_warmth = 100.0
+outdoor_day_rate = 0.0
+outdoor_night_rate = -5.0
+indoor_unheated_early_rate = 0.0
+indoor_unheated_late_rate = -1.0
+indoor_heated_rate = 5.0
+sleeping_unheated_penalty = -20.0

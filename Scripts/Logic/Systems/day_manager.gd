@@ -8,12 +8,41 @@ signal final_day_completed
 signal night_started
 
 @export var starting_day: int = 1
+@export var world_stats: StatisticList
 
-var current_day: int = 0
-var total_duration: float = 0.0
-var remaining_time: float = 0.0
-var timer_running: bool = false
-var is_night: bool = false
+var current_day: int:
+	get:
+		return int(get_world_stats().get_value_of(Stats.DAY))
+	set(value):
+		get_world_stats().set_value_of(Stats.DAY, value)
+
+var total_duration: float:
+	get:
+		return get_world_stats().get_value_of(Stats.DAY_DURATION)
+	set(value):
+		get_world_stats().set_value_of(Stats.DAY_DURATION, value)
+
+var remaining_time: float:
+	get:
+		return get_world_stats().get_value_of(Stats.REMAINING_TIME)
+	set(value):
+		get_world_stats().set_value_of(Stats.REMAINING_TIME, value)
+
+var timer_running: bool:
+	get:
+		return get_world_stats().get_value_of(Stats.TIMER_RUNNING) == true
+	set(value):
+		get_world_stats().set_value_of(Stats.TIMER_RUNNING, value)
+
+var is_night: bool:
+	get:
+		return get_world_stats().get_value_of(Stats.DAY_PHASE) == Stats.DayPhase.NIGHT
+	set(value):
+		get_world_stats().set_value_of(
+			Stats.DAY_PHASE,
+			Stats.DayPhase.NIGHT if value else Stats.DayPhase.DAY
+		)
+
 
 func _ready() -> void:
 	start_day(starting_day)
@@ -26,23 +55,50 @@ func _process(delta: float) -> void:
 	deduct_time(delta)
 
 
+func get_world_stats() -> StatisticList:
+	if world_stats == null:
+		world_stats = get_node_or_null("../../StatisticList") as StatisticList
+
+	return world_stats
+
+
+func get_calendar() -> CalendarConfig:
+	return GameBalance.get_active().calendar
+
+
+func get_day_config() -> DayConfig:
+	return get_calendar().get_day(current_day)
+
+
 func start_day(day: int) -> void:
 	if day < 1:
 		return
 
-	if day > GameData.FINAL_PLAYABLE_DAY:
+	var calendar := get_calendar()
+
+	if day > calendar.get_final_day():
 		timer_running = false
 		final_day_completed.emit()
 		return
 
 	current_day = day
-	total_duration = GameData.get_day_duration(day)
+	total_duration = calendar.get_duration(day)
 	remaining_time = total_duration
 	is_night = false
 	timer_running = true
 
+	_apply_day_config(calendar.get_day(day))
+
 	day_started.emit(current_day)
 	time_changed.emit(remaining_time)
+
+
+func _apply_day_config(config: DayConfig) -> void:
+	if config == null:
+		return
+
+	if config.snow_amount >= 0:
+		get_world_stats().set_value_of(Stats.SNOW_AMOUNT, config.snow_amount)
 
 
 func deduct_time(amount: float) -> void:
@@ -82,16 +138,15 @@ func get_remaining_ratio() -> float:
 
 func get_elapsed_time() -> float:
 	return total_duration - remaining_time
-	
-	
+
+
 func update_day_phase() -> void:
 	if is_night:
 		return
 
-	var daytime_duration := total_duration * GameData.DAYTIME_RATIO
+	var daytime_duration := total_duration * get_calendar().daytime_ratio
 
 	if get_elapsed_time() >= daytime_duration:
 		is_night = true
 		night_started.emit()
 		print("Nighttime has begun on day ", current_day)
-		

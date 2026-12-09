@@ -28,65 +28,6 @@ const MASTER_BUS_NAME: String = "Master"
 const MUSIC_BUS_NAME: String = "Music"
 const SFX_BUS_NAME: String = "SFX"
 
-# ==========================================
-# GAMEPLAY BALANCING RAUNACHTE RELATED
-# ==========================================
-
-# Daily timer
-const DAY_DURATIONS: Array[float] = [
-	300.0, 240.0, 180.0, 120.0,
-	60.0, 60.0, 60.0, 60.0,
-	60.0, 60.0, 60.0, 60.0
-]
-
-const DAYTIME_RATIO: float = 0.5
-const WRITING_TIME_DEDUCTION: float = 27.0
-const WRITING_ANIMATION_DURATION: float = 3.0
-const PETTING_ANIMATION_DURATION: float = 3.0
-
-# Progression
-const FINAL_PLAYABLE_DAY: int = 12
-const SNOWFALL_START_DAY: int = 5
-const HEATING_REQUIRED_DAY: int = 5
-const HORROR_START_DAY: int = 5
-const LAKE_FREEZE_DAY: int = 7
-const ISOLATION_START_DAY: int = 9
-
-# Warmth
-const STARTING_WARMTH: float = 100.0
-const MAXIMUM_WARMTH: float = 100.0
-const OUTDOOR_DAY_WARMTH_RATE: float = 0.0
-const OUTDOOR_NIGHT_WARMTH_RATE: float = -5.0
-const INDOOR_UNHEATED_EARLY_RATE: float = 0.0
-const INDOOR_UNHEATED_LATE_RATE: float = -1.0
-const INDOOR_HEATED_RATE: float = 5.0
-const SLEEPING_UNHEATED_PENALTY: float = -20.0
-
-# Hunger
-const PLAYER_STARVATION_DAYS: int = 3
-const CAT_STARVATION_DAYS: int = 5
-
-# Sanity
-const STARTING_SANITY: float = 100.0
-const MAXIMUM_SANITY: float = 100.0
-const NEGLIGENCE_PENALTY: float = -5.0
-const WRITING_NEGLECT_PENALTY: float = -20.0
-const LOST_CAT_PENALTY: float = -20.0
-const CAT_STARVATION_PENALTY: float = -30.0
-const EATING_CAT_PENALTY: float = -40.0
-const PETTING_SANITY_GAIN: float = 5.0
-const HEARTH_SANITY_GAIN: float = 1.0
-const HEARTH_SANITY_INTERVAL: float = 5.0
-
-# Horror thresholds
-const MEDIUM_SANITY_THRESHOLD: float = 75.0
-const LOW_SANITY_THRESHOLD: float = 50.0
-const CRITICAL_SANITY_THRESHOLD: float = 25.0
-
-const MEDIUM_EVENT_RANGE: Vector2i = Vector2i(0, 1)
-const LOW_EVENT_RANGE: Vector2i = Vector2i(1, 2)
-const CRITICAL_EVENT_RANGE: Vector2i = Vector2i(1, 3)
-
 var master_volume: float = DEFAULT_MASTER_VOLUME
 var music_volume: float = DEFAULT_MUSIC_VOLUME
 var sfx_volume: float = DEFAULT_SFX_VOLUME
@@ -407,10 +348,3 @@ func load_settings() -> void:
 	load_game()
 	apply_audio_settings()
 	apply_display_settings()
-
-
-func get_day_duration(day: int) -> float:
-	if day < 1 or day > DAY_DURATIONS.size():
-		return 0.0
-
-	return DAY_DURATIONS[day - 1]

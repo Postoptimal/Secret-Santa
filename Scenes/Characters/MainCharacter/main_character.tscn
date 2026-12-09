@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://e8unvn1lpxnh" path="res://Scripts/Logic/Statistics/statistic_vector_DD.gd" id="3_idsfg"]
 [ext_resource type="Script" uid="uid://bi405jf26703l" path="res://Scripts/Logic/Statistics/statistic_number.gd" id="4_apu14"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="5_rxqa4"]
+[ext_resource type="Script" uid="uid://yjvqx8ns8qjt" path="res://Scripts/Logic/Statistics/statistic_enum.gd" id="31_state"]
 [ext_resource type="Texture2D" uid="uid://cka6c0xlqvmx3" path="res://Assets/Art/Characters/Chinchilla_2-Sheet (1).png" id="6_pqrnd"]
 [ext_resource type="Script" uid="uid://wp14baupkta3" path="res://Scripts/Characters/MainCharacter/inventory_bar.gd" id="7_pqrnd"]
 [ext_resource type="PackedScene" uid="uid://ki0vuromsm62" path="res://Scenes/UI/Inventory/InventoryBarItem/inventory_bar_item.tscn" id="8_glf1k"]
@@ -147,6 +148,24 @@ script = ExtResource("4_apu14")
 statistic_value = 1.0
 locked = false
 metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="Location" type="Node" parent="StatisticList" unique_id=1402115711]
+script = ExtResource("31_state")
+options = PackedStringArray("Outdoors", "Cottage", "Shed")
+statistic_value = 1
+stat_id = &"location"
+metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
+
+[node name="SanityLevel" type="Node" parent="StatisticList" unique_id=1402115712]
+script = ExtResource("31_state")
+options = PackedStringArray("High", "Medium", "Low", "Critical", "Depleted")
+stat_id = &"sanitylevel"
+metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
+
+[node name="AteToday" type="Node" parent="StatisticList" unique_id=1402115713]
+script = ExtResource("5_rxqa4")
+stat_id = &"atetoday"
+metadata/_custom_type_script = "uid://m8clerky6nmt"
 
 [node name="Inventory" type="Node" parent="." unique_id=157927435 node_paths=PackedStringArray("held_items_anchor")]
 script = ExtResource("2_rxqa4")

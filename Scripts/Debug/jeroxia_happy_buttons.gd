@@ -119,7 +119,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		# TIME AND PROGRESSION
 		KEY_T:
 			if event.shift_pressed:
-				day.deduct_time(GameData.WRITING_TIME_DEDUCTION)
+				day.deduct_time(GameBalance.get_active().activities.writing_time_deduction)
 
 			print_time()
 
@@ -135,7 +135,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		# WARMTH
 		KEY_G:
 			if event.ctrl_pressed:
-				warmth.set_warmth(GameData.MAXIMUM_WARMTH)
+				warmth.set_warmth(GameBalance.get_active().warmth.maximum_warmth)
 			elif event.shift_pressed:
 				warmth.set_warmth(50.0)
 
@@ -224,7 +224,7 @@ func jump_to_day(target_day: int) -> void:
 		print("Restart the game to test an earlier day.")
 		return
 
-	if target_day > GameData.FINAL_PLAYABLE_DAY:
+	if target_day > day.get_calendar().get_final_day():
 		print("Use sleeping or exhaustion to finish the final day.")
 		return
 
@@ -391,7 +391,7 @@ func complete_perfect_day() -> void:
 		cat.register_meal()
 		cat.last_petted_day = day.current_day
 
-	if day.current_day >= GameData.HEATING_REQUIRED_DAY:
+	if warmth.is_heating_required():
 		hearth.ignite()
 
 	responsibilities.last_slept_day = day.current_day
