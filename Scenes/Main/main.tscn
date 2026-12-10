@@ -25,11 +25,13 @@
 [ext_resource type="Resource" uid="uid://crysqeaur5vyo" path="res://Resources/Items/axe.tres" id="10_vk4q2"]
 [ext_resource type="PackedScene" uid="uid://cytjdqw5ay2rt" path="res://Scenes/Interactables/dining_table.tscn" id="11_es6iu"]
 [ext_resource type="Texture2D" uid="uid://0dwqhsp7urmh" path="res://Assets/Art/Environment/Logpile.png" id="11_ifk88"]
+[ext_resource type="Script" uid="uid://jdop1rs0akhh" path="res://Scripts/Logic/Systems/Horror/scripted_horror_manager.gd" id="11_m6uf5"]
 [ext_resource type="Resource" uid="uid://iguqcj5puyrt" path="res://Resources/Items/fishing_rod.tres" id="11_wliom"]
 [ext_resource type="PackedScene" uid="uid://cywyf28yb616o" path="res://Scenes/Interactables/door.tscn" id="12_4e4y2"]
 [ext_resource type="Resource" uid="uid://cbo4p2pha5wf0" path="res://Resources/Items/shed_key.tres" id="12_6t3k2"]
 [ext_resource type="Texture2D" uid="uid://cg2tc8hniopy0" path="res://Assets/Art/Environment/tileset.png" id="12_8sujb"]
 [ext_resource type="PackedScene" uid="uid://c4765iqo6nmsi" path="res://Scenes/Interactables/bed.tscn" id="12_c4b4r"]
+[ext_resource type="Script" uid="uid://o4qwrvcpmmbl" path="res://Scripts/Events/ScriptedHorror/clothing_discovery.gd" id="12_eo50k"]
 [ext_resource type="TileSet" uid="uid://oltiw87j7m0w" path="res://Resources/Tilesets/SwitchableTerrain.tres" id="13_wbulw"]
 [ext_resource type="Script" uid="uid://b7kyk1t13qsrd" path="res://Scripts/Logic/TilesetSwitchingTiles/tileset_switching_tiles.gd" id="14_js8sm"]
 [ext_resource type="PackedScene" uid="uid://d3cafpq0cyuo2" path="res://Scenes/Interactables/typewriter.tscn" id="14_wliom"]
@@ -39,6 +41,9 @@
 [ext_resource type="TileSet" uid="uid://dk4q5amgyv7l2" path="res://Resources/Tilesets/WorldElements.tres" id="20_m6uf5"]
 [ext_resource type="SpriteFrames" uid="uid://cgle34jm6yk7m" path="res://Scenes/Characters/Cats/cat1.tres" id="21_ah3if"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
+[ext_resource type="PackedScene" uid="uid://d1arpyoekta36" path="res://Scenes/Interactables/Horror/clothing.tscn" id="41_nsdex"]
+[ext_resource type="Texture2D" uid="uid://bmxxml8s0ujyh" path="res://Assets/Art/Characters/Fisherman.png" id="42_eo50k"]
+[ext_resource type="Texture2D" uid="uid://dkjnevg68jqh3" path="res://Assets/Art/Characters/Sophia.png" id="43_vae3x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gobsh"]
 atlas = ExtResource("9_4o5wv")
@@ -147,6 +152,19 @@ wake_up_position = NodePath("../../World/Cottage/WakerUpPosition")
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager")]
 script = ExtResource("7_v4agm")
 end_of_day_manager = NodePath("../EndOfDayManager")
+
+[node name="HorrorManager" type="Node" parent="Systems" unique_id=482305246]
+
+[node name="ScriptedHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1393152131 node_paths=PackedStringArray("day_manager")]
+script = ExtResource("11_m6uf5")
+day_manager = NodePath("../../DayManager")
+
+[node name="ClothingDiscovery" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=1162263039 node_paths=PackedStringArray("fisherman_clothing", "sophia_clothing")]
+script = ExtResource("12_eo50k")
+fisherman_clothing = NodePath("../../../../World/HorrorEvents/ClothingDiscovery/FishermanClothing")
+sophia_clothing = NodePath("../../../../World/HorrorEvents/ClothingDiscovery/SophiaClothing")
+
+[node name="DynamicHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1800972669]
 
 [node name="World" type="Node2D" parent="." unique_id=691201433]
 script = ExtResource("10_1j4pb")
@@ -342,6 +360,20 @@ position = Vector2(648, 9)
 
 [node name="ShedDestinationFromOutside" type="Marker2D" parent="World/Doors" unique_id=1108487709]
 position = Vector2(639, -133)
+
+[node name="HorrorEvents" type="Node2D" parent="World" unique_id=916637888]
+
+[node name="ClothingDiscovery" type="Node2D" parent="World/HorrorEvents" unique_id=245509311]
+
+[node name="FishermanClothing" parent="World/HorrorEvents/ClothingDiscovery" unique_id=1966108472 instance=ExtResource("41_nsdex")]
+position = Vector2(621, 106)
+clothing_texture = ExtResource("42_eo50k")
+enabled = false
+
+[node name="SophiaClothing" parent="World/HorrorEvents/ClothingDiscovery" unique_id=15786571 instance=ExtResource("41_nsdex")]
+position = Vector2(620, 73)
+clothing_texture = ExtResource("43_vae3x")
+enabled = false
 
 [node name="Lighting" type="Node2D" parent="." unique_id=608779483]
 
