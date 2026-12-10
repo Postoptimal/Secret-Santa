@@ -4,6 +4,7 @@ class_name SanityConfig
 @export var starting_sanity: float = 100.0
 @export var maximum_sanity: float = 100.0
 
+
 @export_group("Level thresholds")
 @export var medium_threshold: float = 75.0
 @export var low_threshold: float = 50.0

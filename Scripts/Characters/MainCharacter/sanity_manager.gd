@@ -15,6 +15,7 @@ enum SanityLevel {
 @onready var player_stats: StatisticList = $"../StatisticList"
 @onready var sanity: StatisticNumber = $"../StatisticList/Sanity"
 
+@export var day_manager: DayManager
 
 func _ready() -> void:
 	var config := get_config()
@@ -23,9 +24,13 @@ func _ready() -> void:
 	sanity.statistic_changed.connect(_on_sanity_changed)
 	sanity.statistic_value = config.starting_sanity
 
+	if day_manager != null:
+		day_manager.day_started.connect(_on_day_started)
+		_on_day_started(day_manager.current_day)
+
 	_update_sanity_level()
-
-
+	
+	
 func get_config() -> SanityConfig:
 	return GameBalance.get_active().sanity
 
@@ -91,3 +96,12 @@ func _on_sanity_changed(old_value: float, new_value: float) -> void:
 	if new_value <= 0.0 and old_value > 0.0:
 		sanity_depleted.emit()
 		print("Sanity depleted!")
+
+
+func _on_day_started(_day: int) -> void:
+	var config := day_manager.get_day_config()
+
+	if config == null:
+		return
+
+	sanity.minimum_statistic_value = config.minimum_sanity

@@ -4,6 +4,8 @@ class_name DayConfig
 @export var duration: float = 60.0
 @export_enum("Keep current:-1", "No snow:0", "Half snow:1", "Full snow:2") var snow_amount: int = -1
 
+@export_range(0.0, 100.0, 1.0) var minimum_sanity: float = 0.0
+
 @export_group("Progression")
 @export var snowfall: bool = false
 @export var heating_required: bool = false
