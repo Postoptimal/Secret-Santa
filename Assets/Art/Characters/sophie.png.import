@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c78elftvhngui"
-path="res://.godot/imported/TreeNormal.png-0c487ffa11c9f526b88b559a219ea66e.ctex"
+uid="uid://dkjnevg68jqh3"
+path="res://.godot/imported/sophie.png-d4202ef2a6181d5d69c1616d144ad2a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/TreeNormal.png"
-dest_files=["res://.godot/imported/TreeNormal.png-0c487ffa11c9f526b88b559a219ea66e.ctex"]
+source_file="res://Assets/Art/Characters/sophie.png"
+dest_files=["res://.godot/imported/sophie.png-d4202ef2a6181d5d69c1616d144ad2a7.ctex"]
 
 [params]
 

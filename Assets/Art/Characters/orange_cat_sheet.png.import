@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8ao5pairn1a2"
-path="res://.godot/imported/ExteriorTileset.png-ad5533ace12862db947fa7323482d7cd.ctex"
+uid="uid://dmk7oinmbd73l"
+path="res://.godot/imported/orange_cat_sheet.png-f2cd2ff8123c37c48e1767c7b6e1f0f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Tilesets/ExteriorTileset.png"
-dest_files=["res://.godot/imported/ExteriorTileset.png-ad5533ace12862db947fa7323482d7cd.ctex"]
+source_file="res://Assets/Art/Characters/orange_cat_sheet.png"
+dest_files=["res://.godot/imported/orange_cat_sheet.png-f2cd2ff8123c37c48e1767c7b6e1f0f4.ctex"]
 
 [params]
 

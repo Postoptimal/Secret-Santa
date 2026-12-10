@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g1wxoafu3q51"
-path="res://.godot/imported/Grass and water v1.png-6304798e9a5d38fd8c3aa58da35a26a2.ctex"
+uid="uid://cd260gw3a6i71"
+path="res://.godot/imported/fisherman_key.png-4671a2f82d28c6c2a53ea571764b6c37.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Grass and water v1.png"
-dest_files=["res://.godot/imported/Grass and water v1.png-6304798e9a5d38fd8c3aa58da35a26a2.ctex"]
+source_file="res://Assets/Art/Items/fisherman_key.png"
+dest_files=["res://.godot/imported/fisherman_key.png-4671a2f82d28c6c2a53ea571764b6c37.ctex"]
 
 [params]
 

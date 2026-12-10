@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0dwqhsp7urmh"
-path="res://.godot/imported/Logpile.png-6adabc188c7c39632a45bfc56c95d731.ctex"
+uid="uid://durl5lk42q1cq"
+path="res://.godot/imported/fish.png-5c0fbff24059fbb28832aa97aaf2914e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Logpile.png"
-dest_files=["res://.godot/imported/Logpile.png-6adabc188c7c39632a45bfc56c95d731.ctex"]
+source_file="res://Assets/Art/Environment/Resources/fish.png"
+dest_files=["res://.godot/imported/fish.png-5c0fbff24059fbb28832aa97aaf2914e.ctex"]
 
 [params]
 

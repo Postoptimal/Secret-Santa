@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://du4uc1h2asivf"
-path="res://.godot/imported/ExteriorTerrainTileset.png-dd54cea343d53e2e0da4e6960ac314af.ctex"
+uid="uid://dxvv2eb1nhitj"
+path="res://.godot/imported/house_walls_side.png-efdf0f0a4aad08d4a7247e669780c43a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Tilesets/ExteriorTerrainTileset.png"
-dest_files=["res://.godot/imported/ExteriorTerrainTileset.png-dd54cea343d53e2e0da4e6960ac314af.ctex"]
+source_file="res://Assets/Art/Environment/WorldElements/house_walls_side.png"
+dest_files=["res://.godot/imported/house_walls_side.png-efdf0f0a4aad08d4a7247e669780c43a.ctex"]
 
 [params]
 

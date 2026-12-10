@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nwdxei615skn"
-path="res://.godot/imported/sandpixel.png-9f86b6f128fd8b1adfb6e10753349578.ctex"
+uid="uid://dv0jy8m520gtk"
+path="res://.godot/imported/house_walls.png-0143815b24877e25be56b785fadb7377.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/sandpixel.png"
-dest_files=["res://.godot/imported/sandpixel.png-9f86b6f128fd8b1adfb6e10753349578.ctex"]
+source_file="res://Assets/Art/Environment/WorldElements/house_walls.png"
+dest_files=["res://.godot/imported/house_walls.png-0143815b24877e25be56b785fadb7377.ctex"]
 
 [params]
 

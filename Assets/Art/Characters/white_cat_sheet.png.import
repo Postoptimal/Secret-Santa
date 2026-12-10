@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://m0vpwsljecwc"
-path="res://.godot/imported/Axe.png-203bdd87d71b32c1ca4a5ba16e6ea1e6.ctex"
+uid="uid://cwpmnf167be53"
+path="res://.godot/imported/white_cat_sheet.png-1d5d71e74bff916096c88187f60caff0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Axe.png"
-dest_files=["res://.godot/imported/Axe.png-203bdd87d71b32c1ca4a5ba16e6ea1e6.ctex"]
+source_file="res://Assets/Art/Characters/white_cat_sheet.png"
+dest_files=["res://.godot/imported/white_cat_sheet.png-1d5d71e74bff916096c88187f60caff0.ctex"]
 
 [params]
 
