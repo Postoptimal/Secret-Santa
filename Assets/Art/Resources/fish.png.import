@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqqgkgf4vwheq"
-path="res://.godot/imported/log.png-f15c5713ef507608a0687e648ee084cd.ctex"
+uid="uid://durl5lk42q1cq"
+path="res://.godot/imported/fish.png-997d5eff67012d616b6b2c1599aa78a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Resources/log.png"
-dest_files=["res://.godot/imported/log.png-f15c5713ef507608a0687e648ee084cd.ctex"]
+source_file="res://Assets/Art/Resources/fish.png"
+dest_files=["res://.godot/imported/fish.png-997d5eff67012d616b6b2c1599aa78a1.ctex"]
 
 [params]
 

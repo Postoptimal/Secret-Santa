@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwe6vhxnfdopm"
-path="res://.godot/imported/cooked_food.png-5dd40320e13409bf7695f87553ea8177.ctex"
+path="res://.godot/imported/cooked_food.png-4fb6d7690ce01dc27805e5f7c1ac2e83.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Resources/cooked_food.png"
-dest_files=["res://.godot/imported/cooked_food.png-5dd40320e13409bf7695f87553ea8177.ctex"]
+source_file="res://Assets/Art/Resources/cooked_food.png"
+dest_files=["res://.godot/imported/cooked_food.png-4fb6d7690ce01dc27805e5f7c1ac2e83.ctex"]
 
 [params]
 
