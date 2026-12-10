@@ -3,11 +3,14 @@ class_name HorrorEvent
 
 signal event_started(event_id: StringName)
 signal event_finished(event_id: StringName)
+signal event_cancelled(event_id: StringName)
 signal narrative_requested(event_id: StringName)
 
 var definition: HorrorEventResource
+
 var day_manager: DayManager
 var sanity_manager: SanityManager
+var player: Node2D
 
 var is_active: bool = false
 var has_started: bool = false
@@ -53,6 +56,20 @@ func finish_event() -> void:
 	print("[HORROR] Event completed: ", definition.event_id)
 
 	event_finished.emit(definition.event_id)
+
+
+func cancel_event() -> void:
+	if not is_active or has_finished:
+		return
+
+	is_active = false
+	has_finished = true
+
+	_on_event_finished()
+
+	print("[HORROR] Event cancelled: ", definition.event_id)
+
+	event_cancelled.emit(definition.event_id)
 
 
 func request_narrative(narrative_id: StringName) -> void:

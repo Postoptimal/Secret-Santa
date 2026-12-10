@@ -2,6 +2,7 @@ extends Node
 class_name DynamicHorrorManager
 
 signal events_selected(events: Array[HorrorEventResource])
+signal narrative_requested(event_id: StringName)
 
 @export_group("Gameplay references")
 @export var day_manager: DayManager
@@ -10,9 +11,23 @@ signal events_selected(events: Array[HorrorEventResource])
 @export_group("Event registry")
 @export var horror_events: Array[HorrorEventResource] = []
 
+@export_group("Event activation")
+@export var player: Node2D
+@export var event_parent: Node2D
+
+@export var minimum_activation_delay: float = 3.0
+@export var maximum_activation_delay: float = 10.0
+
 var selected_events: Array[HorrorEventResource] = []
+
 var last_evaluated_day: int = -1
 var evening_started_day: int = -1
+
+var pending_event: HorrorEventResource
+var pending_day: int = -1
+var activation_delay_remaining: float = 0.0
+
+var active_event: HorrorEvent
 
 
 # ==================================================
@@ -23,8 +38,13 @@ func _ready() -> void:
 	day_manager.day_started.connect(_on_day_started)
 	day_manager.night_started.connect(_on_night_started)
 
+	events_selected.connect(_on_events_selected)
+
 
 func _on_day_started(_day: int) -> void:
+	cancel_pending_event()
+	cancel_active_event()
+
 	selected_events.clear()
 	evening_started_day = -1
 
@@ -36,6 +56,38 @@ func _on_night_started() -> void:
 	evening_started_day = day_manager.current_day
 
 	evaluate_horror_events(&"night_started")
+
+
+func _process(delta: float) -> void:
+	if day_manager.remaining_time <= 0.0:
+		cancel_pending_event()
+		cancel_active_event()
+		return
+
+	if is_instance_valid(active_event):
+		if day_manager.timer_running:
+			active_event.process_mode = Node.PROCESS_MODE_INHERIT
+		else:
+			active_event.process_mode = Node.PROCESS_MODE_DISABLED
+
+	if pending_event == null:
+		return
+
+	if pending_day != day_manager.current_day:
+		cancel_pending_event()
+		return
+
+	if not day_manager.is_night:
+		cancel_pending_event()
+		return
+
+	if not day_manager.timer_running:
+		return
+
+	activation_delay_remaining -= delta
+
+	if activation_delay_remaining <= 0.0:
+		activate_pending_event()
 
 
 # ==================================================
@@ -162,6 +214,7 @@ func create_event_instance(
 	event.definition = definition
 	event.day_manager = day_manager
 	event.sanity_manager = sanity_manager
+	event.player = player
 
 	return event
 
@@ -258,6 +311,158 @@ func evaluate_horror_events(
 
 
 # ==================================================
+# EVENT SCHEDULING
+# ==================================================
+
+func _on_events_selected(
+	events: Array[HorrorEventResource]
+) -> void:
+	if events.is_empty():
+		return
+
+	if pending_event != null:
+		return
+
+	if is_instance_valid(active_event):
+		return
+
+	var definition := events[0]
+
+	if definition.event_type != (
+		HorrorEventResource.EventType.TEMPORARY
+	):
+		return
+
+	pending_event = definition
+	pending_day = day_manager.current_day
+
+	activation_delay_remaining = randf_range(
+		minimum_activation_delay,
+		maximum_activation_delay
+	)
+
+	print(
+		"[HORROR] Event scheduled: ",
+		pending_event.event_name,
+		" | Delay: ",
+		snappedf(activation_delay_remaining, 0.1),
+		" seconds"
+	)
+
+
+# ==================================================
+# EVENT ACTIVATION
+# ==================================================
+
+func activate_pending_event() -> void:
+	if pending_event == null:
+		return
+
+	var definition := pending_event
+
+	pending_event = null
+	pending_day = -1
+	activation_delay_remaining = 0.0
+
+	if not is_event_eligible(definition):
+		print(
+			"[HORROR] Event no longer eligible: ",
+			definition.event_name
+		)
+
+		return
+
+	if event_parent == null:
+		push_warning("[HORROR] No event parent assigned.")
+		return
+
+	var event := create_event_instance(definition)
+
+	if event == null:
+		return
+
+	event.event_finished.connect(
+		_on_event_finished.bind(event)
+	)
+
+	event.event_cancelled.connect(
+		_on_event_cancelled.bind(event)
+	)
+
+	event.narrative_requested.connect(
+		_on_narrative_requested
+	)
+
+	active_event = event
+
+	event_parent.add_child(event)
+
+	if not event.start_event():
+		print("[HORROR] Event failed to start.")
+
+		active_event = null
+		event.queue_free()
+
+
+func _on_event_finished(
+	_event_id: StringName,
+	event: HorrorEvent
+) -> void:
+	if active_event == event:
+		active_event = null
+
+	event.queue_free()
+
+
+func _on_event_cancelled(
+	_event_id: StringName,
+	event: HorrorEvent
+) -> void:
+	if active_event == event:
+		active_event = null
+
+	event.queue_free()
+
+
+func _on_narrative_requested(
+	narrative_id: StringName
+) -> void:
+	narrative_requested.emit(narrative_id)
+
+
+# ==================================================
+# EVENT CANCELLATION
+# ==================================================
+
+func cancel_pending_event() -> void:
+	if pending_event == null:
+		return
+
+	print(
+		"[HORROR] Pending event cancelled: ",
+		pending_event.event_name
+	)
+
+	pending_event = null
+	pending_day = -1
+	activation_delay_remaining = 0.0
+
+
+func cancel_active_event() -> void:
+	if not is_instance_valid(active_event):
+		active_event = null
+		return
+
+	var event := active_event
+
+	active_event = null
+
+	event.cancel_event()
+
+	event.queue_free()
+
+
+# ==================================================
 # DEBUGGING
 # ==================================================
 
@@ -295,3 +500,56 @@ func preview_random_selection() -> void:
 
 	for definition in preview:
 		print("- ", definition.event_name)
+
+#DW about this.
+func debug_spawn_taube() -> void:
+	if not OS.is_debug_build():
+		return
+
+	var definition: HorrorEventResource
+
+	for registered_event in horror_events:
+		if registered_event == null:
+			continue
+
+		if registered_event.event_id == &"brainrot_taube":
+			definition = registered_event
+			break
+
+	if definition == null:
+		push_warning("[TAUBE] Keine Taube gefunden.")
+		return
+
+	if event_parent == null:
+		push_warning("[TAUBE] No event parent assigned.")
+		return
+
+	cancel_pending_event()
+	cancel_active_event()
+
+	var event := create_event_instance(definition)
+
+	if event == null:
+		return
+
+	event.event_finished.connect(
+		_on_event_finished.bind(event)
+	)
+
+	event.event_cancelled.connect(
+		_on_event_cancelled.bind(event)
+	)
+
+	event.narrative_requested.connect(
+		_on_narrative_requested
+	)
+
+	active_event = event
+
+	event_parent.add_child(event)
+
+	print("[TAUBE] NOTFALLMANIFESTATION.")
+
+	if not event.start_event():
+		active_event = null
+		event.queue_free()
