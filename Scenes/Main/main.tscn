@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://3evfpkm2tav" path="res://Scripts/Logic/Systems/death_manager.gd" id="4_1t20g"]
 [ext_resource type="Resource" uid="uid://be7aqackv8fxj" path="res://Resources/Items/firewood.tres" id="4_hfg1r"]
 [ext_resource type="Script" uid="uid://bi405jf26703l" path="res://Scripts/Logic/Statistics/statistic_number.gd" id="4_hvw5u"]
-[ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
 [ext_resource type="Resource" uid="uid://dhcrlpw7edqsh" path="res://Resources/Items/raw_fish.tres" id="5_4e4y2"]
 [ext_resource type="Script" uid="uid://d2v0jj5bnsfho" path="res://Scripts/Logic/Systems/responsibility_manager.gd" id="5_8oboy"]
 [ext_resource type="Script" uid="uid://c5wfvuw6gfwpi" path="res://Scripts/Logic/Systems/end_of_day_manager.gd" id="6_ah3if"]
@@ -39,6 +38,7 @@
 [ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="20_8oboy"]
 [ext_resource type="TileSet" uid="uid://dk4q5amgyv7l2" path="res://Resources/Tilesets/WorldElements.tres" id="20_m6uf5"]
 [ext_resource type="SpriteFrames" uid="uid://cgle34jm6yk7m" path="res://Scenes/Characters/Cats/cat1.tres" id="21_ah3if"]
+[ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gobsh"]
 atlas = ExtResource("9_4o5wv")
@@ -108,10 +108,6 @@ script = ExtResource("3_u244o")
 options = PackedStringArray("Playing", "Evaluating day", "Dead", "Won")
 stat_id = &"gamestate"
 metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
-
-[node name="PauseMenu" parent="." unique_id=624797746 instance=ExtResource("2_76geb")]
-visible = false
-z_index = 100
 
 [node name="Systems" type="Node" parent="." unique_id=430862146]
 
@@ -261,6 +257,9 @@ day_manager = NodePath("../../../../Systems/DayManager")
 
 [node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
+
+[node name="PauseMenu" parent="World/Characters/MainCharacterBody2D" unique_id=624797746 instance=ExtResource("2_76geb")]
+z_index = 100
 
 [node name="Cat1_George" parent="World/Characters" unique_id=1423264786 node_paths=PackedStringArray("day_manager", "sanity_manager") instance=ExtResource("19_4ohmo")]
 position = Vector2(146, 63)

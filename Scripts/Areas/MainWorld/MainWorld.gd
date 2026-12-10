@@ -2,8 +2,8 @@ extends Node2D
 
 @onready var statistic_list: StatisticList = $"../StatisticList"
 
-@onready var terrain_tile_map_layer: TileMapLayer = $Exterior/TerrainTileMapLayer
-@onready var world_elements_tile_map_layer: TileMapLayer = $Exterior/WorldElementsTileMapLayer
+@onready var terrain_tile_map_layer: TileMapLayer = $Exterior/SwitchableTerrainTileMapLayer
+@onready var world_elements_tile_map_layer: TileMapLayer = $Exterior/SwitchableWorldElementsTileMapLayer
 
 func _ready() -> void:
 	conntect_signals()
