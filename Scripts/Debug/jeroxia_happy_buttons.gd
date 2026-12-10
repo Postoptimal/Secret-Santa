@@ -199,7 +199,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 # HORROR
 		KEY_B:
 			if dynamic_horror_manager != null:
-				if event.shift_pressed:
+				if event.ctrl_pressed:
+					dynamic_horror_manager.debug_spawn_taube()
+				elif event.shift_pressed:
 					dynamic_horror_manager.preview_random_selection()
 				else:
 					dynamic_horror_manager.print_eligible_events()

@@ -37,11 +37,11 @@
 [ext_resource type="Script" uid="uid://b7kyk1t13qsrd" path="res://Scripts/Logic/TilesetSwitchingTiles/tileset_switching_tiles.gd" id="14_js8sm"]
 [ext_resource type="PackedScene" uid="uid://d3cafpq0cyuo2" path="res://Scenes/Interactables/typewriter.tscn" id="14_wliom"]
 [ext_resource type="Resource" uid="uid://bgsefw8j52gk8" path="res://Resources/Items/fisherman_key.tres" id="15_gw1lt"]
+[ext_resource type="Script" uid="uid://bk3w3tok8rjlp" path="res://Scripts/Events/ScriptedHorror/corpse_discovery.gd" id="16_bnc1s"]
 [ext_resource type="Script" uid="uid://bxutliccron85" path="res://Scripts/Events/DynamicHorror/dynamic_horror_manager.gd" id="16_c8mgu"]
 [ext_resource type="Script" uid="uid://bqowxgcg5uef7" path="res://Scripts/Events/DynamicHorror/horror_event_resource.gd" id="17_pmku7"]
-[ext_resource type="Resource" uid="uid://b84avhyc55cs8" path="res://Resources/Horror/Dynamic/brainrot_taube.tres" id="18_fiicg"]
-[ext_resource type="Script" uid="uid://bk3w3tok8rjlp" path="res://Scripts/Events/ScriptedHorror/corpse_discovery.gd" id="16_bnc1s"]
 [ext_resource type="Script" uid="uid://cky53q15oqver" path="res://Scenes/Main/unexplained_writing.gd" id="17_q50pj"]
+[ext_resource type="Resource" uid="uid://b84avhyc55cs8" path="res://Resources/Horror/Dynamic/brainrot_taube.tres" id="18_fiicg"]
 [ext_resource type="PackedScene" uid="uid://gn0p3qtnu5yx" path="res://Scenes/Characters/Cats/cat.tscn" id="19_4ohmo"]
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="19_go6uc"]
 [ext_resource type="Resource" uid="uid://dqwxuq5xsetjv" path="res://Resources/Horror/Dynamic/brainrot_taube_ente.tres" id="19_ji84r"]
@@ -163,7 +163,6 @@ wake_up_position = NodePath("../../World/Cottage/WakerUpPosition")
 
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager")]
 script = ExtResource("7_v4agm")
-enabled = null
 end_of_day_manager = NodePath("../EndOfDayManager")
 dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
 
@@ -195,11 +194,14 @@ fisherman_corpse = NodePath("../../../../World/HorrorEvents/CorpseDiscovery/Fish
 script = ExtResource("17_q50pj")
 manuscript_page = NodePath("../../../../World/HorrorEvents/StrangePage/ManuscriptPage")
 
-[node name="DynamicHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1800972669 node_paths=PackedStringArray("day_manager", "sanity_manager")]
+[node name="DynamicHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1800972669 node_paths=PackedStringArray("day_manager", "sanity_manager", "player", "event_parent")]
 script = ExtResource("16_c8mgu")
 day_manager = NodePath("../../DayManager")
 sanity_manager = NodePath("../../../World/Characters/MainCharacterBody2D/SanityManager")
-horror_events = Array[ExtResource("17_pmku7")]([ExtResource("18_fiicg"), ExtResource("19_ji84r"), ExtResource("20_n806l")])
+horror_events = Array[ExtResource("17_pmku7")]([ExtResource("20_n806l"), ExtResource("19_ji84r"), ExtResource("18_fiicg")])
+player = NodePath("../../../World/Characters/MainCharacterBody2D")
+event_parent = NodePath("../../../World/HorrorEvents/DynamicEvents")
+
 [node name="World" type="Node2D" parent="." unique_id=691201433]
 script = ExtResource("10_1j4pb")
 
@@ -323,6 +325,7 @@ day_manager = NodePath("../../../../Systems/DayManager")
 day_manager = NodePath("../../../../Systems/DayManager")
 
 [node name="PauseMenu" parent="World/Characters/MainCharacterBody2D" unique_id=624797746 instance=ExtResource("2_76geb")]
+visible = false
 z_index = 100
 
 [node name="Cat1_George" parent="World/Characters" unique_id=1423264786 node_paths=PackedStringArray("day_manager", "sanity_manager") instance=ExtResource("19_4ohmo")]
@@ -448,6 +451,8 @@ position = Vector2(-289, -70)
 
 [node name="ManuscriptPage" parent="World/HorrorEvents/StrangePage" unique_id=1595997296 instance=ExtResource("51_pmku7")]
 position = Vector2(121, 113)
+
+[node name="DynamicEvents" type="Node2D" parent="World/HorrorEvents" unique_id=1495256175]
 
 [node name="Lighting" type="Node2D" parent="." unique_id=608779483]
 
