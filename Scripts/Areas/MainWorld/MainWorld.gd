@@ -27,7 +27,7 @@ func setup_world_nodes() -> void:
 	terrain_tile_map_layer.change_map_style(statistic_list.get_value_of("snowamount"))
 	world_elements_tile_map_layer.change_map_style(statistic_list.get_value_of("snowamount"))
 	
-func update_terrain(old_terrain_index: int, new_terrain_index: int) -> void:
+func update_terrain(_old_terrain_index: int, new_terrain_index: int) -> void:
 	terrain_tile_map_layer.change_map_style(new_terrain_index)
 	world_elements_tile_map_layer.change_map_style(new_terrain_index)
 

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d1arpyoekta36"]
+
+[ext_resource type="Script" uid="uid://brocwc0wqhx03" path="res://Scripts/Interactables/Horror/clothing.gd" id="1_uv8s3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
+
+[node name="Clothing" type="Area2D" unique_id=1966108472]
+script = ExtResource("1_uv8s3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1017300480]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=930369164]
+shape = SubResource("CircleShape2D_715ky")

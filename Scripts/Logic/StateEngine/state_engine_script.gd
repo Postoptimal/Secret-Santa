@@ -70,7 +70,7 @@ func enter() -> void:
 
 func exit() -> void:
 	if _current_state:
-		await _current_state.exit()
+		_current_state.exit()
 	_current_state = null
 
 func transition_to_new_state(new_state_name: StringName) -> void:
@@ -89,7 +89,7 @@ func transition_to_new_state(new_state_name: StringName) -> void:
 	_is_transitioning = true
 
 	if _current_state:
-		await _current_state.exit()
+		_current_state.exit()
 
 	_current_state = new_state
 	new_state.enter()

@@ -6,9 +6,14 @@ signal time_changed(remaining: float)
 signal timer_expired
 signal final_day_completed
 signal night_started
+signal daylight_started
+
 
 @export var starting_day: int = 1
 @export var world_stats: StatisticList
+var opening_night_duration: float = 0.0
+var opening_night_finished: bool = true
+
 
 var current_day: int:
 	get:
@@ -81,13 +86,23 @@ func start_day(day: int) -> void:
 		final_day_completed.emit()
 		return
 
+	var config := calendar.get_day(day)
+
 	current_day = day
-	total_duration = calendar.get_duration(day)
+
+	opening_night_duration = config.opening_night_duration
+	opening_night_finished = opening_night_duration <= 0.0
+
+	total_duration = (
+		config.duration
+		+ opening_night_duration
+	)
+
 	remaining_time = total_duration
-	is_night = false
+	is_night = not opening_night_finished
 	timer_running = true
 
-	_apply_day_config(calendar.get_day(day))
+	_apply_day_config(config)
 
 	day_started.emit(current_day)
 	time_changed.emit(remaining_time)
@@ -141,12 +156,39 @@ func get_elapsed_time() -> float:
 
 
 func update_day_phase() -> void:
+	var elapsed := get_elapsed_time()
+
+	# Special opening nighttime period.
+	if not opening_night_finished:
+		if elapsed < opening_night_duration:
+			return
+
+		opening_night_finished = true
+		is_night = false
+
+		daylight_started.emit()
+
+		print("Daylight has begun on day ", current_day)
+
+	# Ordinary daytime and nighttime cycle.
 	if is_night:
 		return
 
-	var daytime_duration := total_duration * get_calendar().daytime_ratio
+	var normal_duration := (
+		total_duration - opening_night_duration
+	)
 
-	if get_elapsed_time() >= daytime_duration:
+	var daytime_duration := (
+		normal_duration * get_calendar().daytime_ratio
+	)
+
+	var nighttime_start := (
+		opening_night_duration + daytime_duration
+	)
+
+	if elapsed >= nighttime_start:
 		is_night = true
+
 		night_started.emit()
+
 		print("Nighttime has begun on day ", current_day)
