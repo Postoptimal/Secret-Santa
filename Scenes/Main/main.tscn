@@ -38,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://d3cafpq0cyuo2" path="res://Scenes/Interactables/typewriter.tscn" id="14_wliom"]
 [ext_resource type="Resource" uid="uid://bgsefw8j52gk8" path="res://Resources/Items/fisherman_key.tres" id="15_gw1lt"]
 [ext_resource type="Script" uid="uid://bk3w3tok8rjlp" path="res://Scripts/Events/ScriptedHorror/corpse_discovery.gd" id="16_bnc1s"]
+[ext_resource type="Script" uid="uid://cky53q15oqver" path="res://Scenes/Main/unexplained_writing.gd" id="17_q50pj"]
 [ext_resource type="PackedScene" uid="uid://gn0p3qtnu5yx" path="res://Scenes/Characters/Cats/cat.tscn" id="19_4ohmo"]
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="19_go6uc"]
 [ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="20_8oboy"]
@@ -49,6 +50,7 @@
 [ext_resource type="Texture2D" uid="uid://dkjnevg68jqh3" path="res://Assets/Art/Characters/Sophia.png" id="43_vae3x"]
 [ext_resource type="PackedScene" uid="uid://crwjv4iu6adi3" path="res://Scenes/Interactables/Horror/fisherman_head.tscn" id="46_gw1lt"]
 [ext_resource type="PackedScene" uid="uid://ilhcms2j1w5l" path="res://Scenes/Interactables/Horror/fisherman_corpse.tscn" id="49_ow7bd"]
+[ext_resource type="PackedScene" uid="uid://q636evw3bqck" path="res://Scenes/Interactables/Horror/manuscript_page.tscn" id="51_pmku7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gobsh"]
 atlas = ExtResource("9_4o5wv")
@@ -181,6 +183,10 @@ key_position = NodePath("../../../../World/HorrorEvents/FishermanHearth/BedroomK
 [node name="CorpseDiscovery" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=155552021 node_paths=PackedStringArray("fisherman_corpse")]
 script = ExtResource("16_bnc1s")
 fisherman_corpse = NodePath("../../../../World/HorrorEvents/CorpseDiscovery/FishermanCorpse")
+
+[node name="UnexplainedWriting" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=488873092 node_paths=PackedStringArray("manuscript_page")]
+script = ExtResource("17_q50pj")
+manuscript_page = NodePath("../../../../World/HorrorEvents/StrangePage/ManuscriptPage")
 
 [node name="DynamicHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1800972669]
 
@@ -427,6 +433,11 @@ position = Vector2(207, 154)
 
 [node name="FishermanCorpse" parent="World/HorrorEvents/CorpseDiscovery" unique_id=1285157406 instance=ExtResource("49_ow7bd")]
 position = Vector2(-289, -70)
+
+[node name="StrangePage" type="Node2D" parent="World/HorrorEvents" unique_id=80100267]
+
+[node name="ManuscriptPage" parent="World/HorrorEvents/StrangePage" unique_id=1595997296 instance=ExtResource("51_pmku7")]
+position = Vector2(121, 113)
 
 [node name="Lighting" type="Node2D" parent="." unique_id=608779483]
 

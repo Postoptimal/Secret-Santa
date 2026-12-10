@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://q636evw3bqck"]
+
+[ext_resource type="Script" uid="uid://divijta0sx31b" path="res://Scripts/Interactables/Horror/manuscript_page.gd" id="1_0ax6i"]
+[ext_resource type="Texture2D" uid="uid://cvptxnwj0q2gr" path="res://Assets/Art/Environment/Log.png" id="2_qhx4m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
+
+[node name="ManuscriptPage" type="Area2D" unique_id=1595997296]
+script = ExtResource("1_0ax6i")
+page_texture = ExtResource("2_qhx4m")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2040194143]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1922471472]
+shape = SubResource("CircleShape2D_715ky")
