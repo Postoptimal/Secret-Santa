@@ -1,12 +1,36 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bbejb2gc6j0xt"]
 
-[ext_resource type="Texture2D" uid="uid://chgip1uwsoi4s" path="res://Assets/Art/Characters/cat_concept2.png" id="1_y2wdy"]
+[ext_resource type="Texture2D" uid="uid://dmk7oinmbd73l" path="res://Assets/Art/Characters/orange_cat_sheet.png" id="1_y2wdy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6gog"]
+atlas = ExtResource("1_y2wdy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4j6tl"]
+atlas = ExtResource("1_y2wdy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dplh"]
+atlas = ExtResource("1_y2wdy")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52hgs"]
+atlas = ExtResource("1_y2wdy")
+region = Rect2(48, 0, 16, 16)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_y2wdy")
+"texture": SubResource("AtlasTexture_u6gog")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4j6tl")
 }],
 "loop": 1,
 "name": &"idle",
@@ -14,7 +38,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_y2wdy")
+"texture": SubResource("AtlasTexture_4dplh")
 }],
 "loop": 1,
 "name": &"sleep",
@@ -22,7 +46,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_y2wdy")
+"texture": SubResource("AtlasTexture_52hgs")
 }],
 "loop": 1,
 "name": &"walk",
