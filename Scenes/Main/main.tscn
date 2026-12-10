@@ -152,15 +152,19 @@ script = ExtResource("10_1j4pb")
 
 [node name="Exterior" type="Node2D" parent="World" unique_id=601655404]
 
-[node name="WoodCollectionPoint" parent="World/Exterior" unique_id=657073006 node_paths=PackedStringArray("output_parent") instance=ExtResource("7_hryqi")]
+[node name="WoodCollectionPoint" parent="World/Exterior" unique_id=657073006 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
 position = Vector2(543, 55)
+day_manager = NodePath("../../../Systems/DayManager")
+availability = 2
 output_item = ExtResource("4_hfg1r")
 output_parent = NodePath("../../Items")
 source_texture = ExtResource("7_tdwxr")
 required_item_id = &"axe"
 
-[node name="FishingSpot" parent="World/Exterior" unique_id=1674920351 node_paths=PackedStringArray("output_parent") instance=ExtResource("7_hryqi")]
+[node name="FishingSpot" parent="World/Exterior" unique_id=1674920351 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
 position = Vector2(495, 167)
+day_manager = NodePath("../../../Systems/DayManager")
+availability = 1
 output_item = ExtResource("5_4e4y2")
 output_parent = NodePath("../../Items")
 source_texture = SubResource("AtlasTexture_gobsh")
