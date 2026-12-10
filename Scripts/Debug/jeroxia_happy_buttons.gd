@@ -47,6 +47,10 @@
 # M         : Move all unsecured items inside
 # V         : Complete a perfect day and advance
 #
+# HORROR
+# B         : Display eligible dynamic horror events (Might be brainrot)
+# Shift + B : Force dynamic horror evaluation
+#
 # IMPORTANT
 # - Day selection only supports forward progression.
 # - Skipping days bypasses daily evaluation.
@@ -195,8 +199,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 # HORROR
 		KEY_B:
 			if dynamic_horror_manager != null:
-				dynamic_horror_manager.print_eligible_events()
-
+				if event.shift_pressed:
+					dynamic_horror_manager.preview_random_selection()
+				else:
+					dynamic_horror_manager.print_eligible_events()
 # ============================================================
 # TIME AND PROGRESSION
 # ============================================================

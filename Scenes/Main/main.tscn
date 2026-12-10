@@ -159,6 +159,7 @@ wake_up_position = NodePath("../../World/Cottage/WakerUpPosition")
 
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager")]
 script = ExtResource("7_v4agm")
+enabled = null
 end_of_day_manager = NodePath("../EndOfDayManager")
 dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
 
