@@ -14,6 +14,8 @@ var last_evaluated_day: int = -1
 
 
 func _ready() -> void:
+	hunger.maximum_statistic_value = get_config().player_starvation_days
+
 	hunger.statistic_changed.connect(_on_hunger_changed)
 	hunger.statistic_value = 0.0
 
@@ -21,7 +23,6 @@ func _ready() -> void:
 
 	if day_manager != null:
 		day_manager.day_started.connect(_on_day_started)
-
 
 func get_config() -> HungerConfig:
 	return GameBalance.get_active().hunger

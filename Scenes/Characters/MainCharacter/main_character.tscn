@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://e8unvn1lpxnh" path="res://Scripts/Logic/Statistics/statistic_vector_DD.gd" id="3_idsfg"]
 [ext_resource type="Script" uid="uid://bi405jf26703l" path="res://Scripts/Logic/Statistics/statistic_number.gd" id="4_apu14"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="5_rxqa4"]
-[ext_resource type="Script" uid="uid://yjvqx8ns8qjt" path="res://Scripts/Logic/Statistics/statistic_enum.gd" id="31_state"]
 [ext_resource type="Texture2D" uid="uid://cka6c0xlqvmx3" path="res://Assets/Art/Characters/Chinchilla_2-Sheet (1).png" id="6_pqrnd"]
 [ext_resource type="Script" uid="uid://wp14baupkta3" path="res://Scripts/Characters/MainCharacter/inventory_bar.gd" id="7_pqrnd"]
 [ext_resource type="PackedScene" uid="uid://ki0vuromsm62" path="res://Scenes/UI/Inventory/InventoryBarItem/inventory_bar_item.tscn" id="8_glf1k"]
@@ -19,6 +18,7 @@
 [ext_resource type="Script" uid="uid://8y26ie2vgrs2" path="res://Scripts/Characters/MainCharacter/warmth_manager.gd" id="16_5kgk2"]
 [ext_resource type="Script" uid="uid://cgaji0l0uerh3" path="res://Scripts/Characters/MainCharacter/sanity_manager.gd" id="16_mm4eb"]
 [ext_resource type="Script" uid="uid://ctrdg7qfnuefk" path="res://Scripts/Characters/MainCharacter/hunger_manager.gd" id="18_15rr6"]
+[ext_resource type="Script" uid="uid://yjvqx8ns8qjt" path="res://Scripts/Logic/Statistics/statistic_enum.gd" id="31_state"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_glf1k"]
 atlas = ExtResource("6_pqrnd")
@@ -130,11 +130,10 @@ metadata/_custom_type_script = "uid://bi405jf26703l"
 
 [node name="Hunger" type="Node" parent="StatisticList" unique_id=1680967920]
 script = ExtResource("4_apu14")
-statistic_value = 100.0
 stat_id = &"hunger"
 check_limits = true
 minimum_statistic_value = 0.0
-maximum_statistic_value = 100.0
+maximum_statistic_value = 3.0
 locked = false
 metadata/_custom_type_script = "uid://bi405jf26703l"
 

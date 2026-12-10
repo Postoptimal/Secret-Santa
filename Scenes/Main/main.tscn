@@ -145,7 +145,6 @@ bed = NodePath("../../World/Cottage/Bed")
 
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager")]
 script = ExtResource("7_v4agm")
-enabled = false
 end_of_day_manager = NodePath("../EndOfDayManager")
 
 [node name="World" type="Node2D" parent="." unique_id=691201433]
