@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://8y26ie2vgrs2" path="res://Scripts/Characters/MainCharacter/warmth_manager.gd" id="16_5kgk2"]
 [ext_resource type="Script" uid="uid://cgaji0l0uerh3" path="res://Scripts/Characters/MainCharacter/sanity_manager.gd" id="16_mm4eb"]
 [ext_resource type="Script" uid="uid://ctrdg7qfnuefk" path="res://Scripts/Characters/MainCharacter/hunger_manager.gd" id="18_15rr6"]
+[ext_resource type="Script" uid="uid://yjvqx8ns8qjt" path="res://Scripts/Logic/Statistics/statistic_enum.gd" id="31_state"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_glf1k"]
 atlas = ExtResource("6_pqrnd")
@@ -129,11 +130,10 @@ metadata/_custom_type_script = "uid://bi405jf26703l"
 
 [node name="Hunger" type="Node" parent="StatisticList" unique_id=1680967920]
 script = ExtResource("4_apu14")
-statistic_value = 100.0
 stat_id = &"hunger"
 check_limits = true
 minimum_statistic_value = 0.0
-maximum_statistic_value = 100.0
+maximum_statistic_value = 3.0
 locked = false
 metadata/_custom_type_script = "uid://bi405jf26703l"
 
@@ -147,6 +147,24 @@ script = ExtResource("4_apu14")
 statistic_value = 1.0
 locked = false
 metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="Location" type="Node" parent="StatisticList" unique_id=1402115711]
+script = ExtResource("31_state")
+options = PackedStringArray("Outdoors", "Cottage", "Shed")
+statistic_value = 1
+stat_id = &"location"
+metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
+
+[node name="SanityLevel" type="Node" parent="StatisticList" unique_id=1402115712]
+script = ExtResource("31_state")
+options = PackedStringArray("High", "Medium", "Low", "Critical", "Depleted")
+stat_id = &"sanitylevel"
+metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
+
+[node name="AteToday" type="Node" parent="StatisticList" unique_id=1402115713]
+script = ExtResource("5_rxqa4")
+stat_id = &"atetoday"
+metadata/_custom_type_script = "uid://m8clerky6nmt"
 
 [node name="Inventory" type="Node" parent="." unique_id=157927435 node_paths=PackedStringArray("held_items_anchor")]
 script = ExtResource("2_rxqa4")

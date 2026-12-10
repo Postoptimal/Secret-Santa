@@ -28,7 +28,7 @@ func can_interact(inventory_node: Inventory) -> bool:
 	if inventory_node.is_empty():
 		return (
 			cat.day_manager.remaining_time
-			>= GameData.PETTING_ANIMATION_DURATION
+			>= GameBalance.get_active().activities.petting_duration
 		)
 
 	var held_item := inventory_node.get_top_item()
@@ -78,7 +78,7 @@ func pet_cat(inventory_node: Inventory) -> void:
 	cat.set_movement_enabled(false)
 
 	await get_tree().create_timer(
-		GameData.PETTING_ANIMATION_DURATION,
+		GameBalance.get_active().activities.petting_duration,
 		false
 	).timeout
 

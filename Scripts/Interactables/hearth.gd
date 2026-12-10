@@ -27,11 +27,11 @@ func _process(delta: float) -> void:
 
 	rest_time += delta
 
-	while rest_time >= GameData.HEARTH_SANITY_INTERVAL:
-		rest_time -= GameData.HEARTH_SANITY_INTERVAL
+	while rest_time >= GameBalance.get_active().activities.hearth_sanity_interval:
+		rest_time -= GameBalance.get_active().activities.hearth_sanity_interval
 
 		sanity_manager.change_sanity(
-			GameData.HEARTH_SANITY_GAIN
+			GameBalance.get_active().activities.hearth_sanity_gain
 		)
 
 

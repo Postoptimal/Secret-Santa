@@ -5,6 +5,7 @@ signal door_used
 signal door_unlocked
 
 @export var destination: Marker2D
+@export var day_manager: DayManager 
 
 @export_group("Lock settings")
 @export var locked: bool = false
@@ -19,6 +20,9 @@ func can_interact(inventory_node: Inventory) -> bool:
 		return false
 
 	if not is_instance_valid(destination):
+		return false
+
+	if not is_destination_available():
 		return false
 
 	if locked:
@@ -62,3 +66,19 @@ func unlock() -> void:
 
 func lock() -> void:
 	locked = true
+
+
+
+func is_destination_available() -> bool:
+	if day_manager == null:
+		return true
+
+	var config := day_manager.get_day_config()
+
+	if config == null:
+		return true
+
+	if config.isolated:
+		return destination_location == WarmthManager.Location.COTTAGE
+
+	return true

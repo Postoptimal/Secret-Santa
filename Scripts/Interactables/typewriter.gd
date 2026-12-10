@@ -29,8 +29,8 @@ func can_interact(inventory_node: Inventory) -> bool:
 		return false
 
 	var total_cost := (
-		GameData.WRITING_TIME_DEDUCTION
-		+ GameData.WRITING_ANIMATION_DURATION
+		GameBalance.get_active().activities.writing_time_deduction
+		+ GameBalance.get_active().activities.writing_animation_duration
 	)
 
 	return day_manager.remaining_time >= total_cost
@@ -46,10 +46,10 @@ func _on_interact(inventory_node: Inventory) -> void:
 
 	writing_performed.emit(last_written_day)
 
-	day_manager.deduct_time(GameData.WRITING_TIME_DEDUCTION)
+	day_manager.deduct_time(GameBalance.get_active().activities.writing_time_deduction)
 
 	await get_tree().create_timer(
-		GameData.WRITING_ANIMATION_DURATION,
+		GameBalance.get_active().activities.writing_animation_duration,
 		false
 	).timeout
 

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameBalance" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/Balance/game_balance.gd" id="1_bal"]
+[ext_resource type="Resource" path="res://Resources/Balance/calendar.tres" id="2_calendar"]
+[ext_resource type="Resource" path="res://Resources/Balance/activities.tres" id="3_activities"]
+[ext_resource type="Resource" path="res://Resources/Balance/warmth.tres" id="4_warmth"]
+[ext_resource type="Resource" path="res://Resources/Balance/hunger.tres" id="5_hunger"]
+[ext_resource type="Resource" path="res://Resources/Balance/sanity.tres" id="6_sanity"]
+[ext_resource type="Resource" path="res://Resources/Balance/responsibilities.tres" id="7_responsibilities"]
+[ext_resource type="Resource" path="res://Resources/Balance/cats.tres" id="8_cats"]
+
+[resource]
+script = ExtResource("1_bal")
+calendar = ExtResource("2_calendar")
+activities = ExtResource("3_activities")
+warmth = ExtResource("4_warmth")
+hunger = ExtResource("5_hunger")
+sanity = ExtResource("6_sanity")
+responsibilities = ExtResource("7_responsibilities")
+cats = ExtResource("8_cats")

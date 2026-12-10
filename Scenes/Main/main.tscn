@@ -1,12 +1,15 @@
-[gd_scene format=3 uid="uid://bqft37mjb3ugt"]
+[gd_scene format=4 uid="uid://bqft37mjb3ugt"]
 
 [ext_resource type="Script" uid="uid://bosuxxqu7ihfu" path="res://Scripts/Main/main.gd" id="1_lixft"]
 [ext_resource type="PackedScene" uid="uid://dafxpj0c1t616" path="res://Scenes/UI/Pause Menu/pause_menu.tscn" id="2_76geb"]
+[ext_resource type="Script" uid="uid://d3qr47m0eltso" path="res://Scripts/Logic/StatisticsList/statistics_list_scr.gd" id="2_js8sm"]
 [ext_resource type="PackedScene" uid="uid://nbq7wu6tmcbu" path="res://Scenes/Interactables/storage.tscn" id="3_2a143"]
 [ext_resource type="PackedScene" uid="uid://dnlbbo761lomk" path="res://Scenes/Characters/MainCharacter/main_character.tscn" id="3_qw60k"]
+[ext_resource type="Script" uid="uid://yjvqx8ns8qjt" path="res://Scripts/Logic/Statistics/statistic_enum.gd" id="3_u244o"]
 [ext_resource type="Script" uid="uid://c17husjr4ba06" path="res://Scripts/Logic/Systems/day_manager.gd" id="3_vk4q2"]
 [ext_resource type="Script" uid="uid://3evfpkm2tav" path="res://Scripts/Logic/Systems/death_manager.gd" id="4_1t20g"]
 [ext_resource type="Resource" uid="uid://be7aqackv8fxj" path="res://Resources/Items/firewood.tres" id="4_hfg1r"]
+[ext_resource type="Script" uid="uid://bi405jf26703l" path="res://Scripts/Logic/Statistics/statistic_number.gd" id="4_hvw5u"]
 [ext_resource type="Resource" uid="uid://dhcrlpw7edqsh" path="res://Resources/Items/raw_fish.tres" id="5_4e4y2"]
 [ext_resource type="Script" uid="uid://d2v0jj5bnsfho" path="res://Scripts/Logic/Systems/responsibility_manager.gd" id="5_8oboy"]
 [ext_resource type="Script" uid="uid://c5wfvuw6gfwpi" path="res://Scripts/Logic/Systems/end_of_day_manager.gd" id="6_ah3if"]
@@ -17,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://g1wxoafu3q51" path="res://Assets/Art/Environment/Grass and water v1.png" id="9_4o5wv"]
 [ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="9_6t3k2"]
 [ext_resource type="PackedScene" uid="uid://pk7oh06lw0x8" path="res://Scenes/Interactables/stove.tscn" id="9_koken"]
+[ext_resource type="Script" uid="uid://bx8vwdpefrg8p" path="res://Scripts/Areas/MainWorld/MainWorld.gd" id="10_1j4pb"]
 [ext_resource type="Resource" uid="uid://5mi7qiurtfr4" path="res://Resources/Items/cooked_fish.tres" id="10_es6iu"]
 [ext_resource type="Resource" uid="uid://crysqeaur5vyo" path="res://Resources/Items/axe.tres" id="10_vk4q2"]
 [ext_resource type="PackedScene" uid="uid://cytjdqw5ay2rt" path="res://Scenes/Interactables/dining_table.tscn" id="11_es6iu"]
@@ -26,10 +30,15 @@
 [ext_resource type="Resource" uid="uid://cbo4p2pha5wf0" path="res://Resources/Items/shed_key.tres" id="12_6t3k2"]
 [ext_resource type="Texture2D" uid="uid://cg2tc8hniopy0" path="res://Assets/Art/Environment/tileset.png" id="12_8sujb"]
 [ext_resource type="PackedScene" uid="uid://c4765iqo6nmsi" path="res://Scenes/Interactables/bed.tscn" id="12_c4b4r"]
+[ext_resource type="TileSet" uid="uid://oltiw87j7m0w" path="res://Resources/Tilesets/SwitchableTerrain.tres" id="13_wbulw"]
+[ext_resource type="Script" uid="uid://b7kyk1t13qsrd" path="res://Scripts/Logic/TilesetSwitchingTiles/tileset_switching_tiles.gd" id="14_js8sm"]
 [ext_resource type="PackedScene" uid="uid://d3cafpq0cyuo2" path="res://Scenes/Interactables/typewriter.tscn" id="14_wliom"]
 [ext_resource type="PackedScene" uid="uid://gn0p3qtnu5yx" path="res://Scenes/Characters/Cats/cat.tscn" id="19_4ohmo"]
+[ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="19_go6uc"]
 [ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="20_8oboy"]
+[ext_resource type="TileSet" uid="uid://dk4q5amgyv7l2" path="res://Resources/Tilesets/WorldElements.tres" id="20_m6uf5"]
 [ext_resource type="SpriteFrames" uid="uid://cgle34jm6yk7m" path="res://Scenes/Characters/Cats/cat1.tres" id="21_ah3if"]
+[ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gobsh"]
 atlas = ExtResource("9_4o5wv")
@@ -48,14 +57,63 @@ size = Vector2(106.75, 208)
 [node name="main" type="Node" unique_id=1907013364]
 script = ExtResource("1_lixft")
 
-[node name="PauseMenu" parent="." unique_id=624797746 instance=ExtResource("2_76geb")]
-visible = false
-z_index = 100
+[node name="StatisticList" type="Node" parent="." unique_id=999060598]
+script = ExtResource("2_js8sm")
+metadata/_custom_type_script = "uid://d3qr47m0eltso"
+
+[node name="SnowAmount" type="Node" parent="StatisticList" unique_id=1305696932]
+script = ExtResource("3_u244o")
+options = PackedStringArray("no snow", "half snow", "full snow")
+statistic_value = 1
+stat_id = &"snowamount"
+metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
+
+[node name="Day" type="Node" parent="StatisticList" unique_id=184931666]
+script = ExtResource("4_hvw5u")
+stat_id = &"day"
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="DayDuration" type="Node" parent="StatisticList" unique_id=1402115701]
+script = ExtResource("4_hvw5u")
+stat_id = &"dayduration"
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="RemainingTime" type="Node" parent="StatisticList" unique_id=1402115702]
+script = ExtResource("4_hvw5u")
+stat_id = &"remainingtime"
+hide_in_list = true
+locked = false
+metadata/_custom_type_script = "uid://bi405jf26703l"
+
+[node name="TimerRunning" type="Node" parent="StatisticList" unique_id=1402115703]
+script = ExtResource("30_statb")
+stat_id = &"timerrunning"
+metadata/_custom_type_script = "uid://m8clerky6nmt"
+
+[node name="DayPhase" type="Node" parent="StatisticList" unique_id=1402115704]
+script = ExtResource("3_u244o")
+options = PackedStringArray("Day", "Night")
+stat_id = &"dayphase"
+metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
+
+[node name="HearthLit" type="Node" parent="StatisticList" unique_id=1402115705]
+script = ExtResource("30_statb")
+stat_id = &"hearthlit"
+metadata/_custom_type_script = "uid://m8clerky6nmt"
+
+[node name="GameState" type="Node" parent="StatisticList" unique_id=1402115706]
+script = ExtResource("3_u244o")
+options = PackedStringArray("Playing", "Evaluating day", "Dead", "Won")
+stat_id = &"gamestate"
+metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
 
 [node name="Systems" type="Node" parent="." unique_id=430862146]
 
-[node name="DayManager" type="Node" parent="Systems" unique_id=690602193]
+[node name="DayManager" type="Node" parent="Systems" unique_id=690602193 node_paths=PackedStringArray("world_stats")]
 script = ExtResource("3_vk4q2")
+world_stats = NodePath("../../StatisticList")
 
 [node name="DeathManager" type="Node" parent="Systems" unique_id=2083289209 node_paths=PackedStringArray("day_manager", "sanity_manager", "warmth_manager", "hunger_manager")]
 script = ExtResource("4_1t20g")
@@ -76,7 +134,7 @@ player_inventory = NodePath("../../World/Characters/MainCharacterBody2D/Inventor
 safe_item_zones = [NodePath("../../World/Shed/SafeItemAreaShed/CollisionShape2D"), NodePath("../../World/Cottage/SafeItemAreaCottage/CollisionShape2D")]
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
 
-[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed")]
+[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position")]
 script = ExtResource("6_ah3if")
 day_manager = NodePath("../DayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
@@ -84,29 +142,49 @@ hunger_manager = NodePath("../../World/Characters/MainCharacterBody2D/HungerMana
 warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
 death_manager = NodePath("../DeathManager")
 bed = NodePath("../../World/Cottage/Bed")
+wake_up_position = NodePath("../../World/Cottage/WakerUpPosition")
 
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager")]
 script = ExtResource("7_v4agm")
-enabled = false
 end_of_day_manager = NodePath("../EndOfDayManager")
 
 [node name="World" type="Node2D" parent="." unique_id=691201433]
+script = ExtResource("10_1j4pb")
 
 [node name="Exterior" type="Node2D" parent="World" unique_id=601655404]
 
-[node name="WoodCollectionPoint" parent="World/Exterior" unique_id=657073006 node_paths=PackedStringArray("output_parent") instance=ExtResource("7_hryqi")]
+[node name="WoodCollectionPoint" parent="World/Exterior" unique_id=657073006 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
 position = Vector2(543, 55)
+day_manager = NodePath("../../../Systems/DayManager")
+availability = 2
 output_item = ExtResource("4_hfg1r")
 output_parent = NodePath("../../Items")
 source_texture = ExtResource("7_tdwxr")
 required_item_id = &"axe"
 
-[node name="FishingSpot" parent="World/Exterior" unique_id=1674920351 node_paths=PackedStringArray("output_parent") instance=ExtResource("7_hryqi")]
+[node name="FishingSpot" parent="World/Exterior" unique_id=1674920351 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
 position = Vector2(495, 167)
+day_manager = NodePath("../../../Systems/DayManager")
+availability = 1
 output_item = ExtResource("5_4e4y2")
 output_parent = NodePath("../../Items")
 source_texture = SubResource("AtlasTexture_gobsh")
 required_item_id = &"fishing_rod"
+
+[node name="SwitchableTerrainTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=569105729]
+tile_map_data = PackedByteArray("AAD+//z/AgAEAAIAAAD///z/AgAEAAIAAAAAAPz/AgAEAAIAAAABAPz/AgAEAAIAAAABAP3/AgAEAAIAAAAAAP3/AgAEAAIAAAD///3/AgAEAAIAAAD+//3/AgAEAAIAAAD+//7/AgAEAAIAAAD///7/AgAEAAIAAAAAAP7/AgAEAAIAAAABAP7/AgAEAAIAAAD+//v/AgAEAAIAAAD///v/AgAEAAIAAAAAAPv/AgAEAAIAAAABAPv/AgAEAAIAAAACAPv/AgAEAAIAAAD9//v/AgAEAAIAAAD9//z/AgAEAAIAAAD9//3/AgAEAAIAAAD9//7/AgAEAAIAAAACAP7/AgAEAAIAAAACAP3/AgAEAAIAAAACAPz/AgAEAAIAAAD8//7/AgAEAAEAAAD8//3/AgAEAAEAAAD8//z/AgAEAAEAAAD8//v/AgAEAAEAAAD8//r/AgACAAEAAAD9//r/AgAAAAIAAAD+//r/AgAAAAIAAAD///r/AgAAAAIAAAAAAPr/AgAAAAIAAAABAPr/AgAAAAIAAAACAPr/AgAAAAIAAAADAPv/AgAFAAAAAAADAPz/AgAFAAAAAAADAP3/AgAFAAAAAAADAP7/AgAFAAAAAAADAP//AgADAAEAAAACAP//AgADAAAAAAABAP//AgADAAAAAAAAAP//AgADAAAAAAD/////AgADAAAAAAD+////AgADAAAAAAD9////AgADAAAAAAD8////AgACAAAAAAD8/wAAAgAAAAAAAAD7/wAAAgAAAAAAAAD7////AgAAAAAAAAD7//7/AgAAAAAAAAD7//3/AgAAAAAAAAD7//z/AgAAAAAAAAD7//v/AgAAAAAAAAD7//r/AgAAAAAAAAD7//n/AgAAAAAAAAD8//n/AgAAAAAAAAD9//n/AgAAAAAAAAD+//n/AgAAAAAAAAD///n/AgAAAAAAAAAAAPn/AgAAAAAAAAABAPn/AgAAAAAAAAACAPn/AgAAAAAAAAAEAPz/AgAAAAAAAAAFAPz/AgAAAAAAAAAGAPz/AgAAAAAAAAAHAPz/AgAAAAAAAAAIAPz/AgAAAAAAAAAJAPz/AgAAAAAAAAAKAPz/AgAAAAAAAAAKAPv/AgAAAAAAAAAKAPr/AgAAAAAAAAAKAPn/AgAAAAAAAAD7//j/AgAAAAAAAAD8//j/AgAAAAAAAAD9//j/AgAAAAAAAAD+//j/AgAAAAAAAAD///j/AgAAAAAAAAAAAPj/AgAAAAAAAAABAPj/AgAAAAAAAAACAPj/AgAAAAAAAAD7//f/AgAAAAAAAAD6//f/AgAAAAAAAAD6//j/AgAAAAAAAAD6//n/AgAAAAAAAAD8//f/AgAAAAAAAAD9//f/AgAAAAAAAAD+//f/AgAAAAAAAAD///f/AgAAAAAAAAAAAPf/AgAAAAAAAAABAPf/AgAAAAAAAAACAPf/AgAAAAAAAAD5//f/AgAAAAAAAAD5//j/AgAAAAAAAAD5//n/AgAAAAAAAAD4//n/AgAAAAAAAAD4//r/AgAAAAAAAAD4//v/AgAAAAAAAAD5//v/AgAAAAAAAAD5//r/AgAAAAAAAAD6//r/AgAAAAAAAAD6//v/AgAAAAAAAAD6//z/AgAAAAAAAAD6//3/AgAAAAAAAAD6//7/AgAAAAAAAAD6////AgAAAAAAAAD6/wAAAgAAAAAAAAD5////AgAAAAAAAAD5//7/AgAAAAAAAAD5//3/AgAAAAAAAAD5//z/AgAAAAAAAAD4//z/AgAAAAAAAAD4//3/AgAAAAAAAAD4//7/AgAAAAAAAAD5/wAAAgAAAAAAAAD4/wAAAgAAAAAAAAD3/wAAAgAAAAAAAAD3////AgAAAAAAAAD4////AgAAAAAAAAD4//j/AgAAAAAAAAADAPf/AgAAAAAAAAADAPj/AgAAAAAAAAADAPn/AgAAAAAAAAADAPr/AgAFAAEAAAAEAPv/AgAAAAAAAAAFAPv/AgAAAAAAAAAGAPv/AgAAAAAAAAAHAPv/AgAAAAAAAAAIAPv/AgAAAAAAAAAJAPv/AgAAAAAAAAAJAPr/AgAAAAAAAAAIAPr/AgAAAAAAAAAHAPr/AgAAAAAAAAAGAPr/AgAAAAAAAAAFAPr/AgAAAAAAAAAEAPr/AgAAAAAAAAAEAPn/AgAAAAAAAAAFAPn/AgAAAAAAAAAGAPn/AgAAAAAAAAAHAPn/AgAAAAAAAAAIAPn/AgAAAAAAAAAJAPn/AgAAAAAAAAAJAPj/AgAAAAAAAAAIAPj/AgAAAAAAAAAHAPj/AgAAAAAAAAAGAPj/AgAAAAAAAAAFAPj/AgAAAAAAAAAEAPj/AgAAAAAAAAAEAPf/AgAAAAAAAAAFAPf/AgAAAAAAAAAGAPf/AgAAAAAAAAAHAPf/AgAAAAAAAAAIAPf/AgAAAAAAAAAJAPf/AgAAAAAAAAAKAPf/AgAAAAAAAAAKAPj/AgAAAAAAAAD4//f/AgAAAAAAAAD2/wAAAgAAAAAAAAD9/wAAAgAAAAAAAAD+/wAAAgAAAAAAAAD//wAAAgAAAAAAAAAAAAAAAgAAAAAAAAABAAAAAgAAAAAAAAACAAAAAgAAAAAAAAADAAAAAgAAAAAAAAAEAAAAAgAAAAAAAAAEAP//AgAAAAAAAAAEAP7/AgAAAAAAAAAEAP3/AgAAAAAAAAAFAP3/AgAAAAAAAAAFAP7/AgAAAAAAAAAFAP//AgAAAAAAAAAFAAAAAgAAAAAAAAAGAAAAAgAAAAAAAAAGAP//AgAAAAAAAAAGAP7/AgAAAAAAAAAGAP3/AgAAAAAAAAD3//7/AgAAAAAAAAD3//3/AgAAAAAAAAD3//z/AgAAAAAAAAD3//v/AgAAAAAAAAD3//r/AgAAAAAAAAD3//n/AgAAAAAAAAD3//j/AgAAAAAAAAD3//f/AgAAAAAAAAD2//f/AgAAAAAAAAD2//j/AgAAAAAAAAD2//n/AgAAAAAAAAD2//r/AgAAAAAAAAD2//v/AgAAAAAAAAD2//z/AgAAAAAAAAD2//3/AgAAAAAAAAD2//7/AgAAAAAAAAD2////AgAAAAAAAAAHAAAAAgAAAAAAAAAHAP//AgAAAAAAAAAHAP7/AgAAAAAAAAAHAP3/AgAAAAAAAAAIAP3/AgAAAAAAAAAJAP3/AgAAAAAAAAAKAP3/AgAAAAAAAAAKAP7/AgAAAAAAAAAKAP//AgAAAAAAAAAKAAAAAgAAAAAAAAAJAAAAAgAAAAAAAAAIAAAAAgAAAAAAAAAIAP//AgAAAAAAAAAIAP7/AgAAAAAAAAAJAP7/AgAAAAAAAAAJAP//AgAAAAAAAAD1//f/AgAAAAAAAAD1//j/AgAAAAAAAAD1//n/AgAAAAAAAAD1//r/AgAAAAAAAAD1//v/AgAAAAAAAAD1//z/AgAAAAAAAAD1//3/AgAAAAAAAAD1//7/AgAAAAAAAAD1////AgAAAAAAAAD1/wAAAgAAAAAAAAD1/wEAAgAAAAAAAAD2/wEAAgAAAAAAAAD3/wEAAgAAAAAAAAD4/wEAAgAAAAAAAAD5/wEAAgAAAAAAAAD6/wEAAgAAAAAAAAD7/wEAAgAAAAAAAAD8/wEAAgAAAAAAAAD9/wEAAgAAAAAAAAD+/wEAAgAAAAAAAAD//wEAAgAAAAAAAAAAAAEAAgAAAAAAAAABAAEAAgAAAAAAAAACAAEAAgAAAAAAAAADAAEAAgAAAAAAAAAEAAEAAgAAAAAAAAAFAAEAAgAAAAAAAAAGAAEAAgAAAAAAAAAHAAEAAgAAAAAAAAAIAAEAAgAAAAAAAAAJAAEAAgAAAAAAAAAKAAEAAgAAAAAAAAAKAAIAAgAAAAAAAAAJAAIAAgAAAAAAAAAIAAIAAgAAAAAAAAAHAAIAAgAAAAAAAAAGAAIAAgAAAAAAAAAFAAIAAgAAAAAAAAAEAAIAAgAAAAAAAAADAAIAAgAAAAAAAAACAAIAAgAAAAAAAAABAAIAAgAAAAAAAAAAAAIAAgAAAAAAAAD//wIAAgAAAAAAAAD+/wIAAgAAAAAAAAD9/wIAAgAAAAAAAAD8/wIAAgAAAAAAAAD7/wIAAgAAAAAAAAD6/wIAAgAAAAAAAAD5/wIAAgAAAAAAAAD4/wIAAgAAAAAAAAD3/wIAAgAAAAAAAAD2/wIAAgAAAAAAAAD1/wIAAgAAAAAAAAA=")
+tile_set = ExtResource("13_wbulw")
+script = ExtResource("14_js8sm")
+switch_distance = 3
+
+[node name="SwitchableWorldElementsTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=1957039911]
+tile_map_data = PackedByteArray("AAD1//j/AAAAAAEAAAD1//n/AAAAAAIAAAD2//f/AAABAAAAAAD2//j/AAABAAEAAAD2//n/AAABAAIAAAD3//j/AAACAAEAAAD3//n/AAACAAIAAAD4//n/AAADAAAAAAD5//n/AAAEAAAAAAD6//n/AAAFAAAAAAD8//n/AAADAAEAAAD9//n/AAAEAAEAAAA=")
+tile_set = ExtResource("19_go6uc")
+script = ExtResource("14_js8sm")
+switch_distance = 3
+
+[node name="WorldElementsTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=916757985]
+tile_set = ExtResource("20_m6uf5")
 
 [node name="Cottage" type="Node2D" parent="World" unique_id=100388319]
 
@@ -152,6 +230,9 @@ position = Vector2(45.75, 94)
 shape = SubResource("RectangleShape2D_715ky")
 debug_color = Color(0.55287325, 0.5514633, 0.32726258, 0.41960785)
 
+[node name="WakerUpPosition" type="Marker2D" parent="World/Cottage" unique_id=1098005537]
+position = Vector2(-133, 163)
+
 [node name="Shed" type="Node2D" parent="World" unique_id=1803459584]
 
 [node name="Log Storage Shed" parent="World/Shed" unique_id=1832069629 instance=ExtResource("3_2a143")]
@@ -181,8 +262,14 @@ drop_parent = NodePath("../../../Items")
 [node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="6" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
+[node name="SanityManager" parent="World/Characters/MainCharacterBody2D" index="7" unique_id=1096817564 node_paths=PackedStringArray("day_manager")]
+day_manager = NodePath("../../../../Systems/DayManager")
+
 [node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
+
+[node name="PauseMenu" parent="World/Characters/MainCharacterBody2D" unique_id=624797746 instance=ExtResource("2_76geb")]
+z_index = 100
 
 [node name="Cat1_George" parent="World/Characters" unique_id=1423264786 node_paths=PackedStringArray("day_manager", "sanity_manager") instance=ExtResource("19_4ohmo")]
 position = Vector2(146, 63)
@@ -220,31 +307,35 @@ day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 
-[node name="InsideDoorToOutside" parent="World/Doors" unique_id=1975151513 node_paths=PackedStringArray("destination") instance=ExtResource("12_4e4y2")]
+[node name="InsideDoorToOutside" parent="World/Doors" unique_id=1975151513 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
 position = Vector2(263, 0)
 destination = NodePath("../OutsideDestinationFromIn")
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="InsideDestination" type="Marker2D" parent="World/Doors" unique_id=355987725]
 position = Vector2(233, 0)
 
-[node name="OutsideDoorToInside" parent="World/Doors" unique_id=1192249356 node_paths=PackedStringArray("destination") instance=ExtResource("12_4e4y2")]
+[node name="OutsideDoorToInside" parent="World/Doors" unique_id=1192249356 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
 position = Vector2(500, 0)
 destination = NodePath("../InsideDestination")
+day_manager = NodePath("../../../Systems/DayManager")
 destination_location = 1
 
 [node name="OutsideDestinationFromIn" type="Marker2D" parent="World/Doors" unique_id=224953209]
 position = Vector2(524, 0)
 
-[node name="OutsideToShed" parent="World/Doors" unique_id=1481991819 node_paths=PackedStringArray("destination") instance=ExtResource("12_4e4y2")]
+[node name="OutsideToShed" parent="World/Doors" unique_id=1481991819 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
 position = Vector2(647, -10)
 destination = NodePath("../ShedDestinationFromOutside")
+day_manager = NodePath("../../../Systems/DayManager")
 locked = true
 key_id = &"shed_key"
 destination_location = 2
 
-[node name="ShedToOutside" parent="World/Doors" unique_id=1238481560 node_paths=PackedStringArray("destination") instance=ExtResource("12_4e4y2")]
+[node name="ShedToOutside" parent="World/Doors" unique_id=1238481560 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
 position = Vector2(642, -112)
 destination = NodePath("../OutsideDestinationFromShed")
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="OutsideDestinationFromShed" type="Marker2D" parent="World/Doors" unique_id=1765047310]
 position = Vector2(648, 9)

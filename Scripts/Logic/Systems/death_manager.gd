@@ -14,8 +14,11 @@ enum DeathCause {
 @export var warmth_manager: WarmthManager
 @export var hunger_manager: HungerManager
 
-var is_dead: bool = false
 var death_cause: DeathCause
+
+var is_dead: bool:
+	get:
+		return day_manager.get_world_stats().get_value_of(Stats.GAME_STATE) == Stats.GameState.DEAD
 
 
 func _ready() -> void:
@@ -36,7 +39,7 @@ func kill_player(cause: DeathCause) -> void:
 	if is_dead:
 		return
 
-	is_dead = true
+	day_manager.get_world_stats().set_value_of(Stats.GAME_STATE, Stats.GameState.DEAD)
 	death_cause = cause
 
 	day_manager.pause_timer()

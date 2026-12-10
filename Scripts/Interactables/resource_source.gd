@@ -3,6 +3,14 @@ class_name ResourceSource
 
 signal resource_generated(item: ItemNode)
 
+enum Availability {
+	ALWAYS,
+	UNTIL_LAKE_FROZEN,
+	UNTIL_ISOLATION
+}
+
+@export var day_manager: DayManager
+@export var availability: Availability = Availability.ALWAYS
 @export var output_item: ItemResource
 @export var output_parent: Node
 @export var source_texture: Texture2D
@@ -21,6 +29,9 @@ func can_interact(inventory_node: Inventory) -> bool:
 		return false
 
 	if inventory_node == null or output_item == null:
+		return false
+
+	if not is_available():
 		return false
 
 	return get_output_scene(inventory_node) != null
@@ -63,5 +74,28 @@ func generate_resource(inventory_node: Inventory) -> bool:
 	item.global_position = output_point.global_position
 
 	resource_generated.emit(item)
+
+	return true
+
+
+
+func is_available() -> bool:
+	if availability == Availability.ALWAYS:
+		return true
+
+	if day_manager == null:
+		return false
+
+	var config := day_manager.get_day_config()
+
+	if config == null:
+		return false
+
+	match availability:
+		Availability.UNTIL_LAKE_FROZEN:
+			return not config.lake_frozen
+
+		Availability.UNTIL_ISOLATION:
+			return not config.isolated
 
 	return true

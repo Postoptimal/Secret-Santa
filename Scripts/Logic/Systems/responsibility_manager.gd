@@ -137,7 +137,7 @@ func has_secured_all_items() -> bool:
 func get_exempt_responsibilities() -> Array[String]:
 	var exemptions: Array[String] = []
 
-	if day_manager.current_day < GameData.HEATING_REQUIRED_DAY:
+	if not day_manager.get_calendar().is_heating_required(day_manager.current_day):
 		exemptions.append("heating")
 
 	for cat in cats: #For later. Cat going missing is not MVG
@@ -168,9 +168,9 @@ func get_negligence_penalties() -> Dictionary:
 			continue
 
 		if responsibility == "writing":
-			penalties[responsibility] = GameData.WRITING_NEGLECT_PENALTY
+			penalties[responsibility] = GameBalance.get_active().responsibilities.writing_neglect_penalty
 		else:
-			penalties[responsibility] = GameData.NEGLIGENCE_PENALTY
+			penalties[responsibility] = GameBalance.get_active().responsibilities.negligence_penalty
 
 	return penalties
 
