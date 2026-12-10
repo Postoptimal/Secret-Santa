@@ -37,6 +37,7 @@
 [ext_resource type="Script" uid="uid://b7kyk1t13qsrd" path="res://Scripts/Logic/TilesetSwitchingTiles/tileset_switching_tiles.gd" id="14_js8sm"]
 [ext_resource type="PackedScene" uid="uid://d3cafpq0cyuo2" path="res://Scenes/Interactables/typewriter.tscn" id="14_wliom"]
 [ext_resource type="Resource" uid="uid://bgsefw8j52gk8" path="res://Resources/Items/fisherman_key.tres" id="15_gw1lt"]
+[ext_resource type="Script" uid="uid://bk3w3tok8rjlp" path="res://Scripts/Events/ScriptedHorror/corpse_discovery.gd" id="16_bnc1s"]
 [ext_resource type="PackedScene" uid="uid://gn0p3qtnu5yx" path="res://Scenes/Characters/Cats/cat.tscn" id="19_4ohmo"]
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="19_go6uc"]
 [ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="20_8oboy"]
@@ -47,6 +48,7 @@
 [ext_resource type="Texture2D" uid="uid://bmxxml8s0ujyh" path="res://Assets/Art/Characters/Fisherman.png" id="42_eo50k"]
 [ext_resource type="Texture2D" uid="uid://dkjnevg68jqh3" path="res://Assets/Art/Characters/Sophia.png" id="43_vae3x"]
 [ext_resource type="PackedScene" uid="uid://crwjv4iu6adi3" path="res://Scenes/Interactables/Horror/fisherman_head.tscn" id="46_gw1lt"]
+[ext_resource type="PackedScene" uid="uid://ilhcms2j1w5l" path="res://Scenes/Interactables/Horror/fisherman_corpse.tscn" id="49_ow7bd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gobsh"]
 atlas = ExtResource("9_4o5wv")
@@ -176,10 +178,16 @@ key_scene = ExtResource("9_6t3k2")
 key_resource = ExtResource("15_gw1lt")
 key_position = NodePath("../../../../World/HorrorEvents/FishermanHearth/BedroomKeyPosition")
 
+[node name="CorpseDiscovery" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=155552021 node_paths=PackedStringArray("fisherman_corpse")]
+script = ExtResource("16_bnc1s")
+fisherman_corpse = NodePath("../../../../World/HorrorEvents/CorpseDiscovery/FishermanCorpse")
+
 [node name="DynamicHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1800972669]
 
 [node name="World" type="Node2D" parent="." unique_id=691201433]
 script = ExtResource("10_1j4pb")
+
+[node name="Bedroom" type="Node2D" parent="World" unique_id=1973423920]
 
 [node name="Exterior" type="Node2D" parent="World" unique_id=601655404]
 
@@ -373,6 +381,26 @@ position = Vector2(648, 9)
 [node name="ShedDestinationFromOutside" type="Marker2D" parent="World/Doors" unique_id=1108487709]
 position = Vector2(639, -133)
 
+[node name="FishermanBedroomDestination" type="Marker2D" parent="World/Doors" unique_id=637685956]
+position = Vector2(-296, -13)
+
+[node name="CottageFromFMBedroom" type="Marker2D" parent="World/Doors" unique_id=1799799877]
+position = Vector2(-169, 9)
+
+[node name="FishermanBedroomToCottage" parent="World/Doors" unique_id=1889709514 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
+position = Vector2(-297, 10)
+destination = NodePath("../CottageFromFMBedroom")
+day_manager = NodePath("../../../Systems/DayManager")
+destination_location = 1
+
+[node name="CottageToFishermanRoom" parent="World/Doors" unique_id=918008210 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
+position = Vector2(-197, 12)
+destination = NodePath("../FishermanBedroomDestination")
+day_manager = NodePath("../../../Systems/DayManager")
+locked = true
+key_id = &"fisherman_key"
+destination_location = 1
+
 [node name="HorrorEvents" type="Node2D" parent="World" unique_id=916637888]
 
 [node name="ClothingDiscovery" type="Node2D" parent="World/HorrorEvents" unique_id=245509311]
@@ -394,6 +422,11 @@ position = Vector2(184, 153)
 
 [node name="BedroomKeyPosition" type="Marker2D" parent="World/HorrorEvents/FishermanHearth" unique_id=827835103]
 position = Vector2(207, 154)
+
+[node name="CorpseDiscovery" type="Node2D" parent="World/HorrorEvents" unique_id=1606091851]
+
+[node name="FishermanCorpse" parent="World/HorrorEvents/CorpseDiscovery" unique_id=1285157406 instance=ExtResource("49_ow7bd")]
+position = Vector2(-289, -70)
 
 [node name="Lighting" type="Node2D" parent="." unique_id=608779483]
 
