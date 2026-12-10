@@ -6,6 +6,8 @@ signal event_finished(event_id: StringName)
 signal narrative_requested(event_id: StringName)
 
 var definition: HorrorEventResource
+var day_manager: DayManager
+var sanity_manager: SanityManager
 
 var is_active: bool = false
 var has_started: bool = false

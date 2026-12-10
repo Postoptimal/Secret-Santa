@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="HorrorEventResource" format=3 uid="uid://r6nvqcjxyn45"]
+
+[ext_resource type="PackedScene" uid="uid://duvdfllmy3d4w" path="res://Scenes/Interactables/Horror/Dynamic/Debug/brainrot_taube.tscn" id="1_15grq"]
+[ext_resource type="Script" uid="uid://bqowxgcg5uef7" path="res://Scripts/Events/DynamicHorror/horror_event_resource.gd" id="2_uuxbe"]
+
+[resource]
+script = ExtResource("2_uuxbe")
+event_id = &"brainrot_taube_critical"
+event_name = "ULTIMATE TAUBE"
+required_sanity = 2
+repeatable = true
+event_scene = ExtResource("1_15grq")
+metadata/_custom_type_script = "uid://bqowxgcg5uef7"

@@ -62,6 +62,7 @@ class_name DebugController
 
 @export var enabled: bool = true
 @export var end_of_day_manager: EndOfDayManager
+@export var dynamic_horror_manager: DynamicHorrorManager
 
 @onready var day: DayManager = end_of_day_manager.day_manager
 @onready var responsibilities: ResponsibilityManager = end_of_day_manager.responsibility_manager
@@ -191,7 +192,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 		KEY_V:
 			complete_perfect_day()
-
+# HORROR
+		KEY_B:
+			if dynamic_horror_manager != null:
+				dynamic_horror_manager.print_eligible_events()
 
 # ============================================================
 # TIME AND PROGRESSION
