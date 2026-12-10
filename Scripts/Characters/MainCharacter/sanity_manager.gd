@@ -97,7 +97,7 @@ func _on_sanity_changed(old_value: float, new_value: float) -> void:
 		sanity_depleted.emit()
 		print("Sanity depleted!")
 
-
+  
 func _on_day_started(_day: int) -> void:
 	var config := day_manager.get_day_config()
 

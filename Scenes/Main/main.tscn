@@ -262,6 +262,9 @@ drop_parent = NodePath("../../../Items")
 [node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="6" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
+[node name="SanityManager" parent="World/Characters/MainCharacterBody2D" index="7" unique_id=1096817564 node_paths=PackedStringArray("day_manager")]
+day_manager = NodePath("../../../../Systems/DayManager")
+
 [node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
