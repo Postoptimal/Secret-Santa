@@ -10,7 +10,7 @@ extends CharacterBody2D
 var activity_active: bool = false
 var activity_animation: StringName = &"idle"
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if activity_active:
 		velocity = Vector2.ZERO
 		return
