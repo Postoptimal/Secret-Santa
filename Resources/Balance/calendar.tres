@@ -5,30 +5,31 @@
 
 [sub_resource type="Resource" id="DayConfig_day01"]
 script = ExtResource("2_day")
-duration = 300.0
+duration = 360.0
 snow_amount = 0
 opening_night_duration = 5.0
 
 [sub_resource type="Resource" id="DayConfig_day02"]
 script = ExtResource("2_day")
-duration = 240.0
+duration = 300.0
 snow_amount = 0
 opening_night_duration = 5.0
 
 [sub_resource type="Resource" id="DayConfig_day03"]
 script = ExtResource("2_day")
-duration = 180.0
+duration = 240.0
 snow_amount = 0
 opening_night_duration = 5.0
 
 [sub_resource type="Resource" id="DayConfig_day04"]
 script = ExtResource("2_day")
-duration = 120.0
+duration = 180.0
 snow_amount = 0
 opening_night_duration = 5.0
 
 [sub_resource type="Resource" id="DayConfig_day05"]
 script = ExtResource("2_day")
+duration = 90.0
 snow_amount = 0
 opening_night_duration = 5.0
 snowfall = true
@@ -37,6 +38,7 @@ horror_active = true
 
 [sub_resource type="Resource" id="DayConfig_day06"]
 script = ExtResource("2_day")
+duration = 90.0
 snow_amount = 1
 opening_night_duration = 5.0
 snowfall = true
@@ -45,6 +47,7 @@ horror_active = true
 
 [sub_resource type="Resource" id="DayConfig_day07"]
 script = ExtResource("2_day")
+duration = 90.0
 snow_amount = 1
 opening_night_duration = 5.0
 snowfall = true
@@ -54,6 +57,7 @@ lake_frozen = true
 
 [sub_resource type="Resource" id="DayConfig_day08"]
 script = ExtResource("2_day")
+duration = 90.0
 snow_amount = 2
 opening_night_duration = 5.0
 snowfall = true
@@ -63,6 +67,7 @@ lake_frozen = true
 
 [sub_resource type="Resource" id="DayConfig_day09"]
 script = ExtResource("2_day")
+duration = 90.0
 snow_amount = 2
 opening_night_duration = 5.0
 snowfall = true
@@ -73,6 +78,7 @@ isolated = true
 
 [sub_resource type="Resource" id="DayConfig_day10"]
 script = ExtResource("2_day")
+duration = 90.0
 snow_amount = 2
 opening_night_duration = 30.0
 snowfall = true
@@ -83,6 +89,7 @@ isolated = true
 
 [sub_resource type="Resource" id="DayConfig_day11"]
 script = ExtResource("2_day")
+duration = 90.0
 snow_amount = 2
 opening_night_duration = 5.0
 snowfall = true
@@ -93,6 +100,7 @@ isolated = true
 
 [sub_resource type="Resource" id="DayConfig_day12"]
 script = ExtResource("2_day")
+duration = 90.0
 snow_amount = 2
 opening_night_duration = 5.0
 snowfall = true
