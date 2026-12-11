@@ -37,6 +37,10 @@ var current_level_scene: String = DEFAULT_CURRENT_LEVEL_SCENE
 # InputSettings can store custom keybinds here.
 var input_bindings: Dictionary = {}
 
+# Runtime information for the game-over screen.
+# Not saved to disk.
+var last_death_cause: int = -1
+
 
 # Loads saved data and applies it when the game starts.
 func _ready() -> void:

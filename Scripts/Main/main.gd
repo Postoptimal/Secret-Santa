@@ -9,7 +9,5 @@ extends Node
 
 
 func _ready() -> void:
-	# Saves this scene as the current level in GameData.
-	# Retry/continue systems can then know which scene to load.
+	GameData.last_death_cause = -1
 	GameData.set_current_level(current_level_scene)
-	

@@ -1,51 +1,77 @@
 extends Control
 
 @export_group("Scenes")
-# Used if GameData has no saved current level.
 @export var fallback_level_scene: String = "main"
-
-# SceneManager key for the main menu.
 @export var main_menu_scene: String = "main_menu"
 
 @export_group("Scene Transitions")
-# Loading duration when retrying after losing.
 @export var retry_loading_duration: float = 1.0
-
-# Loading duration when returning to the main menu.
 @export var menu_loading_duration: float = 1.0
+
+@export_group("Death Messages")
+@export_multiline var sanity_message: String = "Sophia lost her mind."
+@export_multiline var freezing_message: String = "Sophia froze to death."
+@export_multiline var starvation_message: String = "Sophia starved to death."
+@export_multiline var fallback_message: String = "Sophia did not survive the Rauhnächte."
+
+@export_group("UI Sounds")
+@export var button_hover_sound: AudioStream
+@export var button_click_sound: AudioStream
+
+@onready var death_label: Label = $MarginContainer/VBoxContainer/Label
+@onready var retry_button: Button = $MarginContainer/VBoxContainer/RetryButton
+@onready var main_menu_button: Button = $MarginContainer/VBoxContainer/MainMenuButton
+
+
+func _ready() -> void:
+	get_tree().paused = false
+
+	death_label.text = get_death_message()
+
+	retry_button.mouse_entered.connect(_on_button_hovered)
+	main_menu_button.mouse_entered.connect(_on_button_hovered)
+
+	retry_button.grab_focus()
+
+
+func get_death_message() -> String:
+	match GameData.last_death_cause:
+		DeathManager.DeathCause.SANITY:
+			return sanity_message
+
+		DeathManager.DeathCause.FREEZING:
+			return freezing_message
+
+		DeathManager.DeathCause.STARVATION:
+			return starvation_message
+
+	return fallback_message
 
 
 func _on_retry_button_pressed() -> void:
-	SceneManager.go(get_retry_level_scene(), retry_loading_duration)
+	_open_scene(get_retry_level_scene(), retry_loading_duration)
 
 
 func _on_main_menu_button_pressed() -> void:
-	SceneManager.go(main_menu_scene, menu_loading_duration)
+	_open_scene(main_menu_scene, menu_loading_duration)
 
 
-# Gets the scene the Retry button should load.
 func get_retry_level_scene() -> String:
-	# First try the current level saved in GameData. This is preferred
-	var current_level_scene: String = _get_game_data_scene("get_current_level")
+	var scene := GameData.get_current_level().strip_edges()
 
-	# strip_edges() makes sure spaces like "   " do not count. and accidental spaces are removed.
-	if current_level_scene.strip_edges() != "":
-		return current_level_scene
+	if scene.is_empty():
+		return fallback_level_scene
 
-	# If that is empty, try the most recent level.
-	var recent_level_scene: String = _get_game_data_scene("get_most_recent_level")
-
-	if recent_level_scene.strip_edges() != "":
-		return recent_level_scene
-
-	# If GameData has nothing, use the fallback from the Inspector.
-	return fallback_level_scene
+	return scene
 
 
-# Safely calls a GameData scene getter if it exists.
-# This keeps the loss screen from exploding if that GameData function is missing.
-func _get_game_data_scene(method_name: String) -> String:
-	if not GameData.has_method(method_name):
-		return ""
+func _open_scene(scene: String, duration: float) -> void:
+	if SceneManager.is_changing_scene:
+		return
 
-	return GameData.call(method_name)
+	SfxPlayer.play(button_click_sound)
+	SceneManager.go(scene, duration)
+
+
+func _on_button_hovered() -> void:
+	SfxPlayer.play(button_hover_sound)

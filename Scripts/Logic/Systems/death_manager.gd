@@ -39,8 +39,12 @@ func kill_player(cause: DeathCause) -> void:
 	if is_dead:
 		return
 
-	day_manager.get_world_stats().set_value_of(Stats.GAME_STATE, Stats.GameState.DEAD)
+	day_manager.get_world_stats().set_value_of(
+		Stats.GAME_STATE, Stats.GameState.DEAD
+	)
+
 	death_cause = cause
+	GameData.last_death_cause = cause
 
 	day_manager.pause_timer()
 
