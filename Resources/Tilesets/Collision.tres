@@ -1,9 +1,10 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bwsgoayudyda8"]
 
 [ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="1_inside"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_blockers"]
 texture = ExtResource("1_inside")
+0:14/next_alternative_id = 29
 0:14/0 = 0
 0:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(6, -3, 8, -3, 8, 8, 6, 8)
 0:14/1 = 1

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://q636evw3bqck"]
 
 [ext_resource type="Script" uid="uid://divijta0sx31b" path="res://Scripts/Interactables/Horror/manuscript_page.gd" id="1_0ax6i"]
-[ext_resource type="Texture2D" uid="uid://cvptxnwj0q2gr" path="res://Assets/Art/Environment/Log.png" id="2_qhx4m"]
+[ext_resource type="Texture2D" uid="uid://dqqgkgf4vwheq" path="res://Assets/Art/Resources/log.png" id="2_qhx4m"]
+
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
 
