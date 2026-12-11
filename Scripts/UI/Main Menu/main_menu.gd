@@ -27,6 +27,28 @@ extends Control
 @export var dark_background_snow_colour: Color = Color.WHITE
 @export var light_background_snow_colour: Color = Color(0.25, 0.30, 0.35)
 
+@export_group("Wind Ambience")
+@export var background_wind: AudioStream = preload(
+	"res://Assets/Audio/SFX/HowlingWind1.ogg"
+)
+@export var gust_wind: AudioStream = preload(
+	"res://Assets/Audio/SFX/HowlingWind2.ogg"
+)
+@export var storm_wind: AudioStream = preload(
+	"res://Assets/Audio/SFX/HowlingWind3.ogg"
+)
+
+@export_range(-60.0, 0.0, 0.5) var background_wind_volume_db: float = -12.0
+@export_range(-60.0, 0.0, 0.5) var gust_wind_volume_db: float = -14.0
+@export_range(-60.0, 0.0, 0.5) var storm_wind_volume_db: float = -8.0
+
+@export var background_wind_fade_duration: float = 2.0
+@export var storm_wind_fade_in_duration: float = 2.0
+@export var wind_exit_fade_duration: float = 0.5
+
+@export var minimum_gust_interval: float = 5.0
+@export var maximum_gust_interval: float = 12.0
+
 @export_group("UI Sounds")
 @export var click_sound: AudioStream
 @export var hover_sound: AudioStream
@@ -34,6 +56,9 @@ extends Control
 
 var menu_ready: bool = false
 var snow_material: ShaderMaterial
+
+var ambience_active: bool = false
+var time_until_next_gust: float = 0.0
 
 @onready var background: ColorRect = $Background
 @onready var snow: ColorRect = $Snow
@@ -46,6 +71,8 @@ var snow_material: ShaderMaterial
 @onready var settings_button: Button = %SettingsButton
 @onready var credits_button: Button = $VBoxContainer/Load
 
+
+# INITIALISATION
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -71,6 +98,23 @@ func _ready() -> void:
 
 	new_game_button.grab_focus()
 
+
+func _process(delta: float) -> void:
+	if not ambience_active or SceneManager.is_changing_scene:
+		return
+
+	time_until_next_gust -= delta
+
+	if time_until_next_gust <= 0.0:
+		_play_wind_gust()
+		_schedule_next_gust()
+
+
+func _exit_tree() -> void:
+	_stop_wind_ambience()
+
+
+# MENU ENTRANCE
 
 func _prepare_entrance() -> void:
 	background.modulate.a = 0.0
@@ -109,8 +153,11 @@ func _play_entrance() -> void:
 	# 1. Complete darkness.
 	tween.tween_interval(darkness_duration)
 
+	# The wind begins before the menu is visible.
+	tween.tween_callback(_start_wind_ambience)
+
+	# 2. Gradually introduce the snow.
 	if snow_material != null:
-		# 2. Gradually introduce the snow.
 		tween.tween_callback(_reveal_snow)
 
 		tween.tween_property(
@@ -119,17 +166,24 @@ func _play_entrance() -> void:
 			initial_snow,
 			snow_appearance_duration
 		)
+	else:
+		tween.tween_interval(snow_appearance_duration)
 
-		# 3. Slowly build the snowstorm.
+	# 3. Intensify the storm and its audio.
+	tween.tween_callback(_start_storm_wind)
+
+	if snow_material != null:
 		tween.tween_property(
 			snow_material,
 			"shader_parameter/storm",
 			peak_snow,
 			storm_build_duration
 		)
+	else:
+		tween.tween_interval(storm_build_duration)
 
-		# 4. Remain in the snowstorm.
-		tween.tween_interval(storm_peak_duration)
+	# 4. Remain in the snowstorm.
+	tween.tween_interval(storm_peak_duration)
 
 	# 5. White emerges through the storm.
 	tween.tween_property(
@@ -171,6 +225,8 @@ func _play_entrance() -> void:
 		)
 
 	# 7. Let the storm gradually settle.
+	tween.tween_callback(_stop_storm_wind)
+
 	if snow_material != null:
 		tween.tween_property(
 			snow_material,
@@ -178,9 +234,118 @@ func _play_entrance() -> void:
 			settled_snow,
 			storm_settle_duration
 		)
+	else:
+		tween.tween_interval(storm_settle_duration)
 
 	await tween.finished
 
+
+# WIND AMBIENCE
+
+func _start_wind_ambience() -> void:
+	if ambience_active:
+		return
+
+	ambience_active = true
+
+	if background_wind != null:
+		MusicPlayer.play(
+			background_wind,
+			false,
+			false,
+			background_wind_fade_duration,
+			true,
+			background_wind_volume_db,
+			0.0,
+			false,
+			true
+		)
+
+	_schedule_next_gust()
+
+
+func _schedule_next_gust() -> void:
+	time_until_next_gust = randf_range(
+		minimum_gust_interval,
+		maximum_gust_interval
+	)
+
+
+func _play_wind_gust() -> void:
+	if gust_wind == null:
+		return
+
+	# Prevent overlapping copies of the same gust.
+	if MusicPlayer.is_playing(gust_wind):
+		return
+
+	MusicPlayer.play(
+		gust_wind,
+		false,
+		false,
+		0.5,
+		false,
+		gust_wind_volume_db,
+		0.0,
+		false,
+		false
+	)
+
+
+func _start_storm_wind() -> void:
+	if storm_wind == null:
+		return
+
+	if MusicPlayer.is_playing(storm_wind):
+		return
+
+	MusicPlayer.play(
+		storm_wind,
+		false,
+		false,
+		storm_wind_fade_in_duration,
+		true,
+		storm_wind_volume_db,
+		0.0,
+		false,
+		true
+	)
+
+
+func _stop_storm_wind() -> void:
+	MusicPlayer.stop_audio(
+		storm_wind,
+		true,
+		storm_settle_duration
+	)
+
+
+func _stop_wind_ambience() -> void:
+	if not ambience_active:
+		return
+
+	ambience_active = false
+
+	MusicPlayer.stop_audio(
+		background_wind,
+		true,
+		wind_exit_fade_duration
+	)
+
+	MusicPlayer.stop_audio(
+		gust_wind,
+		true,
+		wind_exit_fade_duration
+	)
+
+	MusicPlayer.stop_audio(
+		storm_wind,
+		true,
+		wind_exit_fade_duration
+	)
+
+
+# MENU NAVIGATION
 
 func _on_new_game_button_pressed() -> void:
 	_open_scene(new_game_scene, new_game_transition_duration, new_game_sound)

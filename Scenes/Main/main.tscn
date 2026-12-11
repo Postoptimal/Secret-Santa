@@ -64,6 +64,10 @@
 [ext_resource type="Texture2D" uid="uid://bg2v14kid2g7f" path="res://Assets/Art/Environment/WorldElements/house_roof_snow.png" id="49_rsnow"]
 [ext_resource type="Texture2D" uid="uid://ly04pgso8oqr" path="res://Assets/Art/Environment/WorldElements/house_roof_side_snow.png" id="50_rssnow"]
 [ext_resource type="PackedScene" uid="uid://q636evw3bqck" path="res://Scenes/Interactables/Horror/manuscript_page.tscn" id="51_pmku7"]
+[ext_resource type="Script" uid="uid://ckjqbwl8bwyfa" path="res://Scripts/Logic/Systems/Lighting/lighting_controller.gd" id="64_wyvfc"]
+[ext_resource type="Shader" uid="uid://bquhtoytnls1m" path="res://Shaders/Lighting/outdoor_visibility.gdshader" id="65_5dnw0"]
+[ext_resource type="Shader" uid="uid://vr4c4c0qjag6" path="res://Shaders/Lighting/bedroom_concealment.gdshader" id="65_e05v0"]
+[ext_resource type="Script" uid="uid://bw4x3qb58f8wr" path="res://Scripts/Logic/Systems/Lighting/bedroom_concealment.gd" id="66_mwrwv"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_hvw5u"]
 
@@ -79,6 +83,32 @@ size = Vector2(272, 112)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8oboy"]
 size = Vector2(128, 80)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_715ky"]
+shader = ExtResource("65_e05v0")
+shader_parameter/corruption = 0.0
+shader_parameter/glitch_time = 0.0
+shader_parameter/mask_size = Vector2(96, 96)
+shader_parameter/horizontal_spread = 48.0
+shader_parameter/vertical_spread = 12.0
+shader_parameter/texture_stretch = 12.0
+shader_parameter/movement_speed = 0.18
+shader_parameter/distortion_strength = 14.0
+shader_parameter/smear_brightness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cfdyu"]
+shader = ExtResource("65_5dnw0")
+shader_parameter/player_uv = Vector2(0.5, 0.5)
+shader_parameter/screen_size = Vector2(640, 360)
+shader_parameter/fog_colour = Color(0.05, 0.08, 0.14, 1)
+shader_parameter/fog_strength = 0.0
+shader_parameter/visibility_radius = 100.0
+shader_parameter/fog_feather = 48.0
+shader_parameter/snow_strength = 0.0
+shader_parameter/night_amount = 0.0
+shader_parameter/weather_time = 0.0
+shader_parameter/blizzard_amount = 0.0
+shader_parameter/night_blizzard_strength = 1.4
 
 [node name="main" type="Node" unique_id=1907013364]
 script = ExtResource("1_lixft")
@@ -531,19 +561,19 @@ position = Vector2(1420, -70)
 position = Vector2(8, 428)
 
 [node name="FishermanBedroomDestination" type="Marker2D" parent="World/Doors" unique_id=637685956]
-position = Vector2(1494, -160)
+position = Vector2(-84, 8)
 
 [node name="CottageFromFMBedroom" type="Marker2D" parent="World/Doors" unique_id=1799799877]
-position = Vector2(1621, -138)
+position = Vector2(-41, 8)
 
 [node name="FishermanBedroomToCottage" parent="World/Doors" unique_id=1889709514 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
-position = Vector2(1493, -137)
+position = Vector2(-91, 7)
 destination = NodePath("../CottageFromFMBedroom")
 day_manager = NodePath("../../../Systems/DayManager")
 destination_location = 1
 
 [node name="CottageToFishermanRoom" parent="World/Doors" unique_id=918008210 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
-position = Vector2(1593, -135)
+position = Vector2(-47, 7)
 destination = NodePath("../FishermanBedroomDestination")
 day_manager = NodePath("../../../Systems/DayManager")
 locked = true
@@ -555,38 +585,74 @@ destination_location = 1
 [node name="ClothingDiscovery" type="Node2D" parent="World/HorrorEvents" unique_id=245509311]
 
 [node name="FishermanClothing" parent="World/HorrorEvents/ClothingDiscovery" unique_id=1966108472 instance=ExtResource("41_nsdex")]
-position = Vector2(621, 106)
+position = Vector2(1510, 34)
 clothing_texture = ExtResource("42_eo50k")
 enabled = false
 
 [node name="SophiaClothing" parent="World/HorrorEvents/ClothingDiscovery" unique_id=15786571 instance=ExtResource("41_nsdex")]
-position = Vector2(620, 73)
+position = Vector2(1509, 1)
 clothing_texture = ExtResource("43_vae3x")
 enabled = false
 
 [node name="FishermanHearth" type="Node2D" parent="World/HorrorEvents" unique_id=433069722]
 
 [node name="FishermanHead" parent="World/HorrorEvents/FishermanHearth" unique_id=619095595 instance=ExtResource("46_gw1lt")]
-position = Vector2(184, 153)
+position = Vector2(9, -21)
 
 [node name="BedroomKeyPosition" type="Marker2D" parent="World/HorrorEvents/FishermanHearth" unique_id=827835103]
-position = Vector2(207, 154)
+position = Vector2(32, -20)
 
 [node name="CorpseDiscovery" type="Node2D" parent="World/HorrorEvents" unique_id=1606091851]
 
 [node name="FishermanCorpse" parent="World/HorrorEvents/CorpseDiscovery" unique_id=1285157406 instance=ExtResource("49_ow7bd")]
-position = Vector2(1501, -217)
+position = Vector2(-97, -11)
 
 [node name="StrangePage" type="Node2D" parent="World/HorrorEvents" unique_id=80100267]
 
 [node name="ManuscriptPage" parent="World/HorrorEvents/StrangePage" unique_id=1595997296 instance=ExtResource("51_pmku7")]
-position = Vector2(121, 113)
+position = Vector2(118, -10)
 
 [node name="DynamicEvents" type="Node2D" parent="World/HorrorEvents" unique_id=1495256175]
 
-[node name="Lighting" type="Node2D" parent="." unique_id=608779483]
+[node name="Lighting" type="Node2D" parent="." unique_id=608779483 node_paths=PackedStringArray("day_manager", "warmth_manager", "hearth", "outdoor_visibility")]
+script = ExtResource("64_wyvfc")
+day_manager = NodePath("../Systems/DayManager")
+warmth_manager = NodePath("../World/Characters/MainCharacterBody2D/WarmthManager")
+hearth = NodePath("../World/Cottage/Hearth")
+outdoor_visibility = NodePath("../Screeneffects/OutdoorVisibility")
+
+[node name="AmbientLight" type="CanvasModulate" parent="Lighting" unique_id=1399917723]
+
+[node name="HearthLight" type="PointLight2D" parent="Lighting" unique_id=14012089]
+position = Vector2(9, -39)
+enabled = false
+
+[node name="FishermanBedroomMask" type="ColorRect" parent="Lighting" unique_id=2107207375 node_paths=PackedStringArray("day_manager", "horror_manager", "bedroom_door", "player")]
+z_index = 100
+material = SubResource("ShaderMaterial_715ky")
+offset_left = -135.0
+offset_top = -92.0
+offset_right = -63.0
+offset_bottom = 152.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("66_mwrwv")
+day_manager = NodePath("../../Systems/DayManager")
+horror_manager = NodePath("../../Systems/HorrorManager/ScriptedHorrorManager")
+bedroom_door = NodePath("../../World/Doors/CottageToFishermanRoom")
+player = NodePath("../../World/Characters/MainCharacterBody2D")
 
 [node name="Screeneffects" type="CanvasLayer" parent="." unique_id=1560220799]
+
+[node name="OutdoorVisibility" type="ColorRect" parent="Screeneffects" unique_id=1102591135]
+visible = false
+material = SubResource("ShaderMaterial_cfdyu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=814435250]
 layer = 10
