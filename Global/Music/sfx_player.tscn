@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cyxygf7to10fi" path="res://Global/Music/SoundPlayer.gd" id="1_ps4my"]
 
 [node name="SFXPlayer" type="Node" unique_id=1871226481]
+process_mode = 3
 script = ExtResource("1_ps4my")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1814174431]

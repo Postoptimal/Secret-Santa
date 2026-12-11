@@ -20,6 +20,16 @@ slider_hover_sound = ExtResource("3_oykix")
 slider_grab_sound = ExtResource("4_oykix")
 slider_visual_edge_padding = 0.07
 
+[node name="Dimmer" type="ColorRect" parent="." unique_id=1648767168]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5019608)
+
 [node name="Panel" type="ColorRect" parent="." unique_id=1717142974]
 custom_minimum_size = Vector2(210, 195)
 layout_mode = 1
@@ -90,8 +100,8 @@ vertical_alignment = 1
 
 [node name="MasterSlider" type="HSlider" parent="VBoxContainer2/CenterContainer/MarginContainer/VBoxContainer2/VBoxContainer/MasterHBox" unique_id=259316989]
 unique_name_in_owner = true
-clip_contents = true
 custom_minimum_size = Vector2(50, 0)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
@@ -112,8 +122,8 @@ vertical_alignment = 1
 
 [node name="MusicSlider" type="HSlider" parent="VBoxContainer2/CenterContainer/MarginContainer/VBoxContainer2/VBoxContainer/MusicHBox" unique_id=1547624416]
 unique_name_in_owner = true
-clip_contents = true
 custom_minimum_size = Vector2(50, 0)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
@@ -134,8 +144,8 @@ vertical_alignment = 1
 
 [node name="SFXSlider" type="HSlider" parent="VBoxContainer2/CenterContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXHBox" unique_id=270873452]
 unique_name_in_owner = true
-clip_contents = true
 custom_minimum_size = Vector2(50, 0)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
@@ -146,7 +156,8 @@ value = 0.9
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
-text = "Back"
+text = "Resume
+"
 
 [node name="RetryButton" type="Button" parent="VBoxContainer2/CenterContainer/MarginContainer/VBoxContainer2" unique_id=1314618152]
 unique_name_in_owner = true

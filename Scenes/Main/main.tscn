@@ -457,10 +457,6 @@ day_manager = NodePath("../../../../Systems/DayManager")
 [node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
-[node name="PauseMenu" parent="World/Characters/MainCharacterBody2D" unique_id=624797746 instance=ExtResource("2_76geb")]
-visible = false
-z_index = 100
-
 [node name="Cat1_George" parent="World/Characters" unique_id=1423264786 node_paths=PackedStringArray("day_manager", "sanity_manager") instance=ExtResource("19_4ohmo")]
 position = Vector2(56, -16)
 day_manager = NodePath("../../../Systems/DayManager")
@@ -593,5 +589,14 @@ position = Vector2(121, 113)
 [node name="Screeneffects" type="CanvasLayer" parent="." unique_id=1560220799]
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=814435250]
+layer = 10
+
+[node name="PauseMenu" parent="Interface" unique_id=624797746 node_paths=PackedStringArray("day_manager") instance=ExtResource("2_76geb")]
+visible = false
+offset_left = 40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 8.0
+day_manager = NodePath("../../Systems/DayManager")
 
 [editable path="World/Characters/MainCharacterBody2D"]
