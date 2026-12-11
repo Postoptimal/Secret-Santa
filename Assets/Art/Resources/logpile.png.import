@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b04ci6m410xq1"
-path="res://.godot/imported/CannedFood.png-982bff65d36d6cdb7c65e102754746a8.ctex"
+uid="uid://gmw1x7nf5f6m"
+path="res://.godot/imported/logpile.png-8879e855e6eb99dac18b450a4f3f593c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/CannedFood.png"
-dest_files=["res://.godot/imported/CannedFood.png-982bff65d36d6cdb7c65e102754746a8.ctex"]
+source_file="res://Assets/Art/Resources/logpile.png"
+dest_files=["res://.godot/imported/logpile.png-8879e855e6eb99dac18b450a4f3f593c.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c51wuc5106aky"
-path="res://.godot/imported/Fish.png-99de9f905740c2c7638c0253ff03ea6e.ctex"
+uid="uid://dv0jy8m520gtk"
+path="res://.godot/imported/house_walls.png-0143815b24877e25be56b785fadb7377.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Fish.png"
-dest_files=["res://.godot/imported/Fish.png-99de9f905740c2c7638c0253ff03ea6e.ctex"]
+source_file="res://Assets/Art/Environment/WorldElements/house_walls.png"
+dest_files=["res://.godot/imported/house_walls.png-0143815b24877e25be56b785fadb7377.ctex"]
 
 [params]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://pk7oh06lw0x8"]
 
 [ext_resource type="Script" uid="uid://dcktbf5rbiwh8" path="res://Scripts/Interactables/stove.gd" id="1_hxvvn"]
-[ext_resource type="Texture2D" uid="uid://cg2tc8hniopy0" path="res://Assets/Art/Environment/tileset.png" id="2_b202m"]
+[ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="2_b202m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uj86s"]
 atlas = ExtResource("2_b202m")
