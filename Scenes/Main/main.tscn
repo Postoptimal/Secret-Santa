@@ -68,6 +68,12 @@
 [ext_resource type="Shader" uid="uid://bquhtoytnls1m" path="res://Shaders/Lighting/outdoor_visibility.gdshader" id="65_5dnw0"]
 [ext_resource type="Shader" uid="uid://vr4c4c0qjag6" path="res://Shaders/Lighting/bedroom_concealment.gdshader" id="65_e05v0"]
 [ext_resource type="Script" uid="uid://bw4x3qb58f8wr" path="res://Scripts/Logic/Systems/Lighting/bedroom_concealment.gd" id="66_mwrwv"]
+[ext_resource type="Shader" uid="uid://bdaa22jrwtj3u" path="res://Shaders/Effects/sanity_desaturation.gdshader" id="68_mwrwv"]
+[ext_resource type="Script" uid="uid://cywq1si8sy0xg" path="res://Scripts/Logic/Effects/sanity_desaturation.gd" id="69_ffe66"]
+[ext_resource type="Shader" uid="uid://cgqssh8rqbq8b" path="res://Shaders/Effects/warmth_effect.gdshader" id="70_salio"]
+[ext_resource type="Script" uid="uid://cuikgco27qyca" path="res://Scripts/Logic/Effects/frost_effect.gd" id="71_w4ti4"]
+[ext_resource type="Script" uid="uid://dqgafh5w6p3fp" path="res://Scripts/Logic/Effects/day_transition.gd" id="73_ijo8c"]
+[ext_resource type="FontFile" uid="uid://c0ti0iouqg1m2" path="res://Assets/Fonts/Ruler 9.ttf" id="74_bn4n1"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_hvw5u"]
 
@@ -109,6 +115,24 @@ shader_parameter/night_amount = 0.0
 shader_parameter/weather_time = 0.0
 shader_parameter/blizzard_amount = 0.0
 shader_parameter/night_blizzard_strength = 1.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ka624"]
+shader = ExtResource("68_mwrwv")
+shader_parameter/desaturation = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ijo8c"]
+shader = ExtResource("70_salio")
+shader_parameter/cold_amount = 0.0
+shader_parameter/cold_colour = Color(0.55, 0.72, 1, 1)
+shader_parameter/frost_colour = Color(0.78, 0.88, 0.98, 1)
+shader_parameter/cold_tint_strength = 0.35
+shader_parameter/frost_strength = 0.6
+shader_parameter/frost_spread = 1.0
+shader_parameter/frost_detail = 3.0
+shader_parameter/frost_density_curve = 1.0
+shader_parameter/fresh_frost_density = 0.7
+shader_parameter/initial_frost_density = 0.2
+shader_parameter/frost_edge_irregularity = 0.2
 
 [node name="main" type="Node" unique_id=1907013364]
 script = ExtResource("1_lixft")
@@ -196,7 +220,7 @@ player_inventory = NodePath("../../World/Characters/MainCharacterBody2D/Inventor
 safe_item_zones = [NodePath("../../World/Shed/SafeItemAreaShed/CollisionShape2D"), NodePath("../../World/Cottage/SafeItemAreaCottage/CollisionShape2D")]
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
 
-[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position")]
+[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position", "day_transition")]
 script = ExtResource("6_ah3if")
 day_manager = NodePath("../DayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
@@ -205,6 +229,7 @@ warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthMana
 death_manager = NodePath("../DeathManager")
 bed = NodePath("../../World/Cottage/Bed")
 wake_up_position = NodePath("../../World/Cottage/WakerUpPosition")
+day_transition = NodePath("../../DayTransition")
 
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager")]
 script = ExtResource("7_v4agm")
@@ -363,6 +388,7 @@ region_rect = Rect2(141, 193, 16, 18)
 z_index = -3
 tile_map_data = PackedByteArray("AAD8//v/AAABAAAAAAD9//v/AAACAAAAAAD+//v/AAACAAAAAAD///v/AAACAAAAAAAAAPv/AAAAAAAAAAABAPv/AAACAAAAAAACAPv/AAACAAAAAAADAPv/AAACAAAAAAAEAPv/AAADAAAAAAD4//z/AAABAAAAAAD5//z/AAACAAAAAAD6//z/AAACAAAAAAD7//z/AAADAAAAAAD8//z/AAABAAEAAAD9//z/AAACAAEAAAD+//z/AAACAAEAAAD///z/AAACAAEAAAAAAPz/AAAAAAEAAAABAPz/AAACAAEAAAACAPz/AAACAAEAAAADAPz/AAACAAEAAAAEAPz/AAADAAEAAAAFAPz/AAABAAAAAAAGAPz/AAACAAAAAAAHAPz/AAACAAAAAAAIAPz/AAADAAAAAAD4//3/AAABAAEAAAD5//3/AAACAAEAAAD6//3/AAACAAEAAAD7//3/AAADAAEAAAD8//3/AAABAAIAAAD9//3/AAACAAIAAAD+//3/AAACAAIAAAD///3/AAACAAIAAAAAAP3/AAACAAIAAAABAP3/AAACAAIAAAACAP3/AAACAAIAAAADAP3/AAACAAIAAAAEAP3/AAADAAIAAAAFAP3/AAABAAEAAAAGAP3/AAACAAEAAAAHAP3/AAACAAEAAAAIAP3/AAADAAEAAAD4//7/AAABAAIAAAD5//7/AAACAAIAAAD6//7/AAACAAIAAAD7//7/AAADAAIAAAD8//7/AAABAAMAAAD9//7/AAACAAMAAAD+//7/AAACAAMAAAD///7/AAACAAMAAAAAAP7/AAACAAMAAAABAP7/AAACAAMAAAACAP7/AAACAAMAAAADAP7/AAACAAMAAAAEAP7/AAADAAMAAAAFAP7/AAABAAIAAAAGAP7/AAACAAIAAAAHAP7/AAACAAIAAAAIAP7/AAADAAIAAAD4////AAABAAMAAAD5////AAACAAMAAAD6////AAACAAMAAAD7////AAADAAMAAAD8////AAABAAMAAAD9////AAACAAMAAAD+////AAACAAMAAAD/////AAACAAMAAAAAAP//AAACAAMAAAABAP//AAACAAMAAAACAP//AAACAAMAAAADAP//AAACAAMAAAAEAP//AAADAAMAAAAFAP//AAABAAMAAAAGAP//AAACAAMAAAAHAP//AAACAAMAAAAIAP//AAADAAMAAAD4/wAAAAABAAMAAAD5/wAAAAACAAMAAAD6/wAAAAACAAMAAAD7/wAAAAACAAMAAAD8/wAAAAACAAMAAAD9/wAAAAACAAMAAAD+/wAAAAACAAMAAAD//wAAAAACAAMAAAAAAAAAAAACAAMAAAABAAAAAAACAAMAAAACAAAAAAACAAMAAAADAAAAAAACAAMAAAAEAAAAAAACAAMAAAAFAAAAAAACAAMAAAAGAAAAAAACAAMAAAAHAAAAAAACAAMAAAAIAAAAAAADAAMAAAD4/wEAAAABAAQAAAD5/wEAAAACAAQAAAD6/wEAAAACAAQAAAD7/wEAAAADAAQAAAD8/wEAAAABAAMAAAD9/wEAAAACAAMAAAD+/wEAAAACAAMAAAD//wEAAAACAAMAAAAAAAEAAAACAAMAAAABAAEAAAACAAMAAAACAAEAAAACAAMAAAADAAEAAAACAAMAAAAEAAEAAAADAAMAAAAFAAEAAAABAAQAAAAGAAEAAAACAAQAAAAHAAEAAAACAAQAAAAIAAEAAAADAAQAAAD4/wIAAAABAAAAAAD5/wIAAAACAAAAAAD6/wIAAAACAAAAAAD7/wIAAAADAAAAAAD8/wIAAAABAAMAAAD9/wIAAAACAAMAAAD+/wIAAAACAAMAAAD//wIAAAACAAMAAAAAAAIAAAACAAMAAAABAAIAAAACAAMAAAACAAIAAAACAAMAAAADAAIAAAACAAMAAAAEAAIAAAADAAMAAAAFAAIAAAABAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAIAAIAAAADAAAAAAD4/wMAAAABAAEAAAD5/wMAAAACAAEAAAD6/wMAAAACAAEAAAD7/wMAAAADAAEAAAD8/wMAAAABAAQAAAD9/wMAAAACAAQAAAD+/wMAAAACAAQAAAD//wMAAAACAAQAAAAAAAMAAAACAAQAAAABAAMAAAACAAQAAAACAAMAAAACAAQAAAADAAMAAAACAAQAAAAEAAMAAAADAAQAAAAFAAMAAAABAAEAAAAGAAMAAAACAAEAAAAHAAMAAAACAAEAAAAIAAMAAAADAAEAAAD8/wQAAAABAAAAAAD9/wQAAAACAAAAAAD+/wQAAAACAAAAAAD//wQAAAACAAAAAAAAAAQAAAACAAAAAAABAAQAAAACAAAAAAACAAQAAAACAAAAAAADAAQAAAACAAAAAAAEAAQAAAADAAAAAAD8/wUAAAABAAEAAAD9/wUAAAACAAEAAAD+/wUAAAACAAEAAAD//wUAAAACAAEAAAAAAAUAAAACAAEAAAABAAUAAAACAAEAAAACAAUAAAACAAEAAAADAAUAAAACAAEAAAAEAAUAAAADAAEAAAA=")
 tile_set = ExtResource("40_cotts")
+metadata/_edit_lock_ = true
 
 [node name="CottageDecorTileMapLayer" type="TileMapLayer" parent="World/Cottage" unique_id=711949504]
 z_index = -2
@@ -373,6 +399,7 @@ tile_set = ExtResource("40_cotts")
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAACAPz/AAAAAAIAAAACAP3/AAAAAAMAAAAHAP3/AAAAAAIAAAAIAP3/AAAAAAIAAAD6//7/AAACAAcAAAD///7/AAAEAAgAAAAGAP7/AAACAAcAAAAHAP7/AAAAAAMAAAAIAP7/AAAAAAMAAAD+////AAAAAAUAAAD/////AAABAAUAAAAAAP//AAACAAUAAAAGAP//AAAEAAgAAAD+/wAAAAAAAAYAAAD//wAAAAABAAYAAAAAAAAAAAACAAYAAAD//wEAAAAEAAkAAAAGAAEAAAAEAAoAAAAHAAEAAAAAAAcAAAAIAAEAAAABAAcAAAA=")
 tile_set = ExtResource("40_cotts")
+metadata/_edit_lock_ = true
 
 [node name="CottageCollisionTileMapLayer" type="TileMapLayer" parent="World/Cottage" unique_id=1820333873]
 tile_map_data = PackedByteArray("AAD2//n/AAAAAA4AAwD3//n/AAAAAA4AAwD4//n/AAAAAA4AAwD5//n/AAAAAA4AAwD6//n/AAAAAA4AAwD7//n/AAAAAA4AAwD8//n/AAAAAA4AAwD9//n/AAAAAA4AAwD+//n/AAAAAA4AAwD///n/AAAAAA4AAwAAAPn/AAAAAA4AAwABAPn/AAAAAA4AAwACAPn/AAAAAA4AAwADAPn/AAAAAA4AAwAEAPn/AAAAAA4AAwAFAPn/AAAAAA4AAwAGAPn/AAAAAA4AAwAHAPn/AAAAAA4AAwAIAPn/AAAAAA4AAwAJAPn/AAAAAA4AAwAKAPn/AAAAAA4AAwD2//r/AAAAAA4AAwD3//r/AAAAAA4AAwD4//r/AAAAAA4AAwD5//r/AAAAAA4AAwD6//r/AAAAAA4AAwD7//r/AAAAAA4AAwD8//r/AAAAAA4AAwD9//r/AAAAAA4AAwD+//r/AAAAAA4AAwD///r/AAAAAA4AAwAAAPr/AAAAAA4AAwABAPr/AAAAAA4AAwACAPr/AAAAAA4AAwADAPr/AAAAAA4AAwAEAPr/AAAAAA4AAwAFAPr/AAAAAA4AAwAGAPr/AAAAAA4AAwAHAPr/AAAAAA4AAwAIAPr/AAAAAA4AAwAJAPr/AAAAAA4AAwAKAPr/AAAAAA4AAwD2//v/AAAAAA4AAwD3//v/AAAAAA4AAwAJAPv/AAAAAA4AAwAKAPv/AAAAAA4AAwD2//z/AAAAAA4AAwD3//z/AAAAAA4AAwAJAPz/AAAAAA4AAwAKAPz/AAAAAA4AAwD2//3/AAAAAA4AAwD3//3/AAAAAA4AAwD8//3/AAAAAA4AFwD+//3/AAAAAA4AFQAAAP3/AAAAAA4AFgAGAP3/AAAAAA4AGwAJAP3/AAAAAA4AAwAKAP3/AAAAAA4AAwD2//7/AAAAAA4AAwD3//7/AAAAAA4AAwD4//7/AAAAAA4AGQD5//7/AAAAAA4AGgD8//7/AAAAAA4AGAAGAP7/AAAAAA4AHAAJAP7/AAAAAA4AAwAKAP7/AAAAAA4AAwD2////AAAAAA4AAwD3////AAAAAA4AAwAJAP//AAAAAA4AAwAKAP//AAAAAA4AAwD2/wAAAAAAAA4AAwD3/wAAAAAAAA4AAwAJAAAAAAAAAA4AAwAKAAAAAAAAAA4AAwD2/wEAAAAAAA4AAwD3/wEAAAAAAA4AAwD6/wEAAAAAAA4AFQAJAAEAAAAAAA4AAwAKAAEAAAAAAA4AAwD2/wIAAAAAAA4AAwD3/wIAAAAAAA4AAwAJAAIAAAAAAA4AAwAKAAIAAAAAAA4AAwD2/wMAAAAAAA4AAwD3/wMAAAAAAA4AAwAJAAMAAAAAAA4AAwAKAAMAAAAAAA4AAwD2/wQAAAAAAA4AAwD3/wQAAAAAAA4AAwAJAAQAAAAAAA4AAwAKAAQAAAAAAA4AAwD2/wUAAAAAAA4AAwD3/wUAAAAAAA4AAwAJAAUAAAAAAA4AAwAKAAUAAAAAAA4AAwD2/wYAAAAAAA4AAwD3/wYAAAAAAA4AAwD4/wYAAAAAAA4AAwD5/wYAAAAAAA4AAwD6/wYAAAAAAA4AAwD7/wYAAAAAAA4AAwD8/wYAAAAAAA4AAwD9/wYAAAAAAA4AAwD+/wYAAAAAAA4AAwD//wYAAAAAAA4AAwAAAAYAAAAAAA4AAwABAAYAAAAAAA4AAwACAAYAAAAAAA4AAwADAAYAAAAAAA4AAwAEAAYAAAAAAA4AAwAFAAYAAAAAAA4AAwAGAAYAAAAAAA4AAwAHAAYAAAAAAA4AAwAIAAYAAAAAAA4AAwAJAAYAAAAAAA4AAwAKAAYAAAAAAA4AAwD2/wcAAAAAAA4AAwD3/wcAAAAAAA4AAwD4/wcAAAAAAA4AAwD5/wcAAAAAAA4AAwD6/wcAAAAAAA4AAwD7/wcAAAAAAA4AAwD8/wcAAAAAAA4AAwD9/wcAAAAAAA4AAwD+/wcAAAAAAA4AAwD//wcAAAAAAA4AAwAAAAcAAAAAAA4AAwABAAcAAAAAAA4AAwACAAcAAAAAAA4AAwADAAcAAAAAAA4AAwAEAAcAAAAAAA4AAwAFAAcAAAAAAA4AAwAGAAcAAAAAAA4AAwAHAAcAAAAAAA4AAwAIAAcAAAAAAA4AAwAJAAcAAAAAAA4AAwAKAAcAAAAAAA4AAwA=")
@@ -406,7 +433,7 @@ hunger_manager = NodePath("../../Characters/MainCharacterBody2D/HungerManager")
 sanity_manager = NodePath("../../Characters/MainCharacterBody2D/SanityManager")
 
 [node name="Bed" parent="World/Cottage" unique_id=177940112 node_paths=PackedStringArray("day_manager") instance=ExtResource("12_c4b4r")]
-position = Vector2(-112, -24)
+position = Vector2(128, 24)
 day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="SafeItemAreaCottage" type="Area2D" parent="World/Cottage" unique_id=220550839]
@@ -419,9 +446,10 @@ monitorable = false
 position = Vector2(8, 8)
 shape = SubResource("RectangleShape2D_715ky")
 debug_color = Color(0.55287325, 0.5514633, 0.32726258, 0.41960785)
+metadata/_edit_lock_ = true
 
 [node name="WakerUpPosition" type="Marker2D" parent="World/Cottage" unique_id=1098005537]
-position = Vector2(-112, 4)
+position = Vector2(128, 10)
 
 [node name="Shed" type="Node2D" parent="World" unique_id=1803459584]
 y_sort_enabled = true
@@ -615,6 +643,7 @@ position = Vector2(118, -10)
 [node name="DynamicEvents" type="Node2D" parent="World/HorrorEvents" unique_id=1495256175]
 
 [node name="Lighting" type="Node2D" parent="." unique_id=608779483 node_paths=PackedStringArray("day_manager", "warmth_manager", "hearth", "outdoor_visibility")]
+process_mode = 3
 script = ExtResource("64_wyvfc")
 day_manager = NodePath("../Systems/DayManager")
 warmth_manager = NodePath("../World/Characters/MainCharacterBody2D/WarmthManager")
@@ -654,6 +683,47 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="SanityEffects" type="CanvasLayer" parent="." unique_id=1477636077]
+layer = 2
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="SanityEffects" unique_id=1527777150]
+copy_mode = 2
+
+[node name="Desaturation" type="ColorRect" parent="SanityEffects" unique_id=1765524633 node_paths=PackedStringArray("sanity_manager")]
+material = SubResource("ShaderMaterial_ka624")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("69_ffe66")
+sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
+desaturation_curve = 0.5
+maximum_desaturation = 1.0
+metadata/_edit_lock_ = true
+
+[node name="WarmthEffects" type="CanvasLayer" parent="." unique_id=154423159]
+layer = 3
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="WarmthEffects" unique_id=937581873]
+copy_mode = 2
+
+[node name="Frost" type="ColorRect" parent="WarmthEffects" unique_id=1428636935 node_paths=PackedStringArray("warmth_manager")]
+material = SubResource("ShaderMaterial_ijo8c")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("71_w4ti4")
+warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
+cold_threshold = 0.95
+cold_curve = 1.0
+frost_spread = 1.0
+metadata/_edit_lock_ = true
+
 [node name="Interface" type="CanvasLayer" parent="." unique_id=814435250]
 layer = 10
 
@@ -664,5 +734,32 @@ offset_top = 8.0
 offset_right = 40.0
 offset_bottom = 8.0
 day_manager = NodePath("../../Systems/DayManager")
+
+[node name="DayTransition" type="CanvasLayer" parent="." unique_id=231480881]
+process_mode = 3
+layer = 20
+visible = false
+script = ExtResource("73_ijo8c")
+
+[node name="Background" type="ColorRect" parent="DayTransition" unique_id=299284805]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DateLabel" type="Label" parent="DayTransition" unique_id=363042370]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("74_bn4n1")
+theme_override_font_sizes/font_size = 26
+text = "Day 2: 26 December 1931"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [editable path="World/Characters/MainCharacterBody2D"]

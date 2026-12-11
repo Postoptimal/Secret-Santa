@@ -1,5 +1,7 @@
 shader_type canvas_item;
 
+uniform float cold_amount : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 cold_colour : source_color = vec4(0.72, 0.88, 1.0, 1.0);
 uniform float distortion : hint_range(0.0, 1.0) = 0.0;
 uniform float distortion_time = 0.0;
 
@@ -50,4 +52,24 @@ void vertex() {
 		* sway_amount
 		* distortion
 		* height_factor;
+}
+
+void fragment() {
+	vec4 original = COLOR;
+
+	float luminance = dot(
+		original.rgb,
+		vec3(0.299, 0.587, 0.114)
+	);
+
+	vec3 frozen_colour = mix(
+		cold_colour.rgb * 0.22,
+		cold_colour.rgb,
+		luminance
+	);
+
+	COLOR = vec4(
+		mix(original.rgb, frozen_colour, cold_amount),
+		original.a
+	);
 }
