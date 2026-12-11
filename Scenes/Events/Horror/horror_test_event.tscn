@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://d3x1yxvqqwkrg"]
+
+[ext_resource type="Resource" uid="uid://b84avhyc55cs8" path="res://Resources/Horror/Dynamic/brainrot_taube.tres" id="2_k6mjb"]
+
+[sub_resource type="GDScript" id="GDScript_d4oqt"]
+script/source = "extends Node
+
+@export var event_resource: HorrorEventResource
+
+
+func _ready() -> void:
+	if event_resource == null:
+		push_error(\"[TEST] No event Resource assigned.\")
+		return
+
+	if event_resource.event_scene == null:
+		push_error(\"[TEST] No event scene assigned.\")
+		return
+
+	var instance := event_resource.event_scene.instantiate()
+
+	var event := instance as HorrorEvent
+
+	if event == null:
+		instance.free()
+		push_error(\"[TEST] Invalid horror event scene.\")
+		return
+
+	event.definition = event_resource
+
+	event.event_started.connect(_on_event_started)
+	event.event_finished.connect(_on_event_finished)
+	event.narrative_requested.connect(_on_narrative_requested)
+
+	add_child(event)
+
+	event.position = get_viewport().get_visible_rect().size / 2.0
+
+	event.start_event()
+
+
+func _on_event_started(event_id: StringName) -> void:
+	print(\"[TEST] Received start signal: \", event_id)
+
+
+func _on_event_finished(event_id: StringName) -> void:
+	print(\"[TEST] Received completion signal: \", event_id)
+
+
+func _on_narrative_requested(narrative_id: StringName) -> void:
+	print(\"[TEST] Received narrative signal: \", narrative_id)
+"
+
+[node name="HorrorTestEvent" type="Node" unique_id=1913849557]
+script = SubResource("GDScript_d4oqt")
+event_resource = ExtResource("2_k6mjb")
