@@ -1,38 +1,9 @@
 [gd_scene format=3 uid="uid://dakr5hllkrg23"]
 
 [ext_resource type="Script" uid="uid://cddsmdy1w5yk" path="res://Scripts/UI/Credits/CreditsSceneScript.gd" id="1_nrxth"]
-[ext_resource type="Shader" uid="uid://d3p53i3yjaoyb" path="res://Shaders/Credits/creditsbg.gdshader" id="2_68nu0"]
 [ext_resource type="PackedScene" uid="uid://6ygx4fc342gq" path="res://Scenes/UI/Credits/credits_person.tscn" id="2_nrxth"]
-[ext_resource type="Texture2D" uid="uid://c78elftvhngui" path="res://Assets/Art/Environment/TreeNormal.png" id="4_84qk0"]
-[ext_resource type="Texture2D" uid="uid://do53rmaqxwk0b" path="res://Assets/Art/Environment/CookedFood.png" id="5_orgit"]
-
-[sub_resource type="Gradient" id="Gradient_t355c"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.31188118, 0.45544556, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.47657818, 0.47657818, 0.47657818, 1, 1, 1, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_brckq"]
-noise_type = 2
-frequency = 0.0891
-fractal_octaves = 1
-
-[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_cgxf6"]
-width = 128
-height = 128
-depth = 128
-noise = SubResource("FastNoiseLite_brckq")
-color_ramp = SubResource("Gradient_t355c")
-seamless = true
-seamless_blend_skirt = 0.05
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_c8hcs"]
-shader = ExtResource("2_68nu0")
-shader_parameter/noise_texture = SubResource("NoiseTexture3D_cgxf6")
-shader_parameter/color_one = Color(0.12156863, 0.0627451, 0.16470589, 1)
-shader_parameter/color_two = Color(0.22352941, 0.03529412, 0.2784314, 1)
-shader_parameter/noise_scale = 0.60000002524012
-shader_parameter/seethe_speed = 0.030000001425
-shader_parameter/target_height = 180.0
+[ext_resource type="Texture2D" uid="uid://b0hk1usss640c" path="res://Assets/Art/Environment/WorldElements/tree_normal.png" id="4_84qk0"]
+[ext_resource type="Texture2D" uid="uid://bwe6vhxnfdopm" path="res://Assets/Art/Resources/cooked_food.png" id="5_orgit"]
 
 [sub_resource type="Animation" id="Animation_nrxth"]
 length = 0.001
@@ -83,7 +54,6 @@ mouse_filter = 1
 script = ExtResource("1_nrxth")
 
 [node name="bg" type="ColorRect" parent="." unique_id=190846824]
-material = SubResource("ShaderMaterial_c8hcs")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -101,8 +71,8 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -80.0
-offset_right = 117.0
-offset_bottom = 585.0
+offset_right = 145.0
+offset_bottom = 607.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
@@ -110,7 +80,7 @@ alignment = 2
 [node name="Title" type="Label" parent="scroll" unique_id=789488298]
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
-text = "Raunachte"
+text = "Rauhnächte"
 horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="scroll" unique_id=217967963]
@@ -252,13 +222,13 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -157.5
-offset_right = 157.5
+offset_left = -166.0
+offset_right = 167.0
 offset_bottom = 23.0
 grow_horizontal = 2
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(0, 1)
-text = "BACKSPACE TO GO BACK TO MAIN MENU"
+text = "Press your pause key to return to the main menu"
 horizontal_alignment = 1
 vertical_alignment = 1
 
