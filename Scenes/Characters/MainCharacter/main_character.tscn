@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://8y26ie2vgrs2" path="res://Scripts/Characters/MainCharacter/warmth_manager.gd" id="16_5kgk2"]
 [ext_resource type="Script" uid="uid://cgaji0l0uerh3" path="res://Scripts/Characters/MainCharacter/sanity_manager.gd" id="16_mm4eb"]
 [ext_resource type="Script" uid="uid://ctrdg7qfnuefk" path="res://Scripts/Characters/MainCharacter/hunger_manager.gd" id="18_15rr6"]
+[ext_resource type="Script" uid="uid://boicbqdgi84ud" path="res://Scripts/Characters/MainCharacter/sanity_visuals.gd" id="21_2llub"]
 [ext_resource type="Script" uid="uid://yjvqx8ns8qjt" path="res://Scripts/Logic/Statistics/statistic_enum.gd" id="31_state"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_glf1k"]
@@ -348,7 +349,7 @@ states/walk/position = Vector2(710.2666, 180.80003)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_s6jhf"), "idle", "activity", SubResource("AnimationNodeStateMachineTransition_ikbbb"), "activity", "walk", SubResource("AnimationNodeStateMachineTransition_regmt"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_atqc7"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_gc3oa"), "walk", "activity", SubResource("AnimationNodeStateMachineTransition_2llub"), "activity", "idle", SubResource("AnimationNodeStateMachineTransition_bg6ep")]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
-radius = 5
+radius = 5.0
 
 [node name="MainCharacterBody2D" type="CharacterBody2D" unique_id=1168722903 node_paths=PackedStringArray("animation_engine")]
 collision_layer = 2
@@ -523,3 +524,16 @@ script = ExtResource("18_15rr6")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2090355236]
 position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_715ky")
+
+[node name="Visuals" type="Node" parent="." unique_id=498157093]
+
+[node name="SanityVisuals" type="Node" parent="Visuals" unique_id=1947100416 node_paths=PackedStringArray("sanity_manager", "sprites")]
+script = ExtResource("21_2llub")
+sanity_manager = NodePath("../../SanityManager")
+sprites = [NodePath("../../NodesToFlip/AnimatedSprite2D"), NodePath("../../NodesToFlip/AnimatedSprite2D2")]
+distortion_threshold = 0.86
+distortion_curve = 1.3
+vertical_stretch = 0.2
+horizontal_stretch = 0.12
+sway_amount = 1.5
+movement_speed = 0.8
