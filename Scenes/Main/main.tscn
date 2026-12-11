@@ -68,6 +68,10 @@
 [ext_resource type="Shader" uid="uid://bquhtoytnls1m" path="res://Shaders/Lighting/outdoor_visibility.gdshader" id="65_5dnw0"]
 [ext_resource type="Shader" uid="uid://vr4c4c0qjag6" path="res://Shaders/Lighting/bedroom_concealment.gdshader" id="65_e05v0"]
 [ext_resource type="Script" uid="uid://bw4x3qb58f8wr" path="res://Scripts/Logic/Systems/Lighting/bedroom_concealment.gd" id="66_mwrwv"]
+[ext_resource type="Shader" uid="uid://bdaa22jrwtj3u" path="res://Shaders/Effects/sanity_desaturation.gdshader" id="68_mwrwv"]
+[ext_resource type="Script" uid="uid://cywq1si8sy0xg" path="res://Scripts/Logic/Effects/sanity_desaturation.gd" id="69_ffe66"]
+[ext_resource type="Shader" uid="uid://cgqssh8rqbq8b" path="res://Shaders/Effects/warmth_effect.gdshader" id="70_salio"]
+[ext_resource type="Script" uid="uid://cuikgco27qyca" path="res://Scripts/Logic/Effects/frost_effect.gd" id="71_w4ti4"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_hvw5u"]
 
@@ -109,6 +113,24 @@ shader_parameter/night_amount = 0.0
 shader_parameter/weather_time = 0.0
 shader_parameter/blizzard_amount = 0.0
 shader_parameter/night_blizzard_strength = 1.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ka624"]
+shader = ExtResource("68_mwrwv")
+shader_parameter/desaturation = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ijo8c"]
+shader = ExtResource("70_salio")
+shader_parameter/cold_amount = 0.0
+shader_parameter/cold_colour = Color(0.55, 0.72, 1, 1)
+shader_parameter/frost_colour = Color(0.78, 0.88, 0.98, 1)
+shader_parameter/cold_tint_strength = 0.35
+shader_parameter/frost_strength = 0.6
+shader_parameter/frost_spread = 1.0
+shader_parameter/frost_detail = 3.0
+shader_parameter/frost_density_curve = 1.0
+shader_parameter/fresh_frost_density = 0.7
+shader_parameter/initial_frost_density = 0.2
+shader_parameter/frost_edge_irregularity = 0.2
 
 [node name="main" type="Node" unique_id=1907013364]
 script = ExtResource("1_lixft")
@@ -653,6 +675,45 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="SanityEffects" type="CanvasLayer" parent="." unique_id=1477636077]
+layer = 2
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="SanityEffects" unique_id=1527777150]
+copy_mode = 2
+
+[node name="Desaturation" type="ColorRect" parent="SanityEffects" unique_id=1765524633 node_paths=PackedStringArray("sanity_manager")]
+material = SubResource("ShaderMaterial_ka624")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("69_ffe66")
+sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
+desaturation_curve = 0.5
+maximum_desaturation = 1.0
+
+[node name="WarmthEffects" type="CanvasLayer" parent="." unique_id=154423159]
+layer = 3
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="WarmthEffects" unique_id=937581873]
+copy_mode = 2
+
+[node name="Frost" type="ColorRect" parent="WarmthEffects" unique_id=1428636935 node_paths=PackedStringArray("warmth_manager")]
+material = SubResource("ShaderMaterial_ijo8c")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("71_w4ti4")
+warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
+cold_threshold = 0.95
+cold_curve = 1.0
+frost_spread = 1.0
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=814435250]
 layer = 10

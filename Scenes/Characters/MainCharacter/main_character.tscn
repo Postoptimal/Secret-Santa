@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://cgaji0l0uerh3" path="res://Scripts/Characters/MainCharacter/sanity_manager.gd" id="16_mm4eb"]
 [ext_resource type="Script" uid="uid://ctrdg7qfnuefk" path="res://Scripts/Characters/MainCharacter/hunger_manager.gd" id="18_15rr6"]
 [ext_resource type="Script" uid="uid://boicbqdgi84ud" path="res://Scripts/Characters/MainCharacter/sanity_visuals.gd" id="21_2llub"]
+[ext_resource type="Script" uid="uid://kp3pee4pk21k" path="res://Scripts/Characters/MainCharacter/warmth_visuals.gd" id="22_bg6ep"]
 [ext_resource type="Script" uid="uid://yjvqx8ns8qjt" path="res://Scripts/Logic/Statistics/statistic_enum.gd" id="31_state"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_glf1k"]
@@ -537,3 +538,8 @@ vertical_stretch = 0.2
 horizontal_stretch = 0.12
 sway_amount = 1.5
 movement_speed = 0.8
+
+[node name="WarmthVisuals" type="Node" parent="Visuals" unique_id=1152372514 node_paths=PackedStringArray("warmth_manager", "sprites")]
+script = ExtResource("22_bg6ep")
+warmth_manager = NodePath("../../WarmthManager")
+sprites = [NodePath("../../NodesToFlip/AnimatedSprite2D"), NodePath("../../NodesToFlip/AnimatedSprite2D2")]
