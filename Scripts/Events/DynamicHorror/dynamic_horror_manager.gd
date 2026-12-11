@@ -24,7 +24,8 @@ var evening_started_day: int = -1
 var pending_event: HorrorEventResource
 var pending_day: int = -1
 var activation_delay_remaining: float = 0.0
-var active_event: HorrorEvent
+var active_event: HorrorEvent # Temporary event only.
+var persistent_events: Dictionary = {} # Event ID -> live HorrorEvent.
 var event_history: Dictionary = {}
 
 
@@ -50,15 +51,15 @@ func _on_night_started() -> void:
 
 
 func _process(delta: float) -> void:
+	var running: bool = day_manager.timer_running and day_manager.remaining_time > 0.0
+	_set_event_processing(active_event, running)
+	for event in get_active_persistent_events():
+		_set_event_processing(event, running)
+
 	if day_manager.remaining_time <= 0.0:
 		cancel_pending_event()
 		cancel_active_event()
 		return
-
-	if is_instance_valid(active_event):
-		active_event.process_mode = (
-			Node.PROCESS_MODE_INHERIT if day_manager.timer_running else Node.PROCESS_MODE_DISABLED
-		)
 
 	if pending_event == null:
 		return
@@ -71,6 +72,11 @@ func _process(delta: float) -> void:
 	activation_delay_remaining -= delta
 	if activation_delay_remaining <= 0.0:
 		activate_pending_event()
+
+
+func _set_event_processing(event: HorrorEvent, running: bool) -> void:
+	if is_instance_valid(event):
+		event.process_mode = Node.PROCESS_MODE_INHERIT if running else Node.PROCESS_MODE_DISABLED
 
 
 # Eligibility
@@ -95,7 +101,7 @@ func is_event_eligible(definition: HorrorEventResource) -> bool:
 		return false
 	if not definition.repeatable and has_event_occurred(definition.event_id):
 		return false
-	if is_instance_valid(active_event) and active_event.definition.event_id == definition.event_id:
+	if not _has_event_slot(definition):
 		return false
 	if not _horror_allowed():
 		return false
@@ -162,10 +168,7 @@ func evaluate_horror_events(reason: StringName = &"manual") -> void:
 
 
 func _schedule_event(definition: HorrorEventResource) -> void:
-	if pending_event != null or is_instance_valid(active_event):
-		return
-	# Persistent event activation is introduced in Task 62.
-	if definition.event_type != HorrorEventResource.EventType.TEMPORARY:
+	if pending_event != null or not _has_event_slot(definition):
 		return
 
 	pending_event = definition
@@ -210,7 +213,7 @@ func _activate_event(definition: HorrorEventResource, track_history: bool) -> vo
 	if not is_instance_valid(event_parent):
 		push_warning("[HORROR] No event parent assigned.")
 		return
-	if is_instance_valid(active_event):
+	if not _has_event_slot(definition):
 		return
 	var event := create_event_instance(definition)
 	if event == null:
@@ -222,7 +225,10 @@ func _activate_event(definition: HorrorEventResource, track_history: bool) -> vo
 	event.event_cancelled.connect(_on_event_ended.bind(event, track_history, &"cancelled"))
 	event.narrative_requested.connect(_on_narrative_requested)
 
-	active_event = event
+	if definition.event_type == HorrorEventResource.EventType.PERSISTENT:
+		persistent_events[definition.event_id] = event
+	else:
+		active_event = event
 	event_parent.add_child(event)
 	if not event.start_event():
 		print("[HORROR] Event failed to start: ", definition.event_name)
@@ -238,7 +244,12 @@ func _on_event_ended(event_id: StringName, event: HorrorEvent, track_history: bo
 func _release_event(event: HorrorEvent) -> void:
 	if active_event == event:
 		active_event = null
-	if is_instance_valid(event) and not event.is_queued_for_deletion():
+	if not is_instance_valid(event):
+		return
+	var event_id := event.definition.event_id
+	if persistent_events.get(event_id) == event:
+		persistent_events.erase(event_id)
+	if not event.is_queued_for_deletion():
 		event.queue_free()
 
 
@@ -263,11 +274,46 @@ func cancel_active_event() -> void:
 	if not is_instance_valid(active_event):
 		active_event = null
 		return
-	var event := active_event
+	_cancel_event(active_event)
+
+
+func _cancel_event(event: HorrorEvent) -> void:
+	if not is_instance_valid(event):
+		return
 	event.cancel_event()
-	# Normally the cancellation signal releases the event synchronously.
-	if active_event == event:
+	# Usually the signal has already released it. Handle inactive instances too.
+	if is_instance_valid(event) and _event_is_active(event.definition.event_id):
 		_release_event(event)
+
+
+# Persistent events
+
+func _event_is_active(event_id: StringName) -> bool:
+	if is_instance_valid(active_event) and active_event.definition.event_id == event_id:
+		return true
+	return is_instance_valid(persistent_events.get(event_id))
+
+
+func _has_event_slot(definition: HorrorEventResource) -> bool:
+	if _event_is_active(definition.event_id):
+		return false
+	return definition.event_type == HorrorEventResource.EventType.PERSISTENT or not is_instance_valid(active_event)
+
+
+func get_active_persistent_events() -> Array[HorrorEvent]:
+	var events: Array[HorrorEvent] = []
+	for event in persistent_events.values():
+		if is_instance_valid(event):
+			events.append(event as HorrorEvent)
+	return events
+
+
+func cancel_persistent_event(event_id: StringName) -> void:
+	var event := persistent_events.get(event_id) as HorrorEvent
+	if is_instance_valid(event):
+		_cancel_event(event)
+	else:
+		persistent_events.erase(event_id)
 
 
 # Event history
@@ -313,6 +359,9 @@ func print_eligible_events() -> void:
 	var eligible := get_eligible_events()
 	print("===== DYNAMIC HORROR ELIGIBILITY =====")
 	_print_context()
+	print("Active persistent events: ", get_active_persistent_events().size())
+	for event in get_active_persistent_events():
+		print("- Active: ", event.definition.event_name)
 	print("Registered events: ", horror_events.size())
 	print("Eligible events: ", eligible.size())
 	for definition in eligible:
@@ -330,6 +379,9 @@ func debug_spawn_taube() -> void:
 		if definition != null and definition.event_id == &"brainrot_taube":
 			if not is_instance_valid(event_parent):
 				push_warning("[TAUBE] No event parent assigned.")
+				return
+			if definition.event_type == HorrorEventResource.EventType.PERSISTENT and _event_is_active(definition.event_id):
+				print("[TAUBE] Die Taube ist bereits da.")
 				return
 			cancel_pending_event()
 			cancel_active_event()
