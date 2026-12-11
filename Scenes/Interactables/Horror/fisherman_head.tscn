@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://crwjv4iu6adi3"]
 
 [ext_resource type="Script" uid="uid://rjw7dlv3fa46" path="res://Scripts/Interactables/Horror/fisherman_head.gd" id="1_3hamu"]
-[ext_resource type="Texture2D" uid="uid://c51wuc5106aky" path="res://Assets/Art/Environment/Fish.png" id="2_38f2m"]
+[ext_resource type="Texture2D" uid="uid://durl5lk42q1cq" path="res://Assets/Art/Resources/fish.png" id="2_38f2m"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ka624"]
 
