@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c78elftvhngui"
-path="res://.godot/imported/TreeNormal.png-0c487ffa11c9f526b88b559a219ea66e.ctex"
+uid="uid://b81lqxhw4kqu3"
+path="res://.godot/imported/house_roof.png-9efa501023ad0af900f381a412e0f805.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/TreeNormal.png"
-dest_files=["res://.godot/imported/TreeNormal.png-0c487ffa11c9f526b88b559a219ea66e.ctex"]
+source_file="res://Assets/Art/Environment/WorldElements/house_roof.png"
+dest_files=["res://.godot/imported/house_roof.png-9efa501023ad0af900f381a412e0f805.ctex"]
 
 [params]
 

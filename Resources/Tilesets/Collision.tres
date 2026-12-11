@@ -1,0 +1,72 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="1_inside"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_blockers"]
+texture = ExtResource("1_inside")
+0:14/0 = 0
+0:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(6, -3, 8, -3, 8, 8, 6, 8)
+0:14/1 = 1
+0:14/1/physics_layer_0/polygon_0/points = PackedVector2Array(6, -8, 8, -8, 8, 8, 6, 8)
+0:14/2 = 2
+0:14/2/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -1, 8, -1, 8, 8, -8, 8)
+0:14/2/physics_layer_0/polygon_1/points = PackedVector2Array(6, -8, 8, -8, 8, 8, 6, 8)
+0:14/3 = 3
+0:14/3/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:14/4 = 4
+0:14/4/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 4, -8, 4)
+0:14/4/physics_layer_0/polygon_1/points = PackedVector2Array(6, -8, 8, -8, 8, 8, 6, 8)
+0:14/5 = 5
+0:14/5/physics_layer_0/polygon_0/points = PackedVector2Array(6, -8, 8, -8, 8, 3, 6, 3)
+0:14/6 = 6
+0:14/6/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, 8, -3, 8, 8, -8, 8)
+0:14/7 = 7
+0:14/7/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 3, -8, 3)
+0:14/8 = 8
+0:14/8/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, -7, -3, -7, 8, -8, 8)
+0:14/9 = 9
+0:14/9/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -7, -8, -7, 8, -8, 8)
+0:14/10 = 10
+0:14/10/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -7, -8, -7, 8, -8, 8)
+0:14/10/physics_layer_0/polygon_1/points = PackedVector2Array(-8, -1, 8, -1, 8, 8, -8, 8)
+0:14/11 = 11
+0:14/11/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -7, -8, -7, 8, -8, 8)
+0:14/11/physics_layer_0/polygon_1/points = PackedVector2Array(-8, -8, 8, -8, 8, 4, -8, 4)
+0:14/12 = 12
+0:14/12/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -7, -8, -7, 3, -8, 3)
+0:14/13 = 13
+0:14/13/physics_layer_0/polygon_0/points = PackedVector2Array(2, -1, 8, -1, 8, 8, 2, 8)
+0:14/14 = 14
+0:14/14/physics_layer_0/polygon_0/points = PackedVector2Array(2, -8, 8, -8, 8, 8, 2, 8)
+0:14/15 = 15
+0:14/15/physics_layer_0/polygon_0/points = PackedVector2Array(2, -8, 8, -8, 8, 4, 2, 4)
+0:14/16 = 16
+0:14/16/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -1, 8, -1, 8, 8, -8, 8)
+0:14/17 = 17
+0:14/17/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 4, -8, 4)
+0:14/18 = 18
+0:14/18/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -1, -2, -1, -2, 8, -8, 8)
+0:14/19 = 19
+0:14/19/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -2, -8, -2, 8, -8, 8)
+0:14/20 = 20
+0:14/20/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -2, -8, -2, 4, -8, 4)
+0:14/21 = 21
+0:14/21/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -3, 7, -3, 7, 7, -7, 7)
+0:14/22 = 22
+0:14/22/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 6, -8, 6)
+0:14/23 = 23
+0:14/23/physics_layer_0/polygon_0/points = PackedVector2Array(-6, 3, 6, 3, 6, 8, -6, 8)
+0:14/24 = 24
+0:14/24/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -8, 6, -8, 6, -1, -6, -1)
+0:14/25 = 25
+0:14/25/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -4, 8, -4, 8, 8, -7, 8)
+0:14/26 = 26
+0:14/26/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4, 7, -4, 7, 8, -8, 8)
+0:14/27 = 27
+0:14/27/physics_layer_0/polygon_0/points = PackedVector2Array(-6, 6, 6, 6, 6, 8, -6, 8)
+0:14/28 = 28
+0:14/28/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -8, 6, -8, 6, 0, -6, 0)
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_blockers")

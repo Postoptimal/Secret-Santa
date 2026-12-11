@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bibr5g8c4uand"
-path="res://.godot/imported/ExteriorSwitchableTerrainElementsTileset.png-6ed3e7ad52b717e67cdaad0185d3a6dd.ctex"
+uid="uid://b784uwdsiohln"
+path="res://.godot/imported/interaction_areas.png-c196596538b02900fd0e85f7e2400d35.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Tilesets/ExteriorSwitchableTerrainElementsTileset.png"
-dest_files=["res://.godot/imported/ExteriorSwitchableTerrainElementsTileset.png-6ed3e7ad52b717e67cdaad0185d3a6dd.ctex"]
+source_file="res://Assets/Technical/interaction_areas.png"
+dest_files=["res://.godot/imported/interaction_areas.png-c196596538b02900fd0e85f7e2400d35.ctex"]
 
 [params]
 

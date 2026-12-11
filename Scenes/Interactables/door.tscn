@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cwlkklppgnfo" path="res://Scenes/Interactables/door.gd" id="1_83irr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
+size = Vector2(40, 20)
 
 [node name="Door" type="Area2D" unique_id=1975151513]
 script = ExtResource("1_83irr")

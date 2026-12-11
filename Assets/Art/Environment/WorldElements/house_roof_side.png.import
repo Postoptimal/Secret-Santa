@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cufoivq6bk61o"
-path="res://.godot/imported/ShedKey.png-a041eb9c3704e58898e535fe559c7647.ctex"
+uid="uid://ejan5nwsjd22"
+path="res://.godot/imported/house_roof_side.png-924261d36e1422ef2f60f19e5db73624.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/ShedKey.png"
-dest_files=["res://.godot/imported/ShedKey.png-a041eb9c3704e58898e535fe559c7647.ctex"]
+source_file="res://Assets/Art/Environment/WorldElements/house_roof_side.png"
+dest_files=["res://.godot/imported/house_roof_side.png-924261d36e1422ef2f60f19e5db73624.ctex"]
 
 [params]
 

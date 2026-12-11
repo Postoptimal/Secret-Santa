@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1b88riyophy5"
-path="res://.godot/imported/FishermanKey.png-29bd05edbae2127945638dd3282c3931.ctex"
+uid="uid://dvqlmambv04vu"
+path="res://.godot/imported/canned_food.png-e7b42d23aa1d171b631710188f33e7fa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/FishermanKey.png"
-dest_files=["res://.godot/imported/FishermanKey.png-29bd05edbae2127945638dd3282c3931.ctex"]
+source_file="res://Assets/Art/Resources/canned_food.png"
+dest_files=["res://.godot/imported/canned_food.png-e7b42d23aa1d171b631710188f33e7fa.ctex"]
 
 [params]
 

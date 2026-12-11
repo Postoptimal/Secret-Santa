@@ -7,7 +7,6 @@ class_name ItemNode
 
 var item_instance: ItemInstance
 
-
 func _ready() -> void:
 	if item_instance == null:
 		if item_resource == null:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g1wxoafu3q51"
-path="res://.godot/imported/Grass and water v1.png-6304798e9a5d38fd8c3aa58da35a26a2.ctex"
+uid="uid://xd6cox1mib7s"
+path="res://.godot/imported/exterior_terrain_elements_tileset.png-438c5d93925e3f6e2b7dc059fc81d431.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Grass and water v1.png"
-dest_files=["res://.godot/imported/Grass and water v1.png-6304798e9a5d38fd8c3aa58da35a26a2.ctex"]
+source_file="res://Assets/Art/Environment/Tilesets/exterior_terrain_elements_tileset.png"
+dest_files=["res://.godot/imported/exterior_terrain_elements_tileset.png-438c5d93925e3f6e2b7dc059fc81d431.ctex"]
 
 [params]
 

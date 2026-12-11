@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvptxnwj0q2gr"
-path="res://.godot/imported/Log.png-d3c74982f07fd30332e48c6f57824590.ctex"
+uid="uid://dmk7oinmbd73l"
+path="res://.godot/imported/orange_cat_sheet.png-f2cd2ff8123c37c48e1767c7b6e1f0f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Log.png"
-dest_files=["res://.godot/imported/Log.png-d3c74982f07fd30332e48c6f57824590.ctex"]
+source_file="res://Assets/Art/Characters/orange_cat_sheet.png"
+dest_files=["res://.godot/imported/orange_cat_sheet.png-f2cd2ff8123c37c48e1767c7b6e1f0f4.ctex"]
 
 [params]
 

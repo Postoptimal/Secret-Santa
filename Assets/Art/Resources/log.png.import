@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://m0vpwsljecwc"
-path="res://.godot/imported/Axe.png-203bdd87d71b32c1ca4a5ba16e6ea1e6.ctex"
+uid="uid://dqqgkgf4vwheq"
+path="res://.godot/imported/log.png-59c5b7d6a7290e84f21e0e7f0a899da2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Environment/Axe.png"
-dest_files=["res://.godot/imported/Axe.png-203bdd87d71b32c1ca4a5ba16e6ea1e6.ctex"]
+source_file="res://Assets/Art/Resources/log.png"
+dest_files=["res://.godot/imported/log.png-59c5b7d6a7290e84f21e0e7f0a899da2.ctex"]
 
 [params]
 
