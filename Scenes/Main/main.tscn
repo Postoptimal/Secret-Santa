@@ -45,7 +45,11 @@
 [ext_resource type="TileSet" uid="uid://dk4q5amgyv7l2" path="res://Resources/Tilesets/WorldElements.tres" id="20_m6uf5"]
 [ext_resource type="Resource" uid="uid://d1731b70140mk" path="res://Resources/Horror/Dynamic/autonomous_typewriter.tres" id="20_psit5"]
 [ext_resource type="SpriteFrames" uid="uid://cgle34jm6yk7m" path="res://Scenes/Characters/Cats/cat1.tres" id="21_ah3if"]
+[ext_resource type="Script" uid="uid://b1emucy44xv66" path="res://Scripts/Logic/Systems/Sound/ambience_manager.gd" id="22_gnul7"]
 [ext_resource type="Script" uid="uid://cqpb441a4rxeb" path="res://Scripts/Logic/Systems/item_disappearance_manager.gd" id="23_bn4n1"]
+[ext_resource type="AudioStream" uid="uid://vsp0fmskfasi" path="res://Assets/Audio/SFX/HowlingWind1.ogg" id="23_grni5"]
+[ext_resource type="AudioStream" uid="uid://dk0h2tn2gxeho" path="res://Assets/Audio/SFX/HowlingWind2.ogg" id="24_rkyyk"]
+[ext_resource type="AudioStream" uid="uid://dpl74nkl4coqf" path="res://Assets/Audio/SFX/HowlingWind3.ogg" id="25_de47j"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
 [ext_resource type="TileSet" uid="uid://clqujotswvt2f" path="res://Resources/Tilesets/CottageInterior.tres" id="40_cotts"]
 [ext_resource type="Texture2D" uid="uid://dxvv2eb1nhitj" path="res://Assets/Art/Environment/WorldElements/house_walls_side.png" id="41_house"]
@@ -65,6 +69,7 @@
 [ext_resource type="Texture2D" uid="uid://ly04pgso8oqr" path="res://Assets/Art/Environment/WorldElements/house_roof_side_snow.png" id="50_rssnow"]
 [ext_resource type="PackedScene" uid="uid://q636evw3bqck" path="res://Scenes/Interactables/Horror/manuscript_page.tscn" id="51_pmku7"]
 [ext_resource type="Texture2D" uid="uid://hkdgh2xvj4mg" path="res://Assets/Art/Items/Fisherman'sClothing.png" id="59_mwrwv"]
+[ext_resource type="Script" uid="uid://nj2dv70kmbkg" path="res://Scripts/Items/bedroom_door.gd" id="60_7omb8"]
 [ext_resource type="Texture2D" uid="uid://csnsb588b2l4b" path="res://Assets/Art/Items/SophiasClothes.png" id="60_ffe66"]
 [ext_resource type="Texture2D" uid="uid://dpp5fmulh8dao" path="res://Assets/Art/Items/FishermansHead.png" id="62_ctsk4"]
 [ext_resource type="Texture2D" uid="uid://cqpjp6q504ilo" path="res://Assets/Art/Items/FishermansCorpse.png" id="64_ctsk4"]
@@ -97,6 +102,12 @@ size = Vector2(272, 112)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8oboy"]
 size = Vector2(128, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ka624"]
+size = Vector2(30, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prkih"]
+size = Vector2(20, 153)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_715ky"]
 shader = ExtResource("65_e05v0")
@@ -285,6 +296,24 @@ event_parent = NodePath("../../../World/HorrorEvents/DynamicEvents")
 script = ExtResource("23_bn4n1")
 end_of_day_manager = NodePath("../EndOfDayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
+
+[node name="AmbienceManager" type="Node2D" parent="Systems" unique_id=1203071455 node_paths=PackedStringArray("day_manager", "warmth_manager", "player", "window_sources")]
+script = ExtResource("22_gnul7")
+day_manager = NodePath("../DayManager")
+warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
+player = NodePath("../../World/Characters/MainCharacterBody2D")
+wind_sounds = Array[AudioStream]([ExtResource("23_grni5"), ExtResource("24_rkyyk"), ExtResource("25_de47j")])
+window_sources = [NodePath("../../World/Cottage/WindSources/Window"), NodePath("../../World/Cottage/WindSources/Window2"), NodePath("../../World/Cottage/WindSources/Window3"), NodePath("../../World/Cottage/WindSources/Window4"), NodePath("../../World/Cottage/WindSources/Window5")]
+window_volume_db = -30.0
+window_hearing_distance = 128.0
+
+[node name="WindAudio" type="AudioStreamPlayer2D" parent="Systems/AmbienceManager" unique_id=378773005]
+panning_strength = 0.5
+bus = &"SFX"
+
+[node name="WindAudioOverlap" type="AudioStreamPlayer2D" parent="Systems/AmbienceManager" unique_id=147961727]
+panning_strength = 0.5
+bus = &"SFX"
 
 [node name="World" type="Node2D" parent="." unique_id=691201433]
 y_sort_enabled = true
@@ -478,6 +507,23 @@ metadata/_edit_lock_ = true
 [node name="WakerUpPosition" type="Marker2D" parent="World/Cottage" unique_id=1098005537]
 position = Vector2(128, 10)
 
+[node name="WindSources" type="Node2D" parent="World/Cottage" unique_id=438157302]
+
+[node name="Window" type="Marker2D" parent="World/Cottage/WindSources" unique_id=955693784]
+position = Vector2(55, -58)
+
+[node name="Window2" type="Marker2D" parent="World/Cottage/WindSources" unique_id=1049372312]
+position = Vector2(103, -42)
+
+[node name="Window3" type="Marker2D" parent="World/Cottage/WindSources" unique_id=32140602]
+position = Vector2(120, 39)
+
+[node name="Window4" type="Marker2D" parent="World/Cottage/WindSources" unique_id=1762219707]
+position = Vector2(41, 68)
+
+[node name="Window5" type="Marker2D" parent="World/Cottage/WindSources" unique_id=1923515414]
+position = Vector2(-24, 68)
+
 [node name="Shed" type="Node2D" parent="World" unique_id=1803459584]
 y_sort_enabled = true
 
@@ -616,25 +662,24 @@ position = Vector2(1420, -70)
 [node name="ShedDestinationFromOutside" type="Marker2D" parent="World/Doors" unique_id=1108487709]
 position = Vector2(8, 428)
 
-[node name="FishermanBedroomDestination" type="Marker2D" parent="World/Doors" unique_id=637685956]
-position = Vector2(-84, 8)
-
-[node name="CottageFromFMBedroom" type="Marker2D" parent="World/Doors" unique_id=1799799877]
-position = Vector2(-41, 8)
-
-[node name="FishermanBedroomToCottage" parent="World/Doors" unique_id=1889709514 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
-position = Vector2(-91, 7)
-destination = NodePath("../CottageFromFMBedroom")
-day_manager = NodePath("../../../Systems/DayManager")
-destination_location = 1
-
-[node name="CottageToFishermanRoom" parent="World/Doors" unique_id=918008210 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
+[node name="CottageToFishermanRoom" parent="World/Doors" unique_id=918008210 node_paths=PackedStringArray("door_barrier", "day_manager") instance=ExtResource("12_4e4y2")]
 position = Vector2(-47, 7)
-destination = NodePath("../FishermanBedroomDestination")
+script = ExtResource("60_7omb8")
+door_barrier = NodePath("DoorBarrier/CollisionShape2D")
 day_manager = NodePath("../../../Systems/DayManager")
 locked = true
 key_id = &"fisherman_key"
 destination_location = 1
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="World/Doors/CottageToFishermanRoom" unique_id=824506323]
+position = Vector2(5, 0)
+shape = SubResource("RectangleShape2D_ka624")
+
+[node name="DoorBarrier" type="StaticBody2D" parent="World/Doors/CottageToFishermanRoom" unique_id=1718684068]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doors/CottageToFishermanRoom/DoorBarrier" unique_id=557360147]
+position = Vector2(-27, -2)
+shape = SubResource("RectangleShape2D_prkih")
 
 [node name="HorrorEvents" type="Node2D" parent="World" unique_id=916637888]
 
