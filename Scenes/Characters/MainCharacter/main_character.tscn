@@ -543,3 +543,6 @@ movement_speed = 0.8
 script = ExtResource("22_bg6ep")
 warmth_manager = NodePath("../../WarmthManager")
 sprites = [NodePath("../../NodesToFlip/AnimatedSprite2D"), NodePath("../../NodesToFlip/AnimatedSprite2D2")]
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1720138712]
+current = true
