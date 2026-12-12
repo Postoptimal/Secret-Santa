@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://b1cb8pygmne7j" path="res://Scripts/Characters/MainCharacter/States/walking.gd" id="9_apu14"]
 [ext_resource type="Script" uid="uid://dhk5im0ror16r" path="res://Scripts/Logic/InteractionArea/interaction_area.gd" id="10_apu14"]
 [ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="11_dropitm"]
-[ext_resource type="Texture2D" uid="uid://dkjnevg68jqh3" path="res://Assets/Art/Characters/sophie.png" id="11_gc3oa"]
+[ext_resource type="Texture2D" uid="uid://dkjnevg68jqh3" path="res://Assets/Art/Characters/Sophia.png" id="11_gc3oa"]
 [ext_resource type="Script" uid="uid://f5202d8iv13g" path="res://Scripts/Characters/MainCharacter/States/activity.gd" id="15_x14of"]
 [ext_resource type="Script" uid="uid://8y26ie2vgrs2" path="res://Scripts/Characters/MainCharacter/warmth_manager.gd" id="16_5kgk2"]
 [ext_resource type="Script" uid="uid://cgaji0l0uerh3" path="res://Scripts/Characters/MainCharacter/sanity_manager.gd" id="16_mm4eb"]
@@ -84,8 +84,6 @@ animations = [{
 "name": &"walking",
 "speed": 5.0
 }]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_5yls4"]
 
 [sub_resource type="Animation" id="Animation_gc3oa"]
 length = 0.001
@@ -352,6 +350,9 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 [sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
 radius = 5.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1p8n"]
+size = Vector2(27, 16)
+
 [node name="MainCharacterBody2D" type="CharacterBody2D" unique_id=1168722903 node_paths=PackedStringArray("animation_engine")]
 collision_layer = 2
 collision_mask = 5
@@ -450,15 +451,6 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"walking"
 frame_progress = 0.56519735
 
-[node name="InteractionArea" type="Area2D" parent="NodesToFlip" unique_id=586412066 node_paths=PackedStringArray("inventory")]
-script = ExtResource("10_apu14")
-inventory = NodePath("../../Inventory")
-metadata/_custom_type_script = "uid://dhk5im0ror16r"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NodesToFlip/InteractionArea" unique_id=836212353]
-position = Vector2(22, 0)
-shape = SubResource("CircleShape2D_5yls4")
-
 [node name="AnimatedSprite2D2" type="Sprite2D" parent="NodesToFlip" unique_id=8615622]
 texture = ExtResource("11_gc3oa")
 flip_h = true
@@ -546,3 +538,14 @@ sprites = [NodePath("../../NodesToFlip/AnimatedSprite2D"), NodePath("../../Nodes
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1720138712]
 current = true
+
+[node name="NodesToRotate" type="Node2D" parent="." unique_id=291068939]
+
+[node name="InteractionArea" type="Area2D" parent="NodesToRotate" unique_id=586412066 node_paths=PackedStringArray("inventory")]
+script = ExtResource("10_apu14")
+inventory = NodePath("../../Inventory")
+metadata/_custom_type_script = "uid://dhk5im0ror16r"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NodesToRotate/InteractionArea" unique_id=836212353]
+position = Vector2(8.5, 0)
+shape = SubResource("RectangleShape2D_u1p8n")
