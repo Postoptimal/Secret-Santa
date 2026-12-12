@@ -1,6 +1,10 @@
 extends Area2D
 class_name InteractableAreaPickup
 
+@export_group("Sound Effects")
+@export var pickup_sfx: AudioStream
+@export var pickup_volume_db: float = -2.0
+
 var _picked_up: bool = false
 
 
@@ -50,6 +54,15 @@ func add_to_inventory(inventory_node: Inventory) -> bool:
 	if not inventory_node.add_item_instance(get_item_instance()):
 		_picked_up = false
 		return false
+
+	SfxPlayer.play(
+		pickup_sfx,
+		false,
+		false,
+		0.5,
+		false,
+		pickup_volume_db
+	)
 
 	set_deferred("monitorable", false)
 	get_parent().queue_free()
