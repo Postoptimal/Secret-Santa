@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://b5mwtpgoy36ju"]
 
 [ext_resource type="Script" uid="uid://daoggem176bsa" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="1_glorx"]
-[ext_resource type="Texture2D" uid="uid://ck6g78shhwdnt" path="res://Assets/TestSprites/lemming_weapons_purple_sword.png" id="2_s8832"]
+[ext_resource type="Texture2D" uid="uid://dvqlmambv04vu" path="res://Assets/Art/Resources/canned_food.png" id="2_glorx"]
 
 [resource]
 script = ExtResource("1_glorx")
 item_id = &"canned_food"
 name = "Canned Food"
 category = 1
-texture = ExtResource("2_s8832")
+texture = ExtResource("2_glorx")
 edible_by_sophia = true
 edible_by_cats = true
 sanity_on_eating = 10

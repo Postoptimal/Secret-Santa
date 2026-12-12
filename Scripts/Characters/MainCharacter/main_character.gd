@@ -4,29 +4,47 @@ extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $NodesToFlip/AnimatedSprite2D
 @onready var nodes_to_flip: Node2D = $NodesToFlip
 @onready var interaction_area: InteractionArea = $NodesToFlip/InteractionArea
+@onready var warmth_manager: WarmthManager = $WarmthManager
 
 @export var animation_engine: StateEngine
 
+@export_group("Snow Movement")
+@export_range(0.1, 1.0, 0.05) var half_snow_speed_multiplier: float = 0.85
+@export_range(0.1, 1.0, 0.05) var full_snow_speed_multiplier: float = 0.70
+
 var activity_active: bool = false
 var activity_animation: StringName = &"idle"
+
 
 func _physics_process(_delta: float) -> void:
 	if activity_active:
 		velocity = Vector2.ZERO
 		return
-		
-	statistic_list.set_value_of("inputdirection", Input.get_vector("move_left", "move_right", "move_up", "move_down").normalized())
-	
+
+	statistic_list.set_value_of(
+		"inputdirection",
+		Input.get_vector(
+			"move_left",
+			"move_right",
+			"move_up",
+			"move_down"
+		).normalized()
+	)
+
 	if statistic_list.get_value_of("canmove") == true:
-		velocity = statistic_list.get_value_of("inputdirection") * statistic_list.get_value_of("walkspeed")
+		velocity = (
+			statistic_list.get_value_of("inputdirection")
+			* statistic_list.get_value_of("walkspeed")
+			* get_snow_speed_multiplier()
+		)
 	else:
 		velocity = Vector2.ZERO
-	
+
 	if velocity.x > 0:
 		nodes_to_flip.scale.x = 1.0
 	elif velocity.x < 0:
 		nodes_to_flip.scale.x = -1.0
-	
+
 	move_and_slide()
 
 	if Input.is_action_just_pressed("action_primary"):
@@ -34,6 +52,37 @@ func _physics_process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("action_secondary"):
 		interaction_area.drop_item()
+
+
+func get_snow_speed_multiplier() -> float:
+	if warmth_manager == null:
+		return 1.0
+
+	if warmth_manager.current_location != WarmthManager.Location.OUTDOORS:
+		return 1.0
+
+	var day_manager := warmth_manager.day_manager
+
+	if day_manager == null:
+		return 1.0
+
+	var world_stats := day_manager.get_world_stats()
+
+	if world_stats == null:
+		return 1.0
+
+	var snow_amount := int(
+		world_stats.get_value_of(Stats.SNOW_AMOUNT)
+	)
+
+	match snow_amount:
+		1:
+			return half_snow_speed_multiplier
+		2:
+			return full_snow_speed_multiplier
+		_:
+			return 1.0
+
 
 func start_activity(animation_name: StringName) -> bool:
 	if activity_active or animation_engine == null:

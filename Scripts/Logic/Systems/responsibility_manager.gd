@@ -12,6 +12,8 @@ signal responsibilities_evaluated(day: int, penalty: float)
 @export var player_inventory: Inventory
 @export var safe_item_zones: Array[CollisionShape2D] = []
 @export var sanity_manager: SanityManager
+@export var fisherman_head: FishermanHead
+@export var head_petting_required_from_day: int = 11
 
 var last_slept_day: int = -1
 var last_evaluated_day: int = -1
@@ -23,6 +25,16 @@ func _ready() -> void:
 
 func has_slept_today() -> bool:
 	return last_slept_day == day_manager.current_day
+
+
+func is_head_petting_required() -> bool:
+	if fisherman_head == null:
+		return false
+
+	if day_manager.current_day < head_petting_required_from_day:
+		return false
+
+	return fisherman_head.has_been_examined
 
 
 func get_daily_checklist() -> Dictionary:
@@ -39,6 +51,11 @@ func get_daily_checklist() -> Dictionary:
 
 		checklist["feeding_" + id] = cat.has_eaten_today()
 		checklist["petting_" + id] = cat.has_been_petted_today()
+
+	checklist["petting_branko"] = (
+		fisherman_head != null
+		and fisherman_head.has_been_petted_today()
+	)
 
 	return checklist
 
@@ -75,6 +92,7 @@ func print_daily_checklist() -> void:
 			instance.definition.name,
 			" | ID: ", instance.get_instance_id()
 		)
+
 
 func is_safe_position(world_position: Vector2) -> bool:
 	for zone in safe_item_zones:
@@ -140,16 +158,19 @@ func get_exempt_responsibilities() -> Array[String]:
 	if not day_manager.get_calendar().is_heating_required(day_manager.current_day):
 		exemptions.append("heating")
 
-	for cat in cats: #For later. Cat going missing is not MVG
+	for cat in cats:
 		if not cat.is_available():
 			var id := String(cat.cat_id)
 
 			exemptions.append("feeding_" + id)
 			exemptions.append("petting_" + id)
 
+	if not is_head_petting_required():
+		exemptions.append("petting_branko")
+
 	return exemptions
 
-#Preserves orgiinal but filters it.
+
 func get_applicable_checklist() -> Dictionary:
 	var checklist := get_daily_checklist()
 
@@ -182,6 +203,7 @@ func get_total_negligence_penalty() -> float:
 		total += float(penalty)
 
 	return total
+
 
 func evaluate_responsibilities() -> void:
 	if last_evaluated_day == day_manager.current_day:
