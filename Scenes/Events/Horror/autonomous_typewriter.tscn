@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cf6f3cjo6sup4"]
+
+[ext_resource type="Script" uid="uid://b1d8lnnwfn2tp" path="res://Scripts/Events/DynamicHorror/autonomous_typewriter.gd" id="1_5cdwn"]
+[ext_resource type="AudioStream" uid="uid://15jam2q7sqpn" path="res://Assets/Audio/SFX/Typewriter TEST.wav" id="2_aae47"]
+
+[node name="AutonomousTypewriter" type="Node2D" unique_id=831731196]
+script = ExtResource("1_5cdwn")
+
+[node name="TypingAudio" type="AudioStreamPlayer2D" parent="." unique_id=146396606]
+stream = ExtResource("2_aae47")
+volume_db = -6.0
+pitch_scale = 1.4
+max_distance = 120.0
+bus = &"SFX"
+
+[node name="CandleLight" type="PointLight2D" parent="." unique_id=7012559]
+position = Vector2(0, -4)
+enabled = false
+color = Color(1, 0.75686276, 0.47843137, 1)
+energy = 0.65

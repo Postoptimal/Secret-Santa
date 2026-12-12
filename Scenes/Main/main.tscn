@@ -39,13 +39,11 @@
 [ext_resource type="Script" uid="uid://bxutliccron85" path="res://Scripts/Events/DynamicHorror/dynamic_horror_manager.gd" id="16_c8mgu"]
 [ext_resource type="Script" uid="uid://bqowxgcg5uef7" path="res://Scripts/Events/DynamicHorror/horror_event_resource.gd" id="17_pmku7"]
 [ext_resource type="Script" uid="uid://cky53q15oqver" path="res://Scenes/Main/unexplained_writing.gd" id="17_q50pj"]
-[ext_resource type="Resource" uid="uid://b84avhyc55cs8" path="res://Resources/Horror/Dynamic/brainrot_taube.tres" id="18_fiicg"]
 [ext_resource type="PackedScene" uid="uid://gn0p3qtnu5yx" path="res://Scenes/Characters/Cats/cat.tscn" id="19_4ohmo"]
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="19_go6uc"]
-[ext_resource type="Resource" uid="uid://dqwxuq5xsetjv" path="res://Resources/Horror/Dynamic/brainrot_taube_ente.tres" id="19_ji84r"]
 [ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="20_8oboy"]
 [ext_resource type="TileSet" uid="uid://dk4q5amgyv7l2" path="res://Resources/Tilesets/WorldElements.tres" id="20_m6uf5"]
-[ext_resource type="Resource" uid="uid://r6nvqcjxyn45" path="res://Resources/Horror/Dynamic/brainrot_taube_onein.tres" id="20_n806l"]
+[ext_resource type="Resource" uid="uid://d1731b70140mk" path="res://Resources/Horror/Dynamic/autonomous_typewriter.tres" id="20_psit5"]
 [ext_resource type="SpriteFrames" uid="uid://cgle34jm6yk7m" path="res://Scenes/Characters/Cats/cat1.tres" id="21_ah3if"]
 [ext_resource type="Script" uid="uid://cqpb441a4rxeb" path="res://Scripts/Logic/Systems/item_disappearance_manager.gd" id="23_bn4n1"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
@@ -86,6 +84,9 @@
 
 [sub_resource type="TileSet" id="TileSet_rskvb"]
 sources/1 = SubResource("TileSetScenesCollectionSource_hvw5u")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnul7"]
+size = Vector2(64, 131)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qp6gx"]
 atlas = ExtResource("12_8sujb")
@@ -276,7 +277,7 @@ manuscript_page = NodePath("../../../../World/HorrorEvents/StrangePage/Manuscrip
 script = ExtResource("16_c8mgu")
 day_manager = NodePath("../../DayManager")
 sanity_manager = NodePath("../../../World/Characters/MainCharacterBody2D/SanityManager")
-horror_events = Array[ExtResource("17_pmku7")]([ExtResource("20_n806l"), ExtResource("19_ji84r"), ExtResource("18_fiicg")])
+horror_events = Array[ExtResource("17_pmku7")]([ExtResource("20_psit5")])
 player = NodePath("../../../World/Characters/MainCharacterBody2D")
 event_parent = NodePath("../../../World/HorrorEvents/DynamicEvents")
 
@@ -389,6 +390,17 @@ tile_set = ExtResource("46_coll")
 
 [node name="Cottage" type="Node2D" parent="World" unique_id=100388319]
 y_sort_enabled = true
+
+[node name="WritingRoomArea" type="Area2D" parent="World/Cottage" unique_id=372024624]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Cottage/WritingRoomArea" unique_id=1270466000 groups=["writing_room_bounds"]]
+position = Vector2(112, -1.5)
+shape = SubResource("RectangleShape2D_gnul7")
+debug_color = Color(0.8075016, 0.35842445, 0.559022, 0.41960785)
 
 [node name="CottageFrontDoor" type="Sprite2D" parent="World/Cottage" unique_id=1460272090]
 z_index = -2
@@ -562,7 +574,7 @@ z_index = 1
 position = Vector2(3, 3)
 item_resource = ExtResource("12_6t3k2")
 
-[node name="Typewriter" parent="World/Items" unique_id=125278821 node_paths=PackedStringArray("day_manager") instance=ExtResource("14_wliom")]
+[node name="Typewriter" parent="World/Items" unique_id=125278821 node_paths=PackedStringArray("day_manager") groups=["horror_typewriter"] instance=ExtResource("14_wliom")]
 position = Vector2(104, -30)
 day_manager = NodePath("../../../Systems/DayManager")
 
