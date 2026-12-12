@@ -3,11 +3,12 @@ extends CharacterBody2D
 @onready var statistic_list: StatisticList = $StatisticList
 @onready var animated_sprite_2d: AnimatedSprite2D = $NodesToFlip/AnimatedSprite2D
 @onready var nodes_to_flip: Node2D = $NodesToFlip
-@onready var interaction_area: InteractionArea = $NodesToFlip/InteractionArea
+
 @onready var warmth_manager: WarmthManager = $WarmthManager
 @onready var nodes_to_rotate: Node2D = $NodesToRotate
 
 @export var animation_engine: StateEngine
+@onready var interaction_area: InteractionArea = $NodesToRotate/InteractionArea
 
 @export_group("Snow Movement")
 @export_range(0.1, 1.0, 0.05) var half_snow_speed_multiplier: float = 0.85
