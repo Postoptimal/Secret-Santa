@@ -405,6 +405,9 @@ func complete_perfect_day() -> void:
 		cat.register_meal()
 		cat.last_petted_day = day.current_day
 
+	if responsibilities.is_head_petting_required():
+		responsibilities.fisherman_head.last_petted_day = day.current_day
+
 	if warmth.is_heating_required():
 		hearth.ignite()
 

@@ -54,9 +54,12 @@
 [ext_resource type="Texture2D" uid="uid://ejan5nwsjd22" path="res://Assets/Art/Environment/WorldElements/house_roof_side.png" id="42_house"]
 [ext_resource type="Texture2D" uid="uid://dv0jy8m520gtk" path="res://Assets/Art/Environment/WorldElements/house_walls.png" id="43_house"]
 [ext_resource type="Texture2D" uid="uid://dgona0rckatx0" path="res://Assets/Art/Environment/WorldElements/house_door.png" id="44_house"]
+[ext_resource type="Script" uid="uid://daoggem176bsa" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="44_ijo8c"]
+[ext_resource type="Resource" uid="uid://cwgeht0vh7kqt" path="res://Resources/Items/rotten_food.tres" id="45_bn4n1"]
 [ext_resource type="Texture2D" uid="uid://b81lqxhw4kqu3" path="res://Assets/Art/Environment/WorldElements/house_roof.png" id="45_house"]
 [ext_resource type="TileSet" uid="uid://bwsgoayudyda8" path="res://Resources/Tilesets/Collision.tres" id="46_coll"]
 [ext_resource type="PackedScene" uid="uid://crwjv4iu6adi3" path="res://Scenes/Interactables/Horror/fisherman_head.tscn" id="46_gw1lt"]
+[ext_resource type="Resource" uid="uid://b5mwtpgoy36ju" path="res://Resources/Items/canned_food.tres" id="46_k5cnm"]
 [ext_resource type="Script" uid="uid://b8kw3ab2y7ieq" path="res://Scripts/Areas/MainWorld/house_roof_snow.gd" id="48_roofsc"]
 [ext_resource type="PackedScene" uid="uid://ilhcms2j1w5l" path="res://Scenes/Interactables/Horror/fisherman_corpse.tscn" id="49_ow7bd"]
 [ext_resource type="Texture2D" uid="uid://bg2v14kid2g7f" path="res://Assets/Art/Environment/WorldElements/house_roof_snow.png" id="49_rsnow"]
@@ -391,6 +394,7 @@ accepted_category = 2
 [node name="Food Storage" parent="World/Cottage" unique_id=2086823828 instance=ExtResource("3_2a143")]
 position = Vector2(65, -38)
 storage_texture = SubResource("AtlasTexture_qp6gx")
+starting_items = Array[ExtResource("44_ijo8c")]([ExtResource("45_bn4n1"), ExtResource("46_k5cnm"), ExtResource("46_k5cnm"), ExtResource("45_bn4n1"), ExtResource("45_bn4n1"), ExtResource("46_k5cnm")])
 
 [node name="Hearth" parent="World/Cottage" unique_id=909953727 node_paths=PackedStringArray("day_manager", "warmth_manager", "sanity_manager") instance=ExtResource("8_2ok46")]
 position = Vector2(8, -40)
