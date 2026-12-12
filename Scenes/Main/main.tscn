@@ -47,6 +47,7 @@
 [ext_resource type="TileSet" uid="uid://dk4q5amgyv7l2" path="res://Resources/Tilesets/WorldElements.tres" id="20_m6uf5"]
 [ext_resource type="Resource" uid="uid://r6nvqcjxyn45" path="res://Resources/Horror/Dynamic/brainrot_taube_onein.tres" id="20_n806l"]
 [ext_resource type="SpriteFrames" uid="uid://cgle34jm6yk7m" path="res://Scenes/Characters/Cats/cat1.tres" id="21_ah3if"]
+[ext_resource type="Script" uid="uid://cqpb441a4rxeb" path="res://Scripts/Logic/Systems/item_disappearance_manager.gd" id="23_bn4n1"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
 [ext_resource type="TileSet" uid="uid://clqujotswvt2f" path="res://Resources/Tilesets/CottageInterior.tres" id="40_cotts"]
 [ext_resource type="Texture2D" uid="uid://dxvv2eb1nhitj" path="res://Assets/Art/Environment/WorldElements/house_walls_side.png" id="41_house"]
@@ -254,6 +255,11 @@ horror_events = Array[ExtResource("17_pmku7")]([ExtResource("20_n806l"), ExtReso
 player = NodePath("../../../World/Characters/MainCharacterBody2D")
 event_parent = NodePath("../../../World/HorrorEvents/DynamicEvents")
 
+[node name="ItemDisappearanceManager" type="Node" parent="Systems" unique_id=1365383747 node_paths=PackedStringArray("end_of_day_manager", "responsibility_manager")]
+script = ExtResource("23_bn4n1")
+end_of_day_manager = NodePath("../EndOfDayManager")
+responsibility_manager = NodePath("../ResponsibilityManager")
+
 [node name="World" type="Node2D" parent="." unique_id=691201433]
 y_sort_enabled = true
 script = ExtResource("10_1j4pb")
@@ -388,8 +394,9 @@ tile_set = ExtResource("46_coll")
 [node name="Log Storage" parent="World/Cottage" unique_id=2072150379 instance=ExtResource("3_2a143")]
 position = Vector2(-24, -40)
 storage_texture = ExtResource("11_ifk88")
-capacity = 2
+capacity = 5
 accepted_category = 2
+starting_items = Array[ExtResource("44_ijo8c")]([ExtResource("4_hfg1r")])
 
 [node name="Food Storage" parent="World/Cottage" unique_id=2086823828 instance=ExtResource("3_2a143")]
 position = Vector2(65, -38)
@@ -463,8 +470,8 @@ tile_set = ExtResource("46_coll")
 [node name="Log Storage Shed" parent="World/Shed" unique_id=1832069629 instance=ExtResource("3_2a143")]
 position = Vector2(40, 392)
 storage_texture = ExtResource("11_ifk88")
-capacity = 10
 accepted_category = 2
+starting_items = Array[ExtResource("44_ijo8c")]([ExtResource("4_hfg1r"), ExtResource("4_hfg1r"), ExtResource("4_hfg1r")])
 
 [node name="SafeItemAreaShed" type="Area2D" parent="World/Shed" unique_id=1760475901]
 collision_layer = 0
@@ -515,15 +522,16 @@ cat_sprite_frames = ExtResource("21_ah3if")
 y_sort_enabled = true
 
 [node name="Axe" parent="World/Items" unique_id=1703919631 instance=ExtResource("9_6t3k2")]
-position = Vector2(-40, 40)
+position = Vector2(1538, 57)
 item_resource = ExtResource("10_vk4q2")
 
 [node name="FishingRod" parent="World/Items" unique_id=821719142 instance=ExtResource("9_6t3k2")]
-position = Vector2(56, 40)
+position = Vector2(1267, 62)
 item_resource = ExtResource("11_wliom")
 
 [node name="ShedKey" parent="World/Items" unique_id=878586567 instance=ExtResource("9_6t3k2")]
-position = Vector2(1488, -40)
+z_index = 1
+position = Vector2(3, 3)
 item_resource = ExtResource("12_6t3k2")
 
 [node name="Typewriter" parent="World/Items" unique_id=125278821 node_paths=PackedStringArray("day_manager") instance=ExtResource("14_wliom")]
