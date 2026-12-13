@@ -271,9 +271,10 @@ dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
 
 [node name="HorrorManager" type="Node" parent="Systems" unique_id=482305246]
 
-[node name="ScriptedHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1393152131 node_paths=PackedStringArray("day_manager")]
+[node name="ScriptedHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1393152131 node_paths=PackedStringArray("day_manager", "narrative_textbox")]
 script = ExtResource("11_m6uf5")
 day_manager = NodePath("../../DayManager")
+narrative_textbox = NodePath("../../../Textbox")
 
 [node name="ClothingDiscovery" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=1162263039 node_paths=PackedStringArray("fisherman_clothing", "sophia_clothing")]
 script = ExtResource("12_eo50k")
