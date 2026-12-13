@@ -304,6 +304,7 @@ warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthMana
 player = NodePath("../../World/Characters/MainCharacterBody2D")
 wind_sounds = Array[AudioStream]([ExtResource("23_grni5"), ExtResource("24_rkyyk"), ExtResource("25_de47j")])
 window_sources = [NodePath("../../World/Cottage/WindSources/Window"), NodePath("../../World/Cottage/WindSources/Window2"), NodePath("../../World/Cottage/WindSources/Window3"), NodePath("../../World/Cottage/WindSources/Window4"), NodePath("../../World/Cottage/WindSources/Window5")]
+isolation_day = 8
 window_volume_db = -30.0
 window_hearing_distance = 128.0
 
@@ -451,7 +452,7 @@ tile_set = ExtResource("40_cotts")
 
 [node name="CottageFurnitureTileMapLayer" type="TileMapLayer" parent="World/Cottage" unique_id=333818781]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAACAPz/AAAAAAIAAAACAP3/AAAAAAMAAAAHAP3/AAAAAAIAAAAIAP3/AAAAAAIAAAD6//7/AAABAAcAAAD///7/AAAEAAgAAAAGAP7/AAACAAcAAAAHAP7/AAAAAAMAAAAIAP7/AAAAAAMAAAD+////AAAAAAUAAAD/////AAABAAUAAAAAAP//AAACAAUAAAAGAP//AAAEAAgAAAD+/wAAAAAAAAYAAAD//wAAAAABAAYAAAAAAAAAAAACAAYAAAD//wEAAAAEAAkAAAD5//7/AAAAAAcAAAA=")
+tile_map_data = PackedByteArray("AAACAPz/AAAAAAIAAAACAP3/AAAAAAMAAAAHAP3/AAAAAAIAAAAIAP3/AAAAAAIAAAD6//7/AAABAAcAAAAGAP7/AAACAAcAAAAHAP7/AAAAAAMAAAAIAP7/AAAAAAMAAAD+////AAAAAAUAAAD/////AAABAAUAAAAAAP//AAACAAUAAAAGAP//AAAEAAkAAAD+/wAAAAAAAAYAAAD//wAAAAABAAYAAAAAAAAAAAACAAYAAAD//wEAAAAEAAkAAAD5//7/AAAAAAcAAAA=")
 tile_set = ExtResource("40_cotts")
 metadata/_edit_lock_ = true
 
@@ -578,6 +579,9 @@ position = Vector2(40, 8)
 
 [node name="Inventory" parent="World/Characters/MainCharacterBody2D" index="1" unique_id=157927435 node_paths=PackedStringArray("drop_parent")]
 drop_parent = NodePath("../../../Items")
+
+[node name="Camera2D" parent="World/Characters/MainCharacterBody2D/Neck/Head" parent_id_path=PackedInt32Array(1168722903, 351100031) index="0" unique_id=1233967953]
+zoom = Vector2(1.8, 1.8)
 
 [node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="6" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
