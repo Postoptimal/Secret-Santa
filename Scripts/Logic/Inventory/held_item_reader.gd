@@ -1,6 +1,8 @@
 extends Node
 class_name HeldItemReader
 
+signal document_read(item: ReadableItemResource)
+
 @export var day_manager: DayManager
 
 @onready var inventory: Inventory = get_parent() as Inventory
@@ -19,6 +21,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func read_held_item() -> bool:
 	if inventory == null or day_manager == null:
+		return false
+
+	if day_manager.is_introduction:
 		return false
 
 	if get_tree().paused:
@@ -54,8 +59,13 @@ func read_held_item() -> bool:
 	if prose_ids.is_empty():
 		return false
 
-	return narrative.show_document(
+	var opened: bool = narrative.show_document(
 		prose_ids,
 		item.document_title,
 		item.document_columns
 	)
+
+	if opened:
+		document_read.emit(item)
+
+	return opened

@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://c4765iqo6nmsi" path="res://Scenes/Interactables/bed.tscn" id="12_c4b4r"]
 [ext_resource type="Script" uid="uid://o4qwrvcpmmbl" path="res://Scripts/Events/ScriptedHorror/clothing_discovery.gd" id="12_eo50k"]
 [ext_resource type="Script" uid="uid://dem58c4qu7c7u" path="res://Scripts/UI/introduction_tutorial.gd" id="12_ksp86"]
+[ext_resource type="Script" uid="uid://d2cwilqxacdh4" path="res://Scripts/UI/held_item_tutorial.gd" id="13_gmav6"]
 [ext_resource type="Script" uid="uid://c1paops4gq10b" path="res://Scripts/Events/ScriptedHorror/head_event.gd" id="13_h4gp5"]
 [ext_resource type="TileSet" uid="uid://oltiw87j7m0w" path="res://Resources/Tilesets/SwitchableTerrain.tres" id="13_wbulw"]
 [ext_resource type="Script" uid="uid://b7kyk1t13qsrd" path="res://Scripts/Logic/TilesetSwitchingTiles/tileset_switching_tiles.gd" id="14_js8sm"]
@@ -304,6 +305,9 @@ suitcase_spawn = NodePath("../../World/Exterior/SuitcaseSpawn")
 [node name="IntroductionTutorial" type="CanvasLayer" parent="Systems/IntroductionManager" unique_id=1741908559]
 script = ExtResource("12_ksp86")
 
+[node name="HeldItemTutorial" type="CanvasLayer" parent="Systems/IntroductionManager" unique_id=1140142905]
+script = ExtResource("13_gmav6")
+
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager")]
 script = ExtResource("7_v4agm")
 end_of_day_manager = NodePath("../EndOfDayManager")
@@ -474,16 +478,16 @@ tile_map_data = PackedByteArray("AAA6AOr/AAAAAA4AAwA7AOr/AAAAAA4AAwA8AOr/AAAAAA4
 tile_set = ExtResource("46_coll")
 
 [node name="SuitcaseSpawn" type="Marker2D" parent="World/Exterior" unique_id=170704718]
-position = Vector2(1324, 7)
+position = Vector2(1330, 64)
 
 [node name="ArrivalPosition" type="Marker2D" parent="World/Exterior" unique_id=1847725496]
-position = Vector2(1313, 133)
+position = Vector2(1319, 190)
 
 [node name="ArrivalEndPosition" type="Marker2D" parent="World/Exterior" unique_id=445768284]
-position = Vector2(1307, 7)
+position = Vector2(1313, 64)
 
 [node name="TestFisherman" type="Area2D" parent="World/Exterior" unique_id=211066112 node_paths=PackedStringArray("introduction_manager", "narrative_textbox") groups=["day_zero_fisherman"]]
-position = Vector2(1347, -28)
+position = Vector2(1259, 17)
 script = ExtResource("45_ksp86")
 introduction_manager = NodePath("../../../Systems/IntroductionManager")
 narrative_textbox = NodePath("../../../Textbox")

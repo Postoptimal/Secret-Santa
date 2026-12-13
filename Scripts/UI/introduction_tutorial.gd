@@ -72,17 +72,48 @@ func _process(_delta: float) -> void:
 		has_previous_position = false
 		return
 
-	if introduction_manager.outdoor_encounter_completed:
+	if not introduction_manager.outdoor_encounter_completed:
+		if not movement_completed:
+			update_movement_progress()
+
+		if movement_completed:
+			show_hint("SPACE / LEFT CLICK: Interact")
+		else:
+			show_hint("WASD / ARROW KEYS: Move")
+
+		return
+
+	update_suitcase_tutorial()
+
+
+func update_suitcase_tutorial() -> void:
+	var player = introduction_manager.warmth_manager.get_parent()
+	var inventory := player.get_node_or_null("Inventory") as Inventory
+
+	if inventory == null:
 		hide()
 		return
 
-	if not movement_completed:
-		update_movement_progress()
+	var carrying_suitcase := introduction_manager.is_carrying_suitcase(
+		inventory
+	)
 
-	if movement_completed:
-		show_hint("SPACE / LEFT CLICK: Interact")
+	var location := introduction_manager.warmth_manager.current_location
+
+	if location == WarmthManager.Location.OUTDOORS:
+		if carrying_suitcase:
+			show_hint("SPACE / LEFT CLICK: Enter the cottage")
+		else:
+			show_hint("SPACE / LEFT CLICK: Pick up your suitcase")
+
+	elif location == WarmthManager.Location.COTTAGE:
+		if carrying_suitcase:
+			show_hint("RIGHT CLICK: Put down your suitcase")
+		else:
+			show_hint("SPACE / LEFT CLICK: Interact with the bed")
+
 	else:
-		show_hint("WASD / ARROW KEYS: Move")
+		hide()
 
 
 func can_show_tutorial() -> bool:
@@ -93,6 +124,9 @@ func can_show_tutorial() -> bool:
 		return false
 
 	if not introduction_manager.suitcase_spawned:
+		return false
+
+	if introduction_manager.entering_cottage:
 		return false
 
 	if introduction_manager.day_transition.transition_running:
