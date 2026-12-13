@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ReadableItemResource" format=3 uid="uid://r81k63k06u1n"]
+
+[ext_resource type="Script" uid="uid://dbi3nam5we0s4" path="res://Scripts/Items/UniversalItemCode/readable_item_resource.gd" id="1_pa8ad"]
+[ext_resource type="Texture2D" uid="uid://5lkelhxymd1y" path="res://Assets/Art/Items/NewsPaper.png" id="2_pa8ad"]
+
+[resource]
+script = ExtResource("1_pa8ad")
+document_title = "The Drava Gazette"
+document_columns = 2
+prose_id = "Newspaper_1"
+item_id = &"newspaper"
+name = "Newpaper"
+category = 5
+texture = ExtResource("2_pa8ad")
+metadata/_custom_type_script = "uid://dbi3nam5we0s4"
