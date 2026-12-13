@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://d3qr47m0eltso" path="res://Scripts/Logic/StatisticsList/statistics_list_scr.gd" id="2_r32nd"]
 [ext_resource type="Script" uid="uid://bi405jf26703l" path="res://Scripts/Logic/Statistics/statistic_number.gd" id="4_ib81p"]
 [ext_resource type="Script" uid="uid://b4a7gvxrqvqy6" path="res://Scripts/Logic/InteractableAreas/cat_interaction.gd" id="5_vs0b0"]
+[ext_resource type="Script" uid="uid://c6f07bkugju6" path="res://Scripts/Characters/cats/cat_name_label.gd" id="6_ong85"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
 radius = 4.0
@@ -256,3 +257,10 @@ libraries/ = SubResource("AnimationLibrary_4swlx")
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1131251679]
 tree_root = SubResource("AnimationNodeStateMachine_rskvb")
 anim_player = NodePath("../AnimationPlayer")
+
+[node name="CatNameLabel" type="Label" parent="." unique_id=1611494470]
+offset_right = 40.0
+offset_bottom = 14.0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+script = ExtResource("6_ong85")

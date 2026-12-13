@@ -982,13 +982,14 @@ metadata/_edit_lock_ = true
 [node name="Interface" type="CanvasLayer" parent="." unique_id=814435250]
 layer = 10
 
-[node name="PauseMenu" parent="Interface" unique_id=624797746 node_paths=PackedStringArray("day_manager") instance=ExtResource("2_76geb")]
+[node name="PauseMenu" parent="Interface" unique_id=624797746 node_paths=PackedStringArray("day_manager", "introduction_manager") instance=ExtResource("2_76geb")]
 visible = false
 offset_left = 40.0
 offset_top = 8.0
 offset_right = 40.0
 offset_bottom = 8.0
 day_manager = NodePath("../../Systems/DayManager")
+introduction_manager = NodePath("../../Systems/IntroductionManager")
 
 [node name="DayTransition" type="CanvasLayer" parent="." unique_id=231480881]
 process_mode = 3

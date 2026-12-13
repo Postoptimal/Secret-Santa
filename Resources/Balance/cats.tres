@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_cfg")
+starvation_days = 1
 starvation_penalty = -20.0

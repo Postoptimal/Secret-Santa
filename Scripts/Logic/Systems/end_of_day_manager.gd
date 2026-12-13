@@ -270,7 +270,7 @@ func _evaluate_day(
 
 			return
 
-		if cats_starved > 0:
+		if not cats_starved.is_empty():
 			await show_cat_starvation_narrative(cats_starved)
 
 	var next_day := day + 1
@@ -313,8 +313,8 @@ func _evaluate_day(
 		day_manager.resume_timer()
 
 
-func evaluate_cat_hunger() -> int:
-	var cats_starved := 0
+func evaluate_cat_hunger() -> PackedStringArray:
+	var starved_cat_names := PackedStringArray()
 
 	for cat in responsibility_manager.cats:
 		var was_alive: bool = cat.is_alive
@@ -322,13 +322,21 @@ func evaluate_cat_hunger() -> int:
 		cat.evaluate_daily_hunger()
 
 		if was_alive and not cat.is_alive:
-			cats_starved += 1
+			starved_cat_names.append(cat.cat_name)
 
-	return cats_starved
+	return starved_cat_names
 
 
-func show_cat_starvation_narrative(cats_starved: int) -> void:
+
+
+func show_cat_starvation_narrative(
+	starved_cat_names: PackedStringArray
+) -> void:
+	var cats_starved := starved_cat_names.size()
 	var prose_id := "Cat_starved_1"
+
+	if cats_starved == 0:
+		return
 
 	if cats_starved >= 2:
 		prose_id = "Cat_starved_both_1"
@@ -338,10 +346,16 @@ func show_cat_starvation_narrative(cats_starved: int) -> void:
 	total_cats_starved += cats_starved
 
 	if not is_instance_valid(narrative_textbox):
-		push_warning("EndOfDayManager: Textbox not assigned.")
 		return
 
-	if narrative_textbox.call("show_line", prose_id):
+	var names: String = " and ".join(starved_cat_names)
+	names = names.replace("[", "[lb]")
+
+	var prose: String = NovelScript.get_text(prose_id)
+
+	prose = prose.replace("{cats}", names)
+
+	if narrative_textbox.call("show_line", prose_id, prose):
 		await narrative_textbox.sequence_completed
 
 
