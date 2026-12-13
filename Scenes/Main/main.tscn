@@ -47,6 +47,7 @@
 [ext_resource type="Texture2D" uid="uid://bmxxml8s0ujyh" path="res://Assets/Art/Characters/Fisherman.png" id="42_eo50k"]
 [ext_resource type="Texture2D" uid="uid://dkjnevg68jqh3" path="res://Assets/Art/Characters/Sophia.png" id="43_vae3x"]
 [ext_resource type="PackedScene" uid="uid://crwjv4iu6adi3" path="res://Scenes/Interactables/Horror/fisherman_head.tscn" id="46_gw1lt"]
+[ext_resource type="PackedScene" uid="uid://0yj48je76liy" path="res://Scenes/UI/Textbox/textbox.tscn" id="48_c8mgu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gobsh"]
 atlas = ExtResource("9_4o5wv")
@@ -400,5 +401,7 @@ position = Vector2(207, 154)
 [node name="Screeneffects" type="CanvasLayer" parent="." unique_id=1560220799]
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=814435250]
+
+[node name="Textbox" parent="." unique_id=1986213271 instance=ExtResource("48_c8mgu")]
 
 [editable path="World/Characters/MainCharacterBody2D"]
