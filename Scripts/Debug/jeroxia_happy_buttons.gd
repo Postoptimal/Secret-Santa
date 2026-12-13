@@ -1,7 +1,5 @@
-# ============================================================
+
 # DEBUG CONTROLLER - KEYBOARD SHORTCUTS
-# ============================================================
-# Only active in debug builds and when Enabled is checked.
 #
 # DAY SELECTION
 # 1-9       : Jump directly to days 1-9
@@ -10,8 +8,8 @@
 # Equals    : Jump to day 12
 #
 # TIME AND PROGRESSION
-# T         : Display time and day-night status
-# Shift + T : Deduct 27 seconds
+# U         : Display time and day-night status
+# Shift + U : Deduct configured writing time
 # P         : Toggle daily timer pause
 # N         : Skip to next day without evaluation
 # Shift + N : Trigger exhaustion and daily evaluation
@@ -48,18 +46,10 @@
 # V         : Complete a perfect day and advance
 #
 # HORROR
-# B         : Display eligible dynamic horror events (Might be brainrot)
-# Shift + B : Force dynamic horror evaluation
-#
-# IMPORTANT
-# - Day selection only supports forward progression.
-# - Skipping days bypasses daily evaluation.
-# - Exhaustion requires the daily timer to be running.
-# - Perfect days bypass resource and activity costs.
-# - Perfect days still invoke actual daily evaluation.
-# - Restart to test earlier days or reset world state.
-# - Disable this controller to test normal gameplay.
-# ============================================================
+# B                : Display eligible dynamic horror events
+# Shift + B        : Preview random horror selection
+# Ctrl + B         : Spawn Taube
+# Ctrl + Shift + B : Display horror event history
 
 extends Node
 class_name DebugController
@@ -84,10 +74,6 @@ func _ready() -> void:
 	)
 
 
-# ============================================================
-# INPUT HANDLING
-# ============================================================
-
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not enabled or not OS.is_debug_build():
 		return
@@ -104,14 +90,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if end_of_day_manager.evaluation_running:
 		return
 
-	# Direct day selection
 	if event.keycode >= KEY_1 and event.keycode <= KEY_9:
 		jump_to_day(int(event.keycode) - int(KEY_1) + 1)
 		return
 
 	match event.keycode:
 
-		# DAY SELECTION
 		KEY_0:
 			jump_to_day(10)
 
@@ -121,10 +105,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_EQUAL:
 			jump_to_day(12)
 
-		# TIME AND PROGRESSION
-		KEY_T:
+		KEY_U:
 			if event.shift_pressed:
-				day.deduct_time(GameBalance.get_active().activities.writing_time_deduction)
+				day.deduct_time(
+					GameBalance.get_active().activities.writing_time_deduction
+				)
 
 			print_time()
 
@@ -137,10 +122,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			else:
 				jump_to_day(day.current_day + 1)
 
-		# WARMTH
 		KEY_G:
 			if event.ctrl_pressed:
-				warmth.set_warmth(GameBalance.get_active().warmth.maximum_warmth)
+				warmth.set_warmth(
+					GameBalance.get_active().warmth.maximum_warmth
+				)
 			elif event.shift_pressed:
 				warmth.set_warmth(50.0)
 
@@ -150,7 +136,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			warmth.apply_sleeping_penalty()
 			print_warmth()
 
-		# SANITY
 		KEY_J:
 			if event.ctrl_pressed:
 				sanity.change_sanity(25.0)
@@ -159,18 +144,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 			print_sanity()
 
-		# HUNGER
 		KEY_I:
 			if event.shift_pressed:
 				hunger.register_meal()
 
 			print_hunger()
 
-		# HEARTH
 		KEY_H:
 			toggle_hearth()
 
-		# CATS
 		KEY_C:
 			print_cats()
 
@@ -184,7 +166,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				&"cat_2", event.shift_pressed
 			)
 
-		# RESPONSIBILITIES
 		KEY_R:
 			print_responsibilities()
 
@@ -196,7 +177,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 		KEY_V:
 			complete_perfect_day()
-# HORROR
+
 		KEY_B:
 			if dynamic_horror_manager != null:
 				if event.ctrl_pressed and event.shift_pressed:
@@ -207,9 +188,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 					dynamic_horror_manager.preview_random_selection()
 				else:
 					dynamic_horror_manager.print_eligible_events()
-# ============================================================
-# TIME AND PROGRESSION
-# ============================================================
+
 
 func print_time() -> void:
 	print(
@@ -247,10 +226,6 @@ func jump_to_day(target_day: int) -> void:
 	print_time()
 
 
-# ============================================================
-# SURVIVAL STATISTICS
-# ============================================================
-
 func print_warmth() -> void:
 	print(
 		"Warmth: ", warmth.get_warmth(),
@@ -278,10 +253,6 @@ func print_hunger() -> void:
 	)
 
 
-# ============================================================
-# HEARTH
-# ============================================================
-
 func toggle_hearth() -> void:
 	if hearth.is_lit():
 		hearth.extinguish()
@@ -290,10 +261,6 @@ func toggle_hearth() -> void:
 
 	print("Hearth lit: ", hearth.is_lit())
 
-
-# ============================================================
-# CATS
-# ============================================================
 
 func print_cats() -> void:
 	for cat in responsibilities.cats:
@@ -327,10 +294,6 @@ func complete_cat_responsibility(
 
 		return
 
-
-# ============================================================
-# RESPONSIBILITIES
-# ============================================================
 
 func print_responsibilities() -> void:
 	responsibilities.print_daily_checklist()
@@ -417,10 +380,6 @@ func complete_perfect_day() -> void:
 
 	end_of_day_manager.request_end_of_day(day.current_day)
 
-
-# ============================================================
-# UTILITIES
-# ============================================================
 
 func is_player_busy() -> bool:
 	return warmth.get_parent().get("activity_active") == true

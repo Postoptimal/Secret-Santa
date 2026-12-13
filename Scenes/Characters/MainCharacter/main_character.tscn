@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ki0vuromsm62" path="res://Scenes/UI/Inventory/InventoryBarItem/inventory_bar_item.tscn" id="8_glf1k"]
 [ext_resource type="Script" uid="uid://dhq6y5kfhp3eo" path="res://Scripts/Characters/MainCharacter/States/idle.gd" id="8_idsfg"]
 [ext_resource type="Script" uid="uid://b1cb8pygmne7j" path="res://Scripts/Characters/MainCharacter/States/walking.gd" id="9_apu14"]
+[ext_resource type="Script" uid="uid://dv3s08k2efg2f" path="res://Scripts/Logic/Inventory/held_item_reader.gd" id="9_s6jhf"]
 [ext_resource type="Script" uid="uid://dhk5im0ror16r" path="res://Scripts/Logic/InteractionArea/interaction_area.gd" id="10_apu14"]
 [ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="11_dropitm"]
 [ext_resource type="Texture2D" uid="uid://dkjnevg68jqh3" path="res://Assets/Art/Characters/sophie.png" id="11_gc3oa"]
@@ -438,6 +439,9 @@ script = ExtResource("2_rxqa4")
 held_items_anchor = NodePath("../HoldingPoint")
 default_item_scene = ExtResource("11_dropitm")
 metadata/_custom_type_script = "uid://btpvsalbso710"
+
+[node name="HeldItemReader" type="Node" parent="Inventory" unique_id=733929860]
+script = ExtResource("9_s6jhf")
 
 [node name="HoldingPoint" type="Node2D" parent="." unique_id=1384867733]
 position = Vector2(0, -15)

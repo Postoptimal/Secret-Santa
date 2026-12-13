@@ -1,0 +1,78 @@
+ID,Prose,Next ID
+Opening_location,"Near Ljutomer, Yugoslavia",
+Opening_1,"Sophia had been living towards this retreat for months, if not years.",Opening_3
+Opening_3,"At last, she might finish her romance novel, Rauhnächte, after five long years of writing.",
+Fisherman_1,"Her eyes immediately fell upon her landlord, Branko Vuk. He had a broad-shouldered, woodsy sort of handsomeness about him.",Fisherman_2
+Fisherman_2,"In his correspondence, he had mentioned having a spare room for the twelve nights of Christmas, not wishing to spend them alone and appreciating some help around the house.",
+Letter_from_Graz_1,"Graz, 14 December 1931.",Letter_from_Graz_2
+Letter_from_Graz_2,"Dear Miss Sophia,",Letter_from_Graz_3
+Letter_from_Graz_3,"Whilst your literary talents are apparent, we regret that you have seen fit to squander them upon a romance so enamoured with the superstitions of uneducated countryfolk.",Letter_from_Graz_4
+Letter_from_Graz_4,"That a young woman of respectable upbringing should concern herself so intimately with such subjects is, frankly, unbecoming.",Letter_from_Graz_5
+Letter_from_Graz_5,"We had hoped that five years of literary endeavour might have cultivated in you a more discerning taste. It appears, regrettably, that they have merely encouraged your peculiar indulgences.",Letter_from_Graz_6
+Letter_from_Graz_6,Might we suggest that you devote yourself to pursuits more befitting a lady of your station? Not every woman possessed of an imagination need become an author.,Letter_from_Graz_7
+Letter_from_Graz_7,"Respectfully,",Letter_from_Graz_8
+Letter_from_Graz_8,The Editorial Board.,
+Responsibility_note_1,WRITING: Set aside enough time to work on your novel every day. Surely you didn't come all this way to leave it unfinished!,Responsibility_note_2
+Responsibility_note_2,MEALS: Cook fresh fish at the stove and eat at the dining table. Tinned food needs no preparation.,Responsibility_note_3
+Responsibility_note_3,"FEEDING THE CATS: Give each cat fresh fish, cooked food or tinned food every day. Avoid spoiled food. ",Responsibility_note_5
+Responsibility_note_5,THE HEARTH: One log should keep the fire burning until the following morning.,Responsibility_note_8
+Responsibility_note_9,PROVISIONS: Use the axe to collect firewood.,Responsibility_note_12
+Responsibility_note_5,THE HEARTH: One log should keep the fire burning until the following morning.,Responsibility_note_8
+Responsibility_note_8,FISHING: Take the fishing rod down to the lake to catch fresh fish.,Responsibility_note_9
+Responsibility_note_9,PROVISIONS: Use the axe to collect firewood.,Responsibility_note_10
+Responsibility_note_12,"COMFORT: Give both cats some affection every day. A good meal, a warm fire and a purring cat can do wonders for one's spirits.",
+Responsibility_note_13,BRANKO: Remember to stroke his hair. He so enjoys the company.,
+Newspaper_1,"SEVERE WINTER EXPECTED: With temperatures expected to fall sharply in the coming days, residents are advised to lay in provisions and firewood. Lakes may freeze entirely, and outlying households risk being cut off by heavy snowfall.",
+Folklore_book_1,"For centuries, the Alpine peoples have cherished the twelve nights between Christmas and Epiphany as the Rauhnächte, a wondrous time when the veil between our world and that of the spirits grows thin.",Folklore_book_2
+Folklore_book_2,"Among the spirits wandering beneath the winter stars is Frau Perchta, a gracious visitor to those who tend their homes and loved ones with devotion, though less forgiving of those who neglect them.",
+Folklore_punishment_1,"Woe to those whom Perchta finds wanting, for she shall cleave open their bellies, tear out their entrails and stuff their hollow bodies with straw and stones, leaving them as wretched effigies of their own neglect.",
+Day_1_opening_1,A routine of her own.,
+Novel_day_1_1,The young woman had always longed to meet someone in the most unexpected of places and be swept off her feet.,
+Shed_discovery_1,"She found an instrument, unfinished, among the logs and shavings. Perhaps he was more sensitive than she had thought.",
+Fishing_rod_received_1,"Despite the smell, there was something charming about a man being able to sit still with his thoughts for this long.",
+Fisherman_day_1_nighttime_1,"For the first time in years, the woman felt at ease in this warm cottage; at ease in company, even.",
+Day_2_opening_1,The beauty in the mundane.,
+Novel_day_2_1,"After but a few days, she found herself becoming increasingly curious about him: his habits, his past, and whether his shirt would smell as good on her.",
+Fisherman_day_2_daytime_1,"The man's responsibilities extended far beyond this lake. The property and its surrounding woods were entrusted to his care, yet he seemed so serene.",
+Fisherman_day_2_nighttime_1,"She had caught him smiling as he leafed through her manuscript earlier, and over dinner he had told her of the local traditions surrounding Frau Perchta.",
+Day_3_opening_1,A heart that would not rest.,
+Novel_day_3_1,"In these cold days, she took care of him, and he of her. Nothing could be more blissful.",
+Fisherman_day_3_daytime_1,He was still fishing. Perhaps he simply wanted to stock up for the weather to come?,
+Fisherman_day_3_nighttime_1,"Before she knew what was happening, her hands were in his. How coarse they were! They spent the evening swaying to the howling wind.",
+Day_4_opening_1,The dance of desire and duty.,
+Novel_day_4_1,"Devotion was a curious thing, for what was love without care but lust?",
+Fisherman_day_4_daytime_1,"Still fishing. It wasn't as though he ever brought any fish home, either. She did.",
+Fisherman_day_4_nighttime_1,"Despite her reservations, she found his scent and smirk disarming. That night, she surrendered to a warmth no hearth could kindle.",
+Day_5_opening_1,Winter came.,
+Novel_day_5_1,"The morning was chill-swept, the cottage empty. Breakfast had not been shared.",
+Day_6_opening_1,Frost in the heart's blood.,
+Novel_day_6_1,"Upon the following morrow, where once love had flowed, negligence had left only rime.",
+Unexplained_writing_1,Let him who would not tend the hearth be consumed by the cold. What mercy is owed to those who afford none?,Unexplained_writing_2
+Unexplained_writing_2,"How peculiar, to recognise the words as her own yet have no recollection of giving them life.",
+Day_7_opening_1,New Year's frost.,
+Novel_day_7_1,"The Lady of the Mountains had seen the gulf between professed devotion and true diligence, and graciously put an end to it.",
+Day_8_opening_1,The narrowing world.,
+Novel_day_8_1,"There was satisfaction in the newfound isolation. Wherever he was, she hoped the snow was hungry.",
+Fisherman_clothing_discovered_1,Thank the mountains. It seemed the Lady had delivered her from his negligent grasp.,
+Sophia_clothing_discovered_1,Yet she did not remember leaving this here. It must have blown out of an open window.,
+Day_9_opening_1,A snowy tomb.,
+Novel_day_9_1,Her dutiful nature had earned her the safety of this cocoon of woven words.,
+Fisherman_head_examined_1,"He had returned! Still as handsome, still smirking, still smelling of lavender and soot.",
+Novel_day_10_1,"Duty transcended even death. The Lady had returned him to her, to serve forevermore.",
+Fisherman_corpse_discovered_1,"As expected, the stones and straw were still in his belly. An effigy to adorn this cold room forevermore.",
+Day_11_opening_1,The beauty in the mundane.,
+Novel_day_11_1,Her judgement had been sound. Things were once again as they ought to be.,
+Day_12_opening_1,A season of binding.,
+Novel_day_12_1,"And so it was that she bound herself to him forevermore, never again to leave these woods.",
+Ending_1,Hope for snowdrops.,Ending_2
+Ending_2,"Five years it had taken her to write a love story, and but twelve rough nights to live one.",
+Cat_starved_1,"No, no, no. This should not have happened. How could she have forgotten? How careless.",
+Death_starvation_1,"In her hunger for love, she forgot her own.",
+Death_freezing_1,"What is there to do but freeze in a cold, cold world?",
+Death_sanity_1,And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on-,
+Item_disappearance_1,"Something was missing. Well, she hoped whatever animal had taken it was enjoying the fruits of her neglect.",
+Item_disappearance_2,"A reprimand for negligence. And yet, she needed it to survive.",
+Wall_warmth_1,"Keep warm, lest winter claim you.",
+Wall_sanity_1,A purring cat soothes a troubled mind.,
+Wall_rest_1,Retire before weariness claims you.,
+Wall_belongings_1,Let no belonging sleep beneath the stars.,

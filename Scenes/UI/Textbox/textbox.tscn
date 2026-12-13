@@ -2,6 +2,13 @@
 
 [ext_resource type="Script" uid="uid://b8hb0rl0fh8n3" path="res://Scripts/UI/Textbox/textbox.gd" id="1_rd8sq"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukqxg"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.8980392, 0.8352941, 0.7019608, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w51f7"]
 content_margin_left = 10.0
 content_margin_top = 10.0
@@ -15,6 +22,54 @@ PanelContainer/styles/panel = SubResource("StyleBoxFlat_w51f7")
 [node name="Textbox" type="CanvasLayer" unique_id=1986213271]
 layer = 60
 script = ExtResource("1_rd8sq")
+
+[node name="DocumentPanel" type="PanelContainer" parent="." unique_id=604151246]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_ukqxg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DocumentPanel" unique_id=357141225]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="DocumentPanel/VBoxContainer" unique_id=134090817]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21176471, 0.16862746, 0.13333334, 1)
+theme_override_font_sizes/font_size = 18
+text = "Test tittie"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="DocumentPanel/VBoxContainer" unique_id=1933833630]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Left" type="RichTextLabel" parent="DocumentPanel/VBoxContainer/Columns" unique_id=1569560382]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.21176471, 0.16862746, 0.13333334, 1)
+theme_override_constants/line_separation = 1
+theme_override_font_sizes/normal_font_size = 12
+text = "test text"
+
+[node name="Right" type="RichTextLabel" parent="DocumentPanel/VBoxContainer/Columns" unique_id=1449397174]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.21176471, 0.16862746, 0.13333334, 1)
+theme_override_constants/line_separation = 1
+theme_override_font_sizes/normal_font_size = 12
+text = "test text"
+
+[node name="CloseHint" type="Label" parent="DocumentPanel/VBoxContainer" unique_id=1930232932]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47058824, 0.39215687, 0.3137255, 1)
+theme_override_font_sizes/font_size = 10
+text = "Press Space to close"
+horizontal_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=761841377]
 anchors_preset = 12

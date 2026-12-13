@@ -1,9 +1,11 @@
+
 extends InteractableArea
 class_name Typewriter
 
 signal writing_performed(day: int)
 
 @export var day_manager: DayManager
+@export var fisherman_head: FishermanHead
 
 var last_written_day: int = -1
 
@@ -28,12 +30,16 @@ func can_interact(inventory_node: Inventory) -> bool:
 	if has_written_today():
 		return false
 
-	var total_cost := (
-		GameBalance.get_active().activities.writing_time_deduction
-		+ GameBalance.get_active().activities.writing_animation_duration
-	)
+	if day_manager.current_day == 10:
+		if fisherman_head == null:
+			return false
 
-	return day_manager.remaining_time >= total_cost
+		if not fisherman_head.has_been_examined:
+			return false
+
+	return day_manager.remaining_time > (
+		GameBalance.get_active().activities.writing_time_deduction
+	)
 
 
 func _on_interact(inventory_node: Inventory) -> void:
@@ -42,17 +48,61 @@ func _on_interact(inventory_node: Inventory) -> void:
 	if not player.start_activity(&"writing"):
 		return
 
-	last_written_day = day_manager.current_day
+	var writing_day: int = day_manager.current_day
 
-	writing_performed.emit(last_written_day)
+	last_written_day = writing_day
+	writing_performed.emit(writing_day)
 
-	day_manager.deduct_time(GameBalance.get_active().activities.writing_time_deduction)
+	day_manager.deduct_time(
+		GameBalance.get_active().activities.writing_time_deduction
+	)
 
-	await get_tree().create_timer(
-		GameBalance.get_active().activities.writing_animation_duration,
-		false
-	).timeout
+	if day_manager.current_day != writing_day \
+		or not day_manager.timer_running:
+		player.finish_activity()
+		return
 
-	player.finish_activity()
+	var animation_nodes: Array[Node] = [
+		player.get_node_or_null(
+			"NodesToFlip/AnimatedSprite2D"
+		),
+		player.get_node_or_null(
+			"CharacterBodyStateEngine/AnimationPlayer"
+		),
+		player.get_node_or_null(
+			"CharacterBodyStateEngine/AnimationTree"
+		)
+	]
 
-	print("Writing completed on day ", last_written_day)
+	var previous_process_modes: Dictionary = {}
+
+	for node in animation_nodes:
+		if node == null:
+			continue
+
+		previous_process_modes[node] = node.process_mode
+		node.process_mode = Node.PROCESS_MODE_ALWAYS
+
+	await show_novel_excerpt(writing_day)
+
+	for node in previous_process_modes:
+		if is_instance_valid(node):
+			node.process_mode = previous_process_modes[node]
+
+	if is_instance_valid(player):
+		player.finish_activity()
+
+
+func show_novel_excerpt(day: int) -> void:
+	var narrative = get_tree().current_scene.get_node_or_null(
+		"Textbox"
+	)
+
+	if narrative == null:
+		push_warning("Typewriter: Textbox not found.")
+		return
+
+	var prose_id: String = "Novel_day_%d_1" % day
+
+	if narrative.show_line(prose_id):
+		await narrative.sequence_completed

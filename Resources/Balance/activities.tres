@@ -1,11 +1,8 @@
-[gd_resource type="Resource" script_class="ActivityConfig" format=3]
+[gd_resource type="Resource" script_class="ActivityConfig" format=3 uid="uid://b2arayyguxaji"]
 
-[ext_resource type="Script" path="res://Scripts/Resources/Balance/activity_config.gd" id="1_cfg"]
+[ext_resource type="Script" uid="uid://mkfju3bllphp" path="res://Scripts/Resources/Balance/activity_config.gd" id="1_cfg"]
 
 [resource]
 script = ExtResource("1_cfg")
-writing_time_deduction = 27.0
-writing_animation_duration = 3.0
-petting_duration = 3.0
-hearth_sanity_gain = 1.0
-hearth_sanity_interval = 5.0
+writing_time_deduction = 15.0
+hearth_sanity_gain = 2.0
