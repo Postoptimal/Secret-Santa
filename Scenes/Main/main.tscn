@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="12_8sujb"]
 [ext_resource type="PackedScene" uid="uid://c4765iqo6nmsi" path="res://Scenes/Interactables/bed.tscn" id="12_c4b4r"]
 [ext_resource type="Script" uid="uid://o4qwrvcpmmbl" path="res://Scripts/Events/ScriptedHorror/clothing_discovery.gd" id="12_eo50k"]
+[ext_resource type="Script" uid="uid://dem58c4qu7c7u" path="res://Scripts/UI/introduction_tutorial.gd" id="12_ksp86"]
 [ext_resource type="Script" uid="uid://c1paops4gq10b" path="res://Scripts/Events/ScriptedHorror/head_event.gd" id="13_h4gp5"]
 [ext_resource type="TileSet" uid="uid://oltiw87j7m0w" path="res://Resources/Tilesets/SwitchableTerrain.tres" id="13_wbulw"]
 [ext_resource type="Script" uid="uid://b7kyk1t13qsrd" path="res://Scripts/Logic/TilesetSwitchingTiles/tileset_switching_tiles.gd" id="14_js8sm"]
@@ -299,6 +300,9 @@ warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthMana
 cottage_entrance = NodePath("../../World/Doors/OutsideDoorToInside")
 suitcase_resource = ExtResource("11_6h4e3")
 suitcase_spawn = NodePath("../../World/Exterior/SuitcaseSpawn")
+
+[node name="IntroductionTutorial" type="CanvasLayer" parent="Systems/IntroductionManager" unique_id=1741908559]
+script = ExtResource("12_ksp86")
 
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager")]
 script = ExtResource("7_v4agm")
