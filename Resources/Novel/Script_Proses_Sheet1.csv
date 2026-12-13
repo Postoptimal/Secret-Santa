@@ -4,7 +4,14 @@ Opening_1,"Sophia had been living towards this retreat for months, if not years.
 Opening_3,"At last, she might finish her romance novel, Rauhnächte, after five long years of writing.",
 Fisherman_1,"Her eyes immediately fell upon her landlord, Branko Vuk. He had a broad-shouldered, woodsy sort of handsomeness about him.",Fisherman_2
 Fisherman_2,"In his correspondence, he had mentioned having a spare room for the twelve nights of Christmas, not wishing to spend them alone and appreciating some help around the house.",
-Letter_from_Graz_1,"Graz, 14 December 1931. Dear Miss Sophia, whilst your literary talents are apparent, we cannot in good conscience publish a romance which so fondly entertains pagan superstitions. Might we advise you to direct your considerable imagination towards subjects more becoming of a young woman of respectable upbringing? We trust that your ambitions have not entirely eclipsed your better judgement. Respectfully, the Editorial Board.",
+Letter_from_Graz_1,"Graz, 14 December 1931.",Letter_from_Graz_2
+Letter_from_Graz_2,"Dear Miss Sophia,",Letter_from_Graz_3
+Letter_from_Graz_3,"Whilst your literary talents are apparent, we regret that you have seen fit to squander them upon a romance so enamoured with the superstitions of uneducated countryfolk.",Letter_from_Graz_4
+Letter_from_Graz_4,"That a young woman of respectable upbringing should concern herself so intimately with such subjects is, frankly, unbecoming.",Letter_from_Graz_5
+Letter_from_Graz_5,"We had hoped that five years of literary endeavour might have cultivated in you a more discerning taste. It appears, regrettably, that they have merely encouraged your peculiar indulgences.",Letter_from_Graz_6
+Letter_from_Graz_6,Might we suggest that you devote yourself to pursuits more befitting a lady of your station? Not every woman possessed of an imagination need become an author.,Letter_from_Graz_7
+Letter_from_Graz_7,"Respectfully,",Letter_from_Graz_8
+Letter_from_Graz_8,The Editorial Board.,
 Responsibility_note_1,WRITING: Set aside enough time to work on your novel every day. Surely you didn't come all this way to leave it unfinished!,Responsibility_note_2
 Responsibility_note_2,MEALS: Cook fresh fish at the stove and eat at the dining table. Tinned food needs no preparation. Eat daily; three days without food could prove fatal.,Responsibility_note_3
 Responsibility_note_3,"FEEDING THE CATS: Give each cat fresh fish, cooked food or tinned food every day. Avoid spoiled food. They won't survive five days without eating.",Responsibility_note_5

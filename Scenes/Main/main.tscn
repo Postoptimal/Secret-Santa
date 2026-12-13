@@ -79,7 +79,9 @@
 [ext_resource type="Script" uid="uid://ckjqbwl8bwyfa" path="res://Scripts/Logic/Systems/Lighting/lighting_controller.gd" id="64_wyvfc"]
 [ext_resource type="Shader" uid="uid://bquhtoytnls1m" path="res://Shaders/Lighting/outdoor_visibility.gdshader" id="65_5dnw0"]
 [ext_resource type="Shader" uid="uid://vr4c4c0qjag6" path="res://Shaders/Lighting/bedroom_concealment.gdshader" id="65_e05v0"]
+[ext_resource type="Texture2D" uid="uid://5lkelhxymd1y" path="res://Assets/Art/Items/NewsPaper.png" id="65_ff7xd"]
 [ext_resource type="Texture2D" uid="uid://dqbw6a13gkeoi" path="res://Assets/Art/Items/Knife.png" id="65_salio"]
+[ext_resource type="Texture2D" uid="uid://b6p7tigw7dq1k" path="res://Assets/Art/Items/Letter.png" id="66_4vdw8"]
 [ext_resource type="Script" uid="uid://bw4x3qb58f8wr" path="res://Scripts/Logic/Systems/Lighting/bedroom_concealment.gd" id="66_mwrwv"]
 [ext_resource type="Shader" uid="uid://bdaa22jrwtj3u" path="res://Shaders/Effects/sanity_desaturation.gdshader" id="68_mwrwv"]
 [ext_resource type="Script" uid="uid://cywq1si8sy0xg" path="res://Scripts/Logic/Effects/sanity_desaturation.gd" id="69_ffe66"]
@@ -105,6 +107,10 @@ size = Vector2(272, 112)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8oboy"]
 size = Vector2(128, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukqxg"]
+atlas = ExtResource("66_4vdw8")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ka624"]
 size = Vector2(30, 20)
@@ -669,6 +675,21 @@ day_manager = NodePath("../../../Systems/DayManager")
 position = Vector2(1256, -50)
 sprite_texture = ExtResource("64_ukqxg")
 prose_id = "Wall_belongings_1"
+day_manager = NodePath("../../../Systems/DayManager")
+
+[node name="NewsPaper" parent="World/Items" unique_id=437180928 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
+position = Vector2(1192, -49)
+sprite_texture = ExtResource("65_ff7xd")
+document_title = "The Ljutomer Herald"
+prose_id = "Newspaper_1"
+day_manager = NodePath("../../../Systems/DayManager")
+first_day = 0
+
+[node name="RejectionLetter" parent="World/Items" unique_id=436230747 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
+position = Vector2(1221, -51)
+sprite_texture = SubResource("AtlasTexture_ukqxg")
+document_title = "Regarding Your Manuscript"
+prose_id = "Letter_from_Graz_1"
 day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
