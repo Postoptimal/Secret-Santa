@@ -1,3 +1,4 @@
+
 extends CanvasLayer
 
 @export_group("Appearance")
@@ -26,23 +27,31 @@ var storage_counts: Dictionary = {}
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 15
+
 	create_hint_label()
 	hide()
+
 	call_deferred("register_targets")
 
 
 func create_hint_label() -> void:
 	hint_label = Label.new()
 	add_child(hint_label)
-	hint_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+
+	hint_label.set_anchors_and_offsets_preset(
+		Control.PRESET_BOTTOM_WIDE
+	)
+
 	hint_label.offset_left = 12.0
 	hint_label.offset_right = -12.0
 	hint_label.offset_top = -bottom_margin - 40.0
 	hint_label.offset_bottom = -bottom_margin
+
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
 	hint_label.add_theme_font_size_override("font_size", font_size)
 	hint_label.add_theme_color_override("font_color", font_colour)
 	hint_label.add_theme_color_override("font_outline_color", outline_colour)
@@ -57,6 +66,7 @@ func register_targets() -> void:
 		return
 
 	var player := introduction_manager.warmth_manager.get_parent()
+
 	inventory = player.get_node_or_null("Inventory") as Inventory
 
 	if inventory == null or get_tree().current_scene == null:
@@ -66,32 +76,51 @@ func register_targets() -> void:
 		if node is ResourceSource:
 			var source := node as ResourceSource
 			sources.append(source)
-			source.resource_generated.connect(_on_resource_generated.bind(source))
+			source.resource_generated.connect(
+				_on_resource_generated.bind(source)
+			)
+
 		elif node is Hearth:
 			var hearth := node as Hearth
 			hearths.append(hearth)
-			hearth.hearth_lit.connect(_complete.bind(&"light_hearth"))
+			hearth.hearth_lit.connect(
+				_complete.bind(&"light_hearth")
+			)
+
 		elif node is Stove:
 			var stove := node as Stove
 			stoves.append(stove)
-			stove.food_cooked.connect(_complete.bind(&"cook_food"))
+			stove.food_cooked.connect(
+				_complete.bind(&"cook_food")
+			)
+
 		elif node is DiningTable:
 			var table := node as DiningTable
 			tables.append(table)
 			table.food_eaten.connect(_on_food_eaten)
+
 		elif node is CatInteraction:
 			var cat := node as CatInteraction
 			cats.append(cat)
 			cat.cat_fed.connect(_on_cat_fed)
+
 		elif node is Storage:
 			var storage := node as Storage
 			storages.append(storage)
+
 			storage_counts[storage] = storage.get_item_count()
-			storage.storage_changed.connect(_on_storage_changed.bind(storage))
+
+			storage.storage_changed.connect(
+				_on_storage_changed.bind(storage)
+			)
+
 		elif node is Door:
 			var door := node as Door
 			doors.append(door)
-			door.door_unlocked.connect(_on_door_unlocked.bind(door))
+			door.door_unlocked.connect(
+				_on_door_unlocked.bind(door)
+			)
+
 		elif node is HeldItemReader:
 			var reader := node as HeldItemReader
 			reader.document_read.connect(_on_document_read)
@@ -123,6 +152,9 @@ func _process(_delta: float) -> void:
 
 
 func can_show_tutorial() -> bool:
+	if not GameData.tutorials_enabled:
+		return false
+
 	if not targets_ready or not is_instance_valid(inventory):
 		return false
 
@@ -137,7 +169,9 @@ func can_show_tutorial() -> bool:
 	if introduction_manager.day_transition.transition_running:
 		return false
 
-	if day_manager.get_world_stats().get_value_of(Stats.GAME_STATE) != Stats.GameState.PLAYING:
+	if day_manager.get_world_stats().get_value_of(
+		Stats.GAME_STATE
+	) != Stats.GameState.PLAYING:
 		return false
 
 	var player := inventory.get_parent()
@@ -154,8 +188,13 @@ func get_hint(item: ItemResource) -> String:
 	var readable := item as ReadableItemResource
 
 	if readable != null and not is_completed(&"read_document"):
-		if not readable.get_prose_ids(introduction_manager.day_manager.current_day).is_empty():
-			return "Q: Read"
+		if not readable.get_prose_ids(
+			introduction_manager.day_manager.current_day
+		).is_empty():
+			return InputSettings.get_tutorial_hint(
+				"read_held_item",
+				"Read"
+			)
 
 	if not item.item_id.is_empty() and can_use_source(item.item_id):
 		match item.item_id:
@@ -190,7 +229,9 @@ func get_hint(item: ItemResource) -> String:
 				actions.append("Feed a cat")
 				break
 
-	if item.category == ItemResource.Category.KEY and not is_completed(key_action(item.item_id)):
+	if item.category == ItemResource.Category.KEY and not is_completed(
+		key_action(item.item_id)
+	):
 		for door in doors:
 			if is_instance_valid(door) and door.locked and door.key_id == item.item_id:
 				if door.can_interact(inventory):
@@ -214,7 +255,10 @@ func get_hint(item: ItemResource) -> String:
 	if actions.is_empty():
 		return ""
 
-	return "SPACE / LEFT CLICK: " + " / ".join(actions)
+	return InputSettings.get_tutorial_hint(
+		"action_primary",
+		" / ".join(actions)
+	)
 
 
 func can_use_source(item_id: StringName) -> bool:
@@ -245,6 +289,7 @@ func storage_action(category: ItemResource.Category) -> StringName:
 			return &"store_firewood"
 		ItemResource.Category.NARRATIVE:
 			return &"store_literature"
+
 	return &""
 
 
@@ -260,7 +305,10 @@ func _complete(action: StringName) -> void:
 		completed[action] = true
 
 
-func _on_resource_generated(_item: ItemNode, source: ResourceSource) -> void:
+func _on_resource_generated(
+	_item: ItemNode,
+	source: ResourceSource
+) -> void:
 	if not source.required_item_id.is_empty():
 		_complete(source_action(source.required_item_id))
 
@@ -281,6 +329,7 @@ func _on_door_unlocked(door: Door) -> void:
 func _on_storage_changed(storage: Storage) -> void:
 	var previous_count: int = storage_counts.get(storage, 0)
 	var current_count := storage.get_item_count()
+
 	storage_counts[storage] = current_count
 
 	if current_count > previous_count:

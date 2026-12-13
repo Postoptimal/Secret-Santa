@@ -43,27 +43,13 @@ func create_hint_label() -> void:
 
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	hint_label.add_theme_font_size_override(
-		"font_size",
-		font_size
-	)
-
-	hint_label.add_theme_color_override(
-		"font_color",
-		font_colour
-	)
-
-	hint_label.add_theme_color_override(
-		"font_outline_color",
-		outline_colour
-	)
-
-	hint_label.add_theme_constant_override(
-		"outline_size",
-		outline_size
-	)
+	hint_label.add_theme_font_size_override("font_size", font_size)
+	hint_label.add_theme_color_override("font_color", font_colour)
+	hint_label.add_theme_color_override("font_outline_color", outline_colour)
+	hint_label.add_theme_constant_override("outline_size", outline_size)
 
 
 func _process(_delta: float) -> void:
@@ -77,9 +63,16 @@ func _process(_delta: float) -> void:
 			update_movement_progress()
 
 		if movement_completed:
-			show_hint("SPACE / LEFT CLICK: Interact")
+			show_hint(
+				InputSettings.get_tutorial_hint(
+					"action_primary",
+					"Interact"
+				)
+			)
 		else:
-			show_hint("WASD / ARROW KEYS: Move")
+			show_hint(
+				InputSettings.get_movement_tutorial_hint()
+			)
 
 		return
 
@@ -102,15 +95,35 @@ func update_suitcase_tutorial() -> void:
 
 	if location == WarmthManager.Location.OUTDOORS:
 		if carrying_suitcase:
-			show_hint("SPACE / LEFT CLICK: Enter the cottage")
+			show_hint(
+				InputSettings.get_tutorial_hint(
+					"action_primary",
+					"Enter the cottage"
+				)
+			)
 		else:
-			show_hint("SPACE / LEFT CLICK: Pick up your suitcase")
+			show_hint(
+				InputSettings.get_tutorial_hint(
+					"action_primary",
+					"Pick up your suitcase"
+				)
+			)
 
 	elif location == WarmthManager.Location.COTTAGE:
 		if carrying_suitcase:
-			show_hint("RIGHT CLICK: Put down your suitcase")
+			show_hint(
+				InputSettings.get_tutorial_hint(
+					"action_secondary",
+					"Put down your suitcase"
+				)
+			)
 		else:
-			show_hint("SPACE / LEFT CLICK: Interact with the bed")
+			show_hint(
+				InputSettings.get_tutorial_hint(
+					"action_primary",
+					"Interact with the bed"
+				)
+			)
 
 	else:
 		hide()
@@ -168,5 +181,11 @@ func update_movement_progress() -> void:
 
 
 func show_hint(message: String) -> void:
-	hint_label.text = message
+	if not GameData.tutorials_enabled:
+		hide()
+		return
+
+	if hint_label.text != message:
+		hint_label.text = message
+
 	show()
