@@ -36,7 +36,7 @@ func _ready() -> void:
 
 
 func kill_player(cause: DeathCause) -> void:
-	if is_dead:
+	if is_dead or day_manager.is_epilogue:
 		return
 
 	day_manager.get_world_stats().set_value_of(
