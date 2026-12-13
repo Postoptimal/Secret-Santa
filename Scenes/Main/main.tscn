@@ -306,10 +306,11 @@ horror_events = Array[ExtResource("17_pmku7")]([ExtResource("20_psit5")])
 player = NodePath("../../../World/Characters/MainCharacterBody2D")
 event_parent = NodePath("../../../World/HorrorEvents/DynamicEvents")
 
-[node name="ItemDisappearanceManager" type="Node" parent="Systems" unique_id=1365383747 node_paths=PackedStringArray("end_of_day_manager", "responsibility_manager")]
+[node name="ItemDisappearanceManager" type="Node" parent="Systems" unique_id=1365383747 node_paths=PackedStringArray("end_of_day_manager", "responsibility_manager", "narrative_textbox")]
 script = ExtResource("23_bn4n1")
 end_of_day_manager = NodePath("../EndOfDayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
+narrative_textbox = NodePath("../../Textbox")
 
 [node name="AmbienceManager" type="Node2D" parent="Systems" unique_id=1203071455 node_paths=PackedStringArray("day_manager", "warmth_manager", "player", "window_sources")]
 script = ExtResource("22_gnul7")
