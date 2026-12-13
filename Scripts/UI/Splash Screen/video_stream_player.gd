@@ -6,7 +6,6 @@ var regular_logo: VideoStream = preload("uid://bgkcrj18hmoxy")
 
 
 func _ready() -> void:
-	# Plays the logo video and opens the groove setup when it ends.
 	if not finished.is_connected(_on_finished):
 		finished.connect(_on_finished)
 
@@ -15,4 +14,11 @@ func _ready() -> void:
 
 
 func _on_finished() -> void:
-	SceneManager.go("groove")
+	var tween := create_tween()
+
+	tween.tween_property(logo_player, "modulate:a", 0.0, 0.8)
+	tween.tween_interval(1.0)
+
+	await tween.finished
+
+	SceneManager.go("main_menu", 0.0)

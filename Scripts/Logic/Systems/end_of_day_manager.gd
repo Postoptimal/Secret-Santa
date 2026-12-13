@@ -10,6 +10,7 @@ signal day_completed(day: int)
 @export var death_manager: DeathManager
 @export var bed: Bed
 @export var wake_up_position: Marker2D
+@export var day_transition: DayTransition
 
 var last_completed_day: int = -1
 
@@ -29,18 +30,52 @@ var game_completed: bool:
 		if value:
 			_set_game_state(Stats.GameState.WON)
 
+
 func _ready() -> void:
 	bed.player_slept.connect(_on_player_slept)
 	day_manager.timer_expired.connect(_on_timer_expired)
 	day_manager.final_day_completed.connect(_on_final_day_completed)
 
+	call_deferred("_show_initial_day")
+
+
+func _show_initial_day() -> void:
+	if day_transition == null:
+		return
+
+	if day_manager.current_day != 1:
+		return
+
+	if not day_manager.timer_running:
+		return
+
+	day_manager.pause_timer()
+
+	day_transition.begin_from_black()
+
+	await day_transition.show_date(
+		day_manager.current_day
+	)
+
+	await day_transition.reveal()
+
+	if not death_manager.is_dead:
+		day_manager.resume_timer()
+
 
 func _get_game_state() -> int:
-	return int(day_manager.get_world_stats().get_value_of(Stats.GAME_STATE))
+	return int(
+		day_manager.get_world_stats().get_value_of(
+			Stats.GAME_STATE
+		)
+	)
 
 
 func _set_game_state(state: Stats.GameState) -> void:
-	day_manager.get_world_stats().set_value_of(Stats.GAME_STATE, state)
+	day_manager.get_world_stats().set_value_of(
+		Stats.GAME_STATE,
+		state
+	)
 
 
 func _on_player_slept(day: int) -> void:
@@ -50,28 +85,43 @@ func _on_player_slept(day: int) -> void:
 func _on_timer_expired() -> void:
 	print("Sophia collapsed from exhaustion.")
 
-	request_end_of_day(day_manager.current_day, true)
+	request_end_of_day(
+		day_manager.current_day,
+		true
+	)
 
 
-
-func request_end_of_day(day: int, collapsed: bool = false) -> void:
+func request_end_of_day(
+	day: int,
+	collapsed: bool = false
+) -> void:
 	if evaluation_running or death_manager.is_dead or game_completed:
 		return
 
 	if last_completed_day == day:
 		return
 
+	if day_transition != null:
+		if day_transition.transition_running:
+			return
+
 	evaluation_running = true
 
 	day_manager.pause_timer()
 
-	call_deferred("_evaluate_day", day, collapsed)
+	call_deferred(
+		"_evaluate_day",
+		day,
+		collapsed
+	)
 
 
-func _evaluate_day(day: int, collapsed: bool = false) -> void:
+func _evaluate_day(
+	day: int,
+	_collapsed: bool = false
+) -> void:
 	var player := warmth_manager.get_parent()
 
-	# Allow ongoing activities to finish before evaluation.
 	while player.get("activity_active") == true:
 		if death_manager.is_dead:
 			evaluation_running = false
@@ -81,6 +131,17 @@ func _evaluate_day(day: int, collapsed: bool = false) -> void:
 
 	if death_manager.is_dead or day_manager.current_day != day:
 		evaluation_running = false
+		return
+
+	if day_transition != null:
+		await day_transition.fade_to_black()
+
+	if death_manager.is_dead:
+		evaluation_running = false
+
+		if day_transition != null:
+			day_transition.finish_in_black()
+
 		return
 
 	last_completed_day = day
@@ -99,15 +160,56 @@ func _evaluate_day(day: int, collapsed: bool = false) -> void:
 
 	day_completed.emit(day)
 
-	evaluation_running = false
-
 	if death_manager.is_dead:
+		evaluation_running = false
+
+		if day_transition != null:
+			day_transition.finish_in_black()
+
 		return
 
-	if collapsed:
-		return_player_to_bed()
+	var next_day := day + 1
+
+	if day_transition != null and next_day != 10:
+		await day_transition.show_date(next_day)
+
+	if day >= day_manager.get_calendar().get_final_day():
+		evaluation_running = false
+
+		if day_transition != null:
+			day_transition.finish_in_black()
+
+		day_manager.advance_day()
+		return
+
+	return_player_to_bed()
+
+	evaluation_running = false
+
+	if day_transition == null:
+		day_manager.advance_day()
+		return
+
+	day_transition.release_game()
 
 	day_manager.advance_day()
+
+	var should_resume := day_manager.timer_running
+
+	day_manager.pause_timer()
+
+	day_transition.freeze_game()
+
+	var camera := get_viewport().get_camera_2d()
+
+	if camera != null:
+		camera.reset_smoothing()
+		camera.force_update_scroll()
+
+	await day_transition.reveal()
+
+	if should_resume and not death_manager.is_dead:
+		day_manager.resume_timer()
 
 
 func _on_final_day_completed() -> void:
@@ -115,6 +217,7 @@ func _on_final_day_completed() -> void:
 		return
 
 	game_completed = true
+
 	day_manager.pause_timer()
 
 	print("Sophia survived the Rauhnächte!")
@@ -124,7 +227,9 @@ func _on_final_day_completed() -> void:
 
 func return_player_to_bed() -> void:
 	if wake_up_position == null:
-		push_warning("EndOfDayManager: Wake-up position not assigned.")
+		push_warning(
+			"EndOfDayManager: Wake-up position not assigned."
+		)
 		return
 
 	var player := warmth_manager.get_parent() as CharacterBody2D

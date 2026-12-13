@@ -14,6 +14,7 @@ extends Node2D
 	$Doors/InsideDestination
 )
 
+#func setup_node_references
 
 func _ready() -> void:
 	connect_signals()

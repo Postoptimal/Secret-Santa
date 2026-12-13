@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ilhcms2j1w5l"]
+
+[ext_resource type="Script" uid="uid://cax7isbeb2ypy" path="res://Scripts/Interactables/Horror/fisherman_corpse.gd" id="1_uq3hc"]
+[ext_resource type="Texture2D" uid="uid://bmxxml8s0ujyh" path="res://Assets/Art/Characters/Fisherman.png" id="2_f3h3o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
+
+[node name="FishermanCorpse" type="Area2D" unique_id=1285157406]
+script = ExtResource("1_uq3hc")
+corpse_texture = ExtResource("2_f3h3o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1251101506]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=846503407]
+shape = SubResource("CircleShape2D_715ky")

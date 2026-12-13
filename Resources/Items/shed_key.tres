@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://cbo4p2pha5wf0"]
 
 [ext_resource type="Script" uid="uid://daoggem176bsa" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="1_d4n21"]
-[ext_resource type="Texture2D" uid="uid://cufoivq6bk61o" path="res://Assets/Art/Environment/ShedKey.png" id="2_4eift"]
+[ext_resource type="Texture2D" uid="uid://d2o67qu3sbsb5" path="res://Assets/Art/Items/whed_key.png" id="2_4eift"]
 
 [resource]
 script = ExtResource("1_d4n21")

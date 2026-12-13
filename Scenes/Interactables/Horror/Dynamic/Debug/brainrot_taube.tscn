@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://duvdfllmy3d4w"]
+
+[ext_resource type="Script" uid="uid://b3xgp6eiyqat7" path="res://Scripts/Events/DynamicHorror/debug_brainrot_taube.gd" id="1_x1mx2"]
+[ext_resource type="Texture2D" uid="uid://vmo0m0iwl2pu" path="res://Assets/Art/Characters/brainrot_taube.png" id="2_6br48"]
+[ext_resource type="AudioStream" uid="uid://cujtg8fmfkmki" path="res://Assets/Audio/SFX/hallo.wav" id="2_n6by8"]
+[ext_resource type="AudioStream" uid="uid://drb3y6l7rounh" path="res://Assets/Audio/SFX/paranoide.wav" id="3_iols4"]
+
+[node name="BrainrotTaube" type="Node2D" unique_id=1395683294]
+script = ExtResource("1_x1mx2")
+appearance_sfx = ExtResource("2_n6by8")
+disappearance_sfx = ExtResource("3_iols4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1783992650]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_6br48")
+
+[node name="Timer" type="Timer" parent="." unique_id=1969059019]
+wait_time = 5.0
+one_shot = true

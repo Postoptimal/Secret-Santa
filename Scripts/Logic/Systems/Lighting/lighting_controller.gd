@@ -1,0 +1,283 @@
+extends Node2D
+
+@export_group("References")
+@export var day_manager: DayManager
+@export var warmth_manager: WarmthManager
+@export var hearth: Hearth
+@export var outdoor_visibility: ColorRect
+
+@export_group("Act I")
+@export var act_one_sunrise := Color("#ffc49a")
+@export var act_one_daylight := Color("#f0f3ff")
+@export var act_one_dusk := Color("#f2a06f")
+@export var act_one_night := Color("#899ab9")
+@export_group("Act II")
+@export var act_two_sunrise := Color("#e9ad83")
+@export var act_two_daylight := Color("#d0dbe8")
+@export var act_two_dusk := Color("#d18d6b")
+@export var act_two_night := Color("#596f92")
+@export_group("Act III")
+@export var act_three_sunrise := Color("#cf997b")
+@export var act_three_daylight := Color("#b5c5d6")
+@export var act_three_dusk := Color("#b87b62")
+@export var act_three_night := Color("#495b78")
+
+@export_group("Day Cycle")
+@export_range(0.01, 0.4) var morning_fraction := 0.15
+@export_range(0.01, 0.4) var dusk_fraction := 0.15
+@export_range(0.01, 0.4) var evening_fraction := 0.15
+@export_range(0.0, 0.5) var late_night_darkening := 0.10
+@export var ambient_transition_speed := 4.0
+
+@export_group("Ambient Darkness")
+@export_range(0.0, 1.0) var cottage_day_multiplier := 0.72
+@export_range(0.0, 1.0) var cottage_night_multiplier := 0.30
+@export_range(0.0, 1.0) var shed_day_multiplier := 0.65
+@export_range(0.0, 1.0) var shed_night_multiplier := 0.25
+@export_range(0.0, 1.0) var outdoor_night_multiplier := 0.78
+@export_range(0.0, 1.0) var snowy_day_multiplier := 0.82
+@export_range(0.0, 1.0) var snowy_night_multiplier := 0.48
+
+@export_group("Hearth")
+@export var hearth_colour := Color("#ffb76b")
+@export var hearth_radius := 80.0
+@export var hearth_energy := 1.25
+@export var hearth_light_offset := Vector2(0, 8)
+@export var ignition_duration := 0.8
+@export var extinguish_duration := 0.25
+@export_range(0.0, 0.5) var flicker_strength := 0.08
+@export var flicker_speed := 3.0
+
+@export_group("Outdoor Visibility")
+@export var clear_night_radius := 55.0
+@export var snowy_day_radius := 57.5
+@export var snowy_night_radius := 22.0
+@export var fog_feather := 24.0
+@export_range(0.0, 1.0) var clear_night_fog := 0.48
+@export_range(0.0, 1.0) var snowy_day_fog := 0.65
+@export_range(0.0, 1.0) var snowy_night_fog := 0.98
+@export var day_fog_colour := Color("#a9b5c4")
+@export var night_fog_colour := Color("#080f1c")
+@export_range(0.0, 1.0) var snowfall_strength := 0.75
+
+@export_group("Snow Progression")
+@export_range(0.0, 1.0) var light_snowfall_strength := 0.35
+@export_range(0.0, 0.25) var first_snow_before_dusk := 0.05
+
+@onready var ambient_light: CanvasModulate = $AmbientLight
+@onready var hearth_light: PointLight2D = $HearthLight
+var fog_material: ShaderMaterial
+var hearth_visibility := 0.0
+var animation_time := 0.0
+var previous_day := -1
+var previous_location := -1
+var fog_amount := 0.0
+var fog_radius := 57.5
+var snow_amount := 0.0
+var blizzard_amount := 0.0
+var fog_colour := Color.WHITE
+
+func _ready() -> void:
+	if day_manager == null or warmth_manager == null or hearth == null:
+		push_warning("[LIGHTING] Assign DayManager, WarmthManager and Hearth.")
+		set_process(false)
+		return
+	_setup_hearth_light()
+	if outdoor_visibility != null:
+		outdoor_visibility.hide()
+		if outdoor_visibility.material is ShaderMaterial:
+			fog_material = outdoor_visibility.material.duplicate() as ShaderMaterial
+			outdoor_visibility.material = fog_material
+		else:
+			push_warning("[LIGHTING] Outdoor visibility needs a ShaderMaterial.")
+	hearth_visibility = 1.0 if hearth.is_lit() else 0.0
+	_update_lighting(0.0, true)
+
+func _process(delta: float) -> void:
+	animation_time += delta
+	_update_lighting(delta, false)
+
+func _update_lighting(delta: float, force: bool) -> void:
+	var day := day_manager.current_day
+	var location := int(warmth_manager.current_location)
+	var snap := force or day != previous_day or location != previous_location
+	previous_day = day
+	previous_location = location
+	var weight := 1.0 if snap else 1.0 - exp(-ambient_transition_speed * delta)
+	var cycle := _get_cycle()
+	var darkness := float(cycle["darkness"])
+	var colour: Color = cycle["colour"]
+	var weather := _get_snow_weather()
+	var snow_cover := float(weather["weather_mix"])
+	var outdoors := location == WarmthManager.Location.OUTDOORS
+	var multiplier := 1.0
+	match location:
+		WarmthManager.Location.COTTAGE:
+			multiplier = lerpf(cottage_day_multiplier, cottage_night_multiplier, darkness)
+		WarmthManager.Location.SHED:
+			multiplier = lerpf(shed_day_multiplier, shed_night_multiplier, darkness)
+		WarmthManager.Location.OUTDOORS:
+			multiplier = lerpf(1.0, outdoor_night_multiplier, darkness)
+			multiplier *= lerpf(1.0, lerpf(snowy_day_multiplier, snowy_night_multiplier, darkness), snow_cover)
+	var target := Color(colour.r * multiplier, colour.g * multiplier, colour.b * multiplier, 1.0)
+	ambient_light.color = ambient_light.color.lerp(target, weight)
+	_update_hearth(delta)
+	_update_fog(outdoors, weather, darkness, weight)
+
+func _get_cycle() -> Dictionary:
+	var sunrise := act_one_sunrise
+	var daylight := act_one_daylight
+	var dusk := act_one_dusk
+	var night := act_one_night
+	if day_manager.current_day >= 9:
+		sunrise = act_three_sunrise
+		daylight = act_three_daylight
+		dusk = act_three_dusk
+		night = act_three_night
+	elif day_manager.current_day >= 5:
+		sunrise = act_two_sunrise
+		daylight = act_two_daylight
+		dusk = act_two_dusk
+		night = act_two_night
+	var elapsed := day_manager.get_elapsed_time()
+	var opening := day_manager.opening_night_duration
+	var normal := maxf(day_manager.total_duration - opening, 0.001)
+	var daylight_length := normal * day_manager.get_calendar().daytime_ratio
+	var nighttime_length := normal - daylight_length
+	var night_start := opening + daylight_length
+	var special := day_manager.current_day == 10
+
+	if elapsed < opening:
+		if special:
+			return {"colour": night, "darkness": 1.0}
+		var progress := _smooth(elapsed / maxf(opening, 0.001))
+		return {"colour": night.lerp(sunrise, progress), "darkness": lerpf(1.0, 0.35, progress)}
+
+	if elapsed < night_start:
+		var progress := clampf((elapsed - opening) / maxf(daylight_length, 0.001), 0.0, 1.0)
+		if progress < morning_fraction:
+			var morning := _smooth(progress / maxf(morning_fraction, 0.001))
+			if special:
+				var tint: Color
+				if morning < 0.5:
+					tint = night.lerp(sunrise, _smooth(morning * 2.0))
+				else:
+					tint = sunrise.lerp(daylight, _smooth((morning - 0.5) * 2.0))
+				return {"colour": tint, "darkness": lerpf(1.0, 0.0, morning)}
+			return {"colour": sunrise.lerp(daylight, morning), "darkness": lerpf(0.35, 0.0, morning)}
+		if progress >= 1.0 - dusk_fraction:
+			var sunset := _smooth((progress - (1.0 - dusk_fraction)) / maxf(dusk_fraction, 0.001))
+			return {"colour": daylight.lerp(dusk, sunset), "darkness": lerpf(0.0, 0.35, sunset)}
+		return {"colour": daylight, "darkness": 0.0}
+
+	var night_progress := clampf((elapsed - night_start) / maxf(nighttime_length, 0.001), 0.0, 1.0)
+	if night_progress < evening_fraction:
+		var evening := _smooth(night_progress / maxf(evening_fraction, 0.001))
+		return {"colour": dusk.lerp(night, evening), "darkness": lerpf(0.35, 1.0, evening)}
+	var late_night := _smooth((night_progress - evening_fraction) / maxf(1.0 - evening_fraction, 0.001))
+	return {"colour": night.darkened(late_night * late_night_darkening), "darkness": 1.0}
+
+
+# SNOW PROGRESSION
+# Ground accumulation and falling snow are deliberately separate.
+func _get_snow_weather() -> Dictionary:
+	var calendar := day_manager.get_calendar()
+	var ground_snow := int(day_manager.get_world_stats().get_value_of(Stats.SNOW_AMOUNT))
+	var next_config := calendar.get_day(day_manager.current_day + 1)
+	var elapsed := day_manager.get_elapsed_time()
+	var opening := day_manager.opening_night_duration
+	var normal := maxf(day_manager.total_duration - opening, 0.001)
+	var daylight_length := normal * calendar.daytime_ratio
+	var nighttime_length := normal - daylight_length
+	var night_start := opening + daylight_length
+	var strength := 0.0
+	var weather_mix := 0.0
+	var blizzard := 0.0
+
+	if ground_snow >= 2:
+		weather_mix = 1.0
+		strength = snowfall_strength
+		# First blizzard begins only in the evening, never during the opening night.
+		if elapsed >= night_start and day_manager.is_night:
+			blizzard = _smooth((elapsed - night_start) / maxf(nighttime_length * evening_fraction, 0.001))
+	elif ground_snow == 1:
+		weather_mix = 1.0
+		strength = light_snowfall_strength
+	elif next_config != null and next_config.snow_amount >= 1:
+		# Start shortly before dusk on the day before the first accumulation.
+		var onset_fraction := clampf(1.0 - dusk_fraction - first_snow_before_dusk, 0.0, 1.0)
+		var onset := opening + daylight_length * onset_fraction
+		var buildup := _smooth((elapsed - onset) / maxf(night_start - onset, 0.001))
+		strength = light_snowfall_strength * buildup
+		weather_mix = buildup
+
+	return {"strength": strength, "weather_mix": weather_mix, "blizzard": blizzard}
+
+
+func _smooth(value: float) -> float:
+	var p := clampf(value, 0.0, 1.0)
+	return p * p * (3.0 - 2.0 * p)
+
+func _setup_hearth_light() -> void:
+	hearth_light.global_position = hearth.global_position + hearth_light_offset
+	hearth_light.color = hearth_colour
+	if hearth_light.texture == null:
+		var gradient := Gradient.new()
+		gradient.offsets = PackedFloat32Array([0.0, 0.30, 0.65, 1.0])
+		gradient.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.23), Color(1, 1, 1, 0)])
+		var texture := GradientTexture2D.new()
+		texture.width = 256
+		texture.height = 256
+		texture.gradient = gradient
+		texture.fill = GradientTexture2D.FILL_RADIAL
+		texture.fill_from = Vector2(0.5, 0.5)
+		texture.fill_to = Vector2(1.0, 0.5)
+		hearth_light.texture = texture
+	hearth_light.texture_scale = hearth_radius * 2.0 / maxf(float(hearth_light.texture.get_width()), 1.0)
+	hearth_light.energy = 0.0
+	hearth_light.enabled = false
+
+func _update_hearth(delta: float) -> void:
+	var lit := hearth.is_lit()
+	var duration := ignition_duration if lit else extinguish_duration
+	hearth_visibility = move_toward(hearth_visibility, 1.0 if lit else 0.0, delta / maxf(duration, 0.001))
+	hearth_light.enabled = hearth_visibility > 0.0
+	var t := animation_time * flicker_speed
+	var flicker := sin(t * 2.3) * 0.5 + sin(t * 4.7) * 0.3 + sin(t * 7.1) * 0.2
+	hearth_light.energy = hearth_energy * _smooth(hearth_visibility) * (1.0 + flicker * flicker_strength)
+
+func _update_fog(outdoors: bool, weather: Dictionary, darkness: float, weight: float) -> void:
+	if fog_material == null or outdoor_visibility == null:
+		return
+	if not outdoors:
+		outdoor_visibility.hide()
+		fog_amount = 0.0
+		snow_amount = 0.0
+		blizzard_amount = 0.0
+		return
+	var weather_mix := float(weather["weather_mix"])
+	var target_amount := lerpf(clear_night_fog * darkness, lerpf(snowy_day_fog, snowy_night_fog, darkness), weather_mix)
+	var target_radius := lerpf(clear_night_radius, lerpf(snowy_day_radius, snowy_night_radius, darkness), weather_mix)
+	fog_amount = lerpf(fog_amount, target_amount, weight)
+	fog_radius = lerpf(fog_radius, target_radius, weight)
+	snow_amount = lerpf(snow_amount, float(weather["strength"]), weight)
+	blizzard_amount = lerpf(blizzard_amount, float(weather["blizzard"]), weight)
+	fog_colour = fog_colour.lerp(day_fog_colour.lerp(night_fog_colour, darkness), weight)
+	var player := warmth_manager.get_parent() as Node2D
+	if player == null:
+		return
+	var viewport_size := get_viewport().get_visible_rect().size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return
+	var player_uv := player.get_global_transform_with_canvas().origin / viewport_size
+	fog_material.set_shader_parameter("player_uv", player_uv)
+	fog_material.set_shader_parameter("screen_size", viewport_size)
+	fog_material.set_shader_parameter("fog_colour", fog_colour)
+	fog_material.set_shader_parameter("fog_strength", fog_amount)
+	fog_material.set_shader_parameter("visibility_radius", fog_radius)
+	fog_material.set_shader_parameter("fog_feather", fog_feather)
+	fog_material.set_shader_parameter("snow_strength", snow_amount)
+	fog_material.set_shader_parameter("night_amount", darkness)
+	fog_material.set_shader_parameter("blizzard_amount", blizzard_amount)
+	fog_material.set_shader_parameter("weather_time", animation_time)
+	outdoor_visibility.visible = fog_amount > 0.001 or snow_amount > 0.001

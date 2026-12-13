@@ -6,15 +6,37 @@ signal storage_changed
 @export var storage_texture: Texture2D
 @export var capacity: int = 12
 @export var accepted_category: ItemResource.Category = ItemResource.Category.FOOD
+@export var starting_items: Array[ItemResource] = []
 
 var stored_items: Array[ItemInstance] = []
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
+
 
 func _ready() -> void:
 	super._ready()
 
 	if storage_texture != null:
 		sprite_2d.texture = storage_texture
+
+	initialize_starting_items()
+
+
+func initialize_starting_items() -> void:
+	for resource in starting_items:
+		if resource == null:
+			continue
+
+		var instance := ItemInstance.new(resource)
+
+		if not can_deposit(instance):
+			push_warning("Invalid starting item in " + name)
+			continue
+
+		stored_items.append(instance)
+
+	storage_changed.emit()
+
 
 func is_full() -> bool:
 	return capacity >= 0 and stored_items.size() >= capacity
@@ -72,9 +94,10 @@ func deposit(inventory_node: Inventory) -> bool:
 	stored_items.append(instance)
 
 	storage_changed.emit()
-	
+
 	print("Stored items: ", get_item_count())
 	return true
+
 
 func can_retrieve(inventory_node: Inventory) -> bool:
 	if inventory_node == null or is_empty():

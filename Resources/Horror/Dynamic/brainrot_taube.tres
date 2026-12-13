@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HorrorEventResource" format=3 uid="uid://b84avhyc55cs8"]
+
+[ext_resource type="Script" uid="uid://bqowxgcg5uef7" path="res://Scripts/Events/DynamicHorror/horror_event_resource.gd" id="1_bpgyd"]
+[ext_resource type="PackedScene" uid="uid://duvdfllmy3d4w" path="res://Scenes/Interactables/Horror/Dynamic/Debug/brainrot_taube.tscn" id="1_rleru"]
+
+[resource]
+script = ExtResource("1_bpgyd")
+event_id = &"brainrot_taube"
+event_name = "Brainrot Taube"
+repeatable = true
+event_scene = ExtResource("1_rleru")
+metadata/_custom_type_script = "uid://bqowxgcg5uef7"

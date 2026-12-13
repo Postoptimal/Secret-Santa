@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cnhy5if2ekq3o" path="res://Scripts/Items/UniversalItemCode/item_node.gd" id="1_sst05"]
 [ext_resource type="Script" uid="uid://cgy2tov5pwqq3" path="res://Scripts/Logic/InteractableAreas/interactable_area_pickup.gd" id="2_4wl8b"]
+[ext_resource type="AudioStream" uid="uid://dwwldutyv4dx" path="res://Assets/Audio/SFX/Pickup TEST.wav" id="3_4wl8b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 
@@ -12,6 +13,7 @@ script = ExtResource("1_sst05")
 
 [node name="InteractableAreaPickup" type="Area2D" parent="." unique_id=16348101]
 script = ExtResource("2_4wl8b")
+pickup_sfx = ExtResource("3_4wl8b")
 metadata/_custom_type_script = "uid://cgy2tov5pwqq3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableAreaPickup" unique_id=697606598]

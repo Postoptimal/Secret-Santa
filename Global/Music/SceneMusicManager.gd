@@ -15,7 +15,9 @@ extends Node
 ]
 
 # These scenes always stop the music.
-@export var scenes_that_stop_music: Array[String] = []
+@export var scenes_that_stop_music: Array[String] = [
+	"main_menu",
+]
 
 # Add scene music here.
 # Keys can be scene keys, like "main_menu",
@@ -23,7 +25,6 @@ extends Node
 # Values can be AudioStreams or resource paths.
 #MAKE SURE THEY ARE MP3s!
 @export var scene_music: Dictionary = {
-	"main_menu": preload("res://Assets/Audio/OST/To No Avail.mp3"),
 	"main": preload("res://Assets/Audio/OST/Sous Les Donkehs (1).mp3"),
 	"credits": preload("res://Assets/Audio/OST/something3.mp3"),
 }

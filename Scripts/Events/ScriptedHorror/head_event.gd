@@ -93,7 +93,7 @@ func _on_head_examined(
 
 	head_examined = true
 
-	fisherman_head.enabled = false
+	fisherman_head.mark_examined()
 
 	spawn_bedroom_key()
 

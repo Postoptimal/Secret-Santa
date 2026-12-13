@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HorrorEventResource" format=3 uid="uid://d1731b70140mk"]
+
+[ext_resource type="PackedScene" uid="uid://cf6f3cjo6sup4" path="res://Scenes/Events/Horror/autonomous_typewriter.tscn" id="1_4ehdk"]
+[ext_resource type="Script" uid="uid://bqowxgcg5uef7" path="res://Scripts/Events/DynamicHorror/horror_event_resource.gd" id="2_lg5vr"]
+
+[resource]
+script = ExtResource("2_lg5vr")
+event_id = &"autonomous_typewriter"
+event_name = "Autonomous Typewriter"
+event_scene = ExtResource("1_4ehdk")
+metadata/_custom_type_script = "uid://bqowxgcg5uef7"

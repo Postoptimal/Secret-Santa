@@ -30,13 +30,16 @@ var movement_enabled: bool = true
 var home_position: Vector2
 var target_position: Vector2
 var idle_time_remaining: float = 0.0
-var is_walking: bool = false
+var is_walking: bool = true
 
 var last_eaten_day: int = -1
 var last_evaluated_day: int = -1
 var last_petted_day: int = -1
 var is_being_petted: bool = false
 var is_missing: bool = false
+
+var cat_tween_rotation = create_tween()
+var cat_tween_scale = create_tween()
 
 func _ready() -> void:
 	if cat_sprite_frames != null:
@@ -48,6 +51,8 @@ func _ready() -> void:
 	
 	hunger.statistic_changed.connect(_on_hunger_changed)
 	hunger.statistic_value = 0.0
+	
+	#start_walk_tween()
 	
 func _physics_process(delta: float) -> void:
 	if not is_alive or not movement_enabled:
@@ -91,6 +96,19 @@ func start_walking() -> void:
 
 	play_animation(&"walk")
 
+func start_walk_tween() -> void:
+	cat_tween_rotation = create_tween()
+	cat_tween_scale = create_tween()
+	
+	cat_tween_rotation.tween_property(animated_sprite_2d, "rotation", deg_to_rad(-20), 0.7)
+	cat_tween_scale.tween_property(animated_sprite_2d, "scale", Vector2(1.0, 1.0), 0.35)
+	cat_tween_scale.tween_property(animated_sprite_2d, "scale", Vector2(1.1, 0.9), 0.35)
+	cat_tween_rotation.tween_property(animated_sprite_2d, "rotation", deg_to_rad(20), 0.7)
+	cat_tween_scale.tween_property(animated_sprite_2d, "scale", Vector2(1.0, 1.0), 0.35)
+	cat_tween_scale.tween_property(animated_sprite_2d, "scale", Vector2(1.1, 0.9), 0.35)
+	cat_tween_rotation.set_loops()
+	cat_tween_scale.set_loops()
+	pass
 
 func update_movement() -> void:
 	if global_position.distance_to(target_position) <= 2.0:

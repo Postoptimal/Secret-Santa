@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bpmc2l3bptd23"]
+
+[ext_resource type="PackedScene" uid="uid://beejrddddia74" path="res://Scenes/Interactables/ResourceSource/resource_source.tscn" id="1_o32y5"]
+
+[node name="ResourceSource" unique_id=657073006 instance=ExtResource("1_o32y5")]

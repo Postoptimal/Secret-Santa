@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cyxygf7to10fi" path="res://Global/Music/SoundPlayer.gd" id="1_p30cf"]
 
 [node name="music_player" type="Node" unique_id=668877488]
+process_mode = 3
 script = ExtResource("1_p30cf")
 default_looping = true
 
