@@ -93,6 +93,7 @@ sources/1 = SubResource("TileSetScenesCollectionSource_hvw5u")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gnul7"]
 size = Vector2(64, 131)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_qp6gx"]
 atlas = ExtResource("12_8sujb")
 region = Rect2(48, 128, 16, 16)

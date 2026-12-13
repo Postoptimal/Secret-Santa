@@ -1,51 +1,48 @@
+
 extends Node
 
-var line: PackedStringArray
-var text: String
-var next_line:String
+const SCRIPT_PATH := "res://Resources/Novel/Script Proses - Sheet1.csv"
 
-func open_novel(id:String):
-	var script = FileAccess.open("res://Resources/Novel/Script Proses - Sheet1.csv", FileAccess.READ)
-	if not script:
-		push_error("Script not found!")
+
+func open_novel(id: String) -> PackedStringArray:
+	if id.is_empty():
 		return PackedStringArray()
 
-	
-	while not script.eof_reached():
-		line = script.get_csv_line()
-		if line[0] == id:
+	var file := FileAccess.open(SCRIPT_PATH, FileAccess.READ)
+
+	if file == null:
+		push_error("Narrative CSV not found.")
+		return PackedStringArray()
+
+	file.get_csv_line()
+
+	while not file.eof_reached():
+		var line := file.get_csv_line()
+
+		if line.size() < 2:
+			continue
+
+		if line[0].strip_edges() == id:
 			return line
-	push_error("No ID found in script: ", id)
+
+	push_warning("Narrative ID not found: " + id)
+
 	return PackedStringArray()
 
-func _ready() -> void:
-	#print_text("Example1")
-	pass
 
-# Call the corresponding prose from the Script CSV file with id
-func get_text(id:String):
-	var block = open_novel(id)
+func get_text(id: String) -> String:
+	var block := open_novel(id)
+
 	if block.size() < 2:
-		push_error("Block malformed/wrong format")
-		return
-	
-	if block:
-		#text = block[1]
-		#print(text+ "current id: "+ block[0])
-		#if block.size() >= 3:
-		return block[1]
-	else:
-		print("Block not found")
-		return
+		return ""
 
-func get_next_text(id: String):
-	var block = open_novel(id)
+	return block[1]
+
+
+func get_next_text(id: String) -> String:
+	var block := open_novel(id)
+
 	if block.size() < 3:
-		return
-	next_line = block[2]
-	if not next_line:
-		return
-	return next_line
+		return ""
 
-	
-	
+	return block[2].strip_edges()
