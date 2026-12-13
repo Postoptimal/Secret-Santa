@@ -83,6 +83,7 @@
 [ext_resource type="Texture2D" uid="uid://dqbw6a13gkeoi" path="res://Assets/Art/Items/Knife.png" id="65_salio"]
 [ext_resource type="Texture2D" uid="uid://b6p7tigw7dq1k" path="res://Assets/Art/Items/Letter.png" id="66_4vdw8"]
 [ext_resource type="Script" uid="uid://bw4x3qb58f8wr" path="res://Scripts/Logic/Systems/Lighting/bedroom_concealment.gd" id="66_mwrwv"]
+[ext_resource type="Texture2D" uid="uid://dt30isdi8d860" path="res://Assets/Art/Items/PageStackVariations.png" id="67_4vdw8"]
 [ext_resource type="Shader" uid="uid://bdaa22jrwtj3u" path="res://Shaders/Effects/sanity_desaturation.gdshader" id="68_mwrwv"]
 [ext_resource type="Script" uid="uid://cywq1si8sy0xg" path="res://Scripts/Logic/Effects/sanity_desaturation.gd" id="69_ffe66"]
 [ext_resource type="Shader" uid="uid://cgqssh8rqbq8b" path="res://Shaders/Effects/warmth_effect.gdshader" id="70_salio"]
@@ -111,6 +112,10 @@ size = Vector2(128, 80)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ukqxg"]
 atlas = ExtResource("66_4vdw8")
 region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf7u5"]
+atlas = ExtResource("67_4vdw8")
+region = Rect2(32, 16, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ka624"]
 size = Vector2(30, 20)
@@ -691,6 +696,16 @@ sprite_texture = SubResource("AtlasTexture_ukqxg")
 document_title = "Regarding Your Manuscript"
 prose_id = "Letter_from_Graz_1"
 day_manager = NodePath("../../../Systems/DayManager")
+
+[node name="Folklorebook" parent="World/Items" unique_id=1300874554 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
+position = Vector2(1127, -48)
+sprite_texture = SubResource("AtlasTexture_hf7u5")
+document_title = "Of Spirits and Winter Nights"
+document_columns = 2
+prose_id = "Folklore_book_1"
+day_manager = NodePath("../../../Systems/DayManager")
+additional_prose_id = "Folklore_punishment_1"
+additional_first_day = 8
 
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 
