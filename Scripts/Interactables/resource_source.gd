@@ -1,3 +1,4 @@
+
 extends InteractableArea
 class_name ResourceSource
 
@@ -18,11 +19,15 @@ enum Availability {
 @onready var output_point: Marker2D = $OutputPoint
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
+var last_generated_day: int = -1
+
+
 func _ready() -> void:
 	super._ready()
 
 	if source_texture != null:
 		sprite_2d.texture = source_texture
+
 
 func can_interact(inventory_node: Inventory) -> bool:
 	if not super.can_interact(inventory_node):
@@ -73,10 +78,19 @@ func generate_resource(inventory_node: Inventory) -> bool:
 	parent.add_child(item)
 	item.global_position = output_point.global_position
 
+	if day_manager != null:
+		last_generated_day = day_manager.current_day
+
 	resource_generated.emit(item)
 
 	return true
 
+
+func has_generated_today() -> bool:
+	if day_manager == null:
+		return false
+
+	return last_generated_day == day_manager.current_day
 
 
 func is_available() -> bool:

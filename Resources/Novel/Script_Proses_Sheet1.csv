@@ -7,13 +7,12 @@ Fisherman_2,"In his correspondence, he had mentioned having a spare room for the
 Letter_from_Graz_1,"Graz, 14 December 1931. Dear Miss Sophia, whilst your literary talents are apparent, we cannot in good conscience publish a romance which so fondly entertains pagan superstitions. Might we advise you to direct your considerable imagination towards subjects more becoming of a young woman of respectable upbringing? We trust that your ambitions have not entirely eclipsed your better judgement. Respectfully, the Editorial Board.",
 Responsibility_note_1,WRITING: Set aside enough time to work on your novel every day. Surely you didn't come all this way to leave it unfinished!,Responsibility_note_2
 Responsibility_note_2,MEALS: Cook fresh fish at the stove and eat at the dining table. Tinned food needs no preparation. Eat daily; three days without food could prove fatal.,Responsibility_note_3
-Responsibility_note_3,"FEEDING THE CATS: Give each cat fresh fish, cooked food or tinned food every day. Avoid spoiled food. They won't survive five days without eating.",Responsibility_note_4
-Responsibility_note_4,BELONGINGS: Carry one thing at a time. Return anything you've used or collected to the cottage or shed before going to bed.,Responsibility_note_5
+Responsibility_note_3,"FEEDING THE CATS: Give each cat fresh fish, cooked food or tinned food every day. Avoid spoiled food. They won't survive five days without eating.",Responsibility_note_5
+Responsibility_note_5,THE HEARTH: One log should keep the fire burning until the following morning. Remember to light it again each day when the weather turns colder.,Responsibility_note_8
+Responsibility_note_9,PROVISIONS: Use the axe to collect firewood.,Responsibility_note_12
 Responsibility_note_5,THE HEARTH: One log should keep the fire burning until the following morning. Remember to light it again each day when the weather turns colder.,Responsibility_note_8
 Responsibility_note_8,FISHING: Take the fishing rod down to the lake to catch fresh fish.,Responsibility_note_9
 Responsibility_note_9,PROVISIONS: Use the axe to collect firewood. Keep food in the cupboard and logs in the designated storage areas. The shed has plenty of room for additional firewood.,Responsibility_note_10
-Responsibility_note_10,"KEEPING WARM: Avoid spending too long outside after dark. When the cold worsens, keep the cottage heated, especially before going to bed.",Responsibility_note_11
-Responsibility_note_11,REST: Finish your duties and get to bed before exhaustion gets the better of you.,Responsibility_note_12
 Responsibility_note_12,"COMFORT: Give both cats some affection every day. A good meal, a warm fire and a purring cat can do wonders for one's spirits.",
 Responsibility_note_13,BRANKO: Remember to stroke his hair. He so enjoys the company.,
 Newspaper_1,"SEVERE WINTER EXPECTED: With temperatures expected to fall sharply in the coming days, residents are advised to lay in provisions and firewood. Lakes may freeze entirely, and outlying households risk being cut off by heavy snowfall.",
@@ -66,3 +65,7 @@ Death_freezing_1,"What is there to do but freeze in a cold, cold world?",
 Death_sanity_1,And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on-,
 Item_disappearance_1,"Something was missing. Well, she hoped whatever animal had taken it was enjoying the fruits of her neglect.",
 Item_disappearance_2,"A reprimand for negligence. And yet, she needed it to survive.",
+Wall_warmth_1,"Keep warm, lest winter claim you.",
+Wall_sanity_1,A purring cat soothes a troubled mind.,
+Wall_rest_1,Retire before weariness claims you.,
+Wall_belongings_1,Let no belonging sleep beneath the stars.,

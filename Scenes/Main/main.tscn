@@ -73,7 +73,9 @@
 [ext_resource type="Script" uid="uid://nj2dv70kmbkg" path="res://Scripts/Items/bedroom_door.gd" id="60_7omb8"]
 [ext_resource type="Texture2D" uid="uid://csnsb588b2l4b" path="res://Assets/Art/Items/SophiasClothes.png" id="60_ffe66"]
 [ext_resource type="Texture2D" uid="uid://dpp5fmulh8dao" path="res://Assets/Art/Items/FishermansHead.png" id="62_ctsk4"]
+[ext_resource type="PackedScene" uid="uid://bm52o5b11qtwq" path="res://Scenes/Interactables/readable_object.tscn" id="63_de47j"]
 [ext_resource type="Texture2D" uid="uid://cqpjp6q504ilo" path="res://Assets/Art/Items/FishermansCorpse.png" id="64_ctsk4"]
+[ext_resource type="Texture2D" uid="uid://b1svx4twtrpf2" path="res://Assets/Art/Items/Page.png" id="64_ukqxg"]
 [ext_resource type="Script" uid="uid://ckjqbwl8bwyfa" path="res://Scripts/Logic/Systems/Lighting/lighting_controller.gd" id="64_wyvfc"]
 [ext_resource type="Shader" uid="uid://bquhtoytnls1m" path="res://Shaders/Lighting/outdoor_visibility.gdshader" id="65_5dnw0"]
 [ext_resource type="Shader" uid="uid://vr4c4c0qjag6" path="res://Shaders/Lighting/bedroom_concealment.gdshader" id="65_e05v0"]
@@ -240,6 +242,7 @@ player_inventory = NodePath("../../World/Characters/MainCharacterBody2D/Inventor
 safe_item_zones = [NodePath("../../World/Shed/SafeItemAreaShed/CollisionShape2D"), NodePath("../../World/Cottage/SafeItemAreaCottage/CollisionShape2D")]
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
 fisherman_head = NodePath("../../World/HorrorEvents/FishermanHearth/FishermanHead")
+head_petting_required_from_day = 10
 
 [node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position", "day_transition")]
 script = ExtResource("6_ah3if")
@@ -458,11 +461,11 @@ tile_set = ExtResource("40_cotts")
 metadata/_edit_lock_ = true
 
 [node name="CottageCollisionTileMapLayer" type="TileMapLayer" parent="World/Cottage" unique_id=1820333873]
-tile_map_data = PackedByteArray("AAD2//n/AAAAAA4AAwD3//n/AAAAAA4AAwD4//n/AAAAAA4AAwD5//n/AAAAAA4AAwD6//n/AAAAAA4AAwD7//n/AAAAAA4AAwD8//n/AAAAAA4AAwD9//n/AAAAAA4AAwD+//n/AAAAAA4AAwD///n/AAAAAA4AAwAAAPn/AAAAAA4AAwABAPn/AAAAAA4AAwACAPn/AAAAAA4AAwADAPn/AAAAAA4AAwAEAPn/AAAAAA4AAwAFAPn/AAAAAA4AAwAGAPn/AAAAAA4AAwAHAPn/AAAAAA4AAwAIAPn/AAAAAA4AAwAJAPn/AAAAAA4AAwAKAPn/AAAAAA4AAwD2//r/AAAAAA4AAwD3//r/AAAAAA4AAwD4//r/AAAAAA4AAwD5//r/AAAAAA4AAwD6//r/AAAAAA4AAwD7//r/AAAAAA4AAwD8//r/AAAAAA4AAwD9//r/AAAAAA4AAwD+//r/AAAAAA4AAwD///r/AAAAAA4AAwAAAPr/AAAAAA4AAwABAPr/AAAAAA4AAwACAPr/AAAAAA4AAwADAPr/AAAAAA4AAwAEAPr/AAAAAA4AAwAFAPr/AAAAAA4AAwAGAPr/AAAAAA4AAwAHAPr/AAAAAA4AAwAIAPr/AAAAAA4AAwAJAPr/AAAAAA4AAwAKAPr/AAAAAA4AAwD2//v/AAAAAA4AAwD3//v/AAAAAA4AAwAJAPv/AAAAAA4AAwAKAPv/AAAAAA4AAwD2//z/AAAAAA4AAwD3//z/AAAAAA4AAwAJAPz/AAAAAA4AAwAKAPz/AAAAAA4AAwD2//3/AAAAAA4AAwD3//3/AAAAAA4AAwD8//3/AAAAAA4AFwD+//3/AAAAAA4AFQAAAP3/AAAAAA4AFgAGAP3/AAAAAA4AGwAJAP3/AAAAAA4AAwAKAP3/AAAAAA4AAwD2//7/AAAAAA4AAwD3//7/AAAAAA4AAwD4//7/AAAAAA4AGQD5//7/AAAAAA4AGgD8//7/AAAAAA4AGAAGAP7/AAAAAA4AHAAJAP7/AAAAAA4AAwAKAP7/AAAAAA4AAwD2////AAAAAA4AAwD3////AAAAAA4AAwAJAP//AAAAAA4AAwAKAP//AAAAAA4AAwD2/wAAAAAAAA4AAwD3/wAAAAAAAA4AAwAJAAAAAAAAAA4AAwAKAAAAAAAAAA4AAwD2/wEAAAAAAA4AAwD3/wEAAAAAAA4AAwD6/wEAAAAAAA4AFQAJAAEAAAAAAA4AAwAKAAEAAAAAAA4AAwD2/wIAAAAAAA4AAwD3/wIAAAAAAA4AAwAJAAIAAAAAAA4AAwAKAAIAAAAAAA4AAwD2/wMAAAAAAA4AAwD3/wMAAAAAAA4AAwAJAAMAAAAAAA4AAwAKAAMAAAAAAA4AAwD2/wQAAAAAAA4AAwD3/wQAAAAAAA4AAwAJAAQAAAAAAA4AAwAKAAQAAAAAAA4AAwD2/wUAAAAAAA4AAwD3/wUAAAAAAA4AAwAJAAUAAAAAAA4AAwAKAAUAAAAAAA4AAwD2/wYAAAAAAA4AAwD3/wYAAAAAAA4AAwD4/wYAAAAAAA4AAwD5/wYAAAAAAA4AAwD6/wYAAAAAAA4AAwD7/wYAAAAAAA4AAwD8/wYAAAAAAA4AAwD9/wYAAAAAAA4AAwD+/wYAAAAAAA4AAwD//wYAAAAAAA4AAwAAAAYAAAAAAA4AAwABAAYAAAAAAA4AAwACAAYAAAAAAA4AAwADAAYAAAAAAA4AAwAEAAYAAAAAAA4AAwAFAAYAAAAAAA4AAwAGAAYAAAAAAA4AAwAHAAYAAAAAAA4AAwAIAAYAAAAAAA4AAwAJAAYAAAAAAA4AAwAKAAYAAAAAAA4AAwD2/wcAAAAAAA4AAwD3/wcAAAAAAA4AAwD4/wcAAAAAAA4AAwD5/wcAAAAAAA4AAwD6/wcAAAAAAA4AAwD7/wcAAAAAAA4AAwD8/wcAAAAAAA4AAwD9/wcAAAAAAA4AAwD+/wcAAAAAAA4AAwD//wcAAAAAAA4AAwAAAAcAAAAAAA4AAwABAAcAAAAAAA4AAwACAAcAAAAAAA4AAwADAAcAAAAAAA4AAwAEAAcAAAAAAA4AAwAFAAcAAAAAAA4AAwAGAAcAAAAAAA4AAwAHAAcAAAAAAA4AAwAIAAcAAAAAAA4AAwAJAAcAAAAAAA4AAwAKAAcAAAAAAA4AAwA=")
+tile_map_data = PackedByteArray("AAD2//n/AAAAAA4AAwD3//n/AAAAAA4AAwD4//n/AAAAAA4AAwD5//n/AAAAAA4AAwD6//n/AAAAAA4AAwD7//n/AAAAAA4AAwD8//n/AAAAAA4AAwD9//n/AAAAAA4AAwD+//n/AAAAAA4AAwD///n/AAAAAA4AAwAAAPn/AAAAAA4AAwABAPn/AAAAAA4AAwACAPn/AAAAAA4AAwADAPn/AAAAAA4AAwAEAPn/AAAAAA4AAwAFAPn/AAAAAA4AAwAGAPn/AAAAAA4AAwAHAPn/AAAAAA4AAwAIAPn/AAAAAA4AAwAJAPn/AAAAAA4AAwAKAPn/AAAAAA4AAwD2//r/AAAAAA4AAwD3//r/AAAAAA4AAwD4//r/AAAAAA4AAwD5//r/AAAAAA4AAwD6//r/AAAAAA4AAwD7//r/AAAAAA4AAwD8//r/AAAAAA4AAwD9//r/AAAAAA4AAwD+//r/AAAAAA4AAwD///r/AAAAAA4AAwAAAPr/AAAAAA4AAwABAPr/AAAAAA4AAwACAPr/AAAAAA4AAwADAPr/AAAAAA4AAwAEAPr/AAAAAA4AAwAFAPr/AAAAAA4AAwAGAPr/AAAAAA4AAwAHAPr/AAAAAA4AAwAIAPr/AAAAAA4AAwAJAPr/AAAAAA4AAwAKAPr/AAAAAA4AAwD2//v/AAAAAA4AAwD3//v/AAAAAA4AAwAJAPv/AAAAAA4AAwAKAPv/AAAAAA4AAwD2//z/AAAAAA4AAwD3//z/AAAAAA4AAwAJAPz/AAAAAA4AAwAKAPz/AAAAAA4AAwD2//3/AAAAAA4AAwD3//3/AAAAAA4AAwAGAP3/AAAAAA4AGwAJAP3/AAAAAA4AAwAKAP3/AAAAAA4AAwD2//7/AAAAAA4AAwD3//7/AAAAAA4AAwD4//7/AAAAAA4AGQD5//7/AAAAAA4AGgAGAP7/AAAAAA4AHAAJAP7/AAAAAA4AAwAKAP7/AAAAAA4AAwD2////AAAAAA4AAwD3////AAAAAA4AAwAJAP//AAAAAA4AAwAKAP//AAAAAA4AAwD2/wAAAAAAAA4AAwD3/wAAAAAAAA4AAwAJAAAAAAAAAA4AAwAKAAAAAAAAAA4AAwD2/wEAAAAAAA4AAwD3/wEAAAAAAA4AAwD6/wEAAAAAAA4AFQAJAAEAAAAAAA4AAwAKAAEAAAAAAA4AAwD2/wIAAAAAAA4AAwD3/wIAAAAAAA4AAwAJAAIAAAAAAA4AAwAKAAIAAAAAAA4AAwD2/wMAAAAAAA4AAwD3/wMAAAAAAA4AAwAJAAMAAAAAAA4AAwAKAAMAAAAAAA4AAwD2/wQAAAAAAA4AAwD3/wQAAAAAAA4AAwAJAAQAAAAAAA4AAwAKAAQAAAAAAA4AAwD2/wUAAAAAAA4AAwD3/wUAAAAAAA4AAwAJAAUAAAAAAA4AAwAKAAUAAAAAAA4AAwD2/wYAAAAAAA4AAwD3/wYAAAAAAA4AAwD4/wYAAAAAAA4AAwD5/wYAAAAAAA4AAwD6/wYAAAAAAA4AAwD7/wYAAAAAAA4AAwD8/wYAAAAAAA4AAwD9/wYAAAAAAA4AAwD+/wYAAAAAAA4AAwD//wYAAAAAAA4AAwAAAAYAAAAAAA4AAwABAAYAAAAAAA4AAwACAAYAAAAAAA4AAwADAAYAAAAAAA4AAwAEAAYAAAAAAA4AAwAFAAYAAAAAAA4AAwAGAAYAAAAAAA4AAwAHAAYAAAAAAA4AAwAIAAYAAAAAAA4AAwAJAAYAAAAAAA4AAwAKAAYAAAAAAA4AAwD2/wcAAAAAAA4AAwD3/wcAAAAAAA4AAwD4/wcAAAAAAA4AAwD5/wcAAAAAAA4AAwD6/wcAAAAAAA4AAwD7/wcAAAAAAA4AAwD8/wcAAAAAAA4AAwD9/wcAAAAAAA4AAwD+/wcAAAAAAA4AAwD//wcAAAAAAA4AAwAAAAcAAAAAAA4AAwABAAcAAAAAAA4AAwACAAcAAAAAAA4AAwADAAcAAAAAAA4AAwAEAAcAAAAAAA4AAwAFAAcAAAAAAA4AAwAGAAcAAAAAAA4AAwAHAAcAAAAAAA4AAwAIAAcAAAAAAA4AAwAJAAcAAAAAAA4AAwAKAAcAAAAAAA4AAwD8//3/AAAAAA4AFwD8//7/AAAAAA4AGAAAAP3/AAAAAA4AFgA=")
 tile_set = ExtResource("46_coll")
 
 [node name="Log Storage" parent="World/Cottage" unique_id=2072150379 instance=ExtResource("3_2a143")]
-position = Vector2(-24, -40)
+position = Vector2(-45, 52)
 storage_texture = ExtResource("11_ifk88")
 capacity = 5
 accepted_category = 2
@@ -629,6 +632,44 @@ item_resource = ExtResource("12_6t3k2")
 position = Vector2(104, -30)
 day_manager = NodePath("../../../Systems/DayManager")
 fisherman_head = NodePath("../../HorrorEvents/FishermanHearth/FishermanHead")
+
+[node name="ResponsibilityNote" parent="World/Items" unique_id=1035581192 node_paths=PackedStringArray("responsibility_manager", "day_manager", "required_examined_head") instance=ExtResource("63_de47j")]
+z_index = 1
+position = Vector2(-17, 4)
+sprite_texture = ExtResource("64_ukqxg")
+document_title = "Household duties"
+document_columns = 2
+responsibility_manager = NodePath("../../../Systems/ResponsibilityManager")
+task_shortcut_enabled = true
+prose_id = "Responsibility_note_1"
+day_manager = NodePath("../../../Systems/DayManager")
+additional_prose_id = "Responsibility_note_13"
+additional_first_day = 10
+required_examined_head = NodePath("../../HorrorEvents/FishermanHearth/FishermanHead")
+
+[node name="WarmthPlaque" parent="World/Items" unique_id=1892474900 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
+position = Vector2(-15, -62)
+sprite_texture = ExtResource("64_ukqxg")
+prose_id = "Wall_warmth_1"
+day_manager = NodePath("../../../Systems/DayManager")
+
+[node name="SanityPlaque" parent="World/Items" unique_id=760066889 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
+position = Vector2(65, 45)
+sprite_texture = ExtResource("64_ukqxg")
+prose_id = "Wall_sanity_1"
+day_manager = NodePath("../../../Systems/DayManager")
+
+[node name="RestPlaque" parent="World/Items" unique_id=413705634 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
+position = Vector2(96, 20)
+sprite_texture = ExtResource("64_ukqxg")
+prose_id = "Wall_rest_1"
+day_manager = NodePath("../../../Systems/DayManager")
+
+[node name="BelongingsPlaque" parent="World/Items" unique_id=808537751 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
+position = Vector2(1256, -50)
+sprite_texture = ExtResource("64_ukqxg")
+prose_id = "Wall_belongings_1"
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 
@@ -834,6 +875,7 @@ day_manager = NodePath("../../Systems/DayManager")
 [node name="DayTransition" type="CanvasLayer" parent="." unique_id=231480881]
 process_mode = 3
 layer = 20
+visible = false
 script = ExtResource("73_ijo8c")
 
 [node name="Background" type="ColorRect" parent="DayTransition" unique_id=299284805]

@@ -8,8 +8,15 @@ signal sequence_completed
 @onready var text_blip: AudioStreamPlayer = $TextBlip
 @onready var text_blip_timer: Timer = $TextBlipTimer
 @onready var sentence_pause_timer: Timer = $SentencePauseTimer
+
+@onready var narrative_panel: PanelContainer = $PanelContainer
 @onready var textbox: RichTextLabel = %Textbox
 @onready var marker: Polygon2D = $PanelContainer/Marker
+
+@onready var document_panel: PanelContainer = $DocumentPanel
+@onready var document_title: Label = $DocumentPanel/VBoxContainer/Title
+@onready var document_left: RichTextLabel = $DocumentPanel/VBoxContainer/Columns/Left
+@onready var document_right: RichTextLabel = $DocumentPanel/VBoxContainer/Columns/Right
 
 const PAUSE_CHARACTERS: Array[String] = [
 	"!", ".", "-", "?"
@@ -19,6 +26,7 @@ var is_open := false
 var is_closing := false
 var owns_pause := false
 var animate_text := false
+var document_mode := false
 
 var current_id: String = ""
 var current_prose: String = ""
@@ -36,8 +44,28 @@ func _ready() -> void:
 			_on_text_blip_timer_timeout
 		)
 
+	document_panel.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT,
+		Control.PRESET_MODE_MINSIZE,
+		12
+	)
+
+	document_left.bbcode_enabled = true
+	document_right.bbcode_enabled = true
+
 	marker.hide()
+	document_panel.hide()
 	hide()
+
+
+func open_interface() -> void:
+	is_open = true
+
+	if not get_tree().paused:
+		owns_pause = true
+		get_tree().paused = true
+
+	show()
 
 
 func show_line(id: String) -> bool:
@@ -49,16 +77,94 @@ func show_line(id: String) -> bool:
 	if prose.strip_edges().is_empty():
 		return false
 
-	is_open = true
+	document_mode = false
 
-	if not get_tree().paused:
-		owns_pause = true
-		get_tree().paused = true
+	document_panel.hide()
+	narrative_panel.show()
 
-	show()
+	open_interface()
 
 	current_id = id
 	change_line(prose)
+
+	return true
+
+
+func show_document(
+	prose_ids: Array[String],
+	title: String = "",
+	columns: int = 1,
+	completed_ids: Array[String] = [],
+	hidden_ids: Array[String] = []
+) -> bool:
+	if is_open or is_closing:
+		return false
+
+	var passages := PackedStringArray()
+	var visited_ids: Dictionary = {}
+
+	for start_id in prose_ids:
+		var id: String = start_id
+
+		while not id.is_empty():
+			if visited_ids.has(id):
+				push_warning("Repeated document ID: " + id)
+				return false
+
+			visited_ids[id] = true
+
+			var prose: String = NovelScript.get_text(id)
+
+			if prose.strip_edges().is_empty():
+				return false
+
+			if id not in hidden_ids:
+				prose = prose.replace("[", "[lb]")
+
+				if id in completed_ids:
+					prose = "[s]" + prose + "[/s]"
+
+				passages.append(prose)
+
+			id = NovelScript.get_next_text(id)
+
+	if passages.is_empty():
+		return false
+
+	document_mode = true
+	animate_text = false
+
+	text_blip_timer.stop()
+	sentence_pause_timer.stop()
+
+	narrative_panel.hide()
+
+	document_title.text = title
+	document_title.visible = not title.is_empty()
+
+	if columns == 2 and passages.size() > 1:
+		var split_index: int = int(passages.size() / 2.0)
+
+		document_left.text = "\n\n".join(
+			passages.slice(0, split_index)
+		)
+
+		document_right.text = "\n\n".join(
+			passages.slice(split_index)
+		)
+
+		document_right.show()
+	else:
+		document_left.text = "\n\n".join(passages)
+		document_right.text = ""
+		document_right.hide()
+
+	document_panel.show()
+
+	open_interface()
+
+	document_left.scroll_to_line(0)
+	document_right.scroll_to_line(0)
 
 	return true
 
@@ -91,6 +197,10 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 	if is_closing or event.is_echo():
+		return
+
+	if document_mode:
+		close_textbox()
 		return
 
 	if animate_text:
@@ -196,6 +306,7 @@ func close_textbox() -> void:
 	text_blip.stop()
 
 	marker.hide()
+	document_panel.hide()
 	hide()
 
 	while true:
@@ -210,6 +321,7 @@ func close_textbox() -> void:
 	current_id = ""
 	current_prose = ""
 
+	document_mode = false
 	is_open = false
 	is_closing = false
 
