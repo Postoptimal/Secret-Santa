@@ -38,11 +38,11 @@ func create_hint_label() -> void:
 
 	hint_label.offset_left = 12.0
 	hint_label.offset_right = -12.0
-	hint_label.offset_top = -bottom_margin - 30.0
+	hint_label.offset_top = -bottom_margin - 60.0
 	hint_label.offset_bottom = -bottom_margin
 
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hint_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -95,12 +95,7 @@ func update_suitcase_tutorial() -> void:
 
 	if location == WarmthManager.Location.OUTDOORS:
 		if carrying_suitcase:
-			show_hint(
-				InputSettings.get_tutorial_hint(
-					"action_primary",
-					"Enter the cottage"
-				)
-			)
+			show_hint("Enter the cottage")
 		else:
 			show_hint(
 				InputSettings.get_tutorial_hint(
@@ -118,12 +113,7 @@ func update_suitcase_tutorial() -> void:
 				)
 			)
 		else:
-			show_hint(
-				InputSettings.get_tutorial_hint(
-					"action_primary",
-					"Interact with the bed"
-				)
-			)
+			show_hint("Go to bed")
 
 	else:
 		hide()
@@ -185,7 +175,23 @@ func show_hint(message: String) -> void:
 		hide()
 		return
 
-	if hint_label.text != message:
-		hint_label.text = message
+	var hints := PackedStringArray()
+
+	if not message.is_empty():
+		hints.append(message)
+
+	var pause_hint := introduction_manager.get_pause_tutorial_hint()
+
+	if not pause_hint.is_empty():
+		hints.append(pause_hint)
+
+	if hints.is_empty():
+		hide()
+		return
+
+	var combined_message := "\n".join(hints)
+
+	if hint_label.text != combined_message:
+		hint_label.text = combined_message
 
 	show()

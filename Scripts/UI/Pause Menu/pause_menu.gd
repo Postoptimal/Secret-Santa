@@ -146,6 +146,9 @@ func pause_game() -> void:
 	owns_pause = true
 	get_tree().paused = true
 
+	if is_instance_valid(introduction_manager):
+		introduction_manager.pause_tutorial_completed = true
+
 	show()
 	resume_button.grab_focus()
 

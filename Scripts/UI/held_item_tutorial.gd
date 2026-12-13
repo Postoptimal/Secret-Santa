@@ -12,6 +12,7 @@ extends CanvasLayer
 
 var hint_label: Label
 var inventory: Inventory
+var responsibility_note: ResponsibilityNote
 var targets_ready: bool = false
 var completed: Dictionary = {}
 var sources: Array[ResourceSource] = []
@@ -44,7 +45,7 @@ func create_hint_label() -> void:
 
 	hint_label.offset_left = 12.0
 	hint_label.offset_right = -12.0
-	hint_label.offset_top = -bottom_margin - 40.0
+	hint_label.offset_top = -bottom_margin - 80.0
 	hint_label.offset_bottom = -bottom_margin
 
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -125,7 +126,11 @@ func register_targets() -> void:
 			var reader := node as HeldItemReader
 			reader.document_read.connect(_on_document_read)
 
+		elif node is ResponsibilityNote:
+			responsibility_note = node as ResponsibilityNote
+
 	targets_ready = true
+
 
 
 func _process(_delta: float) -> void:
@@ -133,22 +138,53 @@ func _process(_delta: float) -> void:
 		hide()
 		return
 
+	var hints := PackedStringArray()
+
 	var item := inventory.get_top_item()
 
-	if item == null:
+	if item != null:
+		var item_hint := get_hint(item)
+
+		if not item_hint.is_empty():
+			hints.append(item_hint)
+
+	var responsibility_hint := get_responsibility_hint()
+
+	if not responsibility_hint.is_empty():
+		hints.append(responsibility_hint)
+
+	var pause_hint := introduction_manager.get_pause_tutorial_hint()
+
+	if not pause_hint.is_empty():
+		hints.append(pause_hint)
+
+	if hints.is_empty():
 		hide()
 		return
 
-	var message := get_hint(item)
-
-	if message.is_empty():
-		hide()
-		return
+	var message := "\n".join(hints)
 
 	if hint_label.text != message:
 		hint_label.text = message
 
 	show()
+
+
+
+func get_responsibility_hint() -> String:
+	if not is_instance_valid(responsibility_note):
+		return ""
+
+	if responsibility_note.needs_discovery_tutorial():
+		return "Check your responsibilities on the table"
+
+	if responsibility_note.needs_shortcut_tutorial():
+		return InputSettings.get_tutorial_hint(
+			"open_tasks",
+			"Review your responsibilities"
+		)
+
+	return ""
 
 
 func can_show_tutorial() -> bool:

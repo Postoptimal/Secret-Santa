@@ -19,7 +19,7 @@ var original_visibility: Dictionary = {}
 var outdoor_encounter_completed: bool = false
 var entering_cottage: bool = false
 var suitcase_spawned: bool = false
-
+var pause_tutorial_completed: bool = false
 
 func _ready() -> void:
 	day_manager.day_started.connect(_on_day_started)
@@ -190,3 +190,9 @@ func update_object_visibility() -> void:
 
 func _on_test_fisherman_interacted(inventory_node: Inventory) -> void:
 	pass # Replace with function body.
+
+func get_pause_tutorial_hint() -> String:
+	if pause_tutorial_completed:
+		return ""
+
+	return InputSettings.get_tutorial_hint("pause", "Pause")
