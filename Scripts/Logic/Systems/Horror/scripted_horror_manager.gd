@@ -1,4 +1,3 @@
-
 extends Node
 class_name ScriptedHorrorManager
 
@@ -38,6 +37,10 @@ func _sync_current_day() -> void:
 
 
 func _on_day_started(day: int) -> void:
+	if day_manager.is_epilogue:
+		pending_narratives.clear()
+		return
+
 	day_changed.emit(day)
 
 
@@ -50,6 +53,9 @@ func complete_event(event_id: StringName) -> void:
 
 
 func _on_narrative_requested(event_id: StringName) -> void:
+	if day_manager.is_epilogue:
+		return
+
 	if not NARRATIVE_IDS.has(event_id):
 		return
 
@@ -65,6 +71,9 @@ func _on_narrative_requested(event_id: StringName) -> void:
 
 
 func _show_next_narrative() -> void:
+	if day_manager.is_epilogue:
+		return
+
 	if narrative_textbox == null:
 		return
 

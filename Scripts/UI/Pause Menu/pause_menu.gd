@@ -76,10 +76,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not event.is_action_pressed("pause"):
-		return
-
-	if event.is_echo():
+	if not event.is_action_pressed("pause") or event.is_echo():
 		return
 
 	get_viewport().set_input_as_handled()
@@ -110,6 +107,13 @@ func can_pause() -> bool:
 
 	if game_state != Stats.GameState.PLAYING:
 		return false
+
+	if day_manager.is_epilogue:
+		if is_instance_valid(introduction_manager):
+			if introduction_manager.day_transition.transition_running:
+				return false
+
+		return true
 
 	if day_manager.is_introduction:
 		return can_pause_introduction()
@@ -202,7 +206,7 @@ func get_binding_text(action_name: String) -> String:
 	if not InputMap.has_action(action_name):
 		return "Unbound"
 
-	var bindings: PackedStringArray = []
+	var bindings := PackedStringArray()
 
 	for event in InputMap.action_get_events(action_name):
 		var binding_text: String = ""
@@ -230,9 +234,8 @@ func get_binding_text(action_name: String) -> String:
 				_:
 					binding_text = "Mouse %d" % event.button_index
 
-		if not binding_text.is_empty():
-			if not bindings.has(binding_text):
-				bindings.append(binding_text)
+		if not binding_text.is_empty() and not bindings.has(binding_text):
+			bindings.append(binding_text)
 
 	if not Input.get_connected_joypads().is_empty():
 		var controller_binding: String = InputSettings.get_action_slot_text(
@@ -240,7 +243,7 @@ func get_binding_text(action_name: String) -> String:
 			InputSettings.SLOT_CONTROLLER
 		)
 
-		if controller_binding != "Unbound":
+		if controller_binding != "Unbound" and not bindings.has(controller_binding):
 			bindings.append(controller_binding)
 
 	if bindings.is_empty():

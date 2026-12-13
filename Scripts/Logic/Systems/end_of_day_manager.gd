@@ -1,3 +1,4 @@
+
 extends Node
 class_name EndOfDayManager
 
@@ -16,6 +17,7 @@ signal day_completed(day: int)
 @export var introduction_manager: IntroductionManager
 @export var day_transition: DayTransition
 @export var narrative_textbox: CanvasLayer
+@export var epilogue_manager: EpilogueManager
 
 var last_completed_day: int = -1
 var total_cats_starved: int = 0
@@ -145,6 +147,7 @@ func play_arrival_walk(player) -> void:
 	player.velocity = Vector2.ZERO
 	player.animated_sprite_2d.play(&"idle")
 
+
 func move_player_to_arrival_position() -> void:
 	if arrival_position == null:
 		push_warning("EndOfDayManager: Arrival position not assigned.")
@@ -201,7 +204,7 @@ func request_end_of_day(
 	day: int,
 	collapsed: bool = false
 ) -> void:
-	if evaluation_running or death_manager.is_dead or game_completed:
+	if day_manager.is_epilogue or evaluation_running or death_manager.is_dead or game_completed:
 		return
 
 	if last_completed_day == day:
@@ -273,19 +276,15 @@ func _evaluate_day(
 		if not cats_starved.is_empty():
 			await show_cat_starvation_narrative(cats_starved)
 
+	if day >= day_manager.get_calendar().get_final_day():
+		evaluation_running = false
+		day_manager.advance_day()
+		return
+
 	var next_day := day + 1
 
 	if day_transition != null and next_day != 10:
 		await day_transition.show_date(next_day)
-
-	if day >= day_manager.get_calendar().get_final_day():
-		evaluation_running = false
-
-		if day_transition != null:
-			day_transition.finish_in_black()
-
-		day_manager.advance_day()
-		return
 
 	return_player_to_bed()
 
@@ -318,15 +317,12 @@ func evaluate_cat_hunger() -> PackedStringArray:
 
 	for cat in responsibility_manager.cats:
 		var was_alive: bool = cat.is_alive
-
 		cat.evaluate_daily_hunger()
 
 		if was_alive and not cat.is_alive:
 			starved_cat_names.append(cat.cat_name)
 
 	return starved_cat_names
-
-
 
 
 func show_cat_starvation_narrative(
@@ -352,7 +348,6 @@ func show_cat_starvation_narrative(
 	names = names.replace("[", "[lb]")
 
 	var prose: String = NovelScript.get_text(prose_id)
-
 	prose = prose.replace("{cats}", names)
 
 	if narrative_textbox.call("show_line", prose_id, prose):
@@ -360,14 +355,18 @@ func show_cat_starvation_narrative(
 
 
 func _on_final_day_completed() -> void:
-	if game_completed or death_manager.is_dead:
+	if game_completed or death_manager.is_dead or day_manager.is_epilogue:
 		return
 
-	game_completed = true
-
 	day_manager.pause_timer()
+	return_player_to_bed()
+	reset_camera()
 
-	SceneManager.go("win_screen")
+	if not is_instance_valid(epilogue_manager):
+		push_error("EndOfDayManager: EpilogueManager not assigned.")
+		return
+
+	await epilogue_manager.begin_epilogue()
 
 
 func return_player_to_bed() -> void:

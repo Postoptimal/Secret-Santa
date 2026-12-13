@@ -16,6 +16,11 @@ var opening_night_duration: float = 0.0
 var opening_night_finished: bool = true
 
 var introduction_config: DayConfig = DayConfig.new()
+var epilogue_config: DayConfig = DayConfig.new()
+
+var is_epilogue: bool:
+	get:
+		return current_day == get_calendar().get_final_day() + 1
 
 var is_introduction: bool:
 	get:
@@ -84,6 +89,9 @@ func get_calendar() -> CalendarConfig:
 func get_day_config() -> DayConfig:
 	if is_introduction:
 		return introduction_config
+
+	if is_epilogue:
+		return epilogue_config
 
 	return get_calendar().get_day(current_day)
 
@@ -171,7 +179,7 @@ func pause_timer() -> void:
 
 
 func resume_timer() -> void:
-	if is_introduction:
+	if is_introduction or is_epilogue:
 		return
 
 	if remaining_time > 0.0:
@@ -194,7 +202,7 @@ func get_elapsed_time() -> float:
 
 
 func update_day_phase() -> void:
-	if is_introduction:
+	if is_introduction or is_epilogue:
 		return
 
 	var elapsed := get_elapsed_time()
@@ -225,3 +233,29 @@ func update_day_phase() -> void:
 		is_night = true
 
 		night_started.emit()
+
+
+func start_epilogue() -> void:
+	epilogue_config.duration = 0.0
+	epilogue_config.opening_night_duration = 0.0
+	epilogue_config.snow_amount = 0
+	epilogue_config.minimum_sanity = 0.0
+	epilogue_config.snowfall = false
+	epilogue_config.heating_required = false
+	epilogue_config.horror_active = false
+	epilogue_config.lake_frozen = false
+	epilogue_config.isolated = false
+
+	current_day = get_calendar().get_final_day() + 1
+	opening_night_duration = 0.0
+	opening_night_finished = true
+	total_duration = 0.0
+	remaining_time = 0.0
+	is_night = false
+	timer_running = false
+
+	_apply_day_config(epilogue_config)
+	get_world_stats().set_value_of("roof", 0)
+
+	day_started.emit(current_day)
+	time_changed.emit(remaining_time)

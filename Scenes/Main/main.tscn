@@ -50,6 +50,7 @@
 [ext_resource type="Resource" uid="uid://d1731b70140mk" path="res://Resources/Horror/Dynamic/autonomous_typewriter.tres" id="20_psit5"]
 [ext_resource type="SpriteFrames" uid="uid://cgle34jm6yk7m" path="res://Scenes/Characters/Cats/cat1.tres" id="21_ah3if"]
 [ext_resource type="Script" uid="uid://b1emucy44xv66" path="res://Scripts/Logic/Systems/Sound/ambience_manager.gd" id="22_gnul7"]
+[ext_resource type="Script" uid="uid://dh1hiwecqxh15" path="res://Scripts/Logic/Systems/epilogue_manager.gd" id="22_juxqm"]
 [ext_resource type="Script" uid="uid://cqpb441a4rxeb" path="res://Scripts/Logic/Systems/item_disappearance_manager.gd" id="23_bn4n1"]
 [ext_resource type="AudioStream" uid="uid://vsp0fmskfasi" path="res://Assets/Audio/SFX/HowlingWind1.ogg" id="23_grni5"]
 [ext_resource type="AudioStream" uid="uid://dk0h2tn2gxeho" path="res://Assets/Audio/SFX/HowlingWind2.ogg" id="24_rkyyk"]
@@ -278,7 +279,7 @@ sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityMana
 fisherman_head = NodePath("../../World/HorrorEvents/FishermanHearth/FishermanHead")
 head_petting_required_from_day = 10
 
-[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position", "arrival_position", "arrival_end_position", "introduction_manager", "day_transition", "narrative_textbox")]
+[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position", "arrival_position", "arrival_end_position", "introduction_manager", "day_transition", "narrative_textbox", "epilogue_manager")]
 script = ExtResource("6_ah3if")
 day_manager = NodePath("../DayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
@@ -292,6 +293,7 @@ arrival_end_position = NodePath("../../World/Exterior/ArrivalEndPosition")
 introduction_manager = NodePath("../IntroductionManager")
 day_transition = NodePath("../../DayTransition")
 narrative_textbox = NodePath("../../Textbox")
+epilogue_manager = NodePath("../EpilogueManager")
 
 [node name="IntroductionManager" type="Node" parent="Systems" unique_id=698591397 node_paths=PackedStringArray("day_manager", "day_transition", "warmth_manager", "cottage_entrance", "suitcase_spawn")]
 script = ExtResource("10_juxqm")
@@ -355,6 +357,14 @@ script = ExtResource("23_bn4n1")
 end_of_day_manager = NodePath("../EndOfDayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
 narrative_textbox = NodePath("../../Textbox")
+
+[node name="EpilogueManager" type="Node" parent="Systems" unique_id=608927792 node_paths=PackedStringArray("day_manager", "day_transition", "sanity_manager", "warmth_manager", "dynamic_horror_manager")]
+script = ExtResource("22_juxqm")
+day_manager = NodePath("../DayManager")
+day_transition = NodePath("../../DayTransition")
+sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
+warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
+dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
 
 [node name="AmbienceManager" type="Node2D" parent="Systems" unique_id=1203071455 node_paths=PackedStringArray("day_manager", "warmth_manager", "player", "window_sources")]
 script = ExtResource("22_gnul7")
@@ -777,7 +787,7 @@ item_resource = ExtResource("68_lgjqy")
 position = Vector2(1207, -49)
 item_resource = ExtResource("69_vkja6")
 
-[node name="AutonomousManuscript" parent="World/Items" unique_id=2012259031 node_paths=PackedStringArray("day_manager") groups=["autonomous_manuscript"] instance=ExtResource("63_de47j")]
+[node name="AutonomousManuscript" parent="World/Items" unique_id=2012259031 node_paths=PackedStringArray("day_manager") groups=["autonomous_manuscript", "epilogue_horror"] instance=ExtResource("63_de47j")]
 visible = false
 position = Vector2(90, -9)
 sprite_texture = ExtResource("64_ukqxg")
@@ -846,7 +856,7 @@ shape = SubResource("RectangleShape2D_ka624")
 position = Vector2(-27, -2)
 shape = SubResource("RectangleShape2D_prkih")
 
-[node name="HorrorEvents" type="Node2D" parent="World" unique_id=916637888]
+[node name="HorrorEvents" type="Node2D" parent="World" unique_id=916637888 groups=["epilogue_horror"]]
 
 [node name="ClothingDiscovery" type="Node2D" parent="World/HorrorEvents" unique_id=245509311]
 
@@ -911,7 +921,7 @@ outdoor_visibility = NodePath("../Screeneffects/OutdoorVisibility")
 position = Vector2(9, -39)
 enabled = false
 
-[node name="FishermanBedroomMask" type="ColorRect" parent="Lighting" unique_id=2107207375 node_paths=PackedStringArray("day_manager", "horror_manager", "bedroom_door", "player")]
+[node name="FishermanBedroomMask" type="ColorRect" parent="Lighting" unique_id=2107207375 node_paths=PackedStringArray("day_manager", "horror_manager", "bedroom_door", "player") groups=["epilogue_horror"]]
 z_index = 100
 material = SubResource("ShaderMaterial_715ky")
 offset_left = -135.0
@@ -938,7 +948,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="SanityEffects" type="CanvasLayer" parent="." unique_id=1477636077]
+[node name="SanityEffects" type="CanvasLayer" parent="." unique_id=1477636077 groups=["epilogue_horror"]]
 layer = 2
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="SanityEffects" unique_id=1527777150]
@@ -958,7 +968,7 @@ desaturation_curve = 0.5
 maximum_desaturation = 1.0
 metadata/_edit_lock_ = true
 
-[node name="WarmthEffects" type="CanvasLayer" parent="." unique_id=154423159]
+[node name="WarmthEffects" type="CanvasLayer" parent="." unique_id=154423159 groups=["epilogue_horror"]]
 layer = 3
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="WarmthEffects" unique_id=937581873]
