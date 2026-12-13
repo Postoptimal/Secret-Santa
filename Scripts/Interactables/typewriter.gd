@@ -3,6 +3,7 @@ extends InteractableArea
 class_name Typewriter
 
 signal writing_performed(day: int)
+signal epilogue_novel_finished
 
 @export var day_manager: DayManager
 @export var fisherman_head: FishermanHead
@@ -24,10 +25,15 @@ func can_interact(inventory_node: Inventory) -> bool:
 	if day_manager == null or inventory_node == null:
 		return false
 
-	if not day_manager.timer_running:
+	if has_written_today():
 		return false
 
-	if has_written_today():
+	if day_manager.is_epilogue:
+		return day_manager.get_world_stats().get_value_of(
+			Stats.GAME_STATE
+		) == Stats.GameState.PLAYING
+
+	if not day_manager.timer_running:
 		return false
 
 	if day_manager.current_day == 10:
@@ -49,18 +55,20 @@ func _on_interact(inventory_node: Inventory) -> void:
 		return
 
 	var writing_day: int = day_manager.current_day
+	var finishing_novel: bool = day_manager.is_epilogue
 
-	last_written_day = writing_day
-	writing_performed.emit(writing_day)
+	if not finishing_novel:
+		last_written_day = writing_day
+		writing_performed.emit(writing_day)
 
-	day_manager.deduct_time(
-		GameBalance.get_active().activities.writing_time_deduction
-	)
+		day_manager.deduct_time(
+			GameBalance.get_active().activities.writing_time_deduction
+		)
 
-	if day_manager.current_day != writing_day \
-		or not day_manager.timer_running:
-		player.finish_activity()
-		return
+		if day_manager.current_day != writing_day \
+			or not day_manager.timer_running:
+			player.finish_activity()
+			return
 
 	var animation_nodes: Array[Node] = [
 		player.get_node_or_null(
@@ -83,7 +91,9 @@ func _on_interact(inventory_node: Inventory) -> void:
 		previous_process_modes[node] = node.process_mode
 		node.process_mode = Node.PROCESS_MODE_ALWAYS
 
-	await show_novel_excerpt(writing_day)
+	var prose_shown: bool = await show_novel_excerpt(
+		writing_day
+	)
 
 	for node in previous_process_modes:
 		if is_instance_valid(node):
@@ -92,17 +102,30 @@ func _on_interact(inventory_node: Inventory) -> void:
 	if is_instance_valid(player):
 		player.finish_activity()
 
+	if finishing_novel and prose_shown:
+		last_written_day = writing_day
+		epilogue_novel_finished.emit()
 
-func show_novel_excerpt(day: int) -> void:
+
+func show_novel_excerpt(day: int) -> bool:
 	var narrative = get_tree().current_scene.get_node_or_null(
 		"Textbox"
 	)
 
 	if narrative == null:
 		push_warning("Typewriter: Textbox not found.")
-		return
+		return false
 
-	var prose_id: String = "Novel_day_%d_1" % day
+	var prose_id: String
 
-	if narrative.show_line(prose_id):
-		await narrative.sequence_completed
+	if day_manager.is_epilogue:
+		prose_id = "Ending_2"
+	else:
+		prose_id = "Novel_day_%d_1" % day
+
+	if not narrative.show_line(prose_id):
+		return false
+
+	await narrative.sequence_completed
+
+	return true

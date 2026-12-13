@@ -38,6 +38,13 @@ func _ready() -> void:
 		_on_hearth_lit()
 
 
+func is_available() -> bool:
+	if day_manager != null and day_manager.is_epilogue:
+		return enabled
+
+	return super.is_available()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not task_shortcut_enabled:
 		return
@@ -85,6 +92,17 @@ func needs_shortcut_tutorial() -> bool:
 
 
 func show_document(narrative, prose_ids: Array[String]) -> bool:
+	if day_manager != null and day_manager.is_epilogue:
+		var ending_ids: Array[String] = [
+			"Responsibility_epilogue_1"
+		]
+
+		return narrative.show_document(
+			ending_ids,
+			"",
+			1
+		)
+
 	if responsibility_manager == null or day_manager == null:
 		return super.show_document(narrative, prose_ids)
 

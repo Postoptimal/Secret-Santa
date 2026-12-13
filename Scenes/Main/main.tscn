@@ -358,13 +358,14 @@ end_of_day_manager = NodePath("../EndOfDayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
 narrative_textbox = NodePath("../../Textbox")
 
-[node name="EpilogueManager" type="Node" parent="Systems" unique_id=608927792 node_paths=PackedStringArray("day_manager", "day_transition", "sanity_manager", "warmth_manager", "dynamic_horror_manager")]
+[node name="EpilogueManager" type="Node" parent="Systems" unique_id=608927792 node_paths=PackedStringArray("day_manager", "day_transition", "sanity_manager", "warmth_manager", "dynamic_horror_manager", "typewriter")]
 script = ExtResource("22_juxqm")
 day_manager = NodePath("../DayManager")
 day_transition = NodePath("../../DayTransition")
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
 warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
 dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
+typewriter = NodePath("../../World/Items/Typewriter")
 
 [node name="AmbienceManager" type="Node2D" parent="Systems" unique_id=1203071455 node_paths=PackedStringArray("day_manager", "warmth_manager", "player", "window_sources")]
 script = ExtResource("22_gnul7")
