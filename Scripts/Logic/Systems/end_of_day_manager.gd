@@ -1,3 +1,4 @@
+
 extends Node
 class_name EndOfDayManager
 
@@ -145,6 +146,7 @@ func play_arrival_walk(player) -> void:
 
 	player.velocity = Vector2.ZERO
 	player.animated_sprite_2d.play(&"idle")
+
 
 func move_player_to_arrival_position() -> void:
 	if arrival_position == null:
@@ -323,7 +325,9 @@ func evaluate_cat_hunger() -> PackedStringArray:
 	return starved_cat_names
 
 
-func show_cat_starvation_narrative(starved_cat_names: PackedStringArray) -> void:
+func show_cat_starvation_narrative(
+	starved_cat_names: PackedStringArray
+) -> void:
 	var cats_starved := starved_cat_names.size()
 	var prose_id := "Cat_starved_1"
 
@@ -342,6 +346,7 @@ func show_cat_starvation_narrative(starved_cat_names: PackedStringArray) -> void
 
 	var names: String = " and ".join(starved_cat_names)
 	names = names.replace("[", "[lb]")
+
 	var prose: String = NovelScript.get_text(prose_id)
 	prose = prose.replace("{cats}", names)
 

@@ -42,6 +42,7 @@ var cat_tween_rotation = create_tween()
 var cat_tween_scale = create_tween()
 
 func _ready() -> void:
+	cat_name = GameData.get_cat_name(cat_id, cat_name)
 	if cat_sprite_frames != null:
 		animated_sprite_2d.sprite_frames = cat_sprite_frames
 

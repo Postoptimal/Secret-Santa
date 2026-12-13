@@ -1,3 +1,4 @@
+
 extends Control
 
 @export_group("Gameplay")
@@ -36,7 +37,10 @@ var percentage_labels: Dictionary[HSlider, Label] = {}
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
 
 	hide()
 
@@ -46,20 +50,29 @@ func _ready() -> void:
 
 	for node in find_children("*", "Button", true, false):
 		var button := node as Button
+
 		button.mouse_entered.connect(
 			_play_ui_sound.bind(button_hover_sound)
 		)
 
-	tutorial_toggle.toggled.connect(_on_tutorial_toggle_changed)
-	GameData.gameplay_settings_changed.connect(_refresh_gameplay_settings)
-	InputSettings.bindings_changed.connect(_refresh_controls)
+	tutorial_toggle.toggled.connect(
+		_on_tutorial_toggle_changed
+	)
+
+	GameData.gameplay_settings_changed.connect(
+		_refresh_gameplay_settings
+	)
+
+	InputSettings.bindings_changed.connect(
+		_refresh_controls
+	)
 
 	_refresh_volume_sliders()
 	_refresh_gameplay_settings()
 	_refresh_controls()
 
 	if day_manager == null:
-		push_warning("[PAUSE] DayManager not assigned.")
+		push_warning("PauseMenu: DayManager not assigned.")
 
 
 func _input(event: InputEvent) -> void:
@@ -88,12 +101,18 @@ func can_pause() -> bool:
 	if day_manager == null:
 		return false
 
-	var game_state = day_manager.get_world_stats().get_value_of(Stats.GAME_STATE)
+	var game_state = day_manager.get_world_stats().get_value_of(
+		Stats.GAME_STATE
+	)
 
 	if game_state != Stats.GameState.PLAYING:
 		return false
 
 	if day_manager.is_epilogue:
+		if is_instance_valid(introduction_manager):
+			if introduction_manager.day_transition.transition_running:
+				return false
+
 		return true
 
 	if day_manager.is_introduction:
@@ -154,17 +173,103 @@ func _exit_tree() -> void:
 		owns_pause = false
 
 
+func _refresh_gameplay_settings() -> void:
+	tutorial_toggle.set_pressed_no_signal(
+		GameData.tutorials_enabled
+	)
+
+
+func _on_tutorial_toggle_changed(value: bool) -> void:
+	SfxPlayer.play(button_click_sound)
+
+	GameData.set_tutorials_enabled(value)
+
+
+func _refresh_controls() -> void:
+	var lines: PackedStringArray = [
+		"Move up: " + get_binding_text("move_up"),
+		"Move down: " + get_binding_text("move_down"),
+		"Move left: " + get_binding_text("move_left"),
+		"Move right: " + get_binding_text("move_right"),
+		"",
+		"Interact: " + get_binding_text("action_primary"),
+		"Drop item: " + get_binding_text("action_secondary"),
+		"Read held item: " + get_binding_text("read_held_item"),
+		"Responsibilities: " + get_binding_text("open_tasks"),
+		"Pause: " + get_binding_text("pause")
+	]
+
+	controls_label.text = "\n".join(lines)
+
+
+func get_binding_text(action_name: String) -> String:
+	if not InputMap.has_action(action_name):
+		return "Unbound"
+
+	var bindings := PackedStringArray()
+
+	for event in InputMap.action_get_events(action_name):
+		var binding_text: String = ""
+
+		if event is InputEventKey:
+			var code: Key = event.physical_keycode
+
+			if code == KEY_NONE:
+				code = event.keycode
+
+			binding_text = OS.get_keycode_string(code)
+
+		elif event is InputEventMouseButton:
+			match event.button_index:
+				MOUSE_BUTTON_LEFT:
+					binding_text = "Left click"
+				MOUSE_BUTTON_RIGHT:
+					binding_text = "Right click"
+				MOUSE_BUTTON_MIDDLE:
+					binding_text = "Middle click"
+				MOUSE_BUTTON_WHEEL_UP:
+					binding_text = "Wheel up"
+				MOUSE_BUTTON_WHEEL_DOWN:
+					binding_text = "Wheel down"
+				_:
+					binding_text = "Mouse %d" % event.button_index
+
+		if not binding_text.is_empty() and not bindings.has(binding_text):
+			bindings.append(binding_text)
+
+	if not Input.get_connected_joypads().is_empty():
+		var controller_binding: String = InputSettings.get_action_slot_text(
+			action_name,
+			InputSettings.SLOT_CONTROLLER
+		)
+
+		if controller_binding != "Unbound" and not bindings.has(controller_binding):
+			bindings.append(controller_binding)
+
+	if bindings.is_empty():
+		return "Unbound"
+
+	return " / ".join(bindings)
+
+
 func _on_back_button_pressed() -> void:
 	SfxPlayer.play(button_click_sound)
 	resume_game()
 
 
 func _on_retry_button_pressed() -> void:
-	_change_scene(get_retry_scene(), retry_transition_duration, true)
+	_change_scene(
+		get_retry_scene(),
+		retry_transition_duration,
+		true
+	)
 
 
 func _on_main_menu_button_pressed() -> void:
-	_change_scene(main_menu_scene, main_menu_transition_duration)
+	_change_scene(
+		main_menu_scene,
+		main_menu_transition_duration
+	)
 
 
 func _change_scene(
@@ -177,7 +282,11 @@ func _change_scene(
 
 	SfxPlayer.play(button_click_sound)
 
-	SceneManager.go(scene, duration, force_reload)
+	SceneManager.go(
+		scene,
+		duration,
+		force_reload
+	)
 
 
 func get_retry_scene() -> String:
@@ -218,7 +327,10 @@ func _refresh_volume_sliders() -> void:
 
 
 func _set_slider_volume(slider: HSlider, volume: float) -> void:
-	slider.set_value_no_signal(volume_to_slider_value(volume))
+	slider.set_value_no_signal(
+		volume_to_slider_value(volume)
+	)
+
 	_update_percentage_label(slider)
 
 
@@ -228,6 +340,7 @@ func _on_volume_changed(
 	setter: Callable
 ) -> void:
 	setter.call(slider_value_to_volume(value))
+
 	_update_percentage_label(slider)
 
 
@@ -253,7 +366,8 @@ func volume_to_slider_value(volume: float) -> float:
 
 func _create_percentage_label(slider: HSlider) -> void:
 	var label_name := String(slider.name).replace(
-		"Slider", "PercentageLabel"
+		"Slider",
+		"PercentageLabel"
 	)
 
 	var label := slider.get_parent().get_node_or_null(
@@ -263,6 +377,7 @@ func _create_percentage_label(slider: HSlider) -> void:
 	if label == null:
 		label = Label.new()
 		label.name = label_name
+
 		slider.get_parent().add_child(label)
 
 	label.custom_minimum_size.x = percentage_label_min_width
@@ -288,73 +403,3 @@ func _update_percentage_label(slider: HSlider) -> void:
 func _play_ui_sound(sound: AudioStream) -> void:
 	if visible:
 		SfxPlayer.play(sound)
-
-
-func _refresh_gameplay_settings() -> void:
-	tutorial_toggle.set_pressed_no_signal(GameData.tutorials_enabled)
-
-
-func _on_tutorial_toggle_changed(value: bool) -> void:
-	SfxPlayer.play(button_click_sound)
-	GameData.set_tutorials_enabled(value)
-
-
-func _refresh_controls() -> void:
-	var lines: PackedStringArray = [
-		"Move up: " + get_binding_text("move_up"),
-		"Move down: " + get_binding_text("move_down"),
-		"Move left: " + get_binding_text("move_left"),
-		"Move right: " + get_binding_text("move_right"),
-		"",
-		"Interact: " + get_binding_text("action_primary"),
-		"Drop item: " + get_binding_text("action_secondary"),
-		"Read held item: " + get_binding_text("read_held_item"),
-		"Responsibilities: " + get_binding_text("open_tasks"),
-		"Pause: " + get_binding_text("pause")
-	]
-
-	controls_label.text = "\n".join(lines)
-
-
-func get_binding_text(action_name: String) -> String:
-	if not InputMap.has_action(action_name):
-		return "Unbound"
-
-	var bindings := PackedStringArray()
-
-	for event in InputMap.action_get_events(action_name):
-		var binding_text: String = ""
-
-		if event is InputEventKey:
-			var code: Key = event.physical_keycode
-			if code == KEY_NONE:
-				code = event.keycode
-			binding_text = OS.get_keycode_string(code)
-
-		elif event is InputEventMouseButton:
-			match event.button_index:
-				MOUSE_BUTTON_LEFT:
-					binding_text = "Left click"
-				MOUSE_BUTTON_RIGHT:
-					binding_text = "Right click"
-				MOUSE_BUTTON_MIDDLE:
-					binding_text = "Middle click"
-				MOUSE_BUTTON_WHEEL_UP:
-					binding_text = "Wheel up"
-				MOUSE_BUTTON_WHEEL_DOWN:
-					binding_text = "Wheel down"
-				_:
-					binding_text = "Mouse %d" % event.button_index
-
-		if not binding_text.is_empty() and not bindings.has(binding_text):
-			bindings.append(binding_text)
-
-	if not Input.get_connected_joypads().is_empty():
-		var controller_binding: String = InputSettings.get_action_slot_text(action_name, InputSettings.SLOT_CONTROLLER)
-		if controller_binding != "Unbound" and not bindings.has(controller_binding):
-			bindings.append(controller_binding)
-
-	if bindings.is_empty():
-		return "Unbound"
-
-	return " / ".join(bindings)

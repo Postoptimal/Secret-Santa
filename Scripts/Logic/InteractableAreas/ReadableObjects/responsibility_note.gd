@@ -15,6 +15,7 @@ const SIMPLE_TASKS: Dictionary = {
 var completion_day: int = -1
 var completed_today: Array[String] = []
 var last_hearth_lit_day: int = -1
+var shortcut_used: bool = false
 
 
 func _ready() -> void:
@@ -41,6 +42,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not task_shortcut_enabled:
 		return
 
+	if not has_been_read:
+		return
+
 	if not event.is_action_pressed("open_tasks", false, true):
 		return
 
@@ -55,9 +59,29 @@ func _unhandled_input(event: InputEvent) -> void:
 	) != Stats.GameState.PLAYING:
 		return
 
-	get_viewport().set_input_as_handled()
-
 	open_readable()
+
+	if is_reading:
+		shortcut_used = true
+		get_viewport().set_input_as_handled()
+
+
+func needs_discovery_tutorial() -> bool:
+	return (
+		is_available()
+		and not has_been_read
+		and not is_reading
+	)
+
+
+func needs_shortcut_tutorial() -> bool:
+	return (
+		task_shortcut_enabled
+		and has_been_read
+		and not shortcut_used
+		and not is_reading
+		and is_available()
+	)
 
 
 func show_document(narrative, prose_ids: Array[String]) -> bool:
