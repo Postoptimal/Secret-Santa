@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://0yj48je76liy"]
+
+[ext_resource type="Script" uid="uid://b8hb0rl0fh8n3" path="res://Scripts/UI/Textbox/textbox.gd" id="1_rd8sq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w51f7"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08627451, 0.13333334, 0.07058824, 0.5372549)
+
+[sub_resource type="Theme" id="Theme_xef34"]
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_w51f7")
+
+[node name="Textbox" type="CanvasLayer" unique_id=1986213271]
+layer = 60
+script = ExtResource("1_rd8sq")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=761841377]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -129.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_xef34")
+
+[node name="Textbox" type="RichTextLabel" parent="PanelContainer" unique_id=1791254458]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+text = "Absolute rough nights"
+
+[node name="Marker" type="Polygon2D" parent="PanelContainer" unique_id=672371702]
+polygon = PackedVector2Array(600, 97, 632, 110, 600, 120)
+
+[node name="TextBlip" type="AudioStreamPlayer" parent="." unique_id=1071735930]
+
+[node name="TextBlipTimer" type="Timer" parent="." unique_id=1054422522]
+wait_time = 0.06
+
+[node name="SentencePauseTimer" type="Timer" parent="." unique_id=2147212018]
+wait_time = 0.1
+one_shot = true

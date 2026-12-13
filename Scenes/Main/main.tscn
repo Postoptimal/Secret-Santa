@@ -63,6 +63,7 @@
 [ext_resource type="TileSet" uid="uid://bwsgoayudyda8" path="res://Resources/Tilesets/Collision.tres" id="46_coll"]
 [ext_resource type="PackedScene" uid="uid://crwjv4iu6adi3" path="res://Scenes/Interactables/Horror/fisherman_head.tscn" id="46_gw1lt"]
 [ext_resource type="Resource" uid="uid://b5mwtpgoy36ju" path="res://Resources/Items/canned_food.tres" id="46_k5cnm"]
+[ext_resource type="PackedScene" uid="uid://0yj48je76liy" path="res://Scenes/UI/Textbox/textbox.tscn" id="48_c8mgu"]
 [ext_resource type="Script" uid="uid://b8kw3ab2y7ieq" path="res://Scripts/Areas/MainWorld/house_roof_snow.gd" id="48_roofsc"]
 [ext_resource type="PackedScene" uid="uid://ilhcms2j1w5l" path="res://Scenes/Interactables/Horror/fisherman_corpse.tscn" id="49_ow7bd"]
 [ext_resource type="Texture2D" uid="uid://bg2v14kid2g7f" path="res://Assets/Art/Environment/WorldElements/house_roof_snow.png" id="49_rsnow"]
@@ -92,7 +93,6 @@ sources/1 = SubResource("TileSetScenesCollectionSource_hvw5u")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gnul7"]
 size = Vector2(64, 131)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_qp6gx"]
 atlas = ExtResource("12_8sujb")
 region = Rect2(48, 128, 16, 16)
@@ -851,5 +851,7 @@ theme_override_font_sizes/font_size = 26
 text = "Day 2: 26 December 1931"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Textbox" parent="." unique_id=1986213271 instance=ExtResource("48_c8mgu")]
 
 [editable path="World/Characters/MainCharacterBody2D"]
