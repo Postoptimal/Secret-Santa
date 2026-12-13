@@ -14,7 +14,7 @@ script = ExtResource("1_qk75u")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=906820955]
 texture = SubResource("AtlasTexture_bp1vr")
-offset = Vector2(0, -8)
+offset = Vector2(0, -14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=760376406]
 shape = SubResource("RectangleShape2D_715ky")
