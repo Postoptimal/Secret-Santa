@@ -7,6 +7,7 @@
 [ext_resource type="TileSet" uid="uid://oltiw87j7m0w" path="res://Resources/Tilesets/SwitchableTerrain.tres" id="5_wtern"]
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="6_gebk5"]
 [ext_resource type="PackedScene" uid="uid://b1n8nxp3dtvt" path="res://Scenes/UI/Settings/settings_modal.tscn" id="7_h5u6l"]
+[ext_resource type="PackedScene" uid="uid://bnv4k0it08oem" path="res://Scenes/UI/Settings/gameplay_settings_panel.tscn" id="8_fa2q1"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_h5u6l"]
 random_pitch = 1.0293022
@@ -89,6 +90,29 @@ text = "Raunachte
 [node name="Settings" parent="." unique_id=933147905 instance=ExtResource("7_h5u6l")]
 visible = false
 layout_mode = 1
+
+[node name="NewGameOverlay" type="ColorRect" parent="." unique_id=1113340241]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="NewGameOverlay" unique_id=2082402726]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GameplaySettingsPanel" parent="NewGameOverlay/CenterContainer" unique_id=434151753 instance=ExtResource("8_fa2q1")]
+layout_mode = 2
+new_game_mode = true
 
 [connection signal="pressed" from="VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]

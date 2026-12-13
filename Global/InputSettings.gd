@@ -42,6 +42,8 @@ var action_definitions: Array[Dictionary] = [
 	{"action": "move_down", "label": "Move down"},
 	{"action": "action_primary", "label": "Primary action"},
 	{"action": "action_secondary", "label": "Secondary action"},
+	{"action": "open_tasks", "label": "Responsibilities"},
+	{"action": "read_held_item", "label": "Read held item"},
 	{"action": "pause", "label": "Pause"},
 ]
 
