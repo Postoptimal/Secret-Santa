@@ -17,6 +17,7 @@ enum PresentationMode {
 @export_group("Presentation")
 @export var presentation_mode: PresentationMode = PresentationMode.DOCUMENT
 @export var read_once: bool = false
+@export var disappear_after_reading: bool = false
 
 @export_group("Document")
 @export var document_title: String = ""
@@ -108,7 +109,10 @@ func can_open_readable() -> bool:
 	return (
 		is_available()
 		and not is_reading
-		and not (read_once and has_been_read)
+		and not (
+			has_been_read
+			and (read_once or disappear_after_reading)
+		)
 	)
 
 
@@ -184,6 +188,10 @@ func open_readable() -> void:
 	await narrative.sequence_completed
 
 	is_reading = false
+
+	if disappear_after_reading:
+		hide()
+
 	update_read_light()
 
 

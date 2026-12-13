@@ -709,6 +709,18 @@ item_resource = ExtResource("68_lgjqy")
 position = Vector2(1207, -49)
 item_resource = ExtResource("69_vkja6")
 
+[node name="AutonomousManuscript" parent="World/Items" unique_id=2012259031 node_paths=PackedStringArray("day_manager") groups=["autonomous_manuscript"] instance=ExtResource("63_de47j")]
+visible = false
+position = Vector2(90, -9)
+sprite_texture = ExtResource("64_ukqxg")
+presentation_mode = 1
+read_once = true
+disappear_after_reading = true
+prose_id = "Horror_typewriter_2"
+day_manager = NodePath("../../../Systems/DayManager")
+first_day = 5
+enabled = false
+
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 
 [node name="InsideDoorToOutside" parent="World/Doors" unique_id=1975151513 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
