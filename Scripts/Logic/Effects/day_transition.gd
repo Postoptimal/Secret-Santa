@@ -174,3 +174,38 @@ func _get_date_text(day: int) -> String:
 
 func _exit_tree() -> void:
 	release_game()
+
+
+
+func show_opening_titles() -> void:
+	subtitle_label.modulate.a = 0.0
+
+	var location_text: String = NovelScript.get_text("Opening_location")
+
+	await show_opening_card(location_text)
+	await show_opening_card("25 December 1931")
+
+
+func show_opening_card(text: String) -> void:
+	date_label.text = text
+	date_label.modulate.a = 0.0
+
+	var tween := create_tween()
+
+	tween.tween_property(
+		date_label,
+		"modulate:a",
+		1.0,
+		title_fade_in_duration
+	)
+
+	tween.tween_interval(title_hold_duration)
+
+	tween.tween_property(
+		date_label,
+		"modulate:a",
+		0.0,
+		title_fade_out_duration
+	)
+
+	await tween.finished

@@ -68,11 +68,14 @@ func open_interface() -> void:
 	show()
 
 
-func show_line(id: String) -> bool:
+func show_line(id: String, prose_override: String = "") -> bool:
 	if is_open or is_closing:
 		return false
 
 	var prose: String = NovelScript.get_text(id)
+
+	if not prose_override.is_empty():
+		prose = prose_override
 
 	if prose.strip_edges().is_empty():
 		return false

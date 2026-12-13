@@ -42,6 +42,8 @@ var action_definitions: Array[Dictionary] = [
 	{"action": "move_down", "label": "Move down"},
 	{"action": "action_primary", "label": "Primary action"},
 	{"action": "action_secondary", "label": "Secondary action"},
+	{"action": "open_tasks", "label": "Responsibilities"},
+	{"action": "read_held_item", "label": "Read held item"},
 	{"action": "pause", "label": "Pause"},
 ]
 
@@ -684,3 +686,72 @@ func _joypad_axis_to_text(axis: int, direction: float) -> String:
 			axis_text = "Axis %s %s" % [axis, signf(direction)]
 
 	return axis_text
+
+
+func get_tutorial_binding_text(action_name: String) -> String:
+	if not InputMap.has_action(action_name):
+		return "UNBOUND"
+
+	var keyboard_bindings := PackedStringArray()
+	var controller_bindings := PackedStringArray()
+
+	for event in InputMap.action_get_events(action_name):
+		var binding := _input_event_to_binding(event)
+
+		if binding.is_empty():
+			continue
+
+		var binding_text := _binding_to_display_text(binding)
+
+		match binding_text:
+			"Mouse left":
+				binding_text = "Left click"
+			"Mouse right":
+				binding_text = "Right click"
+			"Mouse middle":
+				binding_text = "Middle click"
+
+		binding_text = binding_text.to_upper()
+
+		if _event_belongs_to_slot(event, SLOT_KEYBOARD_MOUSE):
+			if not keyboard_bindings.has(binding_text):
+				keyboard_bindings.append(binding_text)
+
+		elif _event_belongs_to_slot(event, SLOT_CONTROLLER):
+			if not controller_bindings.has(binding_text):
+				controller_bindings.append(binding_text)
+
+	if not keyboard_bindings.is_empty():
+		return " / ".join(keyboard_bindings)
+
+	if not controller_bindings.is_empty():
+		return " / ".join(controller_bindings)
+
+	return "UNBOUND"
+
+
+func get_tutorial_hint(action_name: String, instruction: String) -> String:
+	return get_tutorial_binding_text(action_name) + ": " + instruction
+
+
+func get_movement_tutorial_hint() -> String:
+	var up := get_tutorial_binding_text("move_up")
+	var left := get_tutorial_binding_text("move_left")
+	var down := get_tutorial_binding_text("move_down")
+	var right := get_tutorial_binding_text("move_right")
+
+	if up == "W / UP" and left == "A / LEFT" and down == "S / DOWN" and right == "D / RIGHT":
+		return "WASD / ARROW KEYS: Move"
+
+	if up == "W" and left == "A" and down == "S" and right == "D":
+		return "WASD: Move"
+
+	if up == "UP" and left == "LEFT" and down == "DOWN" and right == "RIGHT":
+		return "ARROW KEYS: Move"
+
+	return "Move: Up (%s)  Left (%s)  Down (%s)  Right (%s)" % [
+		up,
+		left,
+		down,
+		right
+	]
