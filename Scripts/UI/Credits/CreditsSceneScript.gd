@@ -18,14 +18,11 @@ var has_started_leaving: bool = false
 
 func _ready() -> void:
 	get_tree().paused = false
-
-	label.show()
-	label.modulate.a = 1.0
+	label.text = "[" + InputMap.action_get_events("pause")[0].as_text_physical_keycode().to_upper() + "] to exit"
 
 	if not anim.animation_finished.is_connected(_on_anim_animation_finished):
 		anim.animation_finished.connect(_on_anim_animation_finished)
-
-
+		
 func _unhandled_input(event: InputEvent) -> void:
 	if has_started_leaving:
 		return
@@ -39,6 +36,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_anim_animation_finished(_animation_name: StringName) -> void:
+	print("HELLO WHY DONT I SEE THIS FUCKING LINE ANYWHERE")
 	if has_started_leaving:
 		return
 
@@ -55,3 +53,8 @@ func go_to_target_scene() -> void:
 	has_started_leaving = true
 
 	SceneManager.go(target_scene_key, scene_transition_duration)
+
+# Stupid fucking animation player signal does not work
+# Manual timer to end the scene instead
+func _on_timer_timeout() -> void:
+	go_to_target_scene()
