@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ds3sibctx1xol"
-path="res://.godot/imported/Flute.png-62242d9672f061b0a4fee7b2bb242c8d.ctex"
+path="res://.godot/imported/flute.png-1fc471d5135b62ab5890761be7cdefef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Items/Flute.png"
-dest_files=["res://.godot/imported/Flute.png-62242d9672f061b0a4fee7b2bb242c8d.ctex"]
+source_file="res://Assets/Art/Items/flute.png"
+dest_files=["res://.godot/imported/flute.png-1fc471d5135b62ab5890761be7cdefef.ctex"]
 
 [params]
 

@@ -8,24 +8,36 @@ script = ExtResource("2_day")
 duration = 360.0
 snow_amount = 0
 opening_night_duration = 5.0
+fisherman_opening_night = 1
+fisherman_daytime = 2
+fisherman_night = 3
 
 [sub_resource type="Resource" id="DayConfig_day02"]
 script = ExtResource("2_day")
 duration = 300.0
 snow_amount = 0
 opening_night_duration = 5.0
+fisherman_opening_night = 3
+fisherman_daytime = 2
+fisherman_night = 3
 
 [sub_resource type="Resource" id="DayConfig_day03"]
 script = ExtResource("2_day")
 duration = 240.0
 snow_amount = 0
 opening_night_duration = 5.0
+fisherman_opening_night = 3
+fisherman_daytime = 2
+fisherman_night = 3
 
 [sub_resource type="Resource" id="DayConfig_day04"]
 script = ExtResource("2_day")
 duration = 180.0
 snow_amount = 0
 opening_night_duration = 5.0
+fisherman_opening_night = 3
+fisherman_daytime = 2
+fisherman_night = 3
 
 [sub_resource type="Resource" id="DayConfig_day05"]
 script = ExtResource("2_day")
