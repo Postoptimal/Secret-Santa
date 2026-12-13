@@ -1,11 +1,7 @@
-[gd_resource type="Resource" script_class="CatConfig" format=3]
+[gd_resource type="Resource" script_class="CatConfig" format=3 uid="uid://bus3jir8ldsbw"]
 
-[ext_resource type="Script" path="res://Scripts/Resources/Balance/cat_config.gd" id="1_cfg"]
+[ext_resource type="Script" uid="uid://mjye8td4kob6" path="res://Scripts/Resources/Balance/cat_config.gd" id="1_cfg"]
 
 [resource]
 script = ExtResource("1_cfg")
-starvation_days = 5
-starvation_penalty = -30.0
-petting_sanity_gain = 5.0
-lost_cat_penalty = -20.0
-eating_cat_penalty = -40.0
+starvation_penalty = -20.0

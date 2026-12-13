@@ -1,3 +1,4 @@
+
 extends Node
 class_name EndOfDayManager
 
@@ -11,8 +12,10 @@ signal day_completed(day: int)
 @export var bed: Bed
 @export var wake_up_position: Marker2D
 @export var day_transition: DayTransition
+@export var narrative_textbox: CanvasLayer
 
 var last_completed_day: int = -1
+var total_cats_starved: int = 0
 
 var evaluation_running: bool:
 	get:
@@ -83,8 +86,6 @@ func _on_player_slept(day: int) -> void:
 
 
 func _on_timer_expired() -> void:
-	print("Sophia collapsed from exhaustion.")
-
 	request_end_of_day(
 		day_manager.current_day,
 		true
@@ -146,15 +147,10 @@ func _evaluate_day(
 
 	last_completed_day = day
 
-	print("===== END OF DAY ", day, " =====")
-
-	responsibility_manager.print_daily_checklist()
 	responsibility_manager.evaluate_responsibilities()
-
 	hunger_manager.evaluate_daily_hunger()
 
-	for cat in responsibility_manager.cats:
-		cat.evaluate_daily_hunger()
+	var cats_starved := evaluate_cat_hunger()
 
 	warmth_manager.apply_sleeping_penalty()
 
@@ -167,6 +163,9 @@ func _evaluate_day(
 			day_transition.finish_in_black()
 
 		return
+
+	if cats_starved > 0:
+		await show_cat_starvation_narrative(cats_starved)
 
 	var next_day := day + 1
 
@@ -212,6 +211,38 @@ func _evaluate_day(
 		day_manager.resume_timer()
 
 
+func evaluate_cat_hunger() -> int:
+	var cats_starved := 0
+
+	for cat in responsibility_manager.cats:
+		var was_alive: bool = cat.is_alive
+
+		cat.evaluate_daily_hunger()
+
+		if was_alive and not cat.is_alive:
+			cats_starved += 1
+
+	return cats_starved
+
+
+func show_cat_starvation_narrative(cats_starved: int) -> void:
+	var prose_id := "Cat_starved_1"
+
+	if cats_starved >= 2:
+		prose_id = "Cat_starved_both_1"
+	elif total_cats_starved > 0:
+		prose_id = "Cat_starved_2"
+
+	total_cats_starved += cats_starved
+
+	if not is_instance_valid(narrative_textbox):
+		push_warning("EndOfDayManager: Textbox not assigned.")
+		return
+
+	if narrative_textbox.call("show_line", prose_id):
+		await narrative_textbox.sequence_completed
+
+
 func _on_final_day_completed() -> void:
 	if game_completed or death_manager.is_dead:
 		return
@@ -219,8 +250,6 @@ func _on_final_day_completed() -> void:
 	game_completed = true
 
 	day_manager.pause_timer()
-
-	print("Sophia survived the Rauhnächte!")
 
 	SceneManager.go("win_screen")
 
@@ -243,5 +272,3 @@ func return_player_to_bed() -> void:
 	warmth_manager.set_location(
 		WarmthManager.Location.COTTAGE
 	)
-
-	print("Sophia woke up beside her bed.")

@@ -86,6 +86,7 @@
 [ext_resource type="Script" uid="uid://bw4x3qb58f8wr" path="res://Scripts/Logic/Systems/Lighting/bedroom_concealment.gd" id="66_mwrwv"]
 [ext_resource type="Resource" uid="uid://r81k63k06u1n" path="res://Resources/Items/newspaper.tres" id="68_lgjqy"]
 [ext_resource type="Shader" uid="uid://bdaa22jrwtj3u" path="res://Shaders/Effects/sanity_desaturation.gdshader" id="68_mwrwv"]
+[ext_resource type="Texture2D" uid="uid://dcldfqgrkr4jt" path="res://Assets/Art/Items/Board.png" id="68_vkja6"]
 [ext_resource type="Script" uid="uid://cywq1si8sy0xg" path="res://Scripts/Logic/Effects/sanity_desaturation.gd" id="69_ffe66"]
 [ext_resource type="Resource" uid="uid://cy2b2bwr2ti2v" path="res://Resources/Items/letter_from_graz.tres" id="69_vkja6"]
 [ext_resource type="Shader" uid="uid://cgqssh8rqbq8b" path="res://Shaders/Effects/warmth_effect.gdshader" id="70_salio"]
@@ -114,6 +115,22 @@ region = Rect2(0, 32, 16, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8oboy"]
 size = Vector2(128, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hh8c"]
+atlas = ExtResource("68_vkja6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55fil"]
+atlas = ExtResource("68_vkja6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ifdr"]
+atlas = ExtResource("68_vkja6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcf0m"]
+atlas = ExtResource("68_vkja6")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ka624"]
 size = Vector2(30, 20)
@@ -253,7 +270,7 @@ sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityMana
 fisherman_head = NodePath("../../World/HorrorEvents/FishermanHearth/FishermanHead")
 head_petting_required_from_day = 10
 
-[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position", "day_transition")]
+[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position", "day_transition", "narrative_textbox")]
 script = ExtResource("6_ah3if")
 day_manager = NodePath("../DayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
@@ -263,6 +280,7 @@ death_manager = NodePath("../DeathManager")
 bed = NodePath("../../World/Cottage/Bed")
 wake_up_position = NodePath("../../World/Cottage/WakerUpPosition")
 day_transition = NodePath("../../DayTransition")
+narrative_textbox = NodePath("../../Textbox")
 
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager")]
 script = ExtResource("7_v4agm")
@@ -271,9 +289,10 @@ dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
 
 [node name="HorrorManager" type="Node" parent="Systems" unique_id=482305246]
 
-[node name="ScriptedHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1393152131 node_paths=PackedStringArray("day_manager")]
+[node name="ScriptedHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1393152131 node_paths=PackedStringArray("day_manager", "narrative_textbox")]
 script = ExtResource("11_m6uf5")
 day_manager = NodePath("../../DayManager")
+narrative_textbox = NodePath("../../../Textbox")
 
 [node name="ClothingDiscovery" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=1162263039 node_paths=PackedStringArray("fisherman_clothing", "sophia_clothing")]
 script = ExtResource("12_eo50k")
@@ -305,10 +324,11 @@ horror_events = Array[ExtResource("17_pmku7")]([ExtResource("20_psit5")])
 player = NodePath("../../../World/Characters/MainCharacterBody2D")
 event_parent = NodePath("../../../World/HorrorEvents/DynamicEvents")
 
-[node name="ItemDisappearanceManager" type="Node" parent="Systems" unique_id=1365383747 node_paths=PackedStringArray("end_of_day_manager", "responsibility_manager")]
+[node name="ItemDisappearanceManager" type="Node" parent="Systems" unique_id=1365383747 node_paths=PackedStringArray("end_of_day_manager", "responsibility_manager", "narrative_textbox")]
 script = ExtResource("23_bn4n1")
 end_of_day_manager = NodePath("../EndOfDayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
+narrative_textbox = NodePath("../../Textbox")
 
 [node name="AmbienceManager" type="Node2D" parent="Systems" unique_id=1203071455 node_paths=PackedStringArray("day_manager", "warmth_manager", "player", "window_sources")]
 script = ExtResource("22_gnul7")
@@ -677,25 +697,25 @@ required_examined_head = NodePath("../../HorrorEvents/FishermanHearth/FishermanH
 
 [node name="WarmthPlaque" parent="World/Items" unique_id=1892474900 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 position = Vector2(-15, -62)
-sprite_texture = ExtResource("64_ukqxg")
+sprite_texture = SubResource("AtlasTexture_7hh8c")
 prose_id = "Wall_warmth_1"
 day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="SanityPlaque" parent="World/Items" unique_id=760066889 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 position = Vector2(65, 45)
-sprite_texture = ExtResource("64_ukqxg")
+sprite_texture = SubResource("AtlasTexture_55fil")
 prose_id = "Wall_sanity_1"
 day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="RestPlaque" parent="World/Items" unique_id=413705634 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 position = Vector2(96, 20)
-sprite_texture = ExtResource("64_ukqxg")
+sprite_texture = SubResource("AtlasTexture_5ifdr")
 prose_id = "Wall_rest_1"
 day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="BelongingsPlaque" parent="World/Items" unique_id=808537751 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 position = Vector2(1256, -50)
-sprite_texture = ExtResource("64_ukqxg")
+sprite_texture = SubResource("AtlasTexture_dcf0m")
 prose_id = "Wall_belongings_1"
 day_manager = NodePath("../../../Systems/DayManager")
 
@@ -706,6 +726,18 @@ item_resource = ExtResource("68_lgjqy")
 [node name="RejectionLetter" parent="World/Items" unique_id=343666765 instance=ExtResource("9_6t3k2")]
 position = Vector2(1207, -49)
 item_resource = ExtResource("69_vkja6")
+
+[node name="AutonomousManuscript" parent="World/Items" unique_id=2012259031 node_paths=PackedStringArray("day_manager") groups=["autonomous_manuscript"] instance=ExtResource("63_de47j")]
+visible = false
+position = Vector2(90, -9)
+sprite_texture = ExtResource("64_ukqxg")
+presentation_mode = 1
+read_once = true
+disappear_after_reading = true
+prose_id = "Horror_typewriter_2"
+day_manager = NodePath("../../../Systems/DayManager")
+first_day = 5
+enabled = false
 
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 
