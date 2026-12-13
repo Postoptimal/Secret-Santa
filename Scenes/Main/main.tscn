@@ -625,9 +625,10 @@ z_index = 1
 position = Vector2(3, 3)
 item_resource = ExtResource("12_6t3k2")
 
-[node name="Typewriter" parent="World/Items" unique_id=125278821 node_paths=PackedStringArray("day_manager") groups=["horror_typewriter"] instance=ExtResource("14_wliom")]
+[node name="Typewriter" parent="World/Items" unique_id=125278821 node_paths=PackedStringArray("day_manager", "fisherman_head") groups=["horror_typewriter"] instance=ExtResource("14_wliom")]
 position = Vector2(104, -30)
 day_manager = NodePath("../../../Systems/DayManager")
+fisherman_head = NodePath("../../HorrorEvents/FishermanHearth/FishermanHead")
 
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 
