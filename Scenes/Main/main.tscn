@@ -833,7 +833,6 @@ day_manager = NodePath("../../Systems/DayManager")
 [node name="DayTransition" type="CanvasLayer" parent="." unique_id=231480881]
 process_mode = 3
 layer = 20
-visible = false
 script = ExtResource("73_ijo8c")
 
 [node name="Background" type="ColorRect" parent="DayTransition" unique_id=299284805]
@@ -857,6 +856,21 @@ text = "Day 2: 26 December 1931"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="SubtitleLabel" type="Label" parent="DayTransition" unique_id=1224160673]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 38.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("74_bn4n1")
+theme_override_font_sizes/font_size = 18
+text = "The Beauty in the mundane"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Textbox" parent="." unique_id=1986213271 instance=ExtResource("48_c8mgu")]
+visible = false
 
 [editable path="World/Characters/MainCharacterBody2D"]

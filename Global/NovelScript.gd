@@ -1,7 +1,7 @@
 
 extends Node
 
-const SCRIPT_PATH := "res://Resources/Novel/Script Proses - Sheet1.csv"
+const SCRIPT_PATH := "res://Resources/Novel/Script_Proses_Sheet1.csv"
 
 
 func open_novel(id: String) -> PackedStringArray:
