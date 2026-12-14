@@ -16,10 +16,19 @@ enum Availability {
 @export var output_parent: Node
 @export var source_texture: Texture2D
 
+@export_group("Activity")
+@export var collection_animation: StringName = &"idle"
+@export_range(0.0, 10.0, 0.1) var collection_duration: float = 2.0
+
+@export_group("Audio")
+@export var collection_sound: AudioStream
+@export var collection_volume_db: float = -10.0
+
 @onready var output_point: Marker2D = $OutputPoint
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 var last_generated_day: int = -1
+var collecting: bool = false
 
 
 func _ready() -> void:
@@ -33,7 +42,13 @@ func can_interact(inventory_node: Inventory) -> bool:
 	if not super.can_interact(inventory_node):
 		return false
 
+	if collecting:
+		return false
+
 	if inventory_node == null or output_item == null:
+		return false
+
+	if day_manager == null or not day_manager.timer_running:
 		return false
 
 	if not is_available():
@@ -43,7 +58,43 @@ func can_interact(inventory_node: Inventory) -> bool:
 
 
 func _on_interact(inventory_node: Inventory) -> void:
-	generate_resource(inventory_node)
+	if not can_interact(inventory_node):
+		return
+
+	var player = inventory_node.get_parent()
+
+	if not player.start_activity(collection_animation):
+		return
+
+	collecting = true
+
+	var collection_day: int = day_manager.current_day
+
+	play_collection_sound()
+
+	await get_tree().create_timer(
+		collection_duration,
+		false
+	).timeout
+
+	collecting = false
+
+	if is_instance_valid(player):
+		player.finish_activity()
+
+	if day_manager.current_day != collection_day:
+		return
+
+	if not day_manager.timer_running:
+		return
+
+	if day_manager.get_world_stats().get_value_of(
+		Stats.GAME_STATE
+	) != Stats.GameState.PLAYING:
+		return
+
+	if is_instance_valid(inventory_node):
+		generate_resource(inventory_node)
 
 
 func get_output_scene(inventory_node: Inventory) -> PackedScene:
@@ -84,6 +135,20 @@ func generate_resource(inventory_node: Inventory) -> bool:
 	resource_generated.emit(item)
 
 	return true
+
+
+func play_collection_sound() -> void:
+	if collection_sound == null:
+		return
+
+	SfxPlayer.play(
+		collection_sound,
+		false,
+		false,
+		0.5,
+		false,
+		collection_volume_db
+	)
 
 
 func has_generated_today() -> bool:

@@ -6,6 +6,11 @@ class_name InteractionArea
 @export var drop_point: Node2D
 @export var introduction_manager: IntroductionManager
 
+@export_group("Interaction Animations")
+@export_range(0.0, 5.0, 0.1) var interaction_duration: float = 0.5
+@export_range(0.0, 5.0, 0.1) var cooking_duration: float = 2.0
+@export_range(0.0, 5.0, 0.1) var eating_duration: float = 2.0
+
 
 func _ready() -> void:
 	set_collision_mask_value(1, false)
@@ -15,15 +20,6 @@ func _ready() -> void:
 
 
 func interact() -> bool:
-	print("Introduction: ", is_introduction())
-	print("Manager assigned: ", introduction_manager != null)
-
-	for area in get_overlapping_areas():
-		print(
-			"Detected: ", area.name,
-			" | Groups: ", area.get_groups(),
-			" | Allowed: ", is_interaction_allowed(area)
-		)
 	var pickups: Array[Area2D] = []
 	var interactables: Array[Area2D] = []
 	var blocked_doors: Array[Area2D] = []
@@ -44,7 +40,12 @@ func interact() -> bool:
 	var pickup := _get_closest(pickups) as InteractableAreaPickup
 
 	if pickup != null:
-		return pickup.do_interactable_interaction(inventory)
+		var picked_up := pickup.do_interactable_interaction(inventory)
+
+		if picked_up:
+			play_interaction_animation()
+
+		return picked_up
 
 	var interactable := _get_closest(interactables) as InteractableArea
 
@@ -52,7 +53,12 @@ func interact() -> bool:
 		if is_introduction() and interactable is Door:
 			return introduction_manager.request_cottage_entry(inventory)
 
-		return interactable.do_interactable_interaction(inventory)
+		var interacted := interactable.do_interactable_interaction(inventory)
+
+		if interacted:
+			play_interaction_animation(interactable)
+
+		return interacted
 
 	var blocked_door := _get_closest(blocked_doors) as Door
 
@@ -61,6 +67,44 @@ func interact() -> bool:
 		return true
 
 	return false
+
+
+func play_interaction_animation(target: Node = null) -> void:
+	if inventory == null or get_tree().paused:
+		return
+
+	var player = inventory.get_parent()
+
+	if not is_instance_valid(player):
+		return
+
+	if player.activity_active:
+		return
+
+	if target is Door or target is Bed or target is ReadableObject:
+		return
+
+	if is_instance_valid(introduction_manager):
+		if introduction_manager.day_transition.transition_running:
+			return
+
+	if target is DiningTable:
+		player.play_timed_activity(
+			&"eating",
+			eating_duration
+		)
+
+	elif target is Stove:
+		player.play_timed_activity(
+			&"cooking",
+			cooking_duration
+		)
+
+	else:
+		player.play_timed_activity(
+			&"interact",
+			interaction_duration
+		)
 
 
 func is_introduction() -> bool:
@@ -101,7 +145,14 @@ func drop_item() -> bool:
 		if not introduction_manager.can_drop_item(inventory):
 			return false
 
-	return inventory.drop_top_item(get_drop_position())
+	var dropped := inventory.drop_top_item(
+		get_drop_position()
+	)
+
+	if dropped:
+		play_interaction_animation()
+
+	return dropped
 
 
 func get_drop_position() -> Vector2:

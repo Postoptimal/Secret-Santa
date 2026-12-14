@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://by1of6d3vhtq2"
+path="res://.godot/imported/Door TESTv2.wav-66c6f026b403702fc7a7ddb2bf3e6226.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Door TESTv2.wav"
+dest_files=["res://.godot/imported/Door TESTv2.wav-66c6f026b403702fc7a7ddb2bf3e6226.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

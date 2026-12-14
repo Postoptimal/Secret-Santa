@@ -1,3 +1,4 @@
+
 extends InteractableArea
 class_name DiningTable
 
@@ -6,6 +7,10 @@ signal food_eaten(food: ItemResource)
 @export var day_manager: DayManager
 @export var hunger_manager: HungerManager
 @export var sanity_manager: SanityManager
+
+@export_group("Audio")
+@export var eating_sound: AudioStream
+@export var eating_volume_db: float = -10.0
 
 
 func can_interact(inventory_node: Inventory) -> bool:
@@ -39,6 +44,16 @@ func _on_interact(inventory_node: Inventory) -> void:
 
 	hunger_manager.register_meal()
 	sanity_manager.change_sanity(food.sanity_on_eating)
+
+	if eating_sound != null:
+		SfxPlayer.play(
+			eating_sound,
+			false,
+			false,
+			0.5,
+			false,
+			eating_volume_db
+		)
 
 	food_eaten.emit(food)
 

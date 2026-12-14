@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://wv2mly8lqwdd"
+path="res://.godot/imported/Steps Snow 01 TEST.wav-32a2050da1cadadc62188c1edaad0549.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Steps/Steps Snow 01 TEST.wav"
+dest_files=["res://.godot/imported/Steps Snow 01 TEST.wav-32a2050da1cadadc62188c1edaad0549.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

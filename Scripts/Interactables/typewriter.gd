@@ -8,6 +8,10 @@ signal epilogue_novel_finished
 @export var day_manager: DayManager
 @export var fisherman_head: FishermanHead
 
+@export_group("Audio")
+@export var writing_sound: AudioStream
+@export var writing_volume_db: float = -10.0
+
 var last_written_day: int = -1
 
 
@@ -70,34 +74,17 @@ func _on_interact(inventory_node: Inventory) -> void:
 			player.finish_activity()
 			return
 
-	var animation_nodes: Array[Node] = [
-		player.get_node_or_null(
-			"NodesToFlip/AnimatedSprite2D"
-		),
-		player.get_node_or_null(
-			"CharacterBodyStateEngine/AnimationPlayer"
-		),
-		player.get_node_or_null(
-			"CharacterBodyStateEngine/AnimationTree"
-		)
-	]
+	var sprite: AnimatedSprite2D = player.animated_sprite_2d
+	var previous_process_mode := sprite.process_mode
 
-	var previous_process_modes: Dictionary = {}
-
-	for node in animation_nodes:
-		if node == null:
-			continue
-
-		previous_process_modes[node] = node.process_mode
-		node.process_mode = Node.PROCESS_MODE_ALWAYS
+	sprite.process_mode = Node.PROCESS_MODE_ALWAYS
 
 	var prose_shown: bool = await show_novel_excerpt(
 		writing_day
 	)
 
-	for node in previous_process_modes:
-		if is_instance_valid(node):
-			node.process_mode = previous_process_modes[node]
+	if is_instance_valid(sprite):
+		sprite.process_mode = previous_process_mode
 
 	if is_instance_valid(player):
 		player.finish_activity()
@@ -126,6 +113,19 @@ func show_novel_excerpt(day: int) -> bool:
 	if not narrative.show_line(prose_id):
 		return false
 
+	if writing_sound != null:
+		SfxPlayer.play(
+			writing_sound,
+			false,
+			false,
+			0.5,
+			false,
+			writing_volume_db
+		)
+
 	await narrative.sequence_completed
+
+	if writing_sound != null:
+		SfxPlayer.stop_audio(writing_sound)
 
 	return true
