@@ -3,7 +3,6 @@ extends CharacterBody2D
 
 @onready var statistic_list: StatisticList = $StatisticList
 @onready var animated_sprite_2d: AnimatedSprite2D = $NodesToFlip/AnimatedSprite2D
-@onready var regular_sprite: Sprite2D = $NodesToFlip/AnimatedSprite2D2
 @onready var nodes_to_flip: Node2D = $NodesToFlip
 @onready var interaction_area: InteractionArea = $NodesToFlip/InteractionArea
 @onready var warmth_manager: WarmthManager = $WarmthManager
@@ -17,7 +16,6 @@ extends CharacterBody2D
 
 var activity_active: bool = false
 var activity_animation: StringName = &"idle"
-var using_activity_sprite: bool = false
 
 
 func _physics_process(_delta: float) -> void:
@@ -53,6 +51,9 @@ func _physics_process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("action_primary"):
 		interaction_area.interact()
+
+	if activity_active:
+		return
 
 	if Input.is_action_just_pressed("action_secondary"):
 		interaction_area.drop_item()
@@ -99,14 +100,7 @@ func start_activity(animation_name: StringName) -> bool:
 	activity_animation = animation_name
 	velocity = Vector2.ZERO
 
-	using_activity_sprite = (
-		animation_name in [&"chopping", &"fishing"]
-		and animated_sprite_2d.sprite_frames.has_animation(animation_name)
-	)
-
-	if using_activity_sprite:
-		regular_sprite.hide()
-		animated_sprite_2d.show()
+	if animation_name in [&"chopping", &"fishing", &"eating"]:
 		holding_point.hide()
 
 	animation_engine.transition_to_new_state(&"activity")
@@ -119,12 +113,36 @@ func finish_activity() -> void:
 		return
 
 	activity_active = false
+	activity_animation = &"idle"
 
-	if using_activity_sprite:
-		animated_sprite_2d.hide()
-		regular_sprite.show()
-		holding_point.show()
-
-	using_activity_sprite = false
+	holding_point.show()
 
 	animation_engine.transition_to_new_state(&"idle")
+
+
+func play_timed_activity(
+	animation_name: StringName,
+	duration: float
+) -> void:
+	if duration <= 0.0:
+		return
+	if get_tree().paused:
+		return
+
+	var day_manager := warmth_manager.day_manager
+
+	if day_manager != null:
+		if day_manager.get_world_stats().get_value_of(
+			Stats.GAME_STATE
+		) != Stats.GameState.PLAYING:
+			return
+
+	if not start_activity(animation_name):
+		return
+
+	await get_tree().create_timer(
+		duration,
+		false
+	).timeout
+
+	finish_activity()

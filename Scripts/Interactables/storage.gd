@@ -1,3 +1,4 @@
+
 extends InteractableArea
 class_name Storage
 
@@ -7,6 +8,12 @@ signal storage_changed
 @export var capacity: int = 12
 @export var accepted_category: ItemResource.Category = ItemResource.Category.FOOD
 @export var starting_items: Array[ItemResource] = []
+
+@export_group("Audio")
+@export var deposit_sound: AudioStream
+@export var retrieve_sound: AudioStream
+@export var deposit_volume_db: float = -10.0
+@export var retrieve_volume_db: float = -10.0
 
 var stored_items: Array[ItemInstance] = []
 
@@ -93,6 +100,16 @@ func deposit(inventory_node: Inventory) -> bool:
 	instance.mark_moved()
 	stored_items.append(instance)
 
+	if deposit_sound != null:
+		SfxPlayer.play(
+			deposit_sound,
+			false,
+			false,
+			0.5,
+			false,
+			deposit_volume_db
+		)
+
 	storage_changed.emit()
 
 	print("Stored items: ", get_item_count())
@@ -119,6 +136,16 @@ func retrieve(inventory_node: Inventory) -> bool:
 		return false
 
 	stored_items.pop_back()
+
+	if retrieve_sound != null:
+		SfxPlayer.play(
+			retrieve_sound,
+			false,
+			false,
+			0.5,
+			false,
+			retrieve_volume_db
+		)
 
 	storage_changed.emit()
 	return true

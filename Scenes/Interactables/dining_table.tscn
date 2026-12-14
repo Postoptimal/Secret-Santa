@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b3ryxpa2u6qlv" path="res://Scripts/Interactables/dining_table.gd" id="1_qk75u"]
 [ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="2_drbrg"]
+[ext_resource type="AudioStream" uid="uid://b0ykflyaeqxwn" path="res://Assets/Audio/SFX/Eating TEST.wav" id="2_pg28w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bp1vr"]
 atlas = ExtResource("2_drbrg")
@@ -11,6 +12,7 @@ region = Rect2(64, 112, 16, 48)
 
 [node name="DiningTable" type="Area2D" unique_id=1803890707]
 script = ExtResource("1_qk75u")
+eating_sound = ExtResource("2_pg28w")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=906820955]
 texture = SubResource("AtlasTexture_bp1vr")

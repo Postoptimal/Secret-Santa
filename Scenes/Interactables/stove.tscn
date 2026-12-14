@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://pk7oh06lw0x8"]
 
 [ext_resource type="Script" uid="uid://dcktbf5rbiwh8" path="res://Scripts/Interactables/stove.gd" id="1_hxvvn"]
+[ext_resource type="AudioStream" uid="uid://bhw76k2biqr7v" path="res://Assets/Audio/SFX/Cooking TESTv2.wav" id="2_73ihl"]
 [ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="2_b202m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uj86s"]
@@ -11,6 +12,7 @@ region = Rect2(64, 32, 16, 32)
 
 [node name="Stove" type="Area2D" unique_id=372348621]
 script = ExtResource("1_hxvvn")
+cooking_sound = ExtResource("2_73ihl")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1218217726]
 texture = SubResource("AtlasTexture_uj86s")

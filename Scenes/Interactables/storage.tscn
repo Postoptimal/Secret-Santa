@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://nbq7wu6tmcbu"]
 
 [ext_resource type="Script" uid="uid://m0jo8noloiqw" path="res://Scripts/Interactables/storage.gd" id="1_qp6gx"]
+[ext_resource type="AudioStream" uid="uid://b3qqb6wingt6k" path="res://Assets/Audio/SFX/Drop TEST.wav" id="2_26ugn"]
+[ext_resource type="AudioStream" uid="uid://dwwldutyv4dx" path="res://Assets/Audio/SFX/Pickup TEST.wav" id="3_oo4l4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
 
 [node name="Storage" type="Area2D" unique_id=2072150379]
 script = ExtResource("1_qp6gx")
+deposit_sound = ExtResource("2_26ugn")
+retrieve_sound = ExtResource("3_oo4l4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=372401983]
 
