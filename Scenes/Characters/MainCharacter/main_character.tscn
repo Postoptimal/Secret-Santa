@@ -26,7 +26,23 @@
 [ext_resource type="Script" uid="uid://ctrdg7qfnuefk" path="res://Scripts/Characters/MainCharacter/hunger_manager.gd" id="18_15rr6"]
 [ext_resource type="Script" uid="uid://boicbqdgi84ud" path="res://Scripts/Characters/MainCharacter/sanity_visuals.gd" id="21_2llub"]
 [ext_resource type="Script" uid="uid://kp3pee4pk21k" path="res://Scripts/Characters/MainCharacter/warmth_visuals.gd" id="22_bg6ep"]
+[ext_resource type="Script" uid="uid://dnd3l2xl1g61d" path="res://Scripts/Characters/MainCharacter/food_step_audio_manager.gd" id="23_n2wmt"]
+[ext_resource type="AudioStream" uid="uid://catfwplidugx4" path="res://Assets/Audio/SFX/Steps/Steps Wood 01 TEST.wav" id="24_hodrl"]
+[ext_resource type="AudioStream" uid="uid://d0015u86dgva7" path="res://Assets/Audio/SFX/Steps/Steps Wood 02 TEST.wav" id="25_pcs70"]
+[ext_resource type="AudioStream" uid="uid://dnl4pjlws4cmg" path="res://Assets/Audio/SFX/Steps/Steps Wood 03 TEST.wav" id="26_nquxb"]
+[ext_resource type="AudioStream" uid="uid://71ceq4f07i7a" path="res://Assets/Audio/SFX/Steps/Steps Wood 04 TEST.wav" id="27_tuvlb"]
+[ext_resource type="AudioStream" uid="uid://jm03coaq8722" path="res://Assets/Audio/SFX/Steps/Steps Wood 05 TEST.wav" id="28_7ki77"]
+[ext_resource type="AudioStream" uid="uid://dgtnh7ho0ghr0" path="res://Assets/Audio/SFX/Steps/Steps Grass 01 TEST.wav" id="29_ehqey"]
+[ext_resource type="AudioStream" uid="uid://2fgc4nil1gae" path="res://Assets/Audio/SFX/Steps/Steps Grass 02 TEST.wav" id="30_qj465"]
+[ext_resource type="AudioStream" uid="uid://laidyjrai56j" path="res://Assets/Audio/SFX/Steps/Steps Grass 03 TEST.wav" id="31_76y3w"]
 [ext_resource type="Script" uid="uid://yjvqx8ns8qjt" path="res://Scripts/Logic/Statistics/statistic_enum.gd" id="31_state"]
+[ext_resource type="AudioStream" uid="uid://cm0ivs268jsvm" path="res://Assets/Audio/SFX/Steps/Steps Grass 04 TEST.wav" id="32_g6b77"]
+[ext_resource type="AudioStream" uid="uid://pyu5l1j115du" path="res://Assets/Audio/SFX/Steps/Steps Grass 05 TEST.wav" id="33_k1qbb"]
+[ext_resource type="AudioStream" uid="uid://wv2mly8lqwdd" path="res://Assets/Audio/SFX/Steps/Steps Snow 01 TEST.wav" id="34_6a5b7"]
+[ext_resource type="AudioStream" uid="uid://c7gdy5f4cgtrp" path="res://Assets/Audio/SFX/Steps/Steps Snow 02 TEST.wav" id="35_8ug8d"]
+[ext_resource type="AudioStream" uid="uid://dmir8e6mxiucy" path="res://Assets/Audio/SFX/Steps/Steps Snow 03 TEST.wav" id="36_osr2t"]
+[ext_resource type="AudioStream" uid="uid://dx6de07kwlupg" path="res://Assets/Audio/SFX/Steps/Steps Snow 04 TEST.wav" id="37_eqp42"]
+[ext_resource type="AudioStream" uid="uid://drqgrkmkclakc" path="res://Assets/Audio/SFX/Steps/Steps Snow 05 TEST.wav" id="38_b2j2k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_73vlm"]
 atlas = ExtResource("10_regmt")
@@ -226,7 +242,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walking",
-"speed": 6.0
+"speed": 9.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5yls4"]
@@ -331,7 +347,7 @@ position = Vector2(0, -15)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NodesToFlip" unique_id=1982432910]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"idle"
+animation = &"walking"
 flip_h = true
 
 [node name="InteractionArea" type="Area2D" parent="NodesToFlip" unique_id=586412066 node_paths=PackedStringArray("inventory")]
@@ -384,6 +400,13 @@ metadata/_custom_type_script = "uid://corrh6unt5pe0"
 
 [node name="Activity" type="Node" parent="CharacterBodyStateEngine" unique_id=1304523446]
 script = ExtResource("15_x14of")
+
+[node name="FoodStepAudioManager" type="Node" parent="." unique_id=44612280]
+script = ExtResource("23_n2wmt")
+indoor_sounds = Array[AudioStream]([ExtResource("24_hodrl"), ExtResource("25_pcs70"), ExtResource("26_nquxb"), ExtResource("27_tuvlb"), ExtResource("28_7ki77")])
+outdoor_sounds = Array[AudioStream]([ExtResource("29_ehqey"), ExtResource("30_qj465"), ExtResource("31_76y3w"), ExtResource("32_g6b77"), ExtResource("33_k1qbb")])
+snow_sounds = Array[AudioStream]([ExtResource("34_6a5b7"), ExtResource("35_8ug8d"), ExtResource("36_osr2t"), ExtResource("37_eqp42"), ExtResource("38_b2j2k")])
+footstep_frames = PackedInt32Array(0, 3)
 
 [node name="WarmthManager" type="Node" parent="." unique_id=723618904]
 script = ExtResource("16_5kgk2")
