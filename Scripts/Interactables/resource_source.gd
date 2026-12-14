@@ -16,6 +16,10 @@ enum Availability {
 @export var output_parent: Node
 @export var source_texture: Texture2D
 
+@export_group("Audio")
+@export var collection_sound: AudioStream
+@export var collection_volume_db: float = -10.0
+
 @onready var output_point: Marker2D = $OutputPoint
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
@@ -81,9 +85,25 @@ func generate_resource(inventory_node: Inventory) -> bool:
 	if day_manager != null:
 		last_generated_day = day_manager.current_day
 
+	play_collection_sound()
+
 	resource_generated.emit(item)
 
 	return true
+
+
+func play_collection_sound() -> void:
+	if collection_sound == null:
+		return
+
+	SfxPlayer.play(
+		collection_sound,
+		false,
+		false,
+		0.5,
+		false,
+		collection_volume_db
+	)
 
 
 func has_generated_today() -> bool:

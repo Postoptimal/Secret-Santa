@@ -56,6 +56,8 @@
 [ext_resource type="AudioStream" uid="uid://dk0h2tn2gxeho" path="res://Assets/Audio/SFX/HowlingWind2.ogg" id="24_rkyyk"]
 [ext_resource type="AudioStream" uid="uid://dpl74nkl4coqf" path="res://Assets/Audio/SFX/HowlingWind3.ogg" id="25_de47j"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
+[ext_resource type="AudioStream" uid="uid://dfojm3d23nmjt" path="res://Assets/Audio/SFX/Wood Chopping TEST.wav" id="34_01rk5"]
+[ext_resource type="AudioStream" uid="uid://dfvcvhavrw11t" path="res://Assets/Audio/SFX/Fishing TEST.wav" id="36_trpbr"]
 [ext_resource type="TileSet" uid="uid://clqujotswvt2f" path="res://Resources/Tilesets/CottageInterior.tres" id="40_cotts"]
 [ext_resource type="Texture2D" uid="uid://dxvv2eb1nhitj" path="res://Assets/Art/Environment/WorldElements/house_walls_side.png" id="41_house"]
 [ext_resource type="PackedScene" uid="uid://d1arpyoekta36" path="res://Scenes/Interactables/Horror/clothing.tscn" id="41_nsdex"]
@@ -401,6 +403,7 @@ day_manager = NodePath("../../../Systems/DayManager")
 availability = 2
 output_item = ExtResource("4_hfg1r")
 output_parent = NodePath("../../Items")
+collection_sound = ExtResource("34_01rk5")
 required_item_id = &"axe"
 
 [node name="FishingSpot" parent="World/Exterior" unique_id=1674920351 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
@@ -409,6 +412,7 @@ day_manager = NodePath("../../../Systems/DayManager")
 availability = 1
 output_item = ExtResource("5_4e4y2")
 output_parent = NodePath("../../Items")
+collection_sound = ExtResource("36_trpbr")
 required_item_id = &"fishing_rod"
 
 [node name="SwitchableTerrainTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=569105729 node_paths=PackedStringArray("style_statistic")]
