@@ -262,5 +262,6 @@ anim_player = NodePath("../AnimationPlayer")
 offset_right = 40.0
 offset_bottom = 14.0
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 8
 script = ExtResource("6_ong85")
+outline_size = 2
