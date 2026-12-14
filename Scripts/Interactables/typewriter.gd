@@ -8,6 +8,10 @@ signal epilogue_novel_finished
 @export var day_manager: DayManager
 @export var fisherman_head: FishermanHead
 
+@export_group("Audio")
+@export var writing_sound: AudioStream
+@export var writing_volume_db: float = -10.0
+
 var last_written_day: int = -1
 
 
@@ -126,6 +130,19 @@ func show_novel_excerpt(day: int) -> bool:
 	if not narrative.show_line(prose_id):
 		return false
 
+	if writing_sound != null:
+		SfxPlayer.play(
+			writing_sound,
+			false,
+			false,
+			0.5,
+			false,
+			writing_volume_db
+		)
+
 	await narrative.sequence_completed
+
+	if writing_sound != null:
+		SfxPlayer.stop_audio(writing_sound)
 
 	return true
