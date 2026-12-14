@@ -44,9 +44,10 @@
 [ext_resource type="AudioStream" uid="uid://dx6de07kwlupg" path="res://Assets/Audio/SFX/Steps/Steps Snow 04 TEST.wav" id="37_eqp42"]
 [ext_resource type="AudioStream" uid="uid://drqgrkmkclakc" path="res://Assets/Audio/SFX/Steps/Steps Snow 05 TEST.wav" id="38_b2j2k"]
 [ext_resource type="Script" uid="uid://ce5qwm47wopqa" path="res://Scripts/Characters/MainCharacter/reaction_indicator.gd" id="44_pcs70"]
-[ext_resource type="Texture2D" uid="uid://d1nkd4jqavf1w" path="res://Assets/Art/Characters/Emotions/QuestionMark.png" id="45_7ki77"]
-[ext_resource type="Texture2D" uid="uid://dclysx13er1yd" path="res://Assets/Art/Characters/Emotions/ExclamationMark.png" id="46_ehqey"]
-[ext_resource type="Texture2D" uid="uid://t706tu60r228" path="res://Assets/Art/Characters/Emotions/Heart.png" id="47_qj465"]
+[ext_resource type="Texture2D" uid="uid://c755wt0u50xcs" path="res://Assets/Art/Characters/Emotions/QuestionMark.png" id="45_7ki77"]
+[ext_resource type="Texture2D" uid="uid://c0hxhe725mjgg" path="res://Assets/Art/Characters/Emotions/ThreeDots.png" id="45_ehqey"]
+[ext_resource type="Texture2D" uid="uid://mogq4xumfb5q" path="res://Assets/Art/Characters/Emotions/ExclamationMark.png" id="46_ehqey"]
+[ext_resource type="Texture2D" uid="uid://lp2f3bek0xf7" path="res://Assets/Art/Characters/Emotions/Heart.png" id="47_qj465"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_73vlm"]
 atlas = ExtResource("10_regmt")
@@ -257,9 +258,6 @@ radius = 5.0
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ong85"]
 light_mode = 1
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nquxb"]
-load_path = "res://.godot/imported/ThreeDots.png-d888727919b99939f86b377aa9cf3514.ctex"
-
 [node name="MainCharacterBody2D" type="CharacterBody2D" unique_id=1168722903 node_paths=PackedStringArray("animation_engine")]
 collision_layer = 2
 collision_mask = 5
@@ -457,7 +455,7 @@ texture_filter = 1
 material = SubResource("CanvasItemMaterial_ong85")
 position = Vector2(0, -13)
 script = ExtResource("44_pcs70")
-familiar_texture = SubResource("CompressedTexture2D_nquxb")
+familiar_texture = ExtResource("45_ehqey")
 question_texture = ExtResource("45_7ki77")
 horror_texture = ExtResource("46_ehqey")
 heart_texture = ExtResource("47_qj465")
