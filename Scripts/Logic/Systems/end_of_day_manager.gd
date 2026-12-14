@@ -18,6 +18,7 @@ signal day_completed(day: int)
 @export var day_transition: DayTransition
 @export var narrative_textbox: CanvasLayer
 @export var epilogue_manager: EpilogueManager
+@export var head_event: Node
 
 var last_completed_day: int = -1
 var total_cats_starved: int = 0
@@ -306,7 +307,10 @@ func _evaluate_day(
 
 	reset_camera()
 
-	await day_transition.reveal()
+	if next_day == 10 and is_instance_valid(head_event):
+		await head_event.play_cinematic()
+	else:
+		await day_transition.reveal()
 
 	if should_resume and not death_manager.is_dead:
 		day_manager.resume_timer()

@@ -43,6 +43,7 @@
 [ext_resource type="Script" uid="uid://bxutliccron85" path="res://Scripts/Events/DynamicHorror/dynamic_horror_manager.gd" id="16_c8mgu"]
 [ext_resource type="Script" uid="uid://bqowxgcg5uef7" path="res://Scripts/Events/DynamicHorror/horror_event_resource.gd" id="17_pmku7"]
 [ext_resource type="Script" uid="uid://cky53q15oqver" path="res://Scenes/Main/unexplained_writing.gd" id="17_q50pj"]
+[ext_resource type="AudioStream" uid="uid://b3qqb6wingt6k" path="res://Assets/Audio/SFX/Drop TEST.wav" id="18_trpbr"]
 [ext_resource type="PackedScene" uid="uid://gn0p3qtnu5yx" path="res://Scenes/Characters/Cats/cat.tscn" id="19_4ohmo"]
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="19_go6uc"]
 [ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="20_8oboy"]
@@ -281,7 +282,7 @@ sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityMana
 fisherman_head = NodePath("../../World/HorrorEvents/FishermanHearth/FishermanHead")
 head_petting_required_from_day = 10
 
-[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position", "arrival_position", "arrival_end_position", "introduction_manager", "day_transition", "narrative_textbox", "epilogue_manager")]
+[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position", "arrival_position", "arrival_end_position", "introduction_manager", "day_transition", "narrative_textbox", "epilogue_manager", "head_event")]
 script = ExtResource("6_ah3if")
 day_manager = NodePath("../DayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
@@ -296,6 +297,7 @@ introduction_manager = NodePath("../IntroductionManager")
 day_transition = NodePath("../../DayTransition")
 narrative_textbox = NodePath("../../Textbox")
 epilogue_manager = NodePath("../EpilogueManager")
+head_event = NodePath("../HorrorManager/ScriptedHorrorManager/HeadEvent")
 
 [node name="IntroductionManager" type="Node" parent="Systems" unique_id=698591397 node_paths=PackedStringArray("day_manager", "day_transition", "warmth_manager", "cottage_entrance", "suitcase_spawn")]
 script = ExtResource("10_juxqm")
@@ -329,11 +331,16 @@ script = ExtResource("12_eo50k")
 fisherman_clothing = NodePath("../../../../World/HorrorEvents/ClothingDiscovery/FishermanClothing")
 sophia_clothing = NodePath("../../../../World/HorrorEvents/ClothingDiscovery/SophiaClothing")
 
-[node name="HeadEvent" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=1645852881 node_paths=PackedStringArray("end_of_day_manager", "hearth", "fisherman_head", "key_position")]
+[node name="HeadEvent" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=1645852881 node_paths=PackedStringArray("end_of_day_manager", "hearth", "fisherman_head", "red_light", "humming_audio", "key_position")]
 script = ExtResource("13_h4gp5")
 end_of_day_manager = NodePath("../../../EndOfDayManager")
 hearth = NodePath("../../../../World/Cottage/Hearth")
 fisherman_head = NodePath("../../../../World/HorrorEvents/FishermanHearth/FishermanHead")
+red_light = NodePath("../../../../World/HorrorEvents/FishermanHearth/FishermanHead/RedLight")
+falling_sound = ExtResource("18_trpbr")
+impact_sound = ExtResource("18_trpbr")
+impact_volume_db = 0.0
+humming_audio = NodePath("../../../../World/HorrorEvents/FishermanHearth/FishermanHead/HummingAudio")
 key_scene = ExtResource("9_6t3k2")
 key_resource = ExtResource("15_gw1lt")
 key_position = NodePath("../../../../World/HorrorEvents/FishermanHearth/BedroomKeyPosition")
@@ -701,13 +708,13 @@ introduction_manager = NodePath("../../../../../Systems/IntroductionManager")
 [node name="Camera2D" parent="World/Characters/MainCharacterBody2D/Neck/Head" parent_id_path=PackedInt32Array(1168722903, 351100031) index="0" unique_id=1233967953]
 zoom = Vector2(1.8, 1.8)
 
-[node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="6" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
+[node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="7" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
-[node name="SanityManager" parent="World/Characters/MainCharacterBody2D" index="7" unique_id=1096817564 node_paths=PackedStringArray("day_manager")]
+[node name="SanityManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=1096817564 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
-[node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
+[node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="9" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
 [node name="Cat1_George" parent="World/Characters" unique_id=1423264786 node_paths=PackedStringArray("day_manager", "sanity_manager") groups=["day_zero_hidden"] instance=ExtResource("19_4ohmo")]
@@ -1053,3 +1060,4 @@ vertical_alignment = 1
 visible = false
 
 [editable path="World/Characters/MainCharacterBody2D"]
+[editable path="World/HorrorEvents/FishermanHearth/FishermanHead"]
