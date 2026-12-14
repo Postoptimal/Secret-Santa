@@ -1,10 +1,13 @@
+
 extends CharacterBody2D
 
 @onready var statistic_list: StatisticList = $StatisticList
 @onready var animated_sprite_2d: AnimatedSprite2D = $NodesToFlip/AnimatedSprite2D
+@onready var regular_sprite: Sprite2D = $NodesToFlip/AnimatedSprite2D2
 @onready var nodes_to_flip: Node2D = $NodesToFlip
 @onready var interaction_area: InteractionArea = $NodesToFlip/InteractionArea
 @onready var warmth_manager: WarmthManager = $WarmthManager
+@onready var holding_point: Node2D = $HoldingPoint
 
 @export var animation_engine: StateEngine
 
@@ -14,6 +17,7 @@ extends CharacterBody2D
 
 var activity_active: bool = false
 var activity_animation: StringName = &"idle"
+var using_activity_sprite: bool = false
 
 
 func _physics_process(_delta: float) -> void:
@@ -95,7 +99,18 @@ func start_activity(animation_name: StringName) -> bool:
 	activity_animation = animation_name
 	velocity = Vector2.ZERO
 
+	using_activity_sprite = (
+		animation_name in [&"chopping", &"fishing"]
+		and animated_sprite_2d.sprite_frames.has_animation(animation_name)
+	)
+
+	if using_activity_sprite:
+		regular_sprite.hide()
+		animated_sprite_2d.show()
+		holding_point.hide()
+
 	animation_engine.transition_to_new_state(&"activity")
+
 	return true
 
 
@@ -104,4 +119,12 @@ func finish_activity() -> void:
 		return
 
 	activity_active = false
+
+	if using_activity_sprite:
+		animated_sprite_2d.hide()
+		regular_sprite.show()
+		holding_point.show()
+
+	using_activity_sprite = false
+
 	animation_engine.transition_to_new_state(&"idle")

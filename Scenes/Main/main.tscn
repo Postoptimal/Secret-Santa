@@ -403,6 +403,7 @@ day_manager = NodePath("../../../Systems/DayManager")
 availability = 2
 output_item = ExtResource("4_hfg1r")
 output_parent = NodePath("../../Items")
+collection_animation = &"chopping"
 collection_sound = ExtResource("34_01rk5")
 required_item_id = &"axe"
 
@@ -412,6 +413,7 @@ day_manager = NodePath("../../../Systems/DayManager")
 availability = 1
 output_item = ExtResource("5_4e4y2")
 output_parent = NodePath("../../Items")
+collection_animation = &"fishing"
 collection_sound = ExtResource("36_trpbr")
 required_item_id = &"fishing_rod"
 

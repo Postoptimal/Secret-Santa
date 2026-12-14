@@ -14,6 +14,8 @@
 [ext_resource type="Script" uid="uid://b1cb8pygmne7j" path="res://Scripts/Characters/MainCharacter/States/walking.gd" id="9_apu14"]
 [ext_resource type="Script" uid="uid://dv3s08k2efg2f" path="res://Scripts/Logic/Inventory/held_item_reader.gd" id="9_s6jhf"]
 [ext_resource type="Script" uid="uid://dhk5im0ror16r" path="res://Scripts/Logic/InteractionArea/interaction_area.gd" id="10_apu14"]
+[ext_resource type="Texture2D" uid="uid://3ojouvak2un4" path="res://Assets/Art/Characters/SophieAxe.png" id="10_regmt"]
+[ext_resource type="Texture2D" uid="uid://chfjl8388jg14" path="res://Assets/Art/Characters/SophieFish.png" id="11_atqc7"]
 [ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="11_dropitm"]
 [ext_resource type="Texture2D" uid="uid://dkjnevg68jqh3" path="res://Assets/Art/Characters/sophie.png" id="11_gc3oa"]
 [ext_resource type="Script" uid="uid://f5202d8iv13g" path="res://Scripts/Characters/MainCharacter/States/activity.gd" id="15_x14of"]
@@ -23,6 +25,38 @@
 [ext_resource type="Script" uid="uid://boicbqdgi84ud" path="res://Scripts/Characters/MainCharacter/sanity_visuals.gd" id="21_2llub"]
 [ext_resource type="Script" uid="uid://kp3pee4pk21k" path="res://Scripts/Characters/MainCharacter/warmth_visuals.gd" id="22_bg6ep"]
 [ext_resource type="Script" uid="uid://yjvqx8ns8qjt" path="res://Scripts/Logic/Statistics/statistic_enum.gd" id="31_state"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73vlm"]
+atlas = ExtResource("10_regmt")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2wmt"]
+atlas = ExtResource("10_regmt")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbcvs"]
+atlas = ExtResource("10_regmt")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgkoa"]
+atlas = ExtResource("10_regmt")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7n7f2"]
+atlas = ExtResource("10_regmt")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pamrf"]
+atlas = ExtResource("10_regmt")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjdvd"]
+atlas = ExtResource("11_atqc7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nl0q0"]
+atlas = ExtResource("11_atqc7")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_glf1k"]
 atlas = ExtResource("6_pqrnd")
@@ -54,6 +88,40 @@ region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73vlm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2wmt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bbcvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgkoa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7n7f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pamrf")
+}],
+"loop": 1,
+"name": &"chopping",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjdvd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nl0q0")
+}],
+"loop": 1,
+"name": &"fishing",
+"speed": 2.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_glf1k")
@@ -451,8 +519,8 @@ position = Vector2(0, -15)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NodesToFlip" unique_id=1982432910]
 visible = false
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"walking"
-frame_progress = 0.56519735
+animation = &"chopping"
+flip_h = true
 
 [node name="InteractionArea" type="Area2D" parent="NodesToFlip" unique_id=586412066 node_paths=PackedStringArray("inventory")]
 script = ExtResource("10_apu14")
