@@ -1,7 +1,17 @@
+
 extends InteractableArea
 class_name CatInteraction
 
 signal cat_fed(food: ItemResource)
+
+@export_group("Audio")
+@export var purring_sound: AudioStream
+@export var meowing_sound: AudioStream
+@export var feeding_sound: AudioStream
+
+@export var purring_volume_db: float = -12.0
+@export var meowing_volume_db: float = -10.0
+@export var feeding_volume_db: float = -15.0
 
 @onready var cat: Cat = get_parent() as Cat
 
@@ -63,6 +73,24 @@ func feed_cat(inventory_node: Inventory) -> void:
 			food.sanity_on_feeding_cat
 		)
 
+	SfxPlayer.play(
+		meowing_sound,
+		false,
+		false,
+		0.5,
+		false,
+		meowing_volume_db
+	)
+
+	SfxPlayer.play(
+		feeding_sound,
+		false,
+		false,
+		0.5,
+		false,
+		feeding_volume_db
+	)
+
 	cat_fed.emit(food)
 
 	print(cat.cat_id, " ate: ", food.name)
@@ -77,10 +105,28 @@ func pet_cat(inventory_node: Inventory) -> void:
 	cat.is_being_petted = true
 	cat.set_movement_enabled(false)
 
+	SfxPlayer.play(
+		purring_sound,
+		false,
+		false,
+		0.5,
+		false,
+		purring_volume_db,
+		0.0,
+		false,
+		true
+	)
+
 	await get_tree().create_timer(
 		GameBalance.get_active().activities.petting_duration,
 		false
 	).timeout
+
+	SfxPlayer.stop_audio(
+		purring_sound,
+		true,
+		0.3
+	)
 
 	if cat.is_alive:
 		cat.register_petting()

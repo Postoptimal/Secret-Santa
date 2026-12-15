@@ -125,6 +125,11 @@ func _update_lighting(delta: float, force: bool) -> void:
 	_update_fog(outdoors, weather, darkness, weight)
 
 func _get_cycle() -> Dictionary:
+	if day_manager.is_epilogue:
+		return {"colour": Color("#FFF1D6"), "darkness": 0.0}
+	if day_manager.is_introduction:
+		return {"colour": act_one_daylight, "darkness": 0.0}
+
 	var sunrise := act_one_sunrise
 	var daylight := act_one_daylight
 	var dusk := act_one_dusk
@@ -181,6 +186,9 @@ func _get_cycle() -> Dictionary:
 # SNOW PROGRESSION
 # Ground accumulation and falling snow are deliberately separate.
 func _get_snow_weather() -> Dictionary:
+	if day_manager.is_epilogue:
+		return {"strength": 0.0, "weather_mix": 0.0, "blizzard": 0.0}
+
 	var calendar := day_manager.get_calendar()
 	var ground_snow := int(day_manager.get_world_stats().get_value_of(Stats.SNOW_AMOUNT))
 	var next_config := calendar.get_day(day_manager.current_day + 1)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ReadableItemResource" format=3 uid="uid://d3cwwg4kvfw7"]
+
+[ext_resource type="Script" uid="uid://dbi3nam5we0s4" path="res://Scripts/Items/UniversalItemCode/readable_item_resource.gd" id="1_y7pfo"]
+[ext_resource type="Texture2D" uid="uid://b83xvvicrsxnx" path="res://Assets/Art/Items/Book.png" id="2_agms1"]
+
+[resource]
+script = ExtResource("1_y7pfo")
+document_title = "Of Spirits and Winter Nights"
+document_columns = 2
+prose_id = "Folklore_book_1"
+additional_prose_id = "Folklore_punishment_1"
+additional_first_day = 8
+item_id = &"folklore_book"
+name = "Folklore Book"
+category = 5
+texture = ExtResource("2_agms1")
+metadata/_custom_type_script = "uid://dbi3nam5we0s4"

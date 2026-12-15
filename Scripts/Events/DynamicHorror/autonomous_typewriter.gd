@@ -1,3 +1,4 @@
+
 extends HorrorEvent
 
 @export var maximum_typing_duration: float = 6.0
@@ -14,18 +15,15 @@ extends HorrorEvent
 @onready var candle_light: PointLight2D = $CandleLight
 
 var room_bounds: CollisionShape2D
-var typewriter: Node2D
+var manuscript: ReadableObject
 
-var was_inside_room: bool = false
-var typing_started: bool = false
-var typing_elapsed: float = 0.0
+var was_inside_room := false
+var typing_started := false
+var typing_elapsed := 0.0
 
 
 func can_trigger() -> bool:
-	if not is_instance_valid(player):
-		return false
-
-	if not player.is_inside_tree():
+	if not is_instance_valid(player) or not player.is_inside_tree():
 		return false
 
 	var tree := player.get_tree()
@@ -38,10 +36,16 @@ func can_trigger() -> bool:
 		&"horror_typewriter"
 	) as Node2D
 
+	var page := tree.get_first_node_in_group(
+		&"autonomous_manuscript"
+	) as ReadableObject
+
 	return (
 		bounds != null
 		and bounds.shape is RectangleShape2D
 		and writer != null
+		and page != null
+		and not page.enabled
 	)
 
 
@@ -82,15 +86,16 @@ func _on_event_started() -> void:
 		&"writing_room_bounds"
 	) as CollisionShape2D
 
-	typewriter = get_tree().get_first_node_in_group(
+	manuscript = get_tree().get_first_node_in_group(
+		&"autonomous_manuscript"
+	) as ReadableObject
+
+	var writer := get_tree().get_first_node_in_group(
 		&"horror_typewriter"
 	) as Node2D
 
-	global_position = typewriter.global_position
-
+	global_position = writer.global_position
 	was_inside_room = is_player_inside_room()
-
-	print("[TYPEWRITER] Waiting for Sophia to leave the room.")
 
 
 func _process(delta: float) -> void:
@@ -111,7 +116,6 @@ func _process(delta: float) -> void:
 		return
 
 	typing_elapsed += delta
-
 	update_candle_flicker()
 
 	if typing_elapsed >= maximum_typing_duration:
@@ -130,16 +134,14 @@ func is_player_inside_room() -> bool:
 	if rectangle == null:
 		return false
 
-	var local_position := room_bounds.to_local(
-		player.global_position
-	)
-
 	var bounds := Rect2(
 		-rectangle.size / 2.0,
 		rectangle.size
 	)
 
-	return bounds.has_point(local_position)
+	return bounds.has_point(
+		room_bounds.to_local(player.global_position)
+	)
 
 
 func start_autonomous_typing() -> void:
@@ -151,8 +153,6 @@ func start_autonomous_typing() -> void:
 
 	if typing_audio.stream != null:
 		typing_audio.play()
-
-	print("[TYPEWRITER] Autonomous typing started.")
 
 
 func update_candle_flicker() -> void:
@@ -169,18 +169,18 @@ func update_candle_flicker() -> void:
 
 
 func _on_typing_audio_finished() -> void:
-	if not is_active or not typing_started:
-		return
-
-	if typing_audio.stream != null:
-		typing_audio.play()
+	if is_active and typing_started:
+		if typing_audio.stream != null:
+			typing_audio.play()
 
 
 func _on_event_finished() -> void:
 	typing_audio.stop()
 	candle_light.enabled = false
 
-	if typing_started:
-		print("[TYPEWRITER] Autonomous typing stopped.")
+	if typing_started and is_instance_valid(manuscript):
+		manuscript.enabled = true
+		manuscript.show()
+		manuscript.update_read_light()
 
 	typing_started = false
