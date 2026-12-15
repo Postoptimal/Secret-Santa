@@ -6,7 +6,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bp1vr"]
 atlas = ExtResource("2_drbrg")
-region = Rect2(64, 112, 16, 48)
+region = Rect2(64, 112, 16, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
 
@@ -16,6 +16,7 @@ eating_sound = ExtResource("2_pg28w")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=906820955]
 texture = SubResource("AtlasTexture_bp1vr")
+offset = Vector2(0, -14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=760376406]
 shape = SubResource("RectangleShape2D_715ky")

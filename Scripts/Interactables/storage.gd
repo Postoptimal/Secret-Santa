@@ -8,6 +8,9 @@ signal storage_changed
 @export var capacity: int = 12
 @export var accepted_category: ItemResource.Category = ItemResource.Category.FOOD
 @export var starting_items: Array[ItemResource] = []
+@export var fill_hframes: int = 1
+@export var fill_vframes: int = 1
+@export var fill_row: int = 0
 
 @export_group("Audio")
 @export var deposit_sound: AudioStream
@@ -26,7 +29,28 @@ func _ready() -> void:
 	if storage_texture != null:
 		sprite_2d.texture = storage_texture
 
+	sprite_2d.hframes = fill_hframes
+	sprite_2d.vframes = fill_vframes
+	storage_changed.connect(update_fill_visual)
+
 	initialize_starting_items()
+
+
+func update_fill_visual() -> void:
+	if fill_hframes <= 1:
+		return
+
+	sprite_2d.visible = not is_empty()
+
+	if is_empty():
+		return
+
+	var level := get_item_count()
+
+	if capacity > 0:
+		level = ceili(float(get_item_count()) / float(capacity) * fill_hframes)
+
+	sprite_2d.frame_coords = Vector2i(clampi(level - 1, 0, fill_hframes - 1), fill_row)
 
 
 func initialize_starting_items() -> void:
