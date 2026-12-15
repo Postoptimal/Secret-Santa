@@ -28,9 +28,21 @@ const DEATH_PROSE: Dictionary = {
 @onready var death_label: Label = $MarginContainer/VBoxContainer/Label
 @onready var retry_button: Button = $MarginContainer/VBoxContainer/RetryButton
 @onready var main_menu_button: Button = $MarginContainer/VBoxContainer/MainMenuButton
+@onready var sophia: TextureRect = $Sophia
+@onready var cat_1: TextureRect = $Cat1
+@onready var cat_2: TextureRect = $Cat2
+@onready var spot_light: TextureRect = $SpotLight
+@onready var game_over: TextureRect = $GameOver
 
 
 func _ready() -> void:
+	var tween_in := create_tween()
+	tween_in.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_LINEAR)
+	tween_in.tween_property(sophia, "modulate:a", 1.0, 1)
+	tween_in.tween_property(cat_1, "modulate:a", 1.0, 1)
+	tween_in.tween_property(cat_2, "modulate:a", 1.0, 1)
+	tween_in.tween_property(game_over, "modulate:a", 1.0, 1)
+	
 	get_tree().paused = false
 
 	death_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

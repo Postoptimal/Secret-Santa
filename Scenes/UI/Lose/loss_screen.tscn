@@ -1,7 +1,43 @@
 [gd_scene format=3 uid="uid://b1ld20rur0pae"]
 
 [ext_resource type="Script" uid="uid://cbtuc3tf5jhpx" path="res://Scripts/UI/Lose/loss_screen.gd" id="1_b2ddn"]
+[ext_resource type="Texture2D" uid="uid://3vvmvk1n7nmn" path="res://Assets/Art/Screens/DeathScreens/StarveDeath/Sophia.png" id="2_j57l2"]
+[ext_resource type="Texture2D" uid="uid://dfvuxavdgtxrh" path="res://Assets/Art/Screens/DeathScreens/StarveDeath/Cat1.png" id="3_obywi"]
 [ext_resource type="FontFile" uid="uid://c0ti0iouqg1m2" path="res://Assets/Fonts/Ruler 9.ttf" id="4_fq71i"]
+[ext_resource type="Texture2D" uid="uid://b4of36ckyuxq8" path="res://Assets/Art/Screens/DeathScreens/StarveDeath/Cat2.png" id="4_l4jyg"]
+[ext_resource type="Texture2D" uid="uid://tinhvnw8lir" path="res://Assets/Art/Screens/DeathScreens/StarveDeath/Spotlight.png" id="5_dh3nm"]
+[ext_resource type="Texture2D" uid="uid://cos0gx6vnwlko" path="res://Assets/Art/Screens/DeathScreens/StarveDeath/Game over.png" id="6_2tg5o"]
+[ext_resource type="Shader" uid="uid://bma845xva8xwo" path="res://Shaders/Effects/loss_screen.gdshader" id="8_b0wrk"]
+[ext_resource type="AudioStream" uid="uid://dg4ftm6coa6cc" path="res://Assets/Audio/OST/the witch got you.mp3" id="9_obywi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obywi"]
+atlas = ExtResource("5_dh3nm")
+region = Rect2(0, 0, 640, 360)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l4jyg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obywi")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xou6f"]
+shader = ExtResource("8_b0wrk")
+shader_parameter/color_levels = 20.702000888345
+shader_parameter/chromatic_aberration = 0.008
+shader_parameter/blur_amount = 0.0
+shader_parameter/brightness = 1.2
+shader_parameter/saturation = 1.2270000582825
+shader_parameter/color_offset_multiplier = 0.004
+shader_parameter/black_offset_multiplier = 0.1
+shader_parameter/color_offset = 0.005
 
 [node name="LossScreen" type="Control" unique_id=890772856]
 z_index = 121
@@ -23,11 +59,66 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
+[node name="Sophia" type="TextureRect" parent="." unique_id=1287427401]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_j57l2")
+
+[node name="Cat1" type="TextureRect" parent="." unique_id=1989315275]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_obywi")
+
+[node name="Cat2" type="TextureRect" parent="." unique_id=735695330]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("4_l4jyg")
+
+[node name="SpotLight" type="TextureRect" parent="." unique_id=942406346]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("5_dh3nm")
+
+[node name="GameOver" type="TextureRect" parent="." unique_id=1696254067]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("6_2tg5o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=641995471]
+visible = false
+position = Vector2(320, 180)
+sprite_frames = SubResource("SpriteFrames_l4jyg")
+autoplay = "default"
+
+[node name="Glitch" type="ColorRect" parent="." unique_id=346255791]
+material = SubResource("ShaderMaterial_xou6f")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1183512054]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 333.0
+offset_top = 238.0
+offset_right = 17.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 20
@@ -54,6 +145,10 @@ text = "Try Again"
 [node name="MainMenuButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1883874265]
 layout_mode = 2
 text = "Main Menu"
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=212234651]
+stream = ExtResource("9_obywi")
+autoplay = true
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
