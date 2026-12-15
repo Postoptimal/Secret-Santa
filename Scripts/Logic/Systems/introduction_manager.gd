@@ -20,6 +20,7 @@ var outdoor_encounter_completed: bool = false
 var entering_cottage: bool = false
 var suitcase_spawned: bool = false
 var pause_tutorial_completed: bool = false
+var indoor_encounter_completed: bool = false
 
 func _ready() -> void:
 	day_manager.day_started.connect(_on_day_started)
@@ -79,6 +80,7 @@ func is_carrying_suitcase(inventory: Inventory) -> bool:
 	return inventory.has_item_id(SUITCASE_ID)
 
 
+
 func is_interaction_allowed(
 	area: Area2D,
 	inventory: Inventory
@@ -90,7 +92,17 @@ func is_interaction_allowed(
 		return false
 
 	if area.is_in_group(&"day_zero_fisherman"):
-		return true
+		if not outdoor_encounter_completed:
+			return (
+				warmth_manager.current_location
+				== WarmthManager.Location.OUTDOORS
+			)
+
+		return (
+			not indoor_encounter_completed
+			and warmth_manager.current_location
+			== WarmthManager.Location.COTTAGE
+		)
 
 	if area is InteractableAreaPickup:
 		if not outdoor_encounter_completed:
@@ -109,12 +121,14 @@ func is_interaction_allowed(
 
 	if area is Bed:
 		return (
-			warmth_manager.current_location == WarmthManager.Location.COTTAGE
+			indoor_encounter_completed
+			and warmth_manager.current_location == WarmthManager.Location.COTTAGE
 			and inventory != null
 			and inventory.is_empty()
 		)
 
 	return false
+
 
 
 func can_drop_item(inventory: Inventory) -> bool:
