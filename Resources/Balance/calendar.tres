@@ -9,7 +9,7 @@ duration = 360.0
 snow_amount = 0
 minimum_sanity = 50.0
 opening_night_duration = 5.0
-fisherman_opening_night = 1
+fisherman_opening_night = 3
 fisherman_daytime = 2
 fisherman_night = 3
 

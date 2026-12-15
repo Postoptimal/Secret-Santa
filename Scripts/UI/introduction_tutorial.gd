@@ -79,6 +79,7 @@ func _process(_delta: float) -> void:
 	update_suitcase_tutorial()
 
 
+
 func update_suitcase_tutorial() -> void:
 	var player = introduction_manager.warmth_manager.get_parent()
 	var inventory := player.get_node_or_null("Inventory") as Inventory
@@ -112,11 +113,21 @@ func update_suitcase_tutorial() -> void:
 					"Put down your suitcase"
 				)
 			)
+
+		elif not introduction_manager.indoor_encounter_completed:
+			show_hint(
+				InputSettings.get_tutorial_hint(
+					"action_primary",
+					"Talk to Branko"
+				)
+			)
+
 		else:
 			show_hint("Go to bed")
 
 	else:
 		hide()
+
 
 
 func can_show_tutorial() -> bool:
