@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5lkelhxymd1y"
-path="res://.godot/imported/NewsPaper.png-ef091800b9677786fca930625511b760.ctex"
+uid="uid://d2ffjdr7scgra"
+path="res://.godot/imported/newspaper.png-6d62ed1855145580418929f0eaae8629.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Items/NewsPaper.png"
-dest_files=["res://.godot/imported/NewsPaper.png-ef091800b9677786fca930625511b760.ctex"]
+source_file="res://Assets/Art/Items/newspaper.png"
+dest_files=["res://.godot/imported/newspaper.png-6d62ed1855145580418929f0eaae8629.ctex"]
 
 [params]
 

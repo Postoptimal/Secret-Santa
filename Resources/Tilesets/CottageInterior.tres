@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="1_inside"]
 [ext_resource type="Texture2D" uid="uid://by4q7sk7hsif4" path="res://Assets/Art/Resources/firewood_tileset.png" id="2_firewood"]
 [ext_resource type="Texture2D" uid="uid://n3hxyxl4tpe2" path="res://Assets/Art/Environment/Tilesets/table_tileset.png" id="3_tables"]
+[ext_resource type="Texture2D" uid="uid://digfly6nj34a" path="res://Assets/Art/Items/BloodSplatters.png" id="4_uuq48"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_inside"]
 texture = ExtResource("1_inside")
@@ -276,8 +277,16 @@ texture = ExtResource("3_tables")
 4:2/0/y_sort_origin = 6
 4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 7, -8, 7, 4, -8, 4)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e8ucg"]
+texture = ExtResource("4_uuq48")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
 [resource]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_inside")
 sources/1 = SubResource("TileSetAtlasSource_firewood")
 sources/2 = SubResource("TileSetAtlasSource_tables")
+sources/3 = SubResource("TileSetAtlasSource_e8ucg")

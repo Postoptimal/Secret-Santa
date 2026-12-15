@@ -10,6 +10,7 @@ script = ExtResource("1_chgju")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=442178834]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1825494710]
+position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_xbkia")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=424641534]

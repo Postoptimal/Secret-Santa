@@ -148,6 +148,7 @@ func start_introduction() -> void:
 	time_changed.emit(remaining_time)
 
 
+
 func _apply_day_config(config: DayConfig) -> void:
 	if config == null:
 		return
@@ -156,6 +157,16 @@ func _apply_day_config(config: DayConfig) -> void:
 		get_world_stats().set_value_of(
 			Stats.SNOW_AMOUNT,
 			config.snow_amount
+		)
+
+		var roof_style: int = 0
+
+		if config.snowfall or config.snow_amount > 0:
+			roof_style = config.snow_amount + 1
+
+		get_world_stats().set_value_of(
+			"roof",
+			roof_style
 		)
 
 
