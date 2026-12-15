@@ -6,7 +6,7 @@ extends Label
 @export var height_above_cat: float = 24.0
 
 @export_group("Appearance")
-@export var font_size: int = 12
+@export var font_size: int = 8
 @export var font_colour: Color = Color("#F2E5CC")
 @export var outline_colour: Color = Color("#211A15")
 @export var outline_size: int = 3

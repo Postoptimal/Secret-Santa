@@ -134,14 +134,20 @@ func show_date(day: int) -> void:
 	await tween.finished
 
 
-func reveal() -> void:
+
+func reveal(duration_override: float = -1.0) -> void:
+	var duration: float = reveal_duration
+
+	if duration_override >= 0.0:
+		duration = duration_override
+
 	var tween := create_tween()
 
 	tween.tween_property(
 		background,
 		"modulate:a",
 		0.0,
-		reveal_duration
+		duration
 	).set_trans(Tween.TRANS_SINE).set_ease(
 		Tween.EASE_IN_OUT
 	)
@@ -153,6 +159,7 @@ func reveal() -> void:
 	transition_running = false
 
 	release_game()
+
 
 
 func finish_in_black() -> void:
