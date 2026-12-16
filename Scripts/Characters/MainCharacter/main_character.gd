@@ -1,3 +1,4 @@
+
 extends CharacterBody2D
 
 @onready var statistic_list: StatisticList = $StatisticList
@@ -5,6 +6,7 @@ extends CharacterBody2D
 @onready var nodes_to_flip: Node2D = $NodesToFlip
 @onready var interaction_area: InteractionArea = $NodesToFlip/InteractionArea
 @onready var warmth_manager: WarmthManager = $WarmthManager
+@onready var holding_point: Node2D = $HoldingPoint
 
 @export var animation_engine: StateEngine
 
@@ -49,6 +51,9 @@ func _physics_process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("action_primary"):
 		interaction_area.interact()
+
+	if activity_active:
+		return
 
 	if Input.is_action_just_pressed("action_secondary"):
 		interaction_area.drop_item()
@@ -95,7 +100,11 @@ func start_activity(animation_name: StringName) -> bool:
 	activity_animation = animation_name
 	velocity = Vector2.ZERO
 
+	if animation_name in [&"chopping", &"fishing", &"eating"]:
+		holding_point.hide()
+
 	animation_engine.transition_to_new_state(&"activity")
+
 	return true
 
 
@@ -104,4 +113,36 @@ func finish_activity() -> void:
 		return
 
 	activity_active = false
+	activity_animation = &"idle"
+
+	holding_point.show()
+
 	animation_engine.transition_to_new_state(&"idle")
+
+
+func play_timed_activity(
+	animation_name: StringName,
+	duration: float
+) -> void:
+	if duration <= 0.0:
+		return
+	if get_tree().paused:
+		return
+
+	var day_manager := warmth_manager.day_manager
+
+	if day_manager != null:
+		if day_manager.get_world_stats().get_value_of(
+			Stats.GAME_STATE
+		) != Stats.GameState.PLAYING:
+			return
+
+	if not start_activity(animation_name):
+		return
+
+	await get_tree().create_timer(
+		duration,
+		false
+	).timeout
+
+	finish_activity()

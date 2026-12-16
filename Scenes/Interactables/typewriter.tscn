@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dw7tc1wvbilhm" path="res://Scripts/Interactables/typewriter.gd" id="1_xglsx"]
 [ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="2_b7x3v"]
+[ext_resource type="AudioStream" uid="uid://15jam2q7sqpn" path="res://Assets/Audio/SFX/Typewriter TEST.wav" id="2_hmnxp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_26ugn"]
 atlas = ExtResource("2_b7x3v")
@@ -11,6 +12,7 @@ region = Rect2(64, 0, 16, 32)
 
 [node name="Typewriter" type="Area2D" unique_id=125278821]
 script = ExtResource("1_xglsx")
+writing_sound = ExtResource("2_hmnxp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=586082485]
 texture = SubResource("AtlasTexture_26ugn")

@@ -1,3 +1,4 @@
+
 extends Control
 
 @export_group("Scenes")
@@ -18,6 +19,12 @@ extends Control
 @export var button_hover_sound: AudioStream
 @export var button_click_sound: AudioStream
 
+const DEATH_PROSE: Dictionary = {
+	DeathManager.DeathCause.SANITY: "Death_sanity_1",
+	DeathManager.DeathCause.FREEZING: "Death_freezing_1",
+	DeathManager.DeathCause.STARVATION: "Death_starvation_1"
+}
+
 @onready var death_label: Label = $MarginContainer/VBoxContainer/Label
 @onready var retry_button: Button = $MarginContainer/VBoxContainer/RetryButton
 @onready var main_menu_button: Button = $MarginContainer/VBoxContainer/MainMenuButton
@@ -26,6 +33,7 @@ extends Control
 func _ready() -> void:
 	get_tree().paused = false
 
+	death_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	death_label.text = get_death_message()
 
 	retry_button.mouse_entered.connect(_on_button_hovered)
@@ -35,7 +43,23 @@ func _ready() -> void:
 
 
 func get_death_message() -> String:
-	match GameData.last_death_cause:
+	var cause := GameData.last_death_cause
+	var message := get_death_description(cause)
+	var prose_id: String = DEATH_PROSE.get(cause, "")
+
+	if prose_id.is_empty():
+		return message
+
+	var prose: String = NovelScript.get_text(prose_id)
+
+	if prose.strip_edges().is_empty():
+		return message
+
+	return prose + "\n\n" + message
+
+
+func get_death_description(cause: int) -> String:
+	match cause:
 		DeathManager.DeathCause.SANITY:
 			return sanity_message
 

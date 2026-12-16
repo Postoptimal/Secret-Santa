@@ -1,8 +1,26 @@
+
 extends Area2D
 class_name InteractionArea
 
+enum Reaction {
+	NONE,
+	FAMILIAR,
+	QUESTION,
+	HORROR,
+	HEART
+}
+
 @export var inventory: Inventory
 @export var drop_point: Node2D
+@export var introduction_manager: IntroductionManager
+
+@export_group("Interaction Animations")
+@export_range(0.0, 5.0, 0.1) var interaction_duration: float = 0.0
+@export_range(0.0, 5.0, 0.1) var cooking_duration: float = 2.0
+@export_range(0.0, 5.0, 0.1) var eating_duration: float = 2.0
+
+var familiar_interactables: Dictionary = {}
+var familiar_items: Dictionary = {}
 
 
 func _ready() -> void:
@@ -12,45 +30,280 @@ func _ready() -> void:
 	set_collision_mask_value(GlobalVariables.interactable_layer_value, true)
 
 
+func get_interaction_target() -> Area2D:
+	var best_target: Area2D = null
+	var best_priority: int = Reaction.NONE
+	var best_distance: float = INF
+	var origin := get_drop_position()
+
+	for area in get_overlapping_areas():
+		if not is_valid_interaction_target(area):
+			continue
+
+		var priority: int = get_reaction(area)
+		var distance: float = origin.distance_squared_to(
+			area.global_position
+		)
+
+		if priority > best_priority or (
+			priority == best_priority
+			and distance < best_distance
+		):
+			best_target = area
+			best_priority = priority
+			best_distance = distance
+
+	return best_target
+
+
+func is_valid_interaction_target(area: Area2D) -> bool:
+	if not is_instance_valid(area):
+		return false
+
+	if area.is_queued_for_deletion():
+		return false
+
+	if not is_interaction_allowed(area):
+		return false
+
+	if area is InteractableAreaPickup:
+		return area.can_pick_up(inventory)
+
+	if area is InteractableArea:
+		return area.can_interact(inventory)
+
+	return false
+
+
+func get_reaction(target: Area2D) -> Reaction:
+	if not is_instance_valid(target):
+		return Reaction.NONE
+
+	if target.is_in_group(&"indicator_question"):
+		return Reaction.QUESTION
+
+	if target is CatInteraction:
+		return Reaction.HEART
+
+	if target.is_in_group(&"indicator_heart"):
+		return Reaction.HEART
+
+	if target.is_in_group(&"day_zero_fisherman"):
+		return Reaction.HEART
+
+	if target is FishermanHead:
+		if target.has_been_examined:
+			return Reaction.HEART
+
+		return Reaction.HORROR
+
+	if target is Clothing or target is ManuscriptPage:
+		return Reaction.QUESTION
+
+	if target.is_in_group(&"autonomous_manuscript"):
+		return Reaction.QUESTION
+
+	if target is FishermanCorpse:
+		return Reaction.HORROR
+
+	if target.is_in_group(&"indicator_horror"):
+		return Reaction.HORROR
+
+	if target is ReadableObject:
+		if target.has_unread_prose():
+			return Reaction.QUESTION
+
+	if has_interacted_before(target):
+		return Reaction.FAMILIAR
+
+	return Reaction.QUESTION
+
+
+func has_interacted_before(target: Area2D) -> bool:
+	if target is InteractableAreaPickup:
+		var item: ItemResource = target.get_item_resource()
+
+		if item == null:
+			return false
+
+		return familiar_items.has(item)
+
+	if target is ReadableObject:
+		if target.has_been_read:
+			return true
+
+	return familiar_interactables.has(
+		target.get_instance_id()
+	)
+
+
+func mark_interaction(target: Area2D) -> void:
+	if not is_instance_valid(target):
+		return
+
+	if target is InteractableAreaPickup:
+		var item: ItemResource = target.get_item_resource()
+
+		if item != null:
+			familiar_items[item] = true
+
+		return
+
+	familiar_interactables[
+		target.get_instance_id()
+	] = true
+
+
 func interact() -> bool:
-	var pickups: Array[Area2D] = []
-	var interactables: Array[Area2D] = []
+	var target := get_interaction_target()
+
+	if target == null:
+		return try_blocked_door()
+
+	if target is InteractableAreaPickup:
+		var item: ItemResource = target.get_item_resource()
+
+		var picked_up: bool = target.do_interactable_interaction(
+			inventory
+		)
+
+		if picked_up:
+			if item != null:
+				familiar_items[item] = true
+
+			play_interaction_animation()
+
+		return picked_up
+
+	if target is InteractableArea:
+		if is_introduction() and target is Door:
+			var entered: bool = introduction_manager.request_cottage_entry(
+				inventory
+			)
+
+			if entered:
+				mark_interaction(target)
+
+			return entered
+
+		var interacted: bool = target.do_interactable_interaction(
+			inventory
+		)
+
+		if interacted:
+			mark_interaction(target)
+			play_interaction_animation(target)
+
+		return interacted
+
+	return false
+
+
+func try_blocked_door() -> bool:
 	var blocked_doors: Array[Area2D] = []
 
 	for area in get_overlapping_areas():
-		if area is InteractableAreaPickup and (area as InteractableAreaPickup).can_pick_up(inventory):
-			pickups.append(area)
+		if not is_interaction_allowed(area):
+			continue
 
-		elif area is InteractableArea and (area as InteractableArea).can_interact(inventory):
-			interactables.append(area)
+		if area is Door:
+			if area.can_play_blocked_feedback(inventory):
+				blocked_doors.append(area)
 
-		elif area is Door and (area as Door).can_play_blocked_feedback(inventory):
-			blocked_doors.append(area)
+	var door := _get_closest(blocked_doors) as Door
 
-	var pickup := _get_closest(pickups) as InteractableAreaPickup
+	if door == null:
+		return false
 
-	if pickup != null:
-		return pickup.do_interactable_interaction(inventory)
+	door.play_blocked_feedback()
 
-	var interactable := _get_closest(interactables) as InteractableArea
+	return true
 
-	if interactable != null:
-		return interactable.do_interactable_interaction(inventory)
 
-	var blocked_door := _get_closest(blocked_doors) as Door
+func play_interaction_animation(target: Node = null) -> void:
+	if inventory == null or get_tree().paused:
+		return
 
-	if blocked_door != null:
-		blocked_door.play_blocked_feedback()
+	var player = inventory.get_parent()
+
+	if not is_instance_valid(player):
+		return
+
+	if player.activity_active:
+		return
+
+	if target is Door or target is Bed or target is ReadableObject:
+		return
+
+	if is_instance_valid(introduction_manager):
+		if introduction_manager.day_transition.transition_running:
+			return
+
+	if target is DiningTable:
+		player.play_timed_activity(
+			&"eating",
+			eating_duration
+		)
+
+	elif target is Stove:
+		player.play_timed_activity(
+			&"cooking",
+			cooking_duration
+		)
+
+	else:
+		player.play_timed_activity(
+			&"interact",
+			interaction_duration
+		)
+
+
+func is_introduction() -> bool:
+	if inventory == null:
+		return false
+
+	var warmth_manager := inventory.get_parent().get_node_or_null(
+		"WarmthManager"
+	) as WarmthManager
+
+	if warmth_manager == null or warmth_manager.day_manager == null:
+		return false
+
+	return warmth_manager.day_manager.is_introduction
+
+
+func is_interaction_allowed(area: Area2D) -> bool:
+	if not is_introduction():
 		return true
 
-	return false
+	if introduction_manager == null:
+		return false
+
+	return introduction_manager.is_interaction_allowed(
+		area,
+		inventory
+	)
 
 
 func drop_item() -> bool:
 	if inventory == null:
 		return false
 
-	return inventory.drop_top_item(get_drop_position())
+	if is_introduction():
+		if introduction_manager == null:
+			return false
+
+		if not introduction_manager.can_drop_item(inventory):
+			return false
+
+	var dropped := inventory.drop_top_item(
+		get_drop_position()
+	)
+
+	if dropped:
+		play_interaction_animation()
+
+	return dropped
 
 
 func get_drop_position() -> Vector2:
@@ -59,18 +312,20 @@ func get_drop_position() -> Vector2:
 
 	for child in get_children():
 		if child is CollisionShape2D:
-			return (child as CollisionShape2D).global_position
+			return child.global_position
 
 	return global_position
 
 
 func _get_closest(areas: Array[Area2D]) -> Area2D:
 	var closest: Area2D = null
-	var closest_distance := INF
+	var closest_distance: float = INF
 	var origin := get_drop_position()
 
 	for area in areas:
-		var distance := origin.distance_squared_to(area.global_position)
+		var distance: float = origin.distance_squared_to(
+			area.global_position
+		)
 
 		if distance < closest_distance:
 			closest_distance = distance

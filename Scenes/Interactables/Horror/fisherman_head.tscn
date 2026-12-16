@@ -2,8 +2,19 @@
 
 [ext_resource type="Script" uid="uid://rjw7dlv3fa46" path="res://Scripts/Interactables/Horror/fisherman_head.gd" id="1_3hamu"]
 [ext_resource type="Texture2D" uid="uid://durl5lk42q1cq" path="res://Assets/Art/Resources/fish.png" id="2_38f2m"]
+[ext_resource type="AudioStream" uid="uid://cujtg8fmfkmki" path="res://Assets/Audio/SFX/hallo.wav" id="3_bnwef"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ka624"]
+
+[sub_resource type="Gradient" id="Gradient_38f2m"]
+offsets = PackedFloat32Array(0, 0.5463415, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.3137255, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ong85"]
+gradient = SubResource("Gradient_38f2m")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="FishermanHead" type="Area2D" unique_id=619095595]
 script = ExtResource("1_3hamu")
@@ -13,3 +24,16 @@ head_texture = ExtResource("2_38f2m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=613350917]
 shape = SubResource("CircleShape2D_ka624")
+
+[node name="RedLight" type="PointLight2D" parent="." unique_id=665866968]
+enabled = false
+color = Color(0.8509804, 0.0627451, 0.0627451, 1)
+energy = 0.8
+texture = SubResource("GradientTexture2D_ong85")
+texture_scale = 0.5
+
+[node name="HummingAudio" type="AudioStreamPlayer2D" parent="." unique_id=909046987]
+stream = ExtResource("3_bnwef")
+volume_db = 10.0
+max_distance = 180.0
+bus = &"SFX"

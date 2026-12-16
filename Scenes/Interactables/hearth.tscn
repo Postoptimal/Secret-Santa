@@ -4,11 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="2_230c2"]
 [ext_resource type="AudioStream" uid="uid://bsxqv5xl5ttvf" path="res://Assets/Audio/SFX/Fire Ignite TEST.wav" id="2_q8f0v"]
 [ext_resource type="AudioStream" uid="uid://dhmqx0iuq2oma" path="res://Assets/Audio/SFX/Fire Loop TEST.wav" id="3_72bcc"]
-[ext_resource type="AudioStream" uid="uid://da4yd2gob5o86" path="res://Assets/Audio/SFX/Fire Extinguish TEST.wav" id="3_ld8p6"]
+[ext_resource type="AudioStream" uid="uid://br8ghlk1wyegj" path="res://Assets/Audio/SFX/Fire Extinguish TESTv2.wav" id="3_q8f0v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_73ihl"]
 atlas = ExtResource("2_230c2")
-region = Rect2(0, 208, 16, 16)
+region = Rect2(48, 224, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
 
@@ -18,7 +18,7 @@ radius = 32.0
 [node name="Hearth" type="Area2D" unique_id=909953727]
 script = ExtResource("1_e304t")
 ignite_sfx = ExtResource("2_q8f0v")
-extinguish_sfx = ExtResource("3_ld8p6")
+extinguish_sfx = ExtResource("3_q8f0v")
 required_item_id = &"firewood"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2125554785]

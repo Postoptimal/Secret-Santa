@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bm52o5b11qtwq"]
+
+[ext_resource type="Script" uid="uid://c5g41a6sy0xya" path="res://Scripts/Interactables/readable_object.gd" id="1_chgju"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbkia"]
+
+[node name="ReadableObject" type="Area2D" unique_id=1035581192]
+script = ExtResource("1_chgju")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=442178834]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1825494710]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_xbkia")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=424641534]
+color = Color(1, 0.75686276, 0.47843137, 1)
+energy = 0.65
+offset = Vector2(0, -4)

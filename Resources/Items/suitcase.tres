@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://5vykghmbt5tn"]
+
+[ext_resource type="Script" uid="uid://daoggem176bsa" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="1_axqvr"]
+[ext_resource type="Texture2D" uid="uid://dftd0y3hwmq5q" path="res://Assets/Art/Items/Suitcase.png" id="2_d3yiw"]
+[ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="3_mqh5k"]
+
+[resource]
+script = ExtResource("1_axqvr")
+item_id = &"suitcase"
+name = "Suitcase"
+texture = ExtResource("2_d3yiw")
+world_scene = ExtResource("3_mqh5k")
+metadata/_custom_type_script = "uid://daoggem176bsa"
