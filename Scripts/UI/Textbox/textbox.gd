@@ -5,8 +5,11 @@ signal sequence_completed
 
 @export var animation_speed: int = 50
 
-@onready var text_blip: AudioStreamPlayer = $TextBlip
-@onready var text_blip_timer: Timer = $TextBlipTimer
+@export_group("Typing Audio")
+@export var typing_sound: AudioStream
+@export var typing_volume_db: float = -22.0
+@export_range(1, 10, 1) var characters_per_sound: int = 2
+
 @onready var sentence_pause_timer: Timer = $SentencePauseTimer
 
 @onready var narrative_panel: PanelContainer = $PanelContainer
@@ -36,13 +39,6 @@ var character_progress: float = 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-
-	if not text_blip_timer.timeout.is_connected(
-		_on_text_blip_timer_timeout
-	):
-		text_blip_timer.timeout.connect(
-			_on_text_blip_timer_timeout
-		)
 
 	document_panel.set_anchors_and_offsets_preset(
 		Control.PRESET_FULL_RECT,
@@ -137,7 +133,7 @@ func show_document(
 	document_mode = true
 	animate_text = false
 
-	text_blip_timer.stop()
+	stop_typing_audio()
 	sentence_pause_timer.stop()
 
 	narrative_panel.hide()
@@ -173,7 +169,7 @@ func show_document(
 
 
 func change_line(prose: String) -> void:
-	text_blip_timer.stop()
+	stop_typing_audio()
 	sentence_pause_timer.stop()
 
 	textbox.text = prose
@@ -186,8 +182,6 @@ func change_line(prose: String) -> void:
 
 	marker.hide()
 	animate_text = true
-
-	start_text_blips()
 
 
 func _input(event: InputEvent) -> void:
@@ -219,15 +213,20 @@ func _process(delta: float) -> void:
 	if not sentence_pause_timer.is_stopped():
 		return
 
-	start_text_blips()
-
 	character_progress += animation_speed * delta
 
 	while character_progress >= 1.0:
 		character_progress -= 1.0
 
+		if current_visible_characters >= current_prose.length():
+			finish_text_animation()
+			return
+
 		current_visible_characters += 1
 		textbox.visible_characters = current_visible_characters
+
+		if current_visible_characters % characters_per_sound == 0:
+			play_typing_sound()
 
 		if current_visible_characters >= current_prose.length():
 			finish_text_animation()
@@ -244,11 +243,30 @@ func _process(delta: float) -> void:
 		if PAUSE_CHARACTERS.has(current_character):
 			if next_character == " ":
 				character_progress = 0.0
-
-				text_blip_timer.stop()
 				sentence_pause_timer.start()
-
 				return
+
+
+func play_typing_sound() -> void:
+	if typing_sound == null:
+		return
+
+	SfxPlayer.play(
+		typing_sound,
+		false,
+		false,
+		0.0,
+		false,
+		typing_volume_db,
+		0.0,
+		false,
+		false
+	)
+
+
+func stop_typing_audio() -> void:
+	if typing_sound != null:
+		SfxPlayer.stop_audio(typing_sound)
 
 
 func advance_line() -> void:
@@ -270,6 +288,7 @@ func advance_line() -> void:
 
 
 func skip_text_animation() -> void:
+	stop_typing_audio()
 	finish_text_animation()
 
 
@@ -278,23 +297,8 @@ func finish_text_animation() -> void:
 
 	textbox.visible_characters = -1
 
-	text_blip_timer.stop()
 	sentence_pause_timer.stop()
-
 	marker.show()
-
-
-func start_text_blips() -> void:
-	if text_blip.stream == null:
-		return
-
-	if text_blip_timer.is_stopped():
-		text_blip_timer.start()
-
-
-func _on_text_blip_timer_timeout() -> void:
-	if animate_text and text_blip.stream != null:
-		text_blip.play()
 
 
 func close_textbox() -> void:
@@ -304,9 +308,8 @@ func close_textbox() -> void:
 	is_closing = true
 	animate_text = false
 
-	text_blip_timer.stop()
+	stop_typing_audio()
 	sentence_pause_timer.stop()
-	text_blip.stop()
 
 	marker.hide()
 	document_panel.hide()
@@ -340,4 +343,5 @@ func release_pause() -> void:
 
 
 func _exit_tree() -> void:
+	stop_typing_audio()
 	release_pause()

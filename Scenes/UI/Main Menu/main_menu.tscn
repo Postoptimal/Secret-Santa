@@ -2,17 +2,12 @@
 
 [ext_resource type="Script" uid="uid://c313emscp8053" path="res://Scripts/UI/Main Menu/main_menu.gd" id="1_o14dv"]
 [ext_resource type="AudioStream" uid="uid://brlsii31k4pcw" path="res://Assets/Audio/SFX/UI/menu_click.wav" id="2_4pqbp"]
-[ext_resource type="AudioStream" uid="uid://bkqfsw2ooppax" path="res://Assets/Audio/SFX/UI/ui_hover.wav" id="2_mrfpk"]
 [ext_resource type="AudioStream" uid="uid://dx08sm30svaqh" path="res://Assets/Audio/SFX/UI/new_game.wav" id="3_4pqbp"]
+[ext_resource type="AudioStream" uid="uid://b2xj0yxkadp0t" path="res://Assets/Audio/Rando.tres" id="3_fa2q1"]
 [ext_resource type="TileSet" uid="uid://oltiw87j7m0w" path="res://Resources/Tilesets/SwitchableTerrain.tres" id="5_wtern"]
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="6_gebk5"]
 [ext_resource type="PackedScene" uid="uid://b1n8nxp3dtvt" path="res://Scenes/UI/Settings/settings_modal.tscn" id="7_h5u6l"]
 [ext_resource type="PackedScene" uid="uid://bnv4k0it08oem" path="res://Scenes/UI/Settings/gameplay_settings_panel.tscn" id="8_fa2q1"]
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_h5u6l"]
-random_pitch = 1.0293022
-streams_count = 1
-stream_0/stream = ExtResource("2_mrfpk")
 
 [node name="MainMenu" type="Control" unique_id=1266202951]
 layout_mode = 3
@@ -23,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o14dv")
 click_sound = ExtResource("2_4pqbp")
-hover_sound = SubResource("AudioStreamRandomizer_h5u6l")
+hover_sound = ExtResource("3_fa2q1")
 new_game_sound = ExtResource("3_4pqbp")
 
 [node name="Env" type="TileMapLayer" parent="." unique_id=629485824]

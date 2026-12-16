@@ -43,9 +43,10 @@
 [ext_resource type="Script" uid="uid://bxutliccron85" path="res://Scripts/Events/DynamicHorror/dynamic_horror_manager.gd" id="16_c8mgu"]
 [ext_resource type="Script" uid="uid://bqowxgcg5uef7" path="res://Scripts/Events/DynamicHorror/horror_event_resource.gd" id="17_pmku7"]
 [ext_resource type="Script" uid="uid://cky53q15oqver" path="res://Scenes/Main/unexplained_writing.gd" id="17_q50pj"]
-[ext_resource type="AudioStream" uid="uid://b3qqb6wingt6k" path="res://Assets/Audio/SFX/Drop TEST.wav" id="18_trpbr"]
+[ext_resource type="AudioStream" uid="uid://cyuq8pa4blaqr" path="res://Assets/Audio/SFX/HeadHits/Head Hit Hearth TEST.wav" id="18_koqfj"]
 [ext_resource type="PackedScene" uid="uid://gn0p3qtnu5yx" path="res://Scenes/Characters/Cats/cat.tscn" id="19_4ohmo"]
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="19_go6uc"]
+[ext_resource type="AudioStream" uid="uid://bl435ps2mlf8l" path="res://Assets/Audio/SFX/HeadHits/Head Hit Table 01 TEST.wav" id="19_lno2l"]
 [ext_resource type="SpriteFrames" uid="uid://bbejb2gc6j0xt" path="res://Scenes/Characters/Cats/cat2.tres" id="20_8oboy"]
 [ext_resource type="TileSet" uid="uid://dk4q5amgyv7l2" path="res://Resources/Tilesets/WorldElements.tres" id="20_m6uf5"]
 [ext_resource type="Resource" uid="uid://d1731b70140mk" path="res://Resources/Horror/Dynamic/autonomous_typewriter.tres" id="20_psit5"]
@@ -109,6 +110,12 @@
 [ext_resource type="Texture2D" uid="uid://u0vld06dl1qh" path="res://Assets/Art/Environment/WorldElements/shed_roof.png" id="78_ltroof"]
 [ext_resource type="Texture2D" uid="uid://b8hqbkon0oyev" path="res://Assets/Art/Environment/WorldElements/shed_snow.png" id="79_ltsnow"]
 [ext_resource type="PackedScene" uid="uid://bptq7sf2tpj7q" path="res://Scenes/Characters/Fisherman/fisherman.tscn" id="80_fisher"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ehqey"]
+random_pitch = 1.0594631
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("18_koqfj")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_koqfj"]
 atlas = ExtResource("39_e8ucg")
@@ -391,8 +398,8 @@ end_of_day_manager = NodePath("../../../EndOfDayManager")
 hearth = NodePath("../../../../World/Cottage/Hearth")
 fisherman_head = NodePath("../../../../World/HorrorEvents/FishermanHearth/FishermanHead")
 red_light = NodePath("../../../../World/HorrorEvents/FishermanHearth/FishermanHead/RedLight")
-falling_sound = ExtResource("18_trpbr")
-impact_sound = ExtResource("18_trpbr")
+falling_sound = SubResource("AudioStreamRandomizer_ehqey")
+impact_sound = ExtResource("19_lno2l")
 impact_volume_db = 0.0
 humming_audio = NodePath("../../../../World/HorrorEvents/FishermanHearth/FishermanHead/HummingAudio")
 key_scene = ExtResource("9_6t3k2")
@@ -489,7 +496,7 @@ required_item_id = &"fishing_rod"
 sprite_frames = SubResource("SpriteFrames_bsshe")
 animation = &"ripples"
 autoplay = "ripples"
-frame_progress = 0.59397775
+frame_progress = 0.59026694
 
 [node name="FishingSpot2" parent="World/Exterior" unique_id=1374713053 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
 position = Vector2(1244, 308)

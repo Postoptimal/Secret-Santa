@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://b2xj0yxkadp0t"]
+
+[ext_resource type="AudioStream" uid="uid://dtt2hqxwbk0mu" path="res://Assets/Audio/SFX/Typewriter/Typewriter Single 01 TEST.wav" id="1_snrpb"]
+[ext_resource type="AudioStream" uid="uid://c68lf4jup141p" path="res://Assets/Audio/SFX/Typewriter/Typewriter Single 02 TEST.wav" id="2_ckxyl"]
+
+[resource]
+random_pitch = 1.0905077
+streams_count = 2
+stream_0/stream = ExtResource("1_snrpb")
+stream_1/stream = ExtResource("2_ckxyl")
