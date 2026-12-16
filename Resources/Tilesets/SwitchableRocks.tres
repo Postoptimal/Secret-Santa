@@ -1,0 +1,50 @@
+[gd_resource type="TileSet" format=3 uid="uid://b4g6jewbqsiab"]
+
+[ext_resource type="Texture2D" uid="uid://6rwurutl3ufq" path="res://Assets/Art/Environment/Tilesets/Rocks.png" id="1_leayi"]
+[ext_resource type="Texture2D" uid="uid://dfhrs34ged7oc" path="res://Assets/Art/Environment/Tilesets/SmallRocks.png" id="2_h45ev"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g48k6"]
+texture = ExtResource("1_leayi")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 3.8302727, 8, 3.656168, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 3.8302727, 8, 3.656168, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 3.8302727, 8, 3.656168, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 3.8302727, 8, 3.656168, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 3.8302727, 8, 3.656168, 8, 8, -8, 8)
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ofnqi"]
+texture = ExtResource("2_h45ev")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_g48k6")
+sources/1 = SubResource("TileSetAtlasSource_ofnqi")
