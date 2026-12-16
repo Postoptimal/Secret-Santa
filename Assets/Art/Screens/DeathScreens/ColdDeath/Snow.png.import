@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tinhvnw8lir"
-path="res://.godot/imported/Spotlight.png-03bd326986dabf069107f17bae7e2038.ctex"
+uid="uid://d3tnlgnedlds2"
+path="res://.godot/imported/Snow.png-4d85bd6c6b43be86594080628387ac6f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Screens/DeathScreens/StarveDeath/Spotlight.png"
-dest_files=["res://.godot/imported/Spotlight.png-03bd326986dabf069107f17bae7e2038.ctex"]
+source_file="res://Assets/Art/Screens/DeathScreens/ColdDeath/Snow.png"
+dest_files=["res://.godot/imported/Snow.png-4d85bd6c6b43be86594080628387ac6f.ctex"]
 
 [params]
 

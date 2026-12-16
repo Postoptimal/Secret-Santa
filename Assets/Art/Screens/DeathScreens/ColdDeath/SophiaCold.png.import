@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cos0gx6vnwlko"
-path="res://.godot/imported/Game over.png-20a9078bbe5c871d102e9b0bf2d91bc9.ctex"
+uid="uid://bwfe50gpqhhsa"
+path="res://.godot/imported/SophiaCold.png-474815bfd99498c3034504b76d66c632.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Screens/DeathScreens/StarveDeath/Game over.png"
-dest_files=["res://.godot/imported/Game over.png-20a9078bbe5c871d102e9b0bf2d91bc9.ctex"]
+source_file="res://Assets/Art/Screens/DeathScreens/ColdDeath/SophiaCold.png"
+dest_files=["res://.godot/imported/SophiaCold.png-474815bfd99498c3034504b76d66c632.ctex"]
 
 [params]
 
