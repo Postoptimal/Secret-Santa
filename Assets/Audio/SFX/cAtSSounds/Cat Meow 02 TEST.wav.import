@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://buqlf4apn15cb"
+path="res://.godot/imported/Cat Meow 02 TEST.wav-b92004e2d5d5829e1f67d1ac96e5bb8a.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/cAtSSounds/Cat Meow 02 TEST.wav"
+dest_files=["res://.godot/imported/Cat Meow 02 TEST.wav-b92004e2d5d5829e1f67d1ac96e5bb8a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
