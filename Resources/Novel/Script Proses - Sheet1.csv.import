@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://qjo8tjmgwk0v"
+
+[deps]
+
+files=["res://Resources/Novel/Script Proses - Sheet1.Prose.translation", "res://Resources/Novel/Script Proses - Sheet1.Next ID.translation"]
+
+source_file="res://Resources/Novel/Script Proses - Sheet1.csv"
+dest_files=["res://Resources/Novel/Script Proses - Sheet1.Prose.translation", "res://Resources/Novel/Script Proses - Sheet1.Next ID.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

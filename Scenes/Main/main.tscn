@@ -63,6 +63,7 @@
 [ext_resource type="TileSet" uid="uid://bwsgoayudyda8" path="res://Resources/Tilesets/Collision.tres" id="46_coll"]
 [ext_resource type="PackedScene" uid="uid://crwjv4iu6adi3" path="res://Scenes/Interactables/Horror/fisherman_head.tscn" id="46_gw1lt"]
 [ext_resource type="Resource" uid="uid://b5mwtpgoy36ju" path="res://Resources/Items/canned_food.tres" id="46_k5cnm"]
+[ext_resource type="PackedScene" uid="uid://0yj48je76liy" path="res://Scenes/UI/Textbox/textbox.tscn" id="48_c8mgu"]
 [ext_resource type="Script" uid="uid://b8kw3ab2y7ieq" path="res://Scripts/Areas/MainWorld/house_roof_snow.gd" id="48_roofsc"]
 [ext_resource type="PackedScene" uid="uid://ilhcms2j1w5l" path="res://Scenes/Interactables/Horror/fisherman_corpse.tscn" id="49_ow7bd"]
 [ext_resource type="Texture2D" uid="uid://bg2v14kid2g7f" path="res://Assets/Art/Environment/WorldElements/house_roof_snow.png" id="49_rsnow"]
@@ -92,7 +93,6 @@ sources/1 = SubResource("TileSetScenesCollectionSource_hvw5u")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gnul7"]
 size = Vector2(64, 131)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_qp6gx"]
 atlas = ExtResource("12_8sujb")
 region = Rect2(48, 128, 16, 16)
@@ -304,6 +304,7 @@ warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthMana
 player = NodePath("../../World/Characters/MainCharacterBody2D")
 wind_sounds = Array[AudioStream]([ExtResource("23_grni5"), ExtResource("24_rkyyk"), ExtResource("25_de47j")])
 window_sources = [NodePath("../../World/Cottage/WindSources/Window"), NodePath("../../World/Cottage/WindSources/Window2"), NodePath("../../World/Cottage/WindSources/Window3"), NodePath("../../World/Cottage/WindSources/Window4"), NodePath("../../World/Cottage/WindSources/Window5")]
+isolation_day = 8
 window_volume_db = -30.0
 window_hearing_distance = 128.0
 
@@ -451,7 +452,7 @@ tile_set = ExtResource("40_cotts")
 
 [node name="CottageFurnitureTileMapLayer" type="TileMapLayer" parent="World/Cottage" unique_id=333818781]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAACAPz/AAAAAAIAAAACAP3/AAAAAAMAAAAHAP3/AAAAAAIAAAAIAP3/AAAAAAIAAAD6//7/AAABAAcAAAD///7/AAAEAAgAAAAGAP7/AAACAAcAAAAHAP7/AAAAAAMAAAAIAP7/AAAAAAMAAAD+////AAAAAAUAAAD/////AAABAAUAAAAAAP//AAACAAUAAAAGAP//AAAEAAgAAAD+/wAAAAAAAAYAAAD//wAAAAABAAYAAAAAAAAAAAACAAYAAAD//wEAAAAEAAkAAAD5//7/AAAAAAcAAAA=")
+tile_map_data = PackedByteArray("AAACAPz/AAAAAAIAAAACAP3/AAAAAAMAAAAHAP3/AAAAAAIAAAAIAP3/AAAAAAIAAAD6//7/AAABAAcAAAAGAP7/AAACAAcAAAAHAP7/AAAAAAMAAAAIAP7/AAAAAAMAAAD+////AAAAAAUAAAD/////AAABAAUAAAAAAP//AAACAAUAAAAGAP//AAAEAAkAAAD+/wAAAAAAAAYAAAD//wAAAAABAAYAAAAAAAAAAAACAAYAAAD//wEAAAAEAAkAAAD5//7/AAAAAAcAAAA=")
 tile_set = ExtResource("40_cotts")
 metadata/_edit_lock_ = true
 
@@ -578,6 +579,9 @@ position = Vector2(40, 8)
 
 [node name="Inventory" parent="World/Characters/MainCharacterBody2D" index="1" unique_id=157927435 node_paths=PackedStringArray("drop_parent")]
 drop_parent = NodePath("../../../Items")
+
+[node name="Camera2D" parent="World/Characters/MainCharacterBody2D/Neck/Head" parent_id_path=PackedInt32Array(1168722903, 351100031) index="0" unique_id=1233967953]
+zoom = Vector2(1.8, 1.8)
 
 [node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="6" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
@@ -851,5 +855,7 @@ theme_override_font_sizes/font_size = 26
 text = "Day 2: 26 December 1931"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Textbox" parent="." unique_id=1986213271 instance=ExtResource("48_c8mgu")]
 
 [editable path="World/Characters/MainCharacterBody2D"]
