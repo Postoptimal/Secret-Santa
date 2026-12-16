@@ -57,8 +57,10 @@
 [ext_resource type="AudioStream" uid="uid://dk0h2tn2gxeho" path="res://Assets/Audio/SFX/HowlingWind2.ogg" id="24_rkyyk"]
 [ext_resource type="AudioStream" uid="uid://dpl74nkl4coqf" path="res://Assets/Audio/SFX/HowlingWind3.ogg" id="25_de47j"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
+[ext_resource type="Script" uid="uid://dkfx33xd5cmds" path="res://Scripts/Logic/Systems/overworld_resource_manager.gd" id="32_v3dpk"]
 [ext_resource type="AudioStream" uid="uid://dfojm3d23nmjt" path="res://Assets/Audio/SFX/Wood Chopping TEST.wav" id="34_01rk5"]
 [ext_resource type="AudioStream" uid="uid://dfvcvhavrw11t" path="res://Assets/Audio/SFX/Fishing TEST.wav" id="36_trpbr"]
+[ext_resource type="Texture2D" uid="uid://bgc4qwwt6d4wa" path="res://Assets/Art/Items/FishingSpot.png" id="39_e8ucg"]
 [ext_resource type="TileSet" uid="uid://clqujotswvt2f" path="res://Resources/Tilesets/CottageInterior.tres" id="40_cotts"]
 [ext_resource type="Texture2D" uid="uid://dxvv2eb1nhitj" path="res://Assets/Art/Environment/WorldElements/house_walls_side.png" id="41_house"]
 [ext_resource type="PackedScene" uid="uid://d1arpyoekta36" path="res://Scenes/Interactables/Horror/clothing.tscn" id="41_nsdex"]
@@ -107,6 +109,42 @@
 [ext_resource type="Texture2D" uid="uid://u0vld06dl1qh" path="res://Assets/Art/Environment/WorldElements/shed_roof.png" id="78_ltroof"]
 [ext_resource type="Texture2D" uid="uid://b8hqbkon0oyev" path="res://Assets/Art/Environment/WorldElements/shed_snow.png" id="79_ltsnow"]
 [ext_resource type="PackedScene" uid="uid://bptq7sf2tpj7q" path="res://Scenes/Characters/Fisherman/fisherman.tscn" id="80_fisher"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_koqfj"]
+atlas = ExtResource("39_e8ucg")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lno2l"]
+atlas = ExtResource("39_e8ucg")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h282k"]
+atlas = ExtResource("39_e8ucg")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kgfc"]
+atlas = ExtResource("39_e8ucg")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bsshe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_koqfj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lno2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h282k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kgfc")
+}],
+"loop": 1,
+"name": &"ripples",
+"speed": 4.0
+}]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_hvw5u"]
 
@@ -411,6 +449,13 @@ bus = &"SFX"
 panning_strength = 0.5
 bus = &"SFX"
 
+[node name="OverworldResourceManager" type="Node2D" parent="Systems" unique_id=2025218335 node_paths=PackedStringArray("tree_layer", "wood_source_template", "fishing_spots")]
+script = ExtResource("32_v3dpk")
+resource_source_scene = ExtResource("7_hryqi")
+tree_layer = NodePath("../../World/Exterior/SwitchableWorldElementsTileMapLayer")
+wood_source_template = NodePath("../../World/Exterior/WoodCollectionPoint")
+fishing_spots = [NodePath("../../World/Exterior/FishingSpot"), NodePath("../../World/Exterior/FishingSpot2"), NodePath("../../World/Exterior/FishingSpot3"), NodePath("../../World/Exterior/FishingSpot4"), NodePath("../../World/Exterior/FishingSpot5"), NodePath("../../World/Exterior/FishingSpot6")]
+
 [node name="World" type="Node2D" parent="." unique_id=691201433]
 y_sort_enabled = true
 script = ExtResource("10_1j4pb")
@@ -439,6 +484,92 @@ output_parent = NodePath("../../Items")
 collection_animation = &"fishing"
 collection_sound = ExtResource("36_trpbr")
 required_item_id = &"fishing_rod"
+
+[node name="Ripples" type="AnimatedSprite2D" parent="World/Exterior/FishingSpot" unique_id=2098983807]
+sprite_frames = SubResource("SpriteFrames_bsshe")
+animation = &"ripples"
+autoplay = "ripples"
+frame_progress = 0.59397775
+
+[node name="FishingSpot2" parent="World/Exterior" unique_id=1374713053 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
+position = Vector2(1244, 308)
+day_manager = NodePath("../../../Systems/DayManager")
+availability = 1
+output_item = ExtResource("5_4e4y2")
+output_parent = NodePath("../../Items")
+collection_animation = &"fishing"
+collection_sound = ExtResource("36_trpbr")
+required_item_id = &"fishing_rod"
+
+[node name="Ripples" type="AnimatedSprite2D" parent="World/Exterior/FishingSpot2" unique_id=476256950]
+sprite_frames = SubResource("SpriteFrames_bsshe")
+animation = &"ripples"
+autoplay = "ripples"
+frame_progress = 0.4323515
+
+[node name="FishingSpot3" parent="World/Exterior" unique_id=873962527 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
+position = Vector2(1213, 243)
+day_manager = NodePath("../../../Systems/DayManager")
+availability = 1
+output_item = ExtResource("5_4e4y2")
+output_parent = NodePath("../../Items")
+collection_animation = &"fishing"
+collection_sound = ExtResource("36_trpbr")
+required_item_id = &"fishing_rod"
+
+[node name="Ripples" type="AnimatedSprite2D" parent="World/Exterior/FishingSpot3" unique_id=1870526230]
+sprite_frames = SubResource("SpriteFrames_bsshe")
+animation = &"ripples"
+autoplay = "ripples"
+frame_progress = 0.4323515
+
+[node name="FishingSpot4" parent="World/Exterior" unique_id=191973076 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
+position = Vector2(1307, 388)
+day_manager = NodePath("../../../Systems/DayManager")
+availability = 1
+output_item = ExtResource("5_4e4y2")
+output_parent = NodePath("../../Items")
+collection_animation = &"fishing"
+collection_sound = ExtResource("36_trpbr")
+required_item_id = &"fishing_rod"
+
+[node name="Ripples" type="AnimatedSprite2D" parent="World/Exterior/FishingSpot4" unique_id=2145308523]
+sprite_frames = SubResource("SpriteFrames_bsshe")
+animation = &"ripples"
+autoplay = "ripples"
+frame_progress = 0.4323515
+
+[node name="FishingSpot5" parent="World/Exterior" unique_id=329353834 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
+position = Vector2(1196, 213)
+day_manager = NodePath("../../../Systems/DayManager")
+availability = 1
+output_item = ExtResource("5_4e4y2")
+output_parent = NodePath("../../Items")
+collection_animation = &"fishing"
+collection_sound = ExtResource("36_trpbr")
+required_item_id = &"fishing_rod"
+
+[node name="Ripples" type="AnimatedSprite2D" parent="World/Exterior/FishingSpot5" unique_id=443581296]
+sprite_frames = SubResource("SpriteFrames_bsshe")
+animation = &"ripples"
+autoplay = "ripples"
+frame_progress = 0.4323515
+
+[node name="FishingSpot6" parent="World/Exterior" unique_id=603187015 node_paths=PackedStringArray("day_manager", "output_parent") instance=ExtResource("7_hryqi")]
+position = Vector2(1180, 182)
+day_manager = NodePath("../../../Systems/DayManager")
+availability = 1
+output_item = ExtResource("5_4e4y2")
+output_parent = NodePath("../../Items")
+collection_animation = &"fishing"
+collection_sound = ExtResource("36_trpbr")
+required_item_id = &"fishing_rod"
+
+[node name="Ripples" type="AnimatedSprite2D" parent="World/Exterior/FishingSpot6" unique_id=1485928537]
+sprite_frames = SubResource("SpriteFrames_bsshe")
+animation = &"ripples"
+autoplay = "ripples"
+frame_progress = 0.4323515
 
 [node name="SwitchableTerrainTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=569105729 node_paths=PackedStringArray("style_statistic")]
 z_index = -3
