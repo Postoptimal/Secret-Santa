@@ -224,7 +224,10 @@ func update_resource_tasks(hidden_ids: Array[String]) -> void:
 				available_tools.append(tool_id)
 
 	for tool_id in resource_tasks:
-		if tool_id not in available_tools:
+		if (
+			tool_id not in available_tools
+			and resource_tasks[tool_id] not in completed_today
+		):
 			hidden_ids.append(resource_tasks[tool_id])
 
 

@@ -5,6 +5,8 @@ extends Node2D
 @onready var terrain_tile_map_layer: TileMapLayer = $Exterior/SwitchableTerrainTileMapLayer
 @onready var world_elements_tile_map_layer: TileMapLayer = $Exterior/SwitchableWorldElementsTileMapLayer
 @onready var day_manager: DayManager = $"../Systems/DayManager"
+@onready var paths_tile_map_layer: TileMapLayer = $Exterior/SwitchablePathsTileMapLayer
+@onready var rocks_tile_map_layer: TileMapLayer = $Exterior/SwitchableRocksTileMapLayer
 
 @onready var warmth_manager: WarmthManager = (
 	$Characters/MainCharacterBody2D/WarmthManager
@@ -25,12 +27,18 @@ func connect_signals() -> void:
 	statistic_list.get_node("SnowAmount").connect("statistic_changed", update_terrain)
 
 func setup_world_nodes() -> void:
-	terrain_tile_map_layer.change_map_style(statistic_list.get_value_of("snowamount"))
-	world_elements_tile_map_layer.change_map_style(statistic_list.get_value_of("snowamount"))
+	var snow_amount: int = statistic_list.get_value_of("snowamount")
+
+	terrain_tile_map_layer.change_map_style(snow_amount)
+	world_elements_tile_map_layer.change_map_style(snow_amount)
+	paths_tile_map_layer.change_map_style(snow_amount)
+	rocks_tile_map_layer.change_map_style(snow_amount)
 	
 func update_terrain(_old_terrain_index: int, new_terrain_index: int) -> void:
 	terrain_tile_map_layer.change_map_style(new_terrain_index)
 	world_elements_tile_map_layer.change_map_style(new_terrain_index)
+	paths_tile_map_layer.change_map_style(new_terrain_index)
+	rocks_tile_map_layer.change_map_style(new_terrain_index)
 
 
 func _on_day_started(_day: int) -> void:

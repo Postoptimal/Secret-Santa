@@ -66,6 +66,9 @@ func get_footstep_sounds() -> Array[AudioStream]:
 	if warmth_manager.current_location != WarmthManager.Location.OUTDOORS:
 		return indoor_sounds
 
+	if player.call("is_on_path"):
+		return outdoor_sounds
+
 	var day_manager := warmth_manager.day_manager
 
 	if day_manager != null:
