@@ -21,4 +21,4 @@ func _on_finished() -> void:
 
 	await tween.finished
 
-	SceneManager.go("main_menu", 0.0)
+	SceneManager.go("main_menu", 0.25)

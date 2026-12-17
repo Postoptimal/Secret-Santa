@@ -149,5 +149,9 @@ func can_restore_sanity() -> bool:
 	return player.velocity.is_zero_approx()
 
 
-func _on_day_started(_day: int) -> void:
+
+func _on_day_started(day: int) -> void:
+	if day == 10:
+		return
+
 	extinguish()

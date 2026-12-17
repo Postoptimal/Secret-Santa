@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cywyf28yb616o"]
 
 [ext_resource type="Script" uid="uid://cwlkklppgnfo" path="res://Scenes/Interactables/door.gd" id="1_83irr"]
-[ext_resource type="AudioStream" uid="uid://djskaoyoqrmyk" path="res://Assets/Audio/SFX/Door TEST.wav" id="2_8l2uc"]
+[ext_resource type="AudioStream" uid="uid://by1of6d3vhtq2" path="res://Assets/Audio/SFX/Door TESTv2.wav" id="2_j2o8d"]
 [ext_resource type="AudioStream" uid="uid://d1cil12qtkt81" path="res://Assets/Audio/SFX/Unlock TEST (1).wav" id="3_j2o8d"]
 [ext_resource type="AudioStream" uid="uid://cjccusn8o7auy" path="res://Assets/Audio/SFX/DoorClose.mp3" id="4_j2o8d"]
 
@@ -10,10 +10,10 @@ size = Vector2(40, 20)
 
 [node name="Door" type="Area2D" unique_id=1975151513]
 script = ExtResource("1_83irr")
-door_sfx = ExtResource("2_8l2uc")
+door_sfx = ExtResource("2_j2o8d")
 unlock_sfx = ExtResource("3_j2o8d")
 locked_sfx = ExtResource("4_j2o8d")
-door_sound_duration = 1.5
+door_sound_duration = 0.0
 locked_sound_duration = 0.5
 door_volume_db = -8.0
 

@@ -1,3 +1,4 @@
+
 extends InteractableArea
 class_name Storage
 
@@ -7,6 +8,15 @@ signal storage_changed
 @export var capacity: int = 12
 @export var accepted_category: ItemResource.Category = ItemResource.Category.FOOD
 @export var starting_items: Array[ItemResource] = []
+@export var fill_hframes: int = 1
+@export var fill_vframes: int = 1
+@export var fill_row: int = 0
+
+@export_group("Audio")
+@export var deposit_sound: AudioStream
+@export var retrieve_sound: AudioStream
+@export var deposit_volume_db: float = -10.0
+@export var retrieve_volume_db: float = -10.0
 
 var stored_items: Array[ItemInstance] = []
 
@@ -19,7 +29,28 @@ func _ready() -> void:
 	if storage_texture != null:
 		sprite_2d.texture = storage_texture
 
+	sprite_2d.hframes = fill_hframes
+	sprite_2d.vframes = fill_vframes
+	storage_changed.connect(update_fill_visual)
+
 	initialize_starting_items()
+
+
+func update_fill_visual() -> void:
+	if fill_hframes <= 1:
+		return
+
+	sprite_2d.visible = not is_empty()
+
+	if is_empty():
+		return
+
+	var level := get_item_count()
+
+	if capacity > 0:
+		level = ceili(float(get_item_count()) / float(capacity) * fill_hframes)
+
+	sprite_2d.frame_coords = Vector2i(clampi(level - 1, 0, fill_hframes - 1), fill_row)
 
 
 func initialize_starting_items() -> void:
@@ -93,6 +124,16 @@ func deposit(inventory_node: Inventory) -> bool:
 	instance.mark_moved()
 	stored_items.append(instance)
 
+	if deposit_sound != null:
+		SfxPlayer.play(
+			deposit_sound,
+			false,
+			false,
+			0.5,
+			false,
+			deposit_volume_db
+		)
+
 	storage_changed.emit()
 
 	print("Stored items: ", get_item_count())
@@ -119,6 +160,16 @@ func retrieve(inventory_node: Inventory) -> bool:
 		return false
 
 	stored_items.pop_back()
+
+	if retrieve_sound != null:
+		SfxPlayer.play(
+			retrieve_sound,
+			false,
+			false,
+			0.5,
+			false,
+			retrieve_volume_db
+		)
 
 	storage_changed.emit()
 	return true

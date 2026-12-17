@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ReadableItemResource" format=3 uid="uid://cy2b2bwr2ti2v"]
+
+[ext_resource type="Script" uid="uid://dbi3nam5we0s4" path="res://Scripts/Items/UniversalItemCode/readable_item_resource.gd" id="1_o5mlx"]
+[ext_resource type="Texture2D" uid="uid://ndmysgq12goe" path="res://Assets/Art/Items/letter.png" id="2_o5mlx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5mlx"]
+atlas = ExtResource("2_o5mlx")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+script = ExtResource("1_o5mlx")
+document_title = "Regarding Your Manuscript"
+prose_id = "Letter_from_Graz_1"
+item_id = &"letter_from_graz"
+name = "Letter from Graz"
+category = 5
+texture = SubResource("AtlasTexture_o5mlx")
+metadata/_custom_type_script = "uid://dbi3nam5we0s4"

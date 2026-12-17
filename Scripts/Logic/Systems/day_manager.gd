@@ -1,3 +1,4 @@
+
 extends Node
 class_name DayManager
 
@@ -8,12 +9,22 @@ signal final_day_completed
 signal night_started
 signal daylight_started
 
-
-@export var starting_day: int = 1
+@export var starting_day: int = 0
 @export var world_stats: StatisticList
+
 var opening_night_duration: float = 0.0
 var opening_night_finished: bool = true
 
+var introduction_config: DayConfig = DayConfig.new()
+var epilogue_config: DayConfig = DayConfig.new()
+
+var is_epilogue: bool:
+	get:
+		return current_day == get_calendar().get_final_day() + 1
+
+var is_introduction: bool:
+	get:
+		return current_day == 0
 
 var current_day: int:
 	get:
@@ -50,6 +61,10 @@ var is_night: bool:
 
 
 func _ready() -> void:
+	introduction_config.duration = 0.0
+	introduction_config.snow_amount = 0
+	introduction_config.minimum_sanity = 50.0
+
 	start_day(starting_day)
 
 
@@ -72,11 +87,21 @@ func get_calendar() -> CalendarConfig:
 
 
 func get_day_config() -> DayConfig:
+	if is_introduction:
+		return introduction_config
+
+	if is_epilogue:
+		return epilogue_config
+
 	return get_calendar().get_day(current_day)
 
 
 func start_day(day: int) -> void:
-	if day < 1:
+	if day < 0:
+		return
+
+	if day == 0:
+		start_introduction()
 		return
 
 	var calendar := get_calendar()
@@ -93,10 +118,7 @@ func start_day(day: int) -> void:
 	opening_night_duration = config.opening_night_duration
 	opening_night_finished = opening_night_duration <= 0.0
 
-	total_duration = (
-		config.duration
-		+ opening_night_duration
-	)
+	total_duration = config.duration + opening_night_duration
 
 	remaining_time = total_duration
 	is_night = not opening_night_finished
@@ -108,12 +130,44 @@ func start_day(day: int) -> void:
 	time_changed.emit(remaining_time)
 
 
+func start_introduction() -> void:
+	current_day = 0
+
+	opening_night_duration = 0.0
+	opening_night_finished = true
+
+	total_duration = 0.0
+	remaining_time = 0.0
+
+	is_night = false
+	timer_running = false
+
+	_apply_day_config(introduction_config)
+
+	day_started.emit(current_day)
+	time_changed.emit(remaining_time)
+
+
+
 func _apply_day_config(config: DayConfig) -> void:
 	if config == null:
 		return
 
 	if config.snow_amount >= 0:
-		get_world_stats().set_value_of(Stats.SNOW_AMOUNT, config.snow_amount)
+		get_world_stats().set_value_of(
+			Stats.SNOW_AMOUNT,
+			config.snow_amount
+		)
+
+		var roof_style: int = 0
+
+		if config.snowfall or config.snow_amount > 0:
+			roof_style = config.snow_amount + 1
+
+		get_world_stats().set_value_of(
+			"roof",
+			roof_style
+		)
 
 
 func deduct_time(amount: float) -> void:
@@ -136,6 +190,9 @@ func pause_timer() -> void:
 
 
 func resume_timer() -> void:
+	if is_introduction or is_epilogue:
+		return
+
 	if remaining_time > 0.0:
 		timer_running = true
 
@@ -156,9 +213,11 @@ func get_elapsed_time() -> float:
 
 
 func update_day_phase() -> void:
+	if is_introduction or is_epilogue:
+		return
+
 	var elapsed := get_elapsed_time()
 
-	# Special opening nighttime period.
 	if not opening_night_finished:
 		if elapsed < opening_night_duration:
 			return
@@ -168,15 +227,10 @@ func update_day_phase() -> void:
 
 		daylight_started.emit()
 
-		print("Daylight has begun on day ", current_day)
-
-	# Ordinary daytime and nighttime cycle.
 	if is_night:
 		return
 
-	var normal_duration := (
-		total_duration - opening_night_duration
-	)
+	var normal_duration := total_duration - opening_night_duration
 
 	var daytime_duration := (
 		normal_duration * get_calendar().daytime_ratio
@@ -191,4 +245,28 @@ func update_day_phase() -> void:
 
 		night_started.emit()
 
-		print("Nighttime has begun on day ", current_day)
+
+func start_epilogue() -> void:
+	epilogue_config.duration = 0.0
+	epilogue_config.opening_night_duration = 0.0
+	epilogue_config.snow_amount = 0
+	epilogue_config.minimum_sanity = 0.0
+	epilogue_config.snowfall = false
+	epilogue_config.heating_required = false
+	epilogue_config.horror_active = false
+	epilogue_config.lake_frozen = false
+	epilogue_config.isolated = false
+
+	current_day = get_calendar().get_final_day() + 1
+	opening_night_duration = 0.0
+	opening_night_finished = true
+	total_duration = 0.0
+	remaining_time = 0.0
+	is_night = false
+	timer_running = false
+
+	_apply_day_config(epilogue_config)
+	get_world_stats().set_value_of("roof", 0)
+
+	day_started.emit(current_day)
+	time_changed.emit(remaining_time)

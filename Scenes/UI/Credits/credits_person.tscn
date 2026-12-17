@@ -10,12 +10,6 @@ layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_7d5q6")
-card_title = null
-card_description = null
-title_font_size = null
-description_font_size = null
-picture_y_offset = null
-show_picture = null
 
 [node name="Spin" type="Node2D" parent="." unique_id=2029145246]
 position = Vector2(0, 54)

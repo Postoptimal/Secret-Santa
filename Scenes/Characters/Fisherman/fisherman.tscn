@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bptq7sf2tpj7q"]
+
+[ext_resource type="Script" uid="uid://da3cbjt8otsd8" path="res://Scripts/Characters/Fisherman/fisherman.gd" id="1_fscr"]
+[ext_resource type="Texture2D" uid="uid://bmxxml8s0ujyh" path="res://Assets/Art/Characters/fisherman.png" id="2_fsprt"]
+[ext_resource type="Script" uid="uid://bacohwkrjh88g" path="res://Scripts/Logic/InteractableAreas/interactable_area.gd" id="3_ftalk"]
+[ext_resource type="Script" uid="uid://butxpb03fjp7b" path="res://Scripts/Logic/StateEngine/state_engine_script.gd" id="4_feng"]
+[ext_resource type="Script" uid="uid://4rc0fsrayyvf" path="res://Scripts/Characters/Fisherman/States/idle.gd" id="5_fidle"]
+[ext_resource type="Script" uid="uid://4tpbtc0onljp" path="res://Scripts/Characters/Fisherman/States/walking.gd" id="6_fwalking"]
+[ext_resource type="Script" uid="uid://cyt420og3y8gm" path="res://Scripts/Characters/Fisherman/States/fishing.gd" id="7_ffishing"]
+[ext_resource type="Script" uid="uid://bass5f5q4v7jf" path="res://Scripts/Characters/Fisherman/States/sitting.gd" id="8_fsitting"]
+[ext_resource type="Script" uid="uid://do3vit27elhyi" path="res://Scripts/Characters/Fisherman/States/absent.gd" id="9_fabsent"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fisherman"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"fish", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"idle", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"sit", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"walk", "speed": 5.0}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_talk"]
+radius = 12.0
+
+[node name="Fisherman" type="CharacterBody2D" unique_id=1580346211]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_fscr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1580346212]
+sprite_frames = SubResource("SpriteFrames_fisherman")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1580346213]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_body")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1580346214]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
+radius = 4.0
+navigation_layers = 5
+
+[node name="TalkArea" type="Area2D" parent="." unique_id=1580346215]
+script = ExtResource("3_ftalk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TalkArea" unique_id=1580346216]
+shape = SubResource("CircleShape2D_talk")
+
+[node name="FishermanStateEngine" type="Node" parent="." unique_id=1580346217 node_paths=PackedStringArray("initial_state", "actor")]
+script = ExtResource("4_feng")
+initial_state = NodePath("Idle")
+actor = NodePath("..")
+
+[node name="Idle" type="Node" parent="FishermanStateEngine" unique_id=1580346218]
+script = ExtResource("5_fidle")
+
+[node name="Walking" type="Node" parent="FishermanStateEngine" unique_id=1580346219]
+script = ExtResource("6_fwalking")
+
+[node name="Fishing" type="Node" parent="FishermanStateEngine" unique_id=1580346220]
+script = ExtResource("7_ffishing")
+
+[node name="Sitting" type="Node" parent="FishermanStateEngine" unique_id=1580346221]
+script = ExtResource("8_fsitting")
+
+[node name="Absent" type="Node" parent="FishermanStateEngine" unique_id=1580346222]
+script = ExtResource("9_fabsent")

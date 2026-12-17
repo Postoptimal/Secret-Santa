@@ -5,9 +5,16 @@
 [ext_resource type="Script" uid="uid://d3qr47m0eltso" path="res://Scripts/Logic/StatisticsList/statistics_list_scr.gd" id="2_r32nd"]
 [ext_resource type="Script" uid="uid://bi405jf26703l" path="res://Scripts/Logic/Statistics/statistic_number.gd" id="4_ib81p"]
 [ext_resource type="Script" uid="uid://b4a7gvxrqvqy6" path="res://Scripts/Logic/InteractableAreas/cat_interaction.gd" id="5_vs0b0"]
+[ext_resource type="Script" uid="uid://c6f07bkugju6" path="res://Scripts/Characters/cats/cat_name_label.gd" id="6_ong85"]
+[ext_resource type="AudioStream" uid="uid://8ljqp6qlh5nk" path="res://Assets/Audio/SFX/cAtSSounds/Cat Purr TEST.wav" id="6_tmww6"]
+[ext_resource type="AudioStream" uid="uid://vkbemw1gojnj" path="res://Assets/Audio/SFX/cAtSSounds/Cat Meow 01 TEST.wav" id="7_yy5xl"]
+[ext_resource type="AudioStream" uid="uid://buqlf4apn15cb" path="res://Assets/Audio/SFX/cAtSSounds/Cat Meow 02 TEST.wav" id="8_xe8e7"]
+[ext_resource type="AudioStream" uid="uid://byojaxuvwx46g" path="res://Assets/Audio/SFX/cAtSSounds/Cat Angry 01 TEST.wav" id="9_jnbaa"]
+[ext_resource type="AudioStream" uid="uid://deial8wy18muu" path="res://Assets/Audio/SFX/cAtSSounds/Cat Sad 01 TEST.wav" id="10_pjpbf"]
+[ext_resource type="AudioStream" uid="uid://fpc7tuuarlcp" path="res://Assets/Audio/SFX/cAtSSounds/Cat Sad 02 TEST.wav" id="11_ck33e"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
-radius = 4
+radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_prkih"]
 
@@ -215,7 +222,7 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 
 [node name="Cat" type="CharacterBody2D" unique_id=1423264786]
 position = Vector2(29, 17)
-collision_layer = 4
+collision_layer = 0
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_r32nd")
@@ -225,8 +232,8 @@ sprite_frames = ExtResource("2_ib81p")
 animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1084718045]
-position = Vector2(0, 4)
 visible = false
+position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_715ky")
 
 [node name="StatisticList" type="Node" parent="." unique_id=57913305]
@@ -245,6 +252,13 @@ metadata/_custom_type_script = "uid://bi405jf26703l"
 [node name="CatInteraction" type="Area2D" parent="." unique_id=2082268808]
 visible = false
 script = ExtResource("5_vs0b0")
+purring_sound = ExtResource("6_tmww6")
+normal_meows = Array[AudioStream]([ExtResource("7_yy5xl"), ExtResource("8_xe8e7")])
+angry_sound = ExtResource("9_jnbaa")
+sad_meows = Array[AudioStream]([ExtResource("10_pjpbf"), ExtResource("11_ck33e")])
+feeding_sound = ExtResource("6_tmww6")
+
+[node name="VocalAudio" type="AudioStreamPlayer2D" parent="CatInteraction" unique_id=1125679002]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CatInteraction" unique_id=445763652]
 shape = SubResource("RectangleShape2D_prkih")
@@ -256,3 +270,11 @@ libraries/ = SubResource("AnimationLibrary_4swlx")
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1131251679]
 tree_root = SubResource("AnimationNodeStateMachine_rskvb")
 anim_player = NodePath("../AnimationPlayer")
+
+[node name="CatNameLabel" type="Label" parent="." unique_id=1611494470]
+offset_right = 40.0
+offset_bottom = 14.0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+script = ExtResource("6_ong85")
+outline_size = 2

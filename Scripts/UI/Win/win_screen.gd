@@ -1,3 +1,4 @@
+
 extends Control
 
 @export_group("Scenes")
@@ -12,25 +13,47 @@ extends Control
 @export var button_hover_sound: AudioStream
 @export var button_click_sound: AudioStream
 
-@onready var credits_button: Button = $MarginContainer/VBoxContainer/CreditsButton
-@onready var main_menu_button: Button = $MarginContainer/VBoxContainer/MainMenuButton
+
+@export var manuscript_region: Rect2 = Rect2(
+	64, 32, 16, 16
+)
+
+@onready var credits_button: Button = (
+	$MarginContainer/VBoxContainer/CreditsButton
+)
+
+@onready var main_menu_button: Button = (
+	$MarginContainer/VBoxContainer/MainMenuButton
+)
+
 
 
 func _ready() -> void:
 	get_tree().paused = false
 
-	credits_button.mouse_entered.connect(_on_button_hovered)
-	main_menu_button.mouse_entered.connect(_on_button_hovered)
+
+	credits_button.mouse_entered.connect(
+		_on_button_hovered
+	)
+
+	main_menu_button.mouse_entered.connect(
+		_on_button_hovered
+	)
 
 	credits_button.grab_focus()
 
-
 func _on_credits_button_pressed() -> void:
-	_open_scene(credits_scene, credits_loading_duration)
+	_open_scene(
+		credits_scene,
+		credits_loading_duration
+	)
 
 
 func _on_main_menu_button_pressed() -> void:
-	_open_scene(main_menu_scene, menu_loading_duration)
+	_open_scene(
+		main_menu_scene,
+		menu_loading_duration
+	)
 
 
 func _open_scene(scene: String, duration: float) -> void:
@@ -38,6 +61,7 @@ func _open_scene(scene: String, duration: float) -> void:
 		return
 
 	SfxPlayer.play(button_click_sound)
+
 	SceneManager.go(scene, duration)
 
 
