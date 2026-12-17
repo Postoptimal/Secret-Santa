@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://6rwurutl3ufq" path="res://Assets/Art/Environment/Tilesets/Rocks.png" id="1_leayi"]
 [ext_resource type="Texture2D" uid="uid://dfhrs34ged7oc" path="res://Assets/Art/Environment/Tilesets/SmallRocks.png" id="2_h45ev"]
+[ext_resource type="Texture2D" uid="uid://dhdf2c6w2ffy6" path="res://Assets/LandMarks.png" id="3_h45ev"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g48k6"]
 texture = ExtResource("1_leayi")
@@ -44,7 +45,49 @@ texture = ExtResource("2_h45ev")
 3:2/0 = 0
 4:2/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4xoat"]
+resource_name = "Landmarks"
+texture = ExtResource("3_h45ev")
+texture_region_size = Vector2i(32, 48)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -16)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+1:1/0 = 0
+1:1/0/texture_origin = Vector2i(0, -16)
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+2:1/0 = 0
+2:1/0/texture_origin = Vector2i(0, -16)
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+3:2/0 = 0
+3:2/0/texture_origin = Vector2i(0, -16)
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+3:1/0 = 0
+3:1/0/texture_origin = Vector2i(0, -16)
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, -16)
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, -16)
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, -16)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+0:1/0 = 0
+0:1/0/texture_origin = Vector2i(0, -16)
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+0:2/0 = 0
+0:2/0/texture_origin = Vector2i(0, -16)
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+1:2/0 = 0
+1:2/0/texture_origin = Vector2i(0, -16)
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+2:2/0 = 0
+2:2/0/texture_origin = Vector2i(0, -16)
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.086502, 27.554356, 13.525375, 28.273792, 16.403114, 39.640865, -15.539795, 39.784748)
+
 [resource]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_g48k6")
 sources/1 = SubResource("TileSetAtlasSource_ofnqi")
+sources/2 = SubResource("TileSetAtlasSource_4xoat")

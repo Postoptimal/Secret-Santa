@@ -259,6 +259,7 @@ sad_meows = Array[AudioStream]([ExtResource("10_pjpbf"), ExtResource("11_ck33e")
 feeding_sound = ExtResource("6_tmww6")
 
 [node name="VocalAudio" type="AudioStreamPlayer2D" parent="CatInteraction" unique_id=1125679002]
+max_distance = 180.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CatInteraction" unique_id=445763652]
 shape = SubResource("RectangleShape2D_prkih")

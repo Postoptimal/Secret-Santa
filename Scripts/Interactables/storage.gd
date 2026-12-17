@@ -8,9 +8,12 @@ signal storage_changed
 @export var capacity: int = 12
 @export var accepted_category: ItemResource.Category = ItemResource.Category.FOOD
 @export var starting_items: Array[ItemResource] = []
+
+@export_group("Fill Visuals")
 @export var fill_hframes: int = 1
 @export var fill_vframes: int = 1
 @export var fill_row: int = 0
+@export var fill_frame_sequence: PackedInt32Array = PackedInt32Array()
 
 @export_group("Audio")
 @export var deposit_sound: AudioStream
@@ -31,12 +34,17 @@ func _ready() -> void:
 
 	sprite_2d.hframes = fill_hframes
 	sprite_2d.vframes = fill_vframes
+
 	storage_changed.connect(update_fill_visual)
 
 	initialize_starting_items()
 
 
 func update_fill_visual() -> void:
+	if not fill_frame_sequence.is_empty():
+		update_sequence_visual()
+		return
+
 	if fill_hframes <= 1:
 		return
 
@@ -48,9 +56,45 @@ func update_fill_visual() -> void:
 	var level := get_item_count()
 
 	if capacity > 0:
-		level = ceili(float(get_item_count()) / float(capacity) * fill_hframes)
+		level = ceili(
+			float(get_item_count())
+			/ float(capacity)
+			* fill_hframes
+		)
 
-	sprite_2d.frame_coords = Vector2i(clampi(level - 1, 0, fill_hframes - 1), fill_row)
+	sprite_2d.frame_coords = Vector2i(
+		clampi(level - 1, 0, fill_hframes - 1),
+		fill_row
+	)
+
+
+func update_sequence_visual() -> void:
+	var count := get_item_count()
+	var max_level := fill_frame_sequence.size() - 1
+	var level := count
+
+	if capacity > 0:
+		level = ceili(
+			float(count)
+			/ float(capacity)
+			* max_level
+		)
+
+	level = clampi(level, 0, max_level)
+
+	var frame_index := fill_frame_sequence[level]
+
+	if frame_index < 0:
+		sprite_2d.hide()
+		return
+
+	sprite_2d.frame = clampi(
+		frame_index,
+		0,
+		fill_hframes * fill_vframes - 1
+	)
+
+	sprite_2d.show()
 
 
 func initialize_starting_items() -> void:
