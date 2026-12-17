@@ -1,3 +1,4 @@
+
 [gd_scene format=3 uid="uid://dnlbbo761lomk"]
 
 [ext_resource type="Script" uid="uid://ipxl53j238pn" path="res://Scripts/Characters/MainCharacter/main_character.gd" id="1_a0s8v"]
@@ -250,10 +251,11 @@ animations = [{
 "speed": 9.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_5yls4"]
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
 radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1p8n"]
+size = Vector2(27, 16)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ong85"]
 light_mode = 1
@@ -358,15 +360,6 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"walking"
 flip_h = true
 
-[node name="InteractionArea" type="Area2D" parent="NodesToFlip" unique_id=586412066 node_paths=PackedStringArray("inventory")]
-script = ExtResource("10_apu14")
-inventory = NodePath("../../Inventory")
-metadata/_custom_type_script = "uid://dhk5im0ror16r"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NodesToFlip/InteractionArea" unique_id=836212353]
-position = Vector2(22, 0)
-shape = SubResource("CircleShape2D_5yls4")
-
 [node name="Neck" type="Node2D" parent="." unique_id=1537329447]
 
 [node name="Head" type="Node2D" parent="Neck" unique_id=351100031]
@@ -380,7 +373,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="InventoryBar" type="GridContainer" parent="Neck/Head/Camera2D/UI" unique_id=1090682126 node_paths=PackedStringArray("inventory_node")]
+[node name="InventoryBar" type="GridContainer" parent="Neck/Head/Camera2D/UI" unique_id=1090689826 node_paths=PackedStringArray("inventory_node")]
 visible = false
 layout_mode = 0
 offset_left = -217.0
@@ -448,6 +441,17 @@ sprites = [NodePath("../../NodesToFlip/AnimatedSprite2D")]
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1720138712]
 current = true
+
+[node name="NodesToRotate" type="Node2D" parent="." unique_id=291068939]
+
+[node name="InteractionArea" type="Area2D" parent="NodesToRotate" unique_id=586412066 node_paths=PackedStringArray("inventory")]
+script = ExtResource("10_apu14")
+inventory = NodePath("../../Inventory")
+metadata/_custom_type_script = "uid://dhk5im0ror16r"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NodesToRotate/InteractionArea" unique_id=836212353]
+position = Vector2(8.5, 0)
+shape = SubResource("RectangleShape2D_u1p8n")
 
 [node name="ReactionIndicator" type="Sprite2D" parent="." unique_id=1190889826]
 z_index = 10

@@ -4,10 +4,11 @@ extends CharacterBody2D
 @onready var statistic_list: StatisticList = $StatisticList
 @onready var animated_sprite_2d: AnimatedSprite2D = $NodesToFlip/AnimatedSprite2D
 @onready var nodes_to_flip: Node2D = $NodesToFlip
-@onready var interaction_area: InteractionArea = $NodesToFlip/InteractionArea
+@onready var nodes_to_rotate: Node2D = $NodesToRotate
 @onready var warmth_manager: WarmthManager = $WarmthManager
 @onready var holding_point: Node2D = $HoldingPoint
 @onready var body_collision: CollisionShape2D = $CollisionShape2D
+@onready var interaction_area: InteractionArea = $NodesToRotate/InteractionArea
 
 @export var animation_engine: StateEngine
 
@@ -47,6 +48,11 @@ func _physics_process(_delta: float) -> void:
 		)
 	else:
 		velocity = Vector2.ZERO
+
+	if statistic_list.get_value_of("inputdirection") != Vector2.ZERO:
+		nodes_to_rotate.rotation = Vector2(1, 0).angle_to(
+			statistic_list.get_value_of("inputdirection")
+		)
 
 	if velocity.x > 0:
 		nodes_to_flip.scale.x = 1.0
