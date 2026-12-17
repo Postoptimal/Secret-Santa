@@ -50,6 +50,9 @@ const DEATH_PROSE: Dictionary = {
 @onready var sophia_cld: TextureRect = $FreezingDeath/Sophia
 
 # Sanity Death assets
+@onready var sanity_death: Control = $SanityDeath
+@onready var sophia_snt: TextureRect = $SanityDeath/Sophia
+
 
 func _ready() -> void:
 	
@@ -83,6 +86,7 @@ func get_death_message() -> String:
 func get_death_description(cause: int) -> String:
 	match cause:
 		DeathManager.DeathCause.SANITY:
+			sanity_death.visible = true
 			return sanity_message
 
 		DeathManager.DeathCause.FREEZING:
@@ -154,3 +158,11 @@ func _on_freezing_death_visibility_changed() -> void:
 	tween_in.tween_property(snow, "modulate:a", 1.0, 2)
 	tween_in.tween_property(sophia_cld, "modulate:a", 1.0, 2)
 	tween_in.tween_property(game_over, "modulate:a", 1.0, 1)
+
+
+func _on_sanity_death_visibility_changed() -> void:
+	var tween_in := create_tween()
+	tween_in.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_LINEAR)
+	tween_in.tween_property(sophia_snt, "modulate:a", 1.0, 1)
+	tween_in.tween_property(game_over, "modulate:a", 1.0, 1)
+	
