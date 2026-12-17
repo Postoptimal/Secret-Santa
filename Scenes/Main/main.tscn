@@ -975,19 +975,24 @@ day_manager = NodePath("../../../../../Systems/DayManager")
 [node name="Camera2D" parent="World/Characters/MainCharacterBody2D/Neck/Head" parent_id_path=PackedInt32Array(1168722903, 351100031) index="0" unique_id=1233967953]
 zoom = Vector2(1.8, 1.8)
 
-[node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="7" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
+[node name="LocomotionVisuals" parent="World/Characters/MainCharacterBody2D" index="6" unique_id=401940404 node_paths=PackedStringArray("day_manager", "bedroom_door", "bedroom_mask")]
+day_manager = NodePath("../../../../Systems/DayManager")
+bedroom_door = NodePath("../../../Doors/CottageToFishermanRoom")
+bedroom_mask = NodePath("../../../../Lighting/FishermanBedroomMask")
+
+[node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
-[node name="SanityManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=1096817564 node_paths=PackedStringArray("day_manager")]
+[node name="SanityManager" parent="World/Characters/MainCharacterBody2D" index="9" unique_id=1096817564 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
-[node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="9" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
+[node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="10" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
 [node name="InteractionArea" parent="World/Characters/MainCharacterBody2D/NodesToRotate" parent_id_path=PackedInt32Array(1168722903, 291068939) index="0" unique_id=586412066 node_paths=PackedStringArray("introduction_manager")]
 introduction_manager = NodePath("../../../../../Systems/IntroductionManager")
 
-[node name="ColdBreath" parent="World/Characters/MainCharacterBody2D" index="15" unique_id=968840583 node_paths=PackedStringArray("day_manager", "exterior_terrain")]
+[node name="ColdBreath" parent="World/Characters/MainCharacterBody2D" index="16" unique_id=968840583 node_paths=PackedStringArray("day_manager", "exterior_terrain")]
 day_manager = NodePath("../../../../Systems/DayManager")
 exterior_terrain = NodePath("../../../Exterior/SwitchableTerrainTileMapLayer")
 
@@ -1266,7 +1271,6 @@ position = Vector2(9, -39)
 enabled = false
 
 [node name="FishermanBedroomMask" type="ColorRect" parent="Lighting" unique_id=2107207375 node_paths=PackedStringArray("day_manager", "horror_manager", "bedroom_door", "player") groups=["epilogue_horror"]]
-visible = false
 z_index = 100
 material = SubResource("ShaderMaterial_715ky")
 offset_left = -283.0
@@ -1299,7 +1303,7 @@ layer = 2
 [node name="BackBufferCopy" type="BackBufferCopy" parent="SanityEffects" unique_id=1527777150]
 copy_mode = 2
 
-[node name="Desaturation" type="ColorRect" parent="SanityEffects" unique_id=1765524633 node_paths=PackedStringArray("sanity_manager")]
+[node name="Desaturation" type="ColorRect" parent="SanityEffects" unique_id=1765524633 node_paths=PackedStringArray("sanity_manager", "sanity_visuals")]
 material = SubResource("ShaderMaterial_ka624")
 anchors_preset = 15
 anchor_right = 1.0
@@ -1309,8 +1313,10 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("69_ffe66")
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
+sanity_visuals = NodePath("../../World/Characters/MainCharacterBody2D/Visuals/SanityVisuals")
 desaturation_curve = 0.5
 maximum_desaturation = 1.0
+transition_speed = 1.0
 metadata/_edit_lock_ = true
 
 [node name="WarmthEffects" type="CanvasLayer" parent="." unique_id=154423159 groups=["epilogue_horror"]]
