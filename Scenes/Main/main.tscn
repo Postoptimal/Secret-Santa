@@ -961,9 +961,6 @@ drop_parent = NodePath("../../../Items")
 [node name="HeldItemReader" parent="World/Characters/MainCharacterBody2D/Inventory" index="0" unique_id=733929860 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../../Systems/DayManager")
 
-[node name="InteractionArea" parent="World/Characters/MainCharacterBody2D/NodesToFlip" parent_id_path=PackedInt32Array(1168722903, 1465840822) index="1" unique_id=586412066 node_paths=PackedStringArray("introduction_manager")]
-introduction_manager = NodePath("../../../../../Systems/IntroductionManager")
-
 [node name="Camera2D" parent="World/Characters/MainCharacterBody2D/Neck/Head" parent_id_path=PackedInt32Array(1168722903, 351100031) index="0" unique_id=1233967953]
 zoom = Vector2(1.8, 1.8)
 
@@ -975,6 +972,9 @@ day_manager = NodePath("../../../../Systems/DayManager")
 
 [node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="9" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
+
+[node name="InteractionArea" parent="World/Characters/MainCharacterBody2D/NodesToRotate" parent_id_path=PackedInt32Array(1168722903, 291068939) index="0" unique_id=586412066 node_paths=PackedStringArray("introduction_manager")]
+introduction_manager = NodePath("../../../../../Systems/IntroductionManager")
 
 [node name="Cat1_George" parent="World/Characters" unique_id=1423264786 node_paths=PackedStringArray("day_manager", "sanity_manager") groups=["day_zero_hidden"] instance=ExtResource("19_4ohmo")]
 position = Vector2(40, -24)

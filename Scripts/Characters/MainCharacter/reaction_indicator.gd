@@ -13,7 +13,7 @@ extends Sprite2D
 @export var disappearance_duration: float = 0.2
 
 @onready var player = get_parent()
-@onready var interaction_area: InteractionArea = $"../NodesToFlip/InteractionArea"
+@onready var interaction_area: InteractionArea = $"../NodesToRotate/InteractionArea"
 @onready var inventory: Inventory = $"../Inventory"
 
 var current_reaction: int = InteractionArea.Reaction.NONE
@@ -212,6 +212,7 @@ func can_show_reaction() -> bool:
 		Stats.GAME_STATE
 	) != Stats.GameState.PLAYING:
 		return false
+
 
 	var introduction_manager := interaction_area.introduction_manager
 
