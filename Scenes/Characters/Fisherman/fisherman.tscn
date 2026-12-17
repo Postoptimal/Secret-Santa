@@ -9,9 +9,42 @@
 [ext_resource type="Script" uid="uid://cyt420og3y8gm" path="res://Scripts/Characters/Fisherman/States/fishing.gd" id="7_ffishing"]
 [ext_resource type="Script" uid="uid://bass5f5q4v7jf" path="res://Scripts/Characters/Fisherman/States/sitting.gd" id="8_fsitting"]
 [ext_resource type="Script" uid="uid://do3vit27elhyi" path="res://Scripts/Characters/Fisherman/States/absent.gd" id="9_fabsent"]
+[ext_resource type="PackedScene" uid="uid://bphyjvrekvpwj" path="res://Scenes/Characters/Cold_breath.tscn" id="10_eakr8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fisherman"]
-animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"fish", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"idle", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"sit", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"walk", "speed": 5.0}]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fsprt")
+}],
+"loop": 1,
+"name": &"fish",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fsprt")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fsprt")
+}],
+"loop": 1,
+"name": &"sit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fsprt")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 4.0
@@ -35,8 +68,8 @@ shape = SubResource("CircleShape2D_body")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1580346214]
 path_desired_distance = 4.0
 target_desired_distance = 4.0
-radius = 4.0
 navigation_layers = 5
+radius = 4.0
 
 [node name="TalkArea" type="Area2D" parent="." unique_id=1580346215]
 script = ExtResource("3_ftalk")
@@ -63,3 +96,5 @@ script = ExtResource("8_fsitting")
 
 [node name="Absent" type="Node" parent="FishermanStateEngine" unique_id=1580346222]
 script = ExtResource("9_fabsent")
+
+[node name="ColdBreath" parent="." unique_id=968840583 instance=ExtResource("10_eakr8")]

@@ -1,7 +1,10 @@
+
 shader_type canvas_item;
 
 uniform float cold_amount : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 cold_colour : source_color = vec4(0.72, 0.88, 1.0, 1.0);
+uniform float cold_shiver_offset = 0.0;
+
 uniform float distortion : hint_range(0.0, 1.0) = 0.0;
 uniform float distortion_time = 0.0;
 
@@ -51,6 +54,9 @@ void vertex() {
 	VERTEX.x += sway
 		* sway_amount
 		* distortion
+		* height_factor;
+
+	VERTEX.x += cold_shiver_offset
 		* height_factor;
 }
 
