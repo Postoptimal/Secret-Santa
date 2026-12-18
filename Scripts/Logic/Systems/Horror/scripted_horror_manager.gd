@@ -12,7 +12,8 @@ const NARRATIVE_IDS: Dictionary = {
 	&"fisherman_clothing_discovered": "Fisherman_clothing_discovered_1",
 	&"sophia_clothing_discovered": "Sophia_clothing_discovered_1",
 	&"fisherman_head_examined": "Fisherman_head_examined_1",
-	&"fisherman_corpse_discovered": "Fisherman_corpse_discovered_1"
+	&"fisherman_corpse_discovered": "Fisherman_corpse_discovered_1",
+	&"branko_belongings_discovered": "Branko_belongings_1",
 }
 
 var pending_narratives: Array[String] = []

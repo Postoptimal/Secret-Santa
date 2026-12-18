@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Cat
 
 signal cat_starved
+signal cat_died
 signal cat_ate
 signal cat_petted
 
@@ -19,10 +20,21 @@ signal cat_petted
 @export var wander_radius: float = 64.0
 @export var minimum_idle_time: float = 2.0
 @export var maximum_idle_time: float = 6.0
+@export_range(0.1, 5.0, 0.1) var stuck_time := 1.0
+
+@export_group("Hearth Resting")
+@export var hearth: Hearth
+@export var hearth_rest_spot: Marker2D
+@export_range(0.0, 1.0, 0.05) var hearth_rest_chance := 0.5
+@export var hearth_rest_duration := Vector2(8.0, 14.0)
+
+@export_group("Affection")
+@export var petting_hearts: AffectionParticles
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var statistic_list: StatisticList = $StatisticList
 @onready var hunger: StatisticNumber = $StatisticList/Hunger
+@onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 
 var is_alive: bool = true
 var movement_enabled: bool = true
@@ -31,17 +43,19 @@ var home_position: Vector2
 var target_position: Vector2
 var idle_time_remaining: float = 0.0
 var is_walking: bool = true
+var blocked_time := 0.0
 
 var last_eaten_day: int = -1
 var last_evaluated_day: int = -1
 var last_petted_day: int = -1
 var is_being_petted: bool = false
 var is_missing: bool = false
+var corpse_collected := false
+var default_sprite_transform: Transform2D
 
-var cat_tween_rotation = create_tween()
-var cat_tween_scale = create_tween()
 
 func _ready() -> void:
+	default_sprite_transform = animated_sprite_2d.transform
 	cat_name = GameData.get_cat_name(cat_id, cat_name)
 	if cat_sprite_frames != null:
 		animated_sprite_2d.sprite_frames = cat_sprite_frames
@@ -49,83 +63,114 @@ func _ready() -> void:
 	home_position = global_position
 
 	start_idle()
-	
+
 	hunger.statistic_changed.connect(_on_hunger_changed)
 	hunger.statistic_value = 0.0
-	
-	#start_walk_tween()
-	
+
+
 func _physics_process(delta: float) -> void:
 	if not is_alive or not movement_enabled:
 		velocity = Vector2.ZERO
 		return
 
 	if is_walking:
-		update_movement()
-	else:
-		idle_time_remaining -= delta
+		update_movement(delta)
+		return
 
-		if idle_time_remaining <= 0.0:
-			start_walking()
+	if is_sleeping_at_hearth() != (animated_sprite_2d.animation == &"sleep"):
+		start_idle()
+
+	idle_time_remaining -= delta
+
+	if idle_time_remaining <= 0.0:
+		start_walking()
 
 
 func start_idle() -> void:
 	is_walking = false
 	velocity = Vector2.ZERO
 
-	idle_time_remaining = randf_range(
-		minimum_idle_time,
-		maximum_idle_time
+	if not is_alive:
+		play_animation(&"dead")
+		return
+
+	var sleeping := is_sleeping_at_hearth()
+	var duration := (
+		hearth_rest_duration
+		if sleeping
+		else Vector2(minimum_idle_time, maximum_idle_time)
 	)
 
-	play_animation(&"idle")
+	idle_time_remaining = randf_range(duration.x, duration.y)
+	play_animation(&"sleep" if sleeping else &"idle")
 
 
 func start_walking() -> void:
-	var direction := Vector2.RIGHT.rotated(
-		randf_range(0.0, TAU)
-	)
+	if NavigationServer2D.map_get_iteration_id(navigation_agent.get_navigation_map()) == 0:
+		return
 
-	var distance := randf_range(
-		wander_radius * 0.25,
-		wander_radius
-	)
+	if can_rest_at_hearth() and not is_resting_at_hearth() and randf() < hearth_rest_chance:
+		target_position = hearth_rest_spot.global_position
+	else:
+		var direction := Vector2.RIGHT.rotated(randf() * TAU)
+		var distance := randf_range(wander_radius * 0.25, wander_radius)
+		target_position = home_position + direction * distance
 
-	target_position = home_position + direction * distance
-
+	navigation_agent.target_position = target_position
+	blocked_time = 0.0
 	is_walking = true
-
 	play_animation(&"walk")
 
-func start_walk_tween() -> void:
-	cat_tween_rotation = create_tween()
-	cat_tween_scale = create_tween()
-	
-	cat_tween_rotation.tween_property(animated_sprite_2d, "rotation", deg_to_rad(-20), 0.7)
-	cat_tween_scale.tween_property(animated_sprite_2d, "scale", Vector2(1.0, 1.0), 0.35)
-	cat_tween_scale.tween_property(animated_sprite_2d, "scale", Vector2(1.1, 0.9), 0.35)
-	cat_tween_rotation.tween_property(animated_sprite_2d, "rotation", deg_to_rad(20), 0.7)
-	cat_tween_scale.tween_property(animated_sprite_2d, "scale", Vector2(1.0, 1.0), 0.35)
-	cat_tween_scale.tween_property(animated_sprite_2d, "scale", Vector2(1.1, 0.9), 0.35)
-	cat_tween_rotation.set_loops()
-	cat_tween_scale.set_loops()
-	pass
 
-func update_movement() -> void:
-	if global_position.distance_to(target_position) <= 2.0:
+func can_rest_at_hearth() -> bool:
+	return (
+		is_instance_valid(hearth)
+		and is_instance_valid(hearth_rest_spot)
+		and hearth.is_lit()
+	)
+
+
+func is_resting_at_hearth() -> bool:
+	return (
+		can_rest_at_hearth()
+		and global_position.distance_to(hearth_rest_spot.global_position) <= 3.0
+	)
+
+
+func is_sleeping_at_hearth() -> bool:
+	return (
+		is_available()
+		and movement_enabled
+		and not is_walking
+		and is_resting_at_hearth()
+		and animated_sprite_2d.sprite_frames != null
+		and animated_sprite_2d.sprite_frames.has_animation(&"sleep")
+	)
+
+
+func update_movement(delta: float) -> void:
+	if navigation_agent.is_navigation_finished():
 		start_idle()
 		return
 
-	var direction := global_position.direction_to(target_position)
+	var next_position := navigation_agent.get_next_path_position()
+	var direction := global_position.direction_to(next_position)
+	var distance := global_position.distance_to(next_position)
 
-	velocity = direction * walk_speed
+	velocity = direction * minf(walk_speed, distance / maxf(delta, 0.001))
 
-	if direction.x > 0.0:
-		animated_sprite_2d.flip_h = true
-	elif direction.x < 0.0:
-		animated_sprite_2d.flip_h = false
+	if direction.x != 0.0:
+		animated_sprite_2d.flip_h = direction.x > 0.0
 
-	if move_and_slide():
+	var previous_position := global_position
+	move_and_slide()
+
+	if global_position.distance_to(previous_position) < walk_speed * delta * 0.1:
+		blocked_time += delta
+	else:
+		blocked_time = 0.0
+
+	if blocked_time >= stuck_time:
 		start_idle()
 
 
@@ -138,8 +183,11 @@ func play_animation(animation_name: StringName) -> void:
 
 
 func set_movement_enabled(value: bool) -> void:
-	movement_enabled = value
-	start_idle()
+	movement_enabled = value and is_alive
+
+	if is_alive:
+		start_idle()
+
 
 func get_hunger() -> int:
 	return int(hunger.statistic_value)
@@ -188,27 +236,71 @@ func _on_hunger_changed(
 
 
 func starve() -> void:
+	if die(GameBalance.get_active().cats.starvation_penalty):
+		cat_starved.emit()
+		print(cat_id, " has starved!")
+
+
+func kill_for_food() -> bool:
+	if not is_available():
+		return false
+
+	return die(GameBalance.get_active().cats.lost_cat_penalty)
+
+
+func die(sanity_penalty: float) -> bool:
 	if not is_alive:
-		return
+		return false
 
 	is_alive = false
 	movement_enabled = false
 	is_walking = false
 	velocity = Vector2.ZERO
 
-	hide()
+	var animation_tree := get_node_or_null("AnimationTree") as AnimationTree
+	if animation_tree != null:
+		animation_tree.active = false
+	animated_sprite_2d.transform = default_sprite_transform
+	play_animation(&"dead")
 	$CollisionShape2D.set_deferred("disabled", true)
 
+	if is_instance_valid(petting_hearts):
+		petting_hearts.emitting = false
+
+	cat_died.emit()
+
 	if sanity_manager != null:
-		sanity_manager.change_sanity(
-			GameBalance.get_active().cats.starvation_penalty
-		)
+		sanity_manager.change_sanity(sanity_penalty)
 
-	cat_starved.emit()
-
-	print(cat_id, " has starved!")
+	return true
 
 
+func can_collect_corpse() -> bool:
+	return (
+		not is_alive
+		and not is_missing
+		and not corpse_collected
+		and is_visible_in_tree()
+	)
+
+
+func collect_corpse(inventory_node: Inventory, definition: ItemResource) -> bool:
+	if not can_collect_corpse() or not inventory_node.can_hold(definition):
+		return false
+
+	var body := definition.duplicate() as ItemResource
+	body.name = "%s (dead)" % cat_name
+
+	var frames := animated_sprite_2d.sprite_frames
+	if frames != null and frames.has_animation(&"dead") and frames.get_frame_count(&"dead") > 0:
+		body.texture = frames.get_frame_texture(&"dead", 0)
+
+	if not inventory_node.add_item_to_inventory(body):
+		return false
+
+	corpse_collected = true
+	hide()
+	return true
 
 
 func has_been_petted_today() -> bool:
@@ -230,9 +322,14 @@ func register_petting() -> void:
 		)
 
 	cat_petted.emit()
+	play_affection_hearts()
 
 	print(cat_id, " was petted.")
-	
-	#For later.
+
+func play_affection_hearts() -> void:
+	if is_available() and is_instance_valid(petting_hearts):
+		petting_hearts.play_burst()
+
+
 func is_available() -> bool:
 	return is_alive and not is_missing

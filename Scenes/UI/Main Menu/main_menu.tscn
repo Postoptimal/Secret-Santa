@@ -8,6 +8,9 @@
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="6_gebk5"]
 [ext_resource type="PackedScene" uid="uid://b1n8nxp3dtvt" path="res://Scenes/UI/Settings/settings_modal.tscn" id="7_h5u6l"]
 [ext_resource type="PackedScene" uid="uid://bnv4k0it08oem" path="res://Scenes/UI/Settings/gameplay_settings_panel.tscn" id="8_fa2q1"]
+[ext_resource type="Script" uid="uid://erqb3qxa8ao5" path="res://Scripts/UI/Main Menu/ambient_sound_scape.gd" id="9_cfcp5"]
+[ext_resource type="AudioStream" uid="uid://vsp0fmskfasi" path="res://Assets/Audio/SFX/HowlingWind1.ogg" id="10_h21ai"]
+[ext_resource type="AudioStream" uid="uid://chroebfqnwjai" path="res://Assets/Audio/SFX/BIRDS (very religious).mp3" id="11_d6joe"]
 
 [node name="MainMenu" type="Control" unique_id=1266202951]
 layout_mode = 3
@@ -108,6 +111,15 @@ mouse_filter = 2
 [node name="GameplaySettingsPanel" parent="NewGameOverlay/CenterContainer" unique_id=434151753 instance=ExtResource("8_fa2q1")]
 layout_mode = 2
 new_game_mode = true
+
+[node name="AmbientSoundScape" type="Node" parent="." unique_id=1346028329]
+script = ExtResource("9_cfcp5")
+wind_sound = ExtResource("10_h21ai")
+wind_volume_db = -15.0
+bird_sounds = Array[AudioStream]([ExtResource("11_d6joe")])
+bird_volume_db = -20.0
+minimum_bird_interval = 3.0
+maximum_bird_interval = 10.0
 
 [connection signal="pressed" from="VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]

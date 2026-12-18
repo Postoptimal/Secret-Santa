@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://brhcd3d34alr3"]
+
+[ext_resource type="Script" uid="uid://daoggem176bsa" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://dmk7oinmbd73l" path="res://Assets/Art/Characters/orange_cat_sheet.png" id="2_cat"]
+[ext_resource type="Resource" uid="uid://b0jjib203vkb5" path="res://Resources/Items/cooked_cat.tres" id="3_cooked"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dead"]
+atlas = ExtResource("2_cat")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+script = ExtResource("1_item")
+item_id = &"raw_cat"
+name = "Dead Cat"
+category = 1
+texture = SubResource("AtlasTexture_dead")
+can_be_cooked = true
+cooked_result = ExtResource("3_cooked")
+metadata/_custom_type_script = "uid://daoggem176bsa"

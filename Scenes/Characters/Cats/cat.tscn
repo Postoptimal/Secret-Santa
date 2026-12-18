@@ -12,6 +12,8 @@
 [ext_resource type="AudioStream" uid="uid://byojaxuvwx46g" path="res://Assets/Audio/SFX/cAtSSounds/Cat Angry 01 TEST.wav" id="9_jnbaa"]
 [ext_resource type="AudioStream" uid="uid://deial8wy18muu" path="res://Assets/Audio/SFX/cAtSSounds/Cat Sad 01 TEST.wav" id="10_pjpbf"]
 [ext_resource type="AudioStream" uid="uid://fpc7tuuarlcp" path="res://Assets/Audio/SFX/cAtSSounds/Cat Sad 02 TEST.wav" id="11_ck33e"]
+[ext_resource type="Texture2D" uid="uid://lp2f3bek0xf7" path="res://Assets/Art/Characters/Emotions/Heart.png" id="13_yy5xl"]
+[ext_resource type="Script" uid="uid://b2trdottv8svi" path="res://Scenes/Misc/affection_particles.gd" id="14_xe8e7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_715ky"]
 radius = 4.0
@@ -220,12 +222,18 @@ states/walk/node = SubResource("AnimationNodeAnimation_ai8p8")
 states/walk/position = Vector2(569.46674, 61.333332)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ji7lr"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_eyvft"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_tmww6")]
 
-[node name="Cat" type="CharacterBody2D" unique_id=1423264786]
+[sub_resource type="Gradient" id="Gradient_8jed3"]
+offsets = PackedFloat32Array(0, 0.54385966, 1)
+colors = PackedColorArray(1, 0.34117648, 0.34117648, 1, 0.8509804, 0.2, 0.2901961, 1, 0.8509804, 0.2, 0.2901961, 0)
+
+[node name="Cat" type="CharacterBody2D" unique_id=1423264786 node_paths=PackedStringArray("petting_hearts")]
 position = Vector2(29, 17)
 collision_layer = 0
-collision_mask = 3
+collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_r32nd")
+wander_radius = 160.0
+petting_hearts = NodePath("PettingHearts")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1167496566]
 sprite_frames = ExtResource("2_ib81p")
@@ -257,6 +265,21 @@ normal_meows = Array[AudioStream]([ExtResource("7_yy5xl"), ExtResource("8_xe8e7"
 angry_sound = ExtResource("9_jnbaa")
 sad_meows = Array[AudioStream]([ExtResource("10_pjpbf"), ExtResource("11_ck33e")])
 feeding_sound = ExtResource("6_tmww6")
+purring_volume_db = null
+meowing_volume_db = null
+angry_volume_db = null
+sad_volume_db = null
+feeding_volume_db = null
+normal_interval = null
+angry_interval = null
+sad_interval = null
+angry_hunger_threshold = null
+purr_fade_duration = null
+greeting_distance = null
+greeting_chance = null
+affectionate_meow_chance = null
+enabled = null
+required_item_id = null
 
 [node name="VocalAudio" type="AudioStreamPlayer2D" parent="CatInteraction" unique_id=1125679002]
 max_distance = 180.0
@@ -279,3 +302,26 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 8
 script = ExtResource("6_ong85")
 outline_size = 2
+
+[node name="PettingHearts" type="CPUParticles2D" parent="." unique_id=250441471]
+position = Vector2(-4, -7)
+emitting = false
+amount = 3
+texture = ExtResource("13_yy5xl")
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.6
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -2)
+initial_velocity_min = 6.0
+initial_velocity_max = 10.0
+scale_amount_min = 0.2
+scale_amount_max = 0.5
+color_ramp = SubResource("Gradient_8jed3")
+script = ExtResource("14_xe8e7")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=876397087]
+path_desired_distance = 2.0
+target_desired_distance = 2.0
+navigation_layers = 3

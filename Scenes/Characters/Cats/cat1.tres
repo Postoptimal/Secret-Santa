@@ -1,6 +1,19 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cgle34jm6yk7m"]
 
+[ext_resource type="Texture2D" uid="uid://cwpmnf167be53" path="res://Assets/Art/Characters/white_cat_sheet.png" id="1_1wdrp"]
 [ext_resource type="Texture2D" uid="uid://uckwi0plabn0" path="res://Assets/Art/Characters/cat_concept1.png" id="1_4g13i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwyp2"]
+atlas = ExtResource("1_1wdrp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dn75m"]
+atlas = ExtResource("1_1wdrp")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5hdx"]
+atlas = ExtResource("1_1wdrp")
+region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ib81p"]
 atlas = ExtResource("1_4g13i")
@@ -10,7 +23,15 @@ region = Rect2(0, 0, 16, 16)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ib81p")
+"texture": SubResource("AtlasTexture_bwyp2")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dn75m")
 }],
 "loop": 1,
 "name": &"idle",
@@ -18,7 +39,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ib81p")
+"texture": SubResource("AtlasTexture_w5hdx")
 }],
 "loop": 1,
 "name": &"sleep",

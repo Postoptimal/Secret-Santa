@@ -22,5 +22,6 @@ enum Category {
 @export var edible_by_sophia: bool = false
 @export var edible_by_cats: bool = false
 @export var can_be_cooked: bool = false
+@export var cooked_result: ItemResource
 @export var sanity_on_eating: int = 0
 @export var sanity_on_feeding_cat: int = 0

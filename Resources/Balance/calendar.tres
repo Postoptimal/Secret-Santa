@@ -8,7 +8,7 @@ script = ExtResource("2_day")
 duration = 360.0
 snow_amount = 0
 minimum_sanity = 50.0
-opening_night_duration = 5.0
+opening_night_duration = 10.0
 fisherman_opening_night = 3
 fisherman_daytime = 2
 fisherman_night = 3
@@ -18,34 +18,34 @@ script = ExtResource("2_day")
 duration = 300.0
 snow_amount = 0
 minimum_sanity = 50.0
-opening_night_duration = 5.0
+opening_night_duration = 10.0
 fisherman_opening_night = 3
 fisherman_daytime = 2
 fisherman_night = 3
 
 [sub_resource type="Resource" id="DayConfig_day03"]
 script = ExtResource("2_day")
-duration = 240.0
+duration = 280.0
 snow_amount = 0
 minimum_sanity = 50.0
-opening_night_duration = 5.0
+opening_night_duration = 10.0
 fisherman_opening_night = 3
 fisherman_daytime = 2
 fisherman_night = 3
 
 [sub_resource type="Resource" id="DayConfig_day04"]
 script = ExtResource("2_day")
-duration = 180.0
+duration = 240.0
 snow_amount = 0
 minimum_sanity = 50.0
-opening_night_duration = 5.0
+opening_night_duration = 10.0
 fisherman_opening_night = 3
 fisherman_daytime = 2
 fisherman_night = 3
 
 [sub_resource type="Resource" id="DayConfig_day05"]
 script = ExtResource("2_day")
-duration = 90.0
+duration = 180.0
 snow_amount = 0
 minimum_sanity = 25.0
 opening_night_duration = 5.0
@@ -55,7 +55,7 @@ horror_active = true
 
 [sub_resource type="Resource" id="DayConfig_day06"]
 script = ExtResource("2_day")
-duration = 90.0
+duration = 160.0
 snow_amount = 1
 minimum_sanity = 25.0
 opening_night_duration = 5.0

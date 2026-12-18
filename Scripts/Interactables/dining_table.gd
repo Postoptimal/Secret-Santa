@@ -1,4 +1,3 @@
-
 extends InteractableArea
 class_name DiningTable
 
@@ -43,7 +42,12 @@ func _on_interact(inventory_node: Inventory) -> void:
 	var food := food_instance.definition
 
 	hunger_manager.register_meal()
-	sanity_manager.change_sanity(food.sanity_on_eating)
+	var sanity_change := (
+		GameBalance.get_active().cats.eating_cat_penalty
+		if food.item_id == &"cooked_cat"
+		else float(food.sanity_on_eating)
+	)
+	sanity_manager.change_sanity(sanity_change)
 
 	if eating_sound != null:
 		SfxPlayer.play(
