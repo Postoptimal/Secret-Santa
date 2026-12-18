@@ -84,6 +84,7 @@
 [ext_resource type="Texture2D" uid="uid://ly04pgso8oqr" path="res://Assets/Art/Environment/WorldElements/house_roof_side_snow.png" id="50_rssnow"]
 [ext_resource type="PackedScene" uid="uid://q636evw3bqck" path="res://Scenes/Interactables/Horror/manuscript_page.tscn" id="51_pmku7"]
 [ext_resource type="Resource" uid="uid://d3cwwg4kvfw7" path="res://Resources/Items/folklore_book.tres" id="55_lgjqy"]
+[ext_resource type="Texture2D" uid="uid://ds3sibctx1xol" path="res://Assets/Art/Items/Flute.png" id="56_pt420"]
 [ext_resource type="Texture2D" uid="uid://hkdgh2xvj4mg" path="res://Assets/Art/Items/fishermans_clothing.png" id="59_mwrwv"]
 [ext_resource type="Script" uid="uid://nj2dv70kmbkg" path="res://Scripts/Items/bedroom_door.gd" id="60_7omb8"]
 [ext_resource type="Texture2D" uid="uid://csnsb588b2l4b" path="res://Assets/Art/Items/sophias_clothes.png" id="60_ffe66"]
@@ -91,6 +92,7 @@
 [ext_resource type="Texture2D" uid="uid://8mmroe2v4m6x" path="res://Assets/Art/Items/FisherBelongings.png" id="62_ibl6o"]
 [ext_resource type="PackedScene" uid="uid://bm52o5b11qtwq" path="res://Scenes/Interactables/readable_object.tscn" id="63_de47j"]
 [ext_resource type="Texture2D" uid="uid://cqpjp6q504ilo" path="res://Assets/Art/Items/fishermans_corpse.png" id="64_ctsk4"]
+[ext_resource type="Texture2D" uid="uid://b1svx4twtrpf2" path="res://Assets/Art/Items/Page.png" id="64_ukqxg"]
 [ext_resource type="Script" uid="uid://ckjqbwl8bwyfa" path="res://Scripts/Logic/Systems/Lighting/lighting_controller.gd" id="64_wyvfc"]
 [ext_resource type="Shader" uid="uid://bquhtoytnls1m" path="res://Shaders/Lighting/outdoor_visibility.gdshader" id="65_5dnw0"]
 [ext_resource type="Texture2D" uid="uid://c3uqnoqtbmp3h" path="res://Assets/Art/Items/Cupboard.png" id="65_6kgfc"]
@@ -101,6 +103,7 @@
 [ext_resource type="Texture2D" uid="uid://cm62b3mv4ecjk" path="res://Assets/Art/Items/Shelf.png" id="68_bsshe"]
 [ext_resource type="Resource" uid="uid://r81k63k06u1n" path="res://Resources/Items/newspaper.tres" id="68_lgjqy"]
 [ext_resource type="Shader" uid="uid://bdaa22jrwtj3u" path="res://Shaders/Effects/sanity_desaturation.gdshader" id="68_mwrwv"]
+[ext_resource type="Texture2D" uid="uid://dcldfqgrkr4jt" path="res://Assets/Art/Items/Board.png" id="68_vkja6"]
 [ext_resource type="Script" uid="uid://cywq1si8sy0xg" path="res://Scripts/Logic/Effects/sanity_desaturation.gd" id="69_ffe66"]
 [ext_resource type="Resource" uid="uid://cy2b2bwr2ti2v" path="res://Resources/Items/letter_from_graz.tres" id="69_vkja6"]
 [ext_resource type="Shader" uid="uid://cgqssh8rqbq8b" path="res://Shaders/Effects/warmth_effect.gdshader" id="70_salio"]
@@ -114,12 +117,7 @@
 [ext_resource type="Texture2D" uid="uid://u0vld06dl1qh" path="res://Assets/Art/Environment/WorldElements/shed_roof.png" id="78_ltroof"]
 [ext_resource type="Texture2D" uid="uid://b8hqbkon0oyev" path="res://Assets/Art/Environment/WorldElements/shed_snow.png" id="79_ltsnow"]
 [ext_resource type="PackedScene" uid="uid://bptq7sf2tpj7q" path="res://Scenes/Characters/Fisherman/fisherman.tscn" id="80_fisher"]
-
-[ext_resource type="Texture2D" uid="uid://ds3sibctx1xol" path="res://Assets/Art/Items/Flute.png" id="56_pt420"]
-
-[ext_resource type="Texture2D" uid="uid://b1svx4twtrpf2" path="res://Assets/Art/Items/Page.png" id="64_ukqxg"]
-
-[ext_resource type="Texture2D" uid="uid://dcldfqgrkr4jt" path="res://Assets/Art/Items/Board.png" id="68_vkja6"]
+[ext_resource type="Shader" uid="uid://dd7hi8ojdcxra" path="res://Shaders/Lighting/godrays.gdshader" id="109_bvbcq"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ehqey"]
 random_pitch = 1.0594631
@@ -188,6 +186,10 @@ region = Rect2(0, 0, 16, 16)
 offsets = PackedFloat32Array(0, 0.30994153, 0.73099416, 1)
 colors = PackedColorArray(0.627451, 0.6156863, 0.59607846, 0.6666667, 0.53333336, 0.52156866, 0.5058824, 0.53333336, 0.40784314, 0.4, 0.3882353, 0.26666668, 0.3137255, 0.3137255, 0.3137255, 0)
 
+[sub_resource type="Gradient" id="Gradient_o3a3p"]
+offsets = PackedFloat32Array(0, 0.22807017, 0.9883041)
+colors = PackedColorArray(0.9019608, 0.78431374, 0.5803922, 0.18039216, 0.9019608, 0.78431374, 0.5803922, 0.28627452, 0.9019608, 0.78431374, 0.5803922, 0.1764706)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gnul7"]
 size = Vector2(112, 112)
 
@@ -212,6 +214,22 @@ agent_radius = 4.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8oboy"]
 size = Vector2(128, 80)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hh8c"]
+atlas = ExtResource("68_vkja6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55fil"]
+atlas = ExtResource("68_vkja6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ifdr"]
+atlas = ExtResource("68_vkja6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcf0m"]
+atlas = ExtResource("68_vkja6")
+region = Rect2(0, 0, 16, 16)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ka624"]
 size = Vector2(30, 20)
 
@@ -229,6 +247,16 @@ shader_parameter/texture_stretch = 12.0
 shader_parameter/movement_speed = 0.18
 shader_parameter/distortion_strength = 14.0
 shader_parameter/smear_brightness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8jed3"]
+shader = ExtResource("109_bvbcq")
+shader_parameter/ray_colour = Color(1, 0.83, 0.56, 1)
+shader_parameter/opacity = 0.15
+shader_parameter/ray_visibility = 1.0
+shader_parameter/slant = -0.5
+shader_parameter/start_width = 0.055
+shader_parameter/end_width = 0.24
+shader_parameter/pixel_grid = Vector2(64, 64)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cfdyu"]
 shader = ExtResource("65_5dnw0")
@@ -261,22 +289,6 @@ shader_parameter/frost_density_curve = 1.0
 shader_parameter/fresh_frost_density = 0.7
 shader_parameter/initial_frost_density = 0.2
 shader_parameter/frost_edge_irregularity = 0.2
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7hh8c"]
-atlas = ExtResource("68_vkja6")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_55fil"]
-atlas = ExtResource("68_vkja6")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ifdr"]
-atlas = ExtResource("68_vkja6")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dcf0m"]
-atlas = ExtResource("68_vkja6")
-region = Rect2(0, 0, 16, 16)
 
 [node name="main" type="Node" unique_id=1907013364]
 script = ExtResource("1_lixft")
@@ -790,6 +802,74 @@ color_ramp = SubResource("Gradient_q8f0v")
 
 [node name="Cottage" type="Node2D" parent="World" unique_id=100388319]
 y_sort_enabled = true
+
+[node name="GodRays" type="CPUParticles2D" parent="World/Cottage" unique_id=899684666]
+z_index = 1
+position = Vector2(-56, 113)
+emitting = false
+lifetime = 5.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(20, 1)
+direction = Vector2(1, -5)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+scale_amount_min = 0.6
+color = Color(0.9019608, 0.78431374, 0.5803922, 1)
+color_ramp = SubResource("Gradient_o3a3p")
+
+[node name="GodRays3" type="CPUParticles2D" parent="World/Cottage" unique_id=30284792]
+z_index = 1
+position = Vector2(53, -43)
+emitting = false
+lifetime = 5.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(20, 1)
+direction = Vector2(1, -5)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+scale_amount_min = 0.6
+color = Color(0.9019608, 0.78431374, 0.5803922, 1)
+color_ramp = SubResource("Gradient_o3a3p")
+
+[node name="GodRays4" type="CPUParticles2D" parent="World/Cottage" unique_id=1912224352]
+z_index = 1
+position = Vector2(200, -47)
+emitting = false
+lifetime = 5.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(20, 1)
+direction = Vector2(1, -5)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+scale_amount_min = 0.6
+color = Color(0.9019608, 0.78431374, 0.5803922, 1)
+color_ramp = SubResource("Gradient_o3a3p")
+
+[node name="GodRays2" type="CPUParticles2D" parent="World/Cottage" unique_id=485712289]
+z_index = 1
+position = Vector2(72, 112)
+emitting = false
+lifetime = 5.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(20, 1)
+direction = Vector2(1, -5)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+scale_amount_min = 0.6
+color = Color(0.9019608, 0.78431374, 0.5803922, 1)
+color_ramp = SubResource("Gradient_o3a3p")
 
 [node name="WritingRoomArea" type="Area2D" parent="World/Cottage" unique_id=372024624]
 collision_layer = 0
@@ -1338,13 +1418,15 @@ position = Vector2(182, -20)
 
 [node name="DynamicEvents" type="Node2D" parent="World/HorrorEvents" unique_id=1495256175]
 
-[node name="Lighting" type="Node2D" parent="." unique_id=608779483 node_paths=PackedStringArray("day_manager", "warmth_manager", "hearth", "outdoor_visibility")]
+[node name="Lighting" type="Node2D" parent="." unique_id=608779483 node_paths=PackedStringArray("day_manager", "warmth_manager", "hearth", "outdoor_visibility", "sunlight_dust", "sunlight_rays")]
 process_mode = 3
 script = ExtResource("64_wyvfc")
 day_manager = NodePath("../Systems/DayManager")
 warmth_manager = NodePath("../World/Characters/MainCharacterBody2D/WarmthManager")
 hearth = NodePath("../World/Cottage/Hearth")
 outdoor_visibility = NodePath("../Screeneffects/OutdoorVisibility")
+sunlight_dust = [NodePath("../World/Cottage/GodRays"), NodePath("../World/Cottage/GodRays2")]
+sunlight_rays = [NodePath("Godrays"), NodePath("Godrays2")]
 
 [node name="AmbientLight" type="CanvasModulate" parent="Lighting" unique_id=1399917723]
 
@@ -1366,6 +1448,27 @@ day_manager = NodePath("../../Systems/DayManager")
 horror_manager = NodePath("../../Systems/HorrorManager/ScriptedHorrorManager")
 bedroom_door = NodePath("../../World/Doors/CottageToFishermanRoom")
 player = NodePath("../../World/Characters/MainCharacterBody2D")
+
+[node name="Godrays" type="ColorRect" parent="Lighting" unique_id=155555712]
+z_index = 2
+material = SubResource("ShaderMaterial_8jed3")
+custom_minimum_size = Vector2(64, 64)
+offset_left = 12.0
+offset_top = -57.0
+offset_right = 76.0
+offset_bottom = 7.0
+mouse_filter = 2
+
+[node name="Godrays2" type="ColorRect" parent="Lighting" unique_id=1369898688]
+z_index = 2
+material = SubResource("ShaderMaterial_8jed3")
+custom_minimum_size = Vector2(64, 64)
+offset_left = 157.0
+offset_top = -58.0
+offset_right = 221.0
+offset_bottom = 6.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Screeneffects" type="CanvasLayer" parent="." unique_id=1560220799]
 

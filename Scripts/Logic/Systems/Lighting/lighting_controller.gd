@@ -5,6 +5,10 @@ extends Node2D
 @export var warmth_manager: WarmthManager
 @export var hearth: Hearth
 @export var outdoor_visibility: ColorRect
+@export var sunlight_dust: Array[CPUParticles2D] = []
+@export var sunlight_rays: Array[ColorRect] = []
+@export var sunlight_fade_in := 5.0
+@export var sunlight_fade_out := 3.0
 
 @export_group("Act I")
 @export var act_one_sunrise := Color("#ffc49a")
@@ -84,6 +88,7 @@ var fog_radius := 57.5
 var snow_amount := 0.0
 var blizzard_amount := 0.0
 var fog_colour := Color.WHITE
+var sunlight_visibility := 0.0
 
 func _ready() -> void:
 	if day_manager == null or warmth_manager == null or hearth == null:
@@ -135,6 +140,7 @@ func _update_lighting(delta: float, force: bool) -> void:
 	ambient_light.color = ambient_light.color.lerp(target, weight)
 	_update_hearth(delta)
 	_update_fog(outdoors, weather, darkness, weight)
+	_update_sunlight_dust(delta)
 
 func _get_cycle() -> Dictionary:
 	if day_manager.is_epilogue:
@@ -310,3 +316,46 @@ func _update_fog(outdoors: bool, weather: Dictionary, darkness: float, weight: f
 	fog_material.set_shader_parameter("blizzard_amount", blizzard_amount)
 	fog_material.set_shader_parameter("weather_time", animation_time)
 	outdoor_visibility.visible = fog_amount > 0.001 or snow_amount > 0.001
+
+func _update_sunlight_dust(delta: float) -> void:
+	var indoors := (
+		warmth_manager.current_location
+		== WarmthManager.Location.COTTAGE
+	)
+
+	var active := (
+		indoors
+		and day_manager.current_day >= 1
+		and day_manager.current_day <= last_cozy_day
+		and not day_manager.is_night
+	)
+
+	var duration := sunlight_fade_in if active else sunlight_fade_out
+
+	sunlight_visibility = move_toward(
+		sunlight_visibility,
+		1.0 if active else 0.0,
+		delta / maxf(duration, 0.001)
+	)
+
+	if not indoors:
+		sunlight_visibility = 0.0
+
+	for particles in sunlight_dust:
+		if is_instance_valid(particles):
+			particles.visible = indoors
+			particles.emitting = active
+
+	for ray in sunlight_rays:
+		if not is_instance_valid(ray):
+			continue
+
+		ray.visible = indoors
+
+		var material := ray.material as ShaderMaterial
+
+		if material != null:
+			material.set_shader_parameter(
+				"ray_visibility",
+				smoothstep(0.0, 1.0, sunlight_visibility)
+			)
