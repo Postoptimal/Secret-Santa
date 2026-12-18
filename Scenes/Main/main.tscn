@@ -88,6 +88,7 @@
 [ext_resource type="Script" uid="uid://nj2dv70kmbkg" path="res://Scripts/Items/bedroom_door.gd" id="60_7omb8"]
 [ext_resource type="Texture2D" uid="uid://csnsb588b2l4b" path="res://Assets/Art/Items/sophias_clothes.png" id="60_ffe66"]
 [ext_resource type="Texture2D" uid="uid://dpp5fmulh8dao" path="res://Assets/Art/Items/fishermans_head.png" id="62_ctsk4"]
+[ext_resource type="Texture2D" uid="uid://8mmroe2v4m6x" path="res://Assets/Art/Items/FisherBelongings.png" id="62_ibl6o"]
 [ext_resource type="PackedScene" uid="uid://bm52o5b11qtwq" path="res://Scenes/Interactables/readable_object.tscn" id="63_de47j"]
 [ext_resource type="Texture2D" uid="uid://cqpjp6q504ilo" path="res://Assets/Art/Items/fishermans_corpse.png" id="64_ctsk4"]
 [ext_resource type="Texture2D" uid="uid://b1svx4twtrpf2" path="res://Assets/Art/Items/Page.png" id="64_ukqxg"]
@@ -170,6 +171,14 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(2013, 438, 1788, 440, 1
 parsed_geometry_type = 1
 parsed_collision_mask = 4294967041
 agent_radius = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf7u5"]
+atlas = ExtResource("62_ibl6o")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbxyk"]
+atlas = ExtResource("62_ibl6o")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gnul7"]
 size = Vector2(112, 112)
@@ -391,10 +400,11 @@ script = ExtResource("11_m6uf5")
 narrative_textbox = NodePath("../../../Textbox")
 day_manager = NodePath("../../DayManager")
 
-[node name="ClothingDiscovery" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=1162263039 node_paths=PackedStringArray("fisherman_clothing", "sophia_clothing")]
+[node name="ClothingDiscovery" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=1162263039 node_paths=PackedStringArray("fisherman_clothing", "sophia_clothing", "fisherman_belongings")]
 script = ExtResource("12_eo50k")
 fisherman_clothing = NodePath("../../../../World/HorrorEvents/ClothingDiscovery/FishermanClothing")
 sophia_clothing = NodePath("../../../../World/HorrorEvents/ClothingDiscovery/SophiaClothing")
+fisherman_belongings = NodePath("../../../../World/Exterior/AbandonedBelongings")
 
 [node name="HeadEvent" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=1645852881 node_paths=PackedStringArray("end_of_day_manager", "hearth", "fisherman_head", "red_light", "humming_audio", "key_position")]
 script = ExtResource("13_h4gp5")
@@ -739,6 +749,14 @@ position = Vector2(1305, 147)
 
 [node name="ArrivalEndPosition" type="Marker2D" parent="World/Exterior" unique_id=445768284]
 position = Vector2(1304, 64)
+
+[node name="AbandonedBelongings" parent="World/Exterior" unique_id=1966108472 groups=["epilogue_horror"] instance=ExtResource("41_nsdex")]
+position = Vector2(1314, 354)
+clothing_texture = SubResource("AtlasTexture_hf7u5")
+
+[node name="AbandonedBelongings2" parent="World/Exterior/AbandonedBelongings" unique_id=1068092577 groups=["epilogue_horror"] instance=ExtResource("41_nsdex")]
+position = Vector2(22, 16)
+clothing_texture = SubResource("AtlasTexture_gbxyk")
 
 [node name="Cottage" type="Node2D" parent="World" unique_id=100388319]
 y_sort_enabled = true
@@ -1315,7 +1333,7 @@ position = Vector2(1260, -57)
 
 [node name="ClothingDiscovery" type="Node2D" parent="World/HorrorEvents" unique_id=245509311]
 
-[node name="FishermanClothing" parent="World/HorrorEvents/ClothingDiscovery" unique_id=1966108472 instance=ExtResource("41_nsdex")]
+[node name="FishermanClothing" parent="World/HorrorEvents/ClothingDiscovery" unique_id=310863598 instance=ExtResource("41_nsdex")]
 position = Vector2(1273, -28)
 clothing_texture = ExtResource("59_mwrwv")
 enabled = false

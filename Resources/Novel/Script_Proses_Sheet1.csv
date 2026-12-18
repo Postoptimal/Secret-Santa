@@ -14,7 +14,7 @@ Letter_from_Graz_6,Might we suggest that you devote yourself to pursuits more be
 Letter_from_Graz_7,"Respectfully,",Letter_from_Graz_8
 Letter_from_Graz_8,The Editorial Board.,
 Responsibility_note_1,WRITING: Set aside enough time to work on your novel every day. Surely you didn't come all this way to leave it unfinished!,Responsibility_note_2
-Responsibility_note_2,MEALS: Cook fresh fish at the stove and eat at the dining table. Tinned food needs no preparation.,Responsibility_note_3
+Responsibility_note_2,MEALS: Make time for a meal at the dining table each day. Cook fresh fish at the stove. Tinned food needs no preparation.,Responsibility_note_3
 Responsibility_note_3,"FEEDING THE CATS: Give each cat fresh fish, cooked food or tinned food every day. Avoid spoiled food. ",Responsibility_note_5
 Responsibility_note_5,THE HEARTH: One log should keep the fire burning until the following morning.,Responsibility_note_8
 Responsibility_note_9,PROVISIONS: Use the axe to collect firewood.,Responsibility_note_12
@@ -73,12 +73,13 @@ Death_freezing_1,"What is there to do but freeze in a cold, cold world?",
 Death_sanity_1,And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on- And so she wrote on-,
 Item_disappearance_1,"Something had gone missing. Well, she hoped whatever animal had taken it was enjoying the fruits of her neglect.",
 Item_disappearance_2,"Something she had left outside had gone missing. A reprimand for her negligence, surely. And yet, how was she to fulfil her duties if the Lady took the very things she needed?",
-Wall_warmth_1,"Keep warm, lest winter claim you.",
-Wall_sanity_1,A purring cat soothes a troubled mind.,
-Wall_rest_1,Retire before weariness claims you.,
-Wall_belongings_1,Let no belonging sleep beneath the stars.,
+Wall_warmth_1,A roof alone cannot keep out winter. Tend the hearth and beware the night.,
+Wall_sanity_1,A purring cat and a quiet moment by the fire soothe a troubled mind.,
+Wall_rest_1,Retire to bed before the night is spent.,
+Wall_belongings_1,Let no belonging sleep beneath the stars. Cottage and shed alike offer shelter.,
 Horror_typewriter_2,He must repent. He must repent. He must repent.,Horror_typewriter_3
 Horror_typewriter_3,Repent repent repent repent repent repent repent repent repent repent repent repent repent repent repent.,
 Fisherman_3,"He welcomed her warmly and invited her inside, asking that she bring her suitcase with her.",
 Fisherman_inside_1,"He encouraged her to put down her suitcase and make herself at home. They could spend the evening getting acquainted, should she not be too weary from her journey.",
 Responsibility_epilogue_1,Finish your novel?,
+Branko_belongings_1,His fishing things lay abandoned beside the water. Surely he would not have gone far without them?,
