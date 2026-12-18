@@ -56,6 +56,7 @@
 [ext_resource type="Texture2D" uid="uid://mogq4xumfb5q" path="res://Assets/Art/Characters/Emotions/ExclamationMark.png" id="46_ehqey"]
 [ext_resource type="Texture2D" uid="uid://lp2f3bek0xf7" path="res://Assets/Art/Characters/Emotions/Heart.png" id="47_qj465"]
 [ext_resource type="PackedScene" uid="uid://bphyjvrekvpwj" path="res://Scenes/Characters/Cold_breath.tscn" id="49_qj465"]
+[ext_resource type="Script" uid="uid://b2trdottv8svi" path="res://Scenes/Misc/affection_particles.gd" id="57_b2j2k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_73vlm"]
 atlas = ExtResource("10_regmt")
@@ -486,6 +487,10 @@ size = Vector2(27, 16)
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ong85"]
 light_mode = 1
 
+[sub_resource type="Gradient" id="Gradient_eqp42"]
+offsets = PackedFloat32Array(0, 0.54385966, 1)
+colors = PackedColorArray(1, 0.34117648, 0.34117648, 1, 0.8509804, 0.2, 0.2901961, 1, 0.8509804, 0.2, 0.2901961, 0)
+
 [node name="MainCharacterBody2D" type="CharacterBody2D" unique_id=1168722903 node_paths=PackedStringArray("animation_engine")]
 collision_layer = 2
 collision_mask = 5
@@ -570,6 +575,8 @@ metadata/_custom_type_script = "uid://m8clerky6nmt"
 [node name="Inventory" type="Node" parent="." unique_id=157927435 node_paths=PackedStringArray("held_items_anchor")]
 script = ExtResource("2_rxqa4")
 held_items_anchor = NodePath("../HoldingPoint")
+held_item_scale = null
+held_item_gap = null
 default_item_scene = ExtResource("11_dropitm")
 metadata/_custom_type_script = "uid://btpvsalbso710"
 
@@ -697,9 +704,10 @@ current = true
 
 [node name="NodesToRotate" type="Node2D" parent="." unique_id=291068939]
 
-[node name="InteractionArea" type="Area2D" parent="NodesToRotate" unique_id=586412066 node_paths=PackedStringArray("inventory")]
+[node name="InteractionArea" type="Area2D" parent="NodesToRotate" unique_id=586412066 node_paths=PackedStringArray("inventory", "affection_hearts")]
 script = ExtResource("10_apu14")
 inventory = NodePath("../../Inventory")
+affection_hearts = NodePath("../../PettingHearts")
 metadata/_custom_type_script = "uid://dhk5im0ror16r"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NodesToRotate/InteractionArea" unique_id=836212353]
@@ -716,9 +724,28 @@ familiar_texture = ExtResource("45_ehqey")
 question_texture = ExtResource("45_7ki77")
 horror_texture = ExtResource("46_ehqey")
 heart_texture = ExtResource("47_qj465")
-indicator_scale = 0.6
+heart_colour = Color(0.8509804, 0.2, 0.2901961, 1)
+indicator_scale = 0.4
 appearance_duration = 0.4
 disappearance_duration = 0.4
 
 [node name="ColdBreath" parent="." unique_id=968840583 node_paths=PackedStringArray("warmth_manager") instance=ExtResource("49_qj465")]
 warmth_manager = NodePath("../WarmthManager")
+
+[node name="PettingHearts" type="CPUParticles2D" parent="." unique_id=2105286299]
+position = Vector2(0, -9)
+emitting = false
+amount = 3
+texture = ExtResource("47_qj465")
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.6
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -2)
+initial_velocity_min = 6.0
+initial_velocity_max = 10.0
+scale_amount_min = 0.2
+scale_amount_max = 0.5
+color_ramp = SubResource("Gradient_eqp42")
+script = ExtResource("57_b2j2k")

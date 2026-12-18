@@ -1,4 +1,3 @@
-
 extends Area2D
 class_name InteractionArea
 
@@ -13,6 +12,9 @@ enum Reaction {
 @export var inventory: Inventory
 @export var drop_point: Node2D
 @export var introduction_manager: IntroductionManager
+
+@export_group("Affection")
+@export var affection_hearts: AffectionParticles
 
 @export_group("Interaction Animations")
 @export_range(0.0, 5.0, 0.1) var interaction_duration: float = 0.0
@@ -83,7 +85,7 @@ func get_reaction(target: Area2D) -> Reaction:
 		return Reaction.QUESTION
 
 	if target is CatInteraction:
-		return Reaction.HEART
+		return Reaction.HORROR if target.is_horror_interaction(inventory) else Reaction.HEART
 
 	if target.is_in_group(&"indicator_heart"):
 		return Reaction.HEART
@@ -186,13 +188,16 @@ func interact() -> bool:
 
 			return entered
 
-		var interacted: bool = target.do_interactable_interaction(
-			inventory
-		)
+		# Capture the reaction first: discovering the head can change its reaction.
+		var reaction := get_reaction(target)
+		var interacted: bool = target.do_interactable_interaction(inventory)
 
 		if interacted:
 			mark_interaction(target)
 			play_interaction_animation(target)
+
+			if reaction == Reaction.HEART and is_instance_valid(affection_hearts):
+				affection_hearts.play_burst()
 
 		return interacted
 

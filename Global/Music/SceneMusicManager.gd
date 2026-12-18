@@ -25,8 +25,6 @@ extends Node
 # Values can be AudioStreams or resource paths.
 #MAKE SURE THEY ARE MP3s!
 @export var scene_music: Dictionary = {
-	"main": preload("res://Assets/Audio/OST/Sous Les Donkehs (1).mp3"),
-	"credits": preload("res://Assets/Audio/OST/something3.mp3"),
 }
 
 # Music that should start after the new scene has loaded.

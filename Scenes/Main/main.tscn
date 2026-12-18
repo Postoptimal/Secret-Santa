@@ -59,6 +59,7 @@
 [ext_resource type="AudioStream" uid="uid://dpl74nkl4coqf" path="res://Assets/Audio/SFX/HowlingWind3.ogg" id="25_de47j"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
 [ext_resource type="Script" uid="uid://dkfx33xd5cmds" path="res://Scripts/Logic/Systems/overworld_resource_manager.gd" id="32_v3dpk"]
+[ext_resource type="AudioStream" uid="uid://chroebfqnwjai" path="res://Assets/Audio/SFX/BIRDS (very religious).mp3" id="33_8jed3"]
 [ext_resource type="AudioStream" uid="uid://dfojm3d23nmjt" path="res://Assets/Audio/SFX/Wood Chopping TEST.wav" id="34_01rk5"]
 [ext_resource type="AudioStream" uid="uid://dfvcvhavrw11t" path="res://Assets/Audio/SFX/Fishing TEST.wav" id="36_trpbr"]
 [ext_resource type="Texture2D" uid="uid://bgc4qwwt6d4wa" path="res://Assets/Art/Items/FishingSpot.png" id="39_e8ucg"]
@@ -180,12 +181,17 @@ region = Rect2(16, 0, 16, 16)
 atlas = ExtResource("62_ibl6o")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="Gradient" id="Gradient_q8f0v"]
+offsets = PackedFloat32Array(0, 0.30994153, 0.73099416, 1)
+colors = PackedColorArray(0.627451, 0.6156863, 0.59607846, 0.6666667, 0.53333336, 0.52156866, 0.5058824, 0.53333336, 0.40784314, 0.4, 0.3882353, 0.26666668, 0.3137255, 0.3137255, 0.3137255, 0)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gnul7"]
 size = Vector2(112, 112)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_cottage"]
-vertices = PackedVector2Array(-172, -44, -164, -44, -164, -32, -164, 56, -172, 56, -172, -32, -104, -44, -84, -44, -84, -24, -84, 104, -104, 104, -104, 8, -104, -8, -60, -44, -36, -44, -36, -32, -36, 32, -36, 104, -60, 104, -60, -24, -12, -44, -4, -44, -4, -32, -4, 32, -12, 32, -12, -32, 24, -44, 76, -44, 76, -32, 76, 32, 36, 32, 24, 32, 24, -36, 152, -44, 188, -44, 188, -36, 188, -32, 188, -16, 188, 56, 152, 56, 152, 8, 152, -8, 212, -44, 220, -44, 220, -32, 220, 44, 220, 48, 212, 48, 212, -16, 212, -32, 212, -36, 20, -36, 20, 32, 20, -32, 192, -36, 192, -32, 208, -36, 208, -32, -192, -32, -188, -32, -188, -28, -188, 56, -192, 56, -192, -28, -176, -32, -176, 56, -176, -28, -160, -32, -160, -28, -160, 56, -140, -32, -136, -32, -136, -16, -136, 8, -136, 56, -140, 56, -140, -28, -20, 32, 80, -32, 80, -28, 80, 92, 80, 96, 76, 96, 116, -32, 120, -32, 120, -16, 120, 8, 120, 92, 116, 92, 116, -28, 224, -32, 224, -28, 224, 44, -232, -28, -232, 56, 112, 92, 248, -28, 248, 44, -132, -16, -132, 8, 124, -16, 124, -4, 124, 8, 192, -16, 192, -12, 192, 56, 208, -16, 208, 48, 208, -12, 208, 56, -108, -8, -108, 8, 148, -8, 148, 8, 148, -4, -20, 60, -20, 104, 76, 104, 36, 104, 36, 60, -16, 60, -16, 64, -16, 104, 32, 60, 32, 104, 32, 64, -4, 64, -4, 80, -4, 104, 20, 64, 20, 104, 20, 80, 0, 80, 0, 84, 0, 104, 16, 80, 16, 104, 16, 84, 112, 96, 108, 96, 100, 96, 108, 104, 100, 104)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 5, 4, 3, 2, 1), PackedInt32Array(6, 12, 11, 10, 9, 8, 7), PackedInt32Array(13, 19, 18, 17, 16, 15, 14), PackedInt32Array(20, 25, 24, 23, 22, 21), PackedInt32Array(26, 32, 31, 30, 29, 28, 27), PackedInt32Array(33, 41, 40, 39, 38, 37, 36, 35, 34), PackedInt32Array(42, 50, 49, 48, 47, 46, 45, 44, 43), PackedInt32Array(51, 53, 52, 31, 32), PackedInt32Array(35, 36, 55, 54), PackedInt32Array(56, 57, 49, 50), PackedInt32Array(58, 63, 62, 61, 60, 59), PackedInt32Array(64, 66, 65, 4, 5), PackedInt32Array(2, 3, 69, 68, 67), PackedInt32Array(70, 76, 75, 74, 73, 72, 71), PackedInt32Array(15, 16, 77, 24, 25), PackedInt32Array(22, 23, 52, 53), PackedInt32Array(28, 29, 82, 81, 80, 79, 78), PackedInt32Array(83, 89, 88, 87, 86, 85, 84), PackedInt32Array(44, 45, 92, 91, 90), PackedInt32Array(93, 94, 62, 63), PackedInt32Array(60, 61, 65, 66), PackedInt32Array(68, 69, 75, 76), PackedInt32Array(79, 80, 95, 88, 89), PackedInt32Array(91, 92, 97, 96), PackedInt32Array(8, 9, 18, 19), PackedInt32Array(72, 73, 99, 98), PackedInt32Array(85, 86, 102, 101, 100), PackedInt32Array(37, 38, 105, 104, 103), PackedInt32Array(106, 108, 107, 47, 48), PackedInt32Array(104, 105, 109, 107, 108), PackedInt32Array(110, 111, 11, 12), PackedInt32Array(112, 114, 113, 40, 41), PackedInt32Array(101, 102, 113, 114), PackedInt32Array(16, 17, 116, 115, 77), PackedInt32Array(30, 119, 118, 117, 82, 29), PackedInt32Array(115, 116, 122, 121, 120), PackedInt32Array(123, 125, 124, 118, 119), PackedInt32Array(121, 122, 128, 127, 126), PackedInt32Array(129, 131, 130, 124, 125), PackedInt32Array(127, 128, 134, 133, 132), PackedInt32Array(135, 137, 136, 130, 131), PackedInt32Array(133, 134, 136, 137), PackedInt32Array(80, 81, 140, 139, 138, 95), PackedInt32Array(140, 142, 141, 139)])
+vertices = PackedVector2Array(120.11719, -43.007813, 120.859375, -21.0625, 59.0625, -22.0625, -106.10156, -43.976563, -107.10156, -7.390625, -45, 12.1015625, 75.61719, 55.960938, 122.921875, 60.03125, 123.90625, 108.96094, -106.078125, 107.03125, -45, 67, 57.9375, 57.320313, -106.921875, 67, 148.89844, 45.5625, 150.89844, -43.882813, 248.03125, -41.109375, 249, 59.046875, 130.20313, 43.046875, -125.15625, 10.09375, -125.828125, -5.40625)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 3, 2, 5), PackedInt32Array(6, 7, 8, 9, 10, 11), PackedInt32Array(9, 12, 10), PackedInt32Array(13, 14, 15, 16), PackedInt32Array(17, 13, 16, 7, 6), PackedInt32Array(11, 10, 5, 2), PackedInt32Array(4, 5, 18, 19)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(256, 63, 254, 61, 253, 59, 252, -45, 147, -48, 145, 41, 130, 39, 75, 52, 62, 53, 63, -18, 125, -17, 124, -47, -110, -48, -111, -11, -130, -9, -129, 14, -49, 16, -49, 63, -111, 63, -110, 111, 128, 113, 127, 64)])
 agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
@@ -462,6 +468,10 @@ early_volume_db = 0.0
 heavy_volume_db = 5.0
 window_volume_db = 0.0
 window_hearing_distance = 100.0
+bird_sounds = Array[AudioStream]([ExtResource("33_8jed3")])
+first_bird_day = 0
+minimum_bird_interval = 5.0
+maximum_bird_interval = 10.0
 
 [node name="WindAudio" type="AudioStreamPlayer2D" parent="Systems/AmbienceManager" unique_id=378773005]
 panning_strength = 0.5
@@ -758,6 +768,23 @@ clothing_texture = SubResource("AtlasTexture_hf7u5")
 position = Vector2(22, 16)
 clothing_texture = SubResource("AtlasTexture_gbxyk")
 
+[node name="ChimneySmoke" type="CPUParticles2D" parent="World/Exterior" unique_id=1273718176]
+position = Vector2(1312, -257)
+amount = 24
+lifetime = 5.0
+randomness = 0.4
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(2, 1)
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(4, -2)
+initial_velocity_min = 6.0
+initial_velocity_max = 12.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color_ramp = SubResource("Gradient_q8f0v")
+
 [node name="Cottage" type="Node2D" parent="World" unique_id=100388319]
 y_sort_enabled = true
 
@@ -816,8 +843,8 @@ tile_map_data = PackedByteArray("AAD7//3/AAAAAA4AFwD+//3/AAAAAA4AFQAAAP3/AAAAAA4
 tile_set = ExtResource("46_coll")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="World/Cottage" unique_id=789317830]
-visible = false
 navigation_polygon = SubResource("NavigationPolygon_cottage")
+navigation_layers = 3
 
 [node name="Log Storage" parent="World/Cottage" unique_id=2072150379 instance=ExtResource("3_2a143")]
 position = Vector2(-61, -39)
@@ -844,11 +871,18 @@ starting_items = Array[ExtResource("44_ijo8c")]([ExtResource("45_bn4n1"), ExtRes
 fill_hframes = 5
 fill_frame_sequence = PackedInt32Array(0, 1, 2, 3, 4)
 
-[node name="Hearth" parent="World/Cottage" unique_id=909953727 node_paths=PackedStringArray("day_manager", "warmth_manager", "sanity_manager") instance=ExtResource("8_2ok46")]
+[node name="Hearth" parent="World/Cottage" unique_id=909953727 node_paths=PackedStringArray("day_manager", "warmth_manager", "sanity_manager", "chimney_smoke") instance=ExtResource("8_2ok46")]
 position = Vector2(8, -40)
 day_manager = NodePath("../../../Systems/DayManager")
 warmth_manager = NodePath("../../Characters/MainCharacterBody2D/WarmthManager")
 sanity_manager = NodePath("../../Characters/MainCharacterBody2D/SanityManager")
+chimney_smoke = NodePath("../../Exterior/ChimneySmoke")
+
+[node name="CatRestSpot1" type="Marker2D" parent="World/Cottage/Hearth" unique_id=2018701494]
+position = Vector2(-28, 13)
+
+[node name="CatRestSpot2" type="Marker2D" parent="World/Cottage/Hearth" unique_id=2072820454]
+position = Vector2(28, 15)
 
 [node name="Stove" parent="World/Cottage" unique_id=372348621 node_paths=PackedStringArray("day_manager") instance=ExtResource("9_koken")]
 position = Vector2(-73, 60)
@@ -989,7 +1023,6 @@ disappear_after_reading = null
 document_title = null
 document_columns = null
 prose_id = "Shed_discovery_1"
-day_manager = NodePath("../../../Systems/DayManager")
 first_day = null
 last_day = 8
 additional_prose_id = null
@@ -1000,6 +1033,7 @@ candle_energy = null
 candle_offset = null
 enabled = null
 required_item_id = null
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="Characters" type="Node2D" parent="World" unique_id=1230904573]
 y_sort_enabled = true
@@ -1009,8 +1043,6 @@ position = Vector2(1307, 5)
 paths_tile_map_layer = NodePath("../../Exterior/SwitchablePathsTileMapLayer")
 
 [node name="Inventory" parent="World/Characters/MainCharacterBody2D" index="1" unique_id=157927435 node_paths=PackedStringArray("drop_parent")]
-held_item_scale = null
-held_item_gap = null
 drop_parent = NodePath("../../../Items")
 
 [node name="HeldItemReader" parent="World/Characters/MainCharacterBody2D/Inventory" index="0" unique_id=733929860 node_paths=PackedStringArray("day_manager")]
@@ -1033,6 +1065,9 @@ day_manager = NodePath("../../../../Systems/DayManager")
 [node name="HungerManager" parent="World/Characters/MainCharacterBody2D" index="10" unique_id=1709156380 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
+[node name="BackBufferCopy" parent="World/Characters/MainCharacterBody2D/Visuals/SanityCanvas" parent_id_path=PackedInt32Array(1168722903, 479192746) index="0" unique_id=1995516996]
+position = Vector2(-6, 11)
+
 [node name="InteractionArea" parent="World/Characters/MainCharacterBody2D/NodesToRotate" parent_id_path=PackedInt32Array(1168722903, 291068939) index="0" unique_id=586412066 node_paths=PackedStringArray("introduction_manager")]
 introduction_manager = NodePath("../../../../../Systems/IntroductionManager")
 
@@ -1040,21 +1075,35 @@ introduction_manager = NodePath("../../../../../Systems/IntroductionManager")
 day_manager = NodePath("../../../../Systems/DayManager")
 exterior_terrain = NodePath("../../../Exterior/SwitchableTerrainTileMapLayer")
 
-[node name="Cat1_George" parent="World/Characters" unique_id=1423264786 node_paths=PackedStringArray("day_manager", "sanity_manager") groups=["day_zero_hidden"] instance=ExtResource("19_4ohmo")]
+[node name="Cat1_George" parent="World/Characters" unique_id=1423264786 node_paths=PackedStringArray("day_manager", "sanity_manager", "hearth", "hearth_rest_spot") groups=["day_zero_hidden"] instance=ExtResource("19_4ohmo")]
 position = Vector2(40, -24)
 day_manager = NodePath("../../../Systems/DayManager")
 sanity_manager = NodePath("../MainCharacterBody2D/SanityManager")
 cat_id = &"cat_1"
 cat_name = "George"
 cat_sprite_frames = ExtResource("20_8oboy")
+walk_speed = 30.0
+wander_radius = 300.0
+maximum_idle_time = 4.0
+hearth = NodePath("../../Cottage/Hearth")
+hearth_rest_spot = NodePath("../../Cottage/Hearth/CatRestSpot1")
+hearth_rest_chance = 0.8
+hearth_rest_duration = Vector2(8, 20)
 
-[node name="Cat2_Jorge" parent="World/Characters" unique_id=1167368135 node_paths=PackedStringArray("day_manager", "sanity_manager") groups=["day_zero_hidden"] instance=ExtResource("19_4ohmo")]
+[node name="Cat2_Jorge" parent="World/Characters" unique_id=1167368135 node_paths=PackedStringArray("day_manager", "sanity_manager", "hearth", "hearth_rest_spot") groups=["day_zero_hidden"] instance=ExtResource("19_4ohmo")]
 position = Vector2(248, 8)
 day_manager = NodePath("../../../Systems/DayManager")
 sanity_manager = NodePath("../MainCharacterBody2D/SanityManager")
 cat_id = &"cat_2"
 cat_name = "Jorge"
 cat_sprite_frames = ExtResource("21_ah3if")
+wander_radius = 200.0
+minimum_idle_time = 3.0
+maximum_idle_time = 8.0
+hearth = NodePath("../../Cottage/Hearth")
+hearth_rest_spot = NodePath("../../Cottage/Hearth/CatRestSpot2")
+hearth_rest_chance = 0.8
+hearth_rest_duration = Vector2(8, 20)
 
 [node name="Fisherman" parent="World/Characters" unique_id=1332208055 node_paths=PackedStringArray("textbox", "introduction_manager", "day_manager", "welcome_spot", "lake_spot", "chair_seat") instance=ExtResource("80_fisher")]
 z_index = 1
@@ -1120,7 +1169,6 @@ disappear_after_reading = null
 document_title = null
 document_columns = null
 prose_id = "Wall_warmth_1"
-day_manager = NodePath("../../../Systems/DayManager")
 first_day = null
 last_day = null
 additional_prose_id = null
@@ -1131,6 +1179,7 @@ candle_energy = null
 candle_offset = null
 enabled = null
 required_item_id = null
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="SanityPlaque" parent="World/Items" unique_id=760066889 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 position = Vector2(-20, -65)
@@ -1143,7 +1192,6 @@ disappear_after_reading = null
 document_title = null
 document_columns = null
 prose_id = "Wall_sanity_1"
-day_manager = NodePath("../../../Systems/DayManager")
 first_day = null
 last_day = null
 additional_prose_id = null
@@ -1154,6 +1202,7 @@ candle_energy = null
 candle_offset = null
 enabled = null
 required_item_id = null
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="RestPlaque" parent="World/Items" unique_id=413705634 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 position = Vector2(164, -58)
@@ -1166,7 +1215,6 @@ disappear_after_reading = null
 document_title = null
 document_columns = null
 prose_id = "Wall_rest_1"
-day_manager = NodePath("../../../Systems/DayManager")
 first_day = null
 last_day = null
 additional_prose_id = null
@@ -1177,6 +1225,7 @@ candle_energy = null
 candle_offset = null
 enabled = null
 required_item_id = null
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="BelongingsPlaque" parent="World/Items" unique_id=808537751 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 z_index = 1
@@ -1190,7 +1239,6 @@ disappear_after_reading = null
 document_title = null
 document_columns = null
 prose_id = "Wall_belongings_1"
-day_manager = NodePath("../../../Systems/DayManager")
 first_day = null
 last_day = null
 additional_prose_id = null
@@ -1201,6 +1249,7 @@ candle_energy = null
 candle_offset = null
 enabled = null
 required_item_id = null
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="Newspaper" parent="World/Items" unique_id=839741499 groups=["day_zero_hidden"] instance=ExtResource("9_6t3k2")]
 z_index = 1
@@ -1224,7 +1273,6 @@ disappear_after_reading = true
 document_title = null
 document_columns = null
 prose_id = "Horror_typewriter_2"
-day_manager = NodePath("../../../Systems/DayManager")
 first_day = 5
 last_day = null
 additional_prose_id = null
@@ -1235,6 +1283,7 @@ candle_energy = null
 candle_offset = null
 enabled = false
 required_item_id = null
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 

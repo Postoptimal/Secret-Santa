@@ -24,6 +24,15 @@ class_name AmbienceManager
 @export var window_volume_db: float = -10.0
 @export var window_hearing_distance: float = 64.0
 
+@export_group("Birds")
+@export var birds_enabled := true
+@export var bird_sounds: Array[AudioStream] = []
+@export var first_bird_day := 1
+@export var last_bird_day := 5
+@export var bird_volume_db := -23.0
+@export var minimum_bird_interval := 8.0
+@export var maximum_bird_interval := 20.0
+
 @onready var wind_players: Array[AudioStreamPlayer2D] = [
 	$WindAudio,
 	$WindAudioOverlap
@@ -37,20 +46,109 @@ enum WindMode {
 }
 
 var current_wind_mode: WindMode = WindMode.NONE
-var current_wind_player: int = 0
+var current_wind_player := 0
 var last_wind_sound: AudioStream
+
+var last_bird_sound: AudioStream
+var bird_time_remaining := 0.0
+var birds_active := false
 
 
 func _ready() -> void:
 	setup_wind()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not is_instance_valid(player) or not is_instance_valid(day_manager) or not is_instance_valid(warmth_manager):
 		return
 
 	update_wind()
+	update_birds(delta)
 
+
+func _exit_tree() -> void:
+	SfxPlayer.stop_audio(last_bird_sound, true, 0.5)
+
+
+# SHARED SOUND SELECTION
+
+func get_random_sound(
+	sounds: Array[AudioStream],
+	previous: AudioStream
+) -> AudioStream:
+	var available: Array[AudioStream] = []
+
+	for sound in sounds:
+		if sound != null:
+			available.append(sound)
+
+	if available.size() > 1:
+		available.erase(previous)
+
+	if available.is_empty():
+		return null
+
+	return available.pick_random()
+
+
+# BIRDS
+
+func can_play_birds() -> bool:
+	return (
+		birds_enabled
+		and not bird_sounds.is_empty()
+		and day_manager.timer_running
+		and day_manager.current_day >= first_bird_day
+		and day_manager.current_day <= last_bird_day
+		and not day_manager.is_night
+		and warmth_manager.current_location == WarmthManager.Location.OUTDOORS
+		and not SceneManager.is_changing_scene
+	)
+
+
+func reset_bird_timer() -> void:
+	bird_time_remaining = randf_range(
+		minimum_bird_interval,
+		maximum_bird_interval
+	)
+
+
+func update_birds(delta: float) -> void:
+	if not can_play_birds():
+		if birds_active:
+			birds_active = false
+			SfxPlayer.stop_audio(last_bird_sound, true, 0.5)
+
+		return
+
+	if not birds_active:
+		birds_active = true
+		reset_bird_timer()
+
+	bird_time_remaining -= delta
+
+	if bird_time_remaining > 0.0:
+		return
+
+	reset_bird_timer()
+
+	if SfxPlayer.is_playing(last_bird_sound):
+		return
+
+	var sound := get_random_sound(bird_sounds, last_bird_sound)
+
+	if sound == null:
+		return
+
+	last_bird_sound = sound
+
+	SfxPlayer.play(
+		sound, false, false,
+		0.5, false, bird_volume_db
+	)
+
+
+# WIND
 
 func setup_wind() -> void:
 	for audio in wind_players:
@@ -80,15 +178,8 @@ func update_wind() -> void:
 		return
 
 	var duration := current_audio.stream.get_length()
-
-	var remaining := (
-		duration - current_audio.get_playback_position()
-	)
-
-	var overlap := minf(
-		wind_overlap_duration,
-		duration * 0.5
-	)
+	var remaining := duration - current_audio.get_playback_position()
+	var overlap := minf(wind_overlap_duration, duration * 0.5)
 
 	if remaining <= overlap and not next_audio.playing:
 		if play_wind(next_player):
@@ -138,24 +229,8 @@ func change_wind_mode(new_mode: WindMode) -> void:
 		play_wind(current_wind_player)
 
 
-func get_random_wind_sound() -> AudioStream:
-	var available_sounds: Array[AudioStream] = []
-
-	for sound in wind_sounds:
-		if sound != null:
-			available_sounds.append(sound)
-
-	if available_sounds.is_empty():
-		return null
-
-	if available_sounds.size() > 1:
-		available_sounds.erase(last_wind_sound)
-
-	return available_sounds.pick_random()
-
-
 func play_wind(player_index: int) -> bool:
-	var sound := get_random_wind_sound()
+	var sound := get_random_sound(wind_sounds, last_wind_sound)
 
 	if sound == null:
 		return false
@@ -189,14 +264,14 @@ func play_wind(player_index: int) -> bool:
 
 
 func update_wind_positions() -> void:
-	if current_wind_mode == WindMode.EARLY or current_wind_mode == WindMode.HEAVY:
+	if current_wind_mode in [WindMode.EARLY, WindMode.HEAVY]:
 		for audio in wind_players:
 			audio.global_position = player.global_position
 
 
 func get_nearest_window() -> Marker2D:
 	var nearest: Marker2D = null
-	var nearest_distance: float = INF
+	var nearest_distance := INF
 
 	for window in window_sources:
 		if not is_instance_valid(window):

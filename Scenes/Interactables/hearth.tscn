@@ -1,28 +1,111 @@
 [gd_scene format=3 uid="uid://drikwqasgp8y0"]
 
 [ext_resource type="Script" uid="uid://m6yhdd2yk8iq" path="res://Scripts/Interactables/hearth.gd" id="1_e304t"]
-[ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="2_230c2"]
 [ext_resource type="AudioStream" uid="uid://bsxqv5xl5ttvf" path="res://Assets/Audio/SFX/Fire Ignite TEST.wav" id="2_q8f0v"]
 [ext_resource type="AudioStream" uid="uid://dhmqx0iuq2oma" path="res://Assets/Audio/SFX/Fire Loop TEST.wav" id="3_72bcc"]
 [ext_resource type="AudioStream" uid="uid://br8ghlk1wyegj" path="res://Assets/Audio/SFX/Fire Extinguish TESTv2.wav" id="3_q8f0v"]
+[ext_resource type="Texture2D" uid="uid://c4xra66geuv7u" path="res://Assets/Art/Environment/Tilesets/tileset (1).png" id="4_q8f0v"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_73ihl"]
-atlas = ExtResource("2_230c2")
+[sub_resource type="AtlasTexture" id="AtlasTexture_ld8p6"]
+atlas = ExtResource("4_q8f0v")
 region = Rect2(48, 224, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nupo2"]
+atlas = ExtResource("4_q8f0v")
+region = Rect2(64, 240, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnicc"]
+atlas = ExtResource("4_q8f0v")
+region = Rect2(64, 224, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nehee"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ld8p6")
+}],
+"loop": 1,
+"name": &"ashes",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nupo2")
+}],
+"loop": 1,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnicc")
+}],
+"loop": 1,
+"name": &"logs",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1m7o7"]
+atlas = ExtResource("4_q8f0v")
+region = Rect2(48, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wevwk"]
+atlas = ExtResource("4_q8f0v")
+region = Rect2(64, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhylc"]
+atlas = ExtResource("4_q8f0v")
+region = Rect2(48, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_socen"]
+atlas = ExtResource("4_q8f0v")
+region = Rect2(64, 208, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f3rlp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1m7o7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wevwk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhylc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_socen")
+}],
+"loop": 1,
+"name": &"burning",
+"speed": 6.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_prkih"]
 radius = 32.0
 
-[node name="Hearth" type="Area2D" unique_id=909953727]
+[sub_resource type="Gradient" id="Gradient_bvbcq"]
+offsets = PackedFloat32Array(0, 0.3006135, 0.6564417, 1)
+colors = PackedColorArray(1, 0.9411765, 0.6509804, 1, 1, 0.7019608, 0.2784314, 1, 0.9019608, 0.3529412, 0.14117648, 0.6666667, 0.40392157, 0.14901961, 0.07450981, 0)
+
+[node name="Hearth" type="Area2D" unique_id=909953727 node_paths=PackedStringArray("embers")]
 script = ExtResource("1_e304t")
 ignite_sfx = ExtResource("2_q8f0v")
 extinguish_sfx = ExtResource("3_q8f0v")
+embers = NodePath("CPUParticles2D")
 required_item_id = &"firewood"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2125554785]
-texture = SubResource("AtlasTexture_73ihl")
+[node name="HearthSprite" type="AnimatedSprite2D" parent="." unique_id=1236694558]
+sprite_frames = SubResource("SpriteFrames_nehee")
+animation = &"logs"
+
+[node name="Flames" type="AnimatedSprite2D" parent="." unique_id=1077763262]
+visible = false
+sprite_frames = SubResource("SpriteFrames_f3rlp")
+animation = &"burning"
+frame_progress = 0.932198
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1150425753]
 shape = SubResource("RectangleShape2D_715ky")
@@ -41,3 +124,21 @@ volume_db = -10.0
 max_distance = 160.0
 panning_strength = 0.5
 bus = &"SFX"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1187591087]
+position = Vector2(0, 2)
+emitting = false
+amount = 12
+lifetime = 0.5
+randomness = 0.4
+lifetime_randomness = 0.1
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -5)
+initial_velocity_min = 6.0
+initial_velocity_max = 14.0
+scale_amount_min = 0.7
+scale_amount_max = 1.2
+color_ramp = SubResource("Gradient_bvbcq")
