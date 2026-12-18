@@ -18,6 +18,7 @@ func _ready() -> void:
 		item_resource = item_instance.definition
 	add_to_group(&"world_items")
 	sprite_2d.texture = item_resource.texture
+	ReadableItemTint.apply_to(sprite_2d, item_resource)
 
 
 ## Spawn a configured world item at a story marker without marking it as moved.

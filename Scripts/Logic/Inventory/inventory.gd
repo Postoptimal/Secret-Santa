@@ -204,6 +204,7 @@ func _refresh_held_visuals() -> void:
 
 		var sprite := Sprite2D.new()
 		sprite.texture = item.texture
+		ReadableItemTint.apply_to(sprite, item)
 		sprite.scale = held_item_scale
 
 		var item_height := 0.0

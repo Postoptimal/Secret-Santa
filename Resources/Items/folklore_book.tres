@@ -10,6 +10,7 @@ document_columns = 2
 prose_id = "Folklore_book_1"
 additional_prose_id = "Folklore_punishment_1"
 additional_first_day = 8
+additional_prose_tint = Color(0.9019608, 0.78039217, 0.8117647, 1)
 item_id = &"folklore_book"
 name = "Folklore Book"
 category = 5

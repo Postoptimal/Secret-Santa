@@ -16,7 +16,7 @@ func update_items() -> void:
 	for item in inventory_node.held_items:
 		for i in item.slots_taken:
 			if slot < get_child_count():
-				get_child(slot).setup_item(item.texture, 1)
+				get_child(slot).setup_item(item.texture, 1, item)
 			slot += 1
 	while slot < get_child_count():
 		get_child(slot).clear_item()

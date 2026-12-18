@@ -109,6 +109,7 @@
 [ext_resource type="Script" uid="uid://dqgafh5w6p3fp" path="res://Scripts/Logic/Effects/day_transition.gd" id="73_ijo8c"]
 [ext_resource type="FontFile" uid="uid://c0ti0iouqg1m2" path="res://Assets/Fonts/Ruler 9.ttf" id="74_bn4n1"]
 [ext_resource type="Texture2D" uid="uid://c23hmebibl1xo" path="res://Assets/Art/Environment/WorldElements/shed_interior.png" id="75_ltint"]
+[ext_resource type="Script" uid="uid://b8paoeb360ouu" path="res://Scripts/Interactables/bookcase_read_light.gd" id="76_aqijj"]
 [ext_resource type="Texture2D" uid="uid://bqw441vjr8a8r" path="res://Assets/Art/Environment/WorldElements/shed_wall.png" id="76_ltwall"]
 [ext_resource type="Texture2D" uid="uid://dw7mtragg76yi" path="res://Assets/Art/Environment/WorldElements/shed_frame.png" id="77_ltframe"]
 [ext_resource type="Texture2D" uid="uid://u0vld06dl1qh" path="res://Assets/Art/Environment/WorldElements/shed_roof.png" id="78_ltroof"]
@@ -321,7 +322,7 @@ metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
 
 [node name="Systems" type="Node" parent="." unique_id=430862146]
 
-[node name="DayManager" type="Node" parent="Systems" unique_id=690602193 node_paths=PackedStringArray("world_stats")]
+[node name="DayManager" type="Node" parent="Systems" unique_id=690602193 node_paths=PackedStringArray("world_stats") groups=["day_manager"]]
 script = ExtResource("3_vk4q2")
 world_stats = NodePath("../../StatisticList")
 
@@ -884,6 +885,14 @@ storage_texture = SubResource("AtlasTexture_3lr8l")
 accepted_category = 5
 starting_items = Array[ExtResource("44_ijo8c")]([ExtResource("55_lgjqy")])
 
+[node name="UnreadPassageLight" type="PointLight2D" parent="World/Cottage/Bookcase" unique_id=872611600 node_paths=PackedStringArray("day_manager")]
+position = Vector2(0, -4)
+enabled = false
+color = Color(1, 0.75686276, 0.47843137, 1)
+energy = 0.55
+script = ExtResource("76_aqijj")
+day_manager = NodePath("../../../../Systems/DayManager")
+
 [node name="Shed" type="Node2D" parent="World" unique_id=1803459584]
 y_sort_enabled = true
 
@@ -954,11 +963,25 @@ debug_color = Color(0.55287325, 0.5514633, 0.32726258, 0.41960785)
 [node name="UnfinishedFlute" parent="World/Shed" unique_id=1035581192 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 position = Vector2(-31, 418)
 sprite_texture = ExtResource("56_pt420")
+sprite_offset = null
+sprite_scale = null
 presentation_mode = 1
 read_once = true
+disappear_after_reading = null
+document_title = null
+document_columns = null
 prose_id = "Shed_discovery_1"
 day_manager = NodePath("../../../Systems/DayManager")
+first_day = null
 last_day = 8
+additional_prose_id = null
+additional_first_day = null
+candle_colour = null
+candle_radius = null
+candle_energy = null
+candle_offset = null
+enabled = null
+required_item_id = null
 
 [node name="Characters" type="Node2D" parent="World" unique_id=1230904573]
 y_sort_enabled = true
@@ -968,6 +991,8 @@ position = Vector2(1307, 5)
 paths_tile_map_layer = NodePath("../../Exterior/SwitchablePathsTileMapLayer")
 
 [node name="Inventory" parent="World/Characters/MainCharacterBody2D" index="1" unique_id=157927435 node_paths=PackedStringArray("drop_parent")]
+held_item_scale = null
+held_item_gap = null
 drop_parent = NodePath("../../../Items")
 
 [node name="HeldItemReader" parent="World/Characters/MainCharacterBody2D/Inventory" index="0" unique_id=733929860 node_paths=PackedStringArray("day_manager")]
@@ -1069,27 +1094,95 @@ required_examined_head = NodePath("../../HorrorEvents/FishermanHearth/FishermanH
 [node name="WarmthPlaque" parent="World/Items" unique_id=1892474900 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 position = Vector2(40, -66)
 sprite_texture = SubResource("AtlasTexture_7hh8c")
+sprite_offset = null
+sprite_scale = null
+presentation_mode = null
+read_once = null
+disappear_after_reading = null
+document_title = null
+document_columns = null
 prose_id = "Wall_warmth_1"
 day_manager = NodePath("../../../Systems/DayManager")
+first_day = null
+last_day = null
+additional_prose_id = null
+additional_first_day = null
+candle_colour = null
+candle_radius = null
+candle_energy = null
+candle_offset = null
+enabled = null
+required_item_id = null
 
 [node name="SanityPlaque" parent="World/Items" unique_id=760066889 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 position = Vector2(-20, -65)
 sprite_texture = SubResource("AtlasTexture_55fil")
+sprite_offset = null
+sprite_scale = null
+presentation_mode = null
+read_once = null
+disappear_after_reading = null
+document_title = null
+document_columns = null
 prose_id = "Wall_sanity_1"
 day_manager = NodePath("../../../Systems/DayManager")
+first_day = null
+last_day = null
+additional_prose_id = null
+additional_first_day = null
+candle_colour = null
+candle_radius = null
+candle_energy = null
+candle_offset = null
+enabled = null
+required_item_id = null
 
 [node name="RestPlaque" parent="World/Items" unique_id=413705634 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 position = Vector2(164, -58)
 sprite_texture = SubResource("AtlasTexture_5ifdr")
+sprite_offset = null
+sprite_scale = null
+presentation_mode = null
+read_once = null
+disappear_after_reading = null
+document_title = null
+document_columns = null
 prose_id = "Wall_rest_1"
 day_manager = NodePath("../../../Systems/DayManager")
+first_day = null
+last_day = null
+additional_prose_id = null
+additional_first_day = null
+candle_colour = null
+candle_radius = null
+candle_energy = null
+candle_offset = null
+enabled = null
+required_item_id = null
 
 [node name="BelongingsPlaque" parent="World/Items" unique_id=808537751 node_paths=PackedStringArray("day_manager") instance=ExtResource("63_de47j")]
 z_index = 1
 position = Vector2(1260, -80)
 sprite_texture = SubResource("AtlasTexture_dcf0m")
+sprite_offset = null
+sprite_scale = null
+presentation_mode = null
+read_once = null
+disappear_after_reading = null
+document_title = null
+document_columns = null
 prose_id = "Wall_belongings_1"
 day_manager = NodePath("../../../Systems/DayManager")
+first_day = null
+last_day = null
+additional_prose_id = null
+additional_first_day = null
+candle_colour = null
+candle_radius = null
+candle_energy = null
+candle_offset = null
+enabled = null
+required_item_id = null
 
 [node name="Newspaper" parent="World/Items" unique_id=839741499 groups=["day_zero_hidden"] instance=ExtResource("9_6t3k2")]
 z_index = 1
@@ -1105,13 +1198,25 @@ item_resource = ExtResource("69_vkja6")
 visible = false
 position = Vector2(184, -48)
 sprite_texture = ExtResource("64_ukqxg")
+sprite_offset = null
+sprite_scale = null
 presentation_mode = 1
 read_once = true
 disappear_after_reading = true
+document_title = null
+document_columns = null
 prose_id = "Horror_typewriter_2"
 day_manager = NodePath("../../../Systems/DayManager")
 first_day = 5
+last_day = null
+additional_prose_id = null
+additional_first_day = null
+candle_colour = null
+candle_radius = null
+candle_energy = null
+candle_offset = null
 enabled = false
+required_item_id = null
 
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 
