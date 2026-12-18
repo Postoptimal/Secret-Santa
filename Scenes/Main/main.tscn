@@ -325,16 +325,15 @@ metadata/_custom_type_script = "uid://yjvqx8ns8qjt"
 script = ExtResource("3_vk4q2")
 world_stats = NodePath("../../StatisticList")
 
-[node name="DeathManager" type="Node" parent="Systems" unique_id=2083289209 node_paths=PackedStringArray("day_manager", "sanity_manager", "warmth_manager", "hunger_manager")]
+[node name="DeathManager" type="Node" parent="Systems" unique_id=2083289209 node_paths=PackedStringArray("sanity_manager", "warmth_manager", "hunger_manager", "day_manager")]
 script = ExtResource("4_1t20g")
-day_manager = NodePath("../DayManager")
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
 warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
 hunger_manager = NodePath("../../World/Characters/MainCharacterBody2D/HungerManager")
-
-[node name="ResponsibilityManager" type="Node" parent="Systems" unique_id=1724833230 node_paths=PackedStringArray("day_manager", "typewriter", "hunger_manager", "hearth", "bed", "cats", "player_inventory", "safe_item_zones", "sanity_manager", "fisherman_head")]
-script = ExtResource("5_8oboy")
 day_manager = NodePath("../DayManager")
+
+[node name="ResponsibilityManager" type="Node" parent="Systems" unique_id=1724833230 node_paths=PackedStringArray("typewriter", "hunger_manager", "hearth", "bed", "cats", "player_inventory", "safe_item_zones", "sanity_manager", "fisherman_head", "day_manager")]
+script = ExtResource("5_8oboy")
 typewriter = NodePath("../../World/Items/Typewriter")
 hunger_manager = NodePath("../../World/Characters/MainCharacterBody2D/HungerManager")
 hearth = NodePath("../../World/Cottage/Hearth")
@@ -345,32 +344,33 @@ safe_item_zones = [NodePath("../../World/Shed/SafeItemAreaShed/CollisionShape2D"
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
 fisherman_head = NodePath("../../World/HorrorEvents/FishermanHearth/FishermanHead")
 head_petting_required_from_day = 10
-
-[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("day_manager", "responsibility_manager", "hunger_manager", "warmth_manager", "death_manager", "bed", "wake_up_position", "arrival_position", "arrival_end_position", "introduction_manager", "day_transition", "narrative_textbox", "epilogue_manager", "head_event")]
-script = ExtResource("6_ah3if")
 day_manager = NodePath("../DayManager")
+
+[node name="EndOfDayManager" type="Node" parent="Systems" unique_id=1637800130 node_paths=PackedStringArray("responsibility_manager", "hunger_manager", "death_manager", "bed", "wake_up_position", "arrival_position", "arrival_end_position", "introduction_manager", "narrative_textbox", "epilogue_manager", "head_event", "day_transition", "warmth_manager", "day_manager")]
+script = ExtResource("6_ah3if")
 responsibility_manager = NodePath("../ResponsibilityManager")
 hunger_manager = NodePath("../../World/Characters/MainCharacterBody2D/HungerManager")
-warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
 death_manager = NodePath("../DeathManager")
 bed = NodePath("../../World/Cottage/Bed")
 wake_up_position = NodePath("../../World/Cottage/WakerUpPosition")
 arrival_position = NodePath("../../World/Exterior/ArrivalPosition")
 arrival_end_position = NodePath("../../World/Exterior/ArrivalEndPosition")
 introduction_manager = NodePath("../IntroductionManager")
-day_transition = NodePath("../../DayTransition")
 narrative_textbox = NodePath("../../Textbox")
 epilogue_manager = NodePath("../EpilogueManager")
 head_event = NodePath("../HorrorManager/ScriptedHorrorManager/HeadEvent")
-
-[node name="IntroductionManager" type="Node" parent="Systems" unique_id=698591397 node_paths=PackedStringArray("day_manager", "day_transition", "warmth_manager", "cottage_entrance", "suitcase_spawn")]
-script = ExtResource("10_juxqm")
-day_manager = NodePath("../DayManager")
 day_transition = NodePath("../../DayTransition")
 warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
+day_manager = NodePath("../DayManager")
+
+[node name="IntroductionManager" type="Node" parent="Systems" unique_id=698591397 node_paths=PackedStringArray("cottage_entrance", "suitcase_spawn", "day_transition", "warmth_manager", "day_manager")]
+script = ExtResource("10_juxqm")
 cottage_entrance = NodePath("../../World/Doors/OutsideDoorToInside")
 suitcase_resource = ExtResource("11_6h4e3")
 suitcase_spawn = NodePath("../../World/Exterior/SuitcaseSpawn")
+day_transition = NodePath("../../DayTransition")
+warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
+day_manager = NodePath("../DayManager")
 
 [node name="IntroductionTutorial" type="CanvasLayer" parent="Systems/IntroductionManager" unique_id=1741908559]
 script = ExtResource("12_ksp86")
@@ -385,10 +385,10 @@ dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
 
 [node name="HorrorManager" type="Node" parent="Systems" unique_id=482305246]
 
-[node name="ScriptedHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1393152131 node_paths=PackedStringArray("day_manager", "narrative_textbox")]
+[node name="ScriptedHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1393152131 node_paths=PackedStringArray("narrative_textbox", "day_manager")]
 script = ExtResource("11_m6uf5")
-day_manager = NodePath("../../DayManager")
 narrative_textbox = NodePath("../../../Textbox")
+day_manager = NodePath("../../DayManager")
 
 [node name="ClothingDiscovery" type="Node" parent="Systems/HorrorManager/ScriptedHorrorManager" unique_id=1162263039 node_paths=PackedStringArray("fisherman_clothing", "sophia_clothing")]
 script = ExtResource("12_eo50k")
@@ -417,13 +417,13 @@ fisherman_corpse = NodePath("../../../../World/HorrorEvents/CorpseDiscovery/Fish
 script = ExtResource("17_q50pj")
 manuscript_page = NodePath("../../../../World/HorrorEvents/StrangePage/ManuscriptPage")
 
-[node name="DynamicHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1800972669 node_paths=PackedStringArray("day_manager", "sanity_manager", "player", "event_parent")]
+[node name="DynamicHorrorManager" type="Node" parent="Systems/HorrorManager" unique_id=1800972669 node_paths=PackedStringArray("sanity_manager", "player", "event_parent", "day_manager")]
 script = ExtResource("16_c8mgu")
-day_manager = NodePath("../../DayManager")
 sanity_manager = NodePath("../../../World/Characters/MainCharacterBody2D/SanityManager")
 horror_events = Array[ExtResource("17_pmku7")]([ExtResource("20_psit5")])
 player = NodePath("../../../World/Characters/MainCharacterBody2D")
 event_parent = NodePath("../../../World/HorrorEvents/DynamicEvents")
+day_manager = NodePath("../../DayManager")
 
 [node name="ItemDisappearanceManager" type="Node" parent="Systems" unique_id=1365383747 node_paths=PackedStringArray("end_of_day_manager", "responsibility_manager", "narrative_textbox")]
 script = ExtResource("23_bn4n1")
@@ -431,14 +431,14 @@ end_of_day_manager = NodePath("../EndOfDayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
 narrative_textbox = NodePath("../../Textbox")
 
-[node name="EpilogueManager" type="Node" parent="Systems" unique_id=608927792 node_paths=PackedStringArray("day_manager", "day_transition", "sanity_manager", "warmth_manager", "dynamic_horror_manager", "typewriter")]
+[node name="EpilogueManager" type="Node" parent="Systems" unique_id=608927792 node_paths=PackedStringArray("sanity_manager", "dynamic_horror_manager", "typewriter", "day_transition", "warmth_manager", "day_manager")]
 script = ExtResource("22_juxqm")
-day_manager = NodePath("../DayManager")
-day_transition = NodePath("../../DayTransition")
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
-warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
 dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
 typewriter = NodePath("../../World/Items/Typewriter")
+day_transition = NodePath("../../DayTransition")
+warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
+day_manager = NodePath("../DayManager")
 
 [node name="AmbienceManager" type="Node2D" parent="Systems" unique_id=1203071455 node_paths=PackedStringArray("day_manager", "warmth_manager", "player", "window_sources")]
 script = ExtResource("22_gnul7")
@@ -976,10 +976,10 @@ day_manager = NodePath("../../../../../Systems/DayManager")
 [node name="Camera2D" parent="World/Characters/MainCharacterBody2D/Neck/Head" parent_id_path=PackedInt32Array(1168722903, 351100031) index="0" unique_id=1233967953]
 zoom = Vector2(1.8, 1.8)
 
-[node name="LocomotionVisuals" parent="World/Characters/MainCharacterBody2D" index="6" unique_id=401940404 node_paths=PackedStringArray("day_manager", "bedroom_door", "bedroom_mask")]
-day_manager = NodePath("../../../../Systems/DayManager")
+[node name="LocomotionVisuals" parent="World/Characters/MainCharacterBody2D" index="6" unique_id=401940404 node_paths=PackedStringArray("bedroom_door", "bedroom_mask", "day_manager")]
 bedroom_door = NodePath("../../../Doors/CottageToFishermanRoom")
 bedroom_mask = NodePath("../../../../Lighting/FishermanBedroomMask")
+day_manager = NodePath("../../../../Systems/DayManager")
 
 [node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")

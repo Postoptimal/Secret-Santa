@@ -1,4 +1,4 @@
-extends Node
+extends DaySequence
 class_name IntroductionManager
 
 signal cottage_entered
@@ -6,9 +6,6 @@ signal cottage_entered
 const SUITCASE_ID: StringName = &"suitcase"
 const DEFAULT_ITEM_SCENE: PackedScene = preload("res://Scenes/Objects/Template_Object.tscn")
 
-@export var day_manager: DayManager
-@export var day_transition: DayTransition
-@export var warmth_manager: WarmthManager
 @export var cottage_entrance: Door
 
 @export_group("Suitcase")
@@ -49,16 +46,7 @@ func spawn_suitcase() -> void:
 	if scene == null:
 		scene = DEFAULT_ITEM_SCENE
 
-	var suitcase := scene.instantiate() as ItemNode
-
-	if suitcase == null:
-		return
-
-	suitcase.item_resource = suitcase_resource
-
-	suitcase_spawn.get_parent().add_child(suitcase)
-	suitcase.global_position = suitcase_spawn.global_position
-	suitcase_spawned = true
+	suitcase_spawned = ItemNode.spawn_at_marker(scene, suitcase_resource, suitcase_spawn) != null
 
 
 func mark_outdoor_encounter_complete(
@@ -169,12 +157,7 @@ func enter_cottage(inventory: Inventory) -> void:
 	)
 
 	if entered:
-		var camera := get_viewport().get_camera_2d()
-
-		if camera != null:
-			camera.reset_smoothing()
-			camera.force_update_scroll()
-
+		reset_camera()
 		cottage_entered.emit()
 
 	await day_transition.reveal()

@@ -1,9 +1,8 @@
 
-extends Node
+extends DaySystem
 class_name LocomotionVisuals
 
 @export_group("References")
-@export var day_manager: DayManager
 @export var bedroom_door: Door
 @export var bedroom_mask: ColorRect
 
@@ -63,13 +62,10 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(day_manager):
 		return
 
-	if not day_manager.timer_running:
+	if not day_manager.timer_running or not day_manager.is_regular_day:
 		return
 
-	if day_manager.is_introduction or day_manager.is_epilogue:
-		return
-
-	if day_manager.get_world_stats().get_value_of(Stats.GAME_STATE) != Stats.GameState.PLAYING:
+	if day_manager.game_state != Stats.GameState.PLAYING:
 		return
 
 	bloodied_delay = maxf(0.0, bloodied_delay - delta)
@@ -177,13 +173,11 @@ func _roll_bloodied() -> bool:
 func _get_baseline_mode() -> int:
 	var sanity := _get_sanity_ratio()
 
-	if sanity < permanent_bloodied_threshold:
-		if _has_animation(_get_animation(CycleMode.BLOODIED_PERMANENT)):
-			return CycleMode.BLOODIED_PERMANENT
+	if sanity < permanent_bloodied_threshold and _has_animation(_get_animation(CycleMode.BLOODIED_PERMANENT)):
+		return CycleMode.BLOODIED_PERMANENT
 
-	if sanity < permanent_eyeless_threshold:
-		if _has_animation(_get_animation(CycleMode.EYELESS)):
-			return CycleMode.EYELESS
+	if sanity < permanent_eyeless_threshold and _has_animation(_get_animation(CycleMode.EYELESS)):
+		return CycleMode.EYELESS
 
 	return CycleMode.NORMAL
 

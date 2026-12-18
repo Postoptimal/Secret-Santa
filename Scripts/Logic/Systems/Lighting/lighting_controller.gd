@@ -146,8 +146,8 @@ func _get_cycle() -> Dictionary:
 		night = act_two_night
 	var elapsed := day_manager.get_elapsed_time()
 	var opening := day_manager.opening_night_duration
-	var normal := maxf(day_manager.total_duration - opening, 0.001)
-	var daylight_length := normal * day_manager.get_calendar().daytime_ratio
+	var normal := day_manager.get_normal_duration(0.001)
+	var daylight_length := day_manager.get_daylight_duration(0.001)
 	var nighttime_length := normal - daylight_length
 	var night_start := opening + daylight_length
 	var special := day_manager.current_day == 10
@@ -194,8 +194,8 @@ func _get_snow_weather() -> Dictionary:
 	var next_config := calendar.get_day(day_manager.current_day + 1)
 	var elapsed := day_manager.get_elapsed_time()
 	var opening := day_manager.opening_night_duration
-	var normal := maxf(day_manager.total_duration - opening, 0.001)
-	var daylight_length := normal * calendar.daytime_ratio
+	var normal := day_manager.get_normal_duration(0.001)
+	var daylight_length := day_manager.get_daylight_duration(0.001)
 	var nighttime_length := normal - daylight_length
 	var night_start := opening + daylight_length
 	var strength := 0.0

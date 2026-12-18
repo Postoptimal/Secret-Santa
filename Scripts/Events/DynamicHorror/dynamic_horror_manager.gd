@@ -1,11 +1,10 @@
-extends Node
+extends DaySystem
 class_name DynamicHorrorManager
 
 signal events_selected(events: Array[HorrorEventResource])
 signal narrative_requested(event_id: StringName)
 
 @export_group("Gameplay references")
-@export var day_manager: DayManager
 @export var sanity_manager: SanityManager
 
 @export_group("Event registry")
@@ -37,8 +36,7 @@ func _ready() -> void:
 
 
 func _on_day_started(_day: int) -> void:
-	cancel_pending_event()
-	cancel_active_event()
+	cancel_transient_events()
 	selected_events.clear()
 	evening_started_day = -1
 
@@ -57,8 +55,7 @@ func _process(delta: float) -> void:
 		_set_event_processing(event, running)
 
 	if day_manager.remaining_time <= 0.0:
-		cancel_pending_event()
-		cancel_active_event()
+		cancel_transient_events()
 		return
 
 	if pending_event == null:
@@ -137,18 +134,16 @@ func meets_event_requirements(definition: HorrorEventResource) -> bool:
 
 func select_random_events() -> Array[HorrorEventResource]:
 	var selection: Array[HorrorEventResource] = []
-	var available: Array[HorrorEventResource] = []
-	var seen_ids: Dictionary = {}
+	var available: Dictionary = {}
 	for definition in get_eligible_events():
-		if not seen_ids.has(definition.event_id):
-			seen_ids[definition.event_id] = true
-			available.append(definition)
+		if not available.has(definition.event_id):
+			available[definition.event_id] = definition
 
 	if available.is_empty():
 		return selection
 	var event_range := sanity_manager.get_event_range()
 	if randi_range(event_range.x, event_range.y) > 0:
-		selection.append(available.pick_random() as HorrorEventResource)
+		selection.append(available.values().pick_random() as HorrorEventResource)
 	return selection
 
 
@@ -221,8 +216,8 @@ func _activate_event(definition: HorrorEventResource, track_history: bool) -> vo
 
 	if track_history:
 		event.event_started.connect(record_event.bind(&"started"))
-	event.event_finished.connect(_on_event_ended.bind(event, track_history, &"completed"))
-	event.event_cancelled.connect(_on_event_ended.bind(event, track_history, &"cancelled"))
+	event.event_finished.connect(_on_event_ended.bind(event, &"completed"))
+	event.event_cancelled.connect(_on_event_ended.bind(event, &"cancelled"))
 	event.narrative_requested.connect(_on_narrative_requested)
 
 	if definition.event_type == HorrorEventResource.EventType.PERSISTENT:
@@ -235,9 +230,8 @@ func _activate_event(definition: HorrorEventResource, track_history: bool) -> vo
 		_release_event(event)
 
 
-func _on_event_ended(event_id: StringName, event: HorrorEvent, track_history: bool, status: StringName) -> void:
-	if track_history:
-		record_event(event_id, status)
+func _on_event_ended(event_id: StringName, event: HorrorEvent, status: StringName) -> void:
+	record_event(event_id, status)
 	_release_event(event)
 
 
@@ -261,6 +255,11 @@ func clear_pending_event() -> void:
 	pending_event = null
 	pending_day = -1
 	activation_delay_remaining = 0.0
+
+
+func cancel_transient_events() -> void:
+	cancel_pending_event()
+	cancel_active_event()
 
 
 func cancel_pending_event() -> void:
@@ -383,8 +382,7 @@ func debug_spawn_taube() -> void:
 			if definition.event_type == HorrorEventResource.EventType.PERSISTENT and _event_is_active(definition.event_id):
 				print("[TAUBE] Die Taube ist bereits da.")
 				return
-			cancel_pending_event()
-			cancel_active_event()
+			cancel_transient_events()
 			print("[TAUBE] NOTFALLMANIFESTATION.")
 			_activate_event(definition, false)
 			return

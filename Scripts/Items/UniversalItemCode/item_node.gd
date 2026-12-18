@@ -18,3 +18,17 @@ func _ready() -> void:
 		item_resource = item_instance.definition
 	add_to_group(&"world_items")
 	sprite_2d.texture = item_resource.texture
+
+
+## Spawn a configured world item at a story marker without marking it as moved.
+static func spawn_at_marker(scene: PackedScene, resource: ItemResource, marker: Marker2D) -> ItemNode:
+	var instance := scene.instantiate()
+	var item := instance as ItemNode
+	if item == null:
+		instance.free()
+		return null
+
+	item.item_resource = resource
+	marker.get_parent().add_child(item)
+	item.global_position = marker.global_position
+	return item

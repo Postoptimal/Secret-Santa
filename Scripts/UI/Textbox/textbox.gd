@@ -1,5 +1,6 @@
 
 extends CanvasLayer
+class_name NarrativeTextbox
 
 signal sequence_completed
 
@@ -64,8 +65,12 @@ func open_interface() -> void:
 	show()
 
 
+func is_available() -> bool:
+	return not is_open and not is_closing
+
+
 func show_line(id: String, prose_override: String = "") -> bool:
-	if is_open or is_closing:
+	if not is_available():
 		return false
 
 	var prose: String = NovelScript.get_text(id)
@@ -96,7 +101,7 @@ func show_document(
 	completed_ids: Array[String] = [],
 	hidden_ids: Array[String] = []
 ) -> bool:
-	if is_open or is_closing:
+	if not is_available():
 		return false
 
 	var passages := PackedStringArray()

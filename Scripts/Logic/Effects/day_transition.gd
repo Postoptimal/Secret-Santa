@@ -41,39 +41,21 @@ func release_game() -> void:
 
 
 func fade_to_black() -> void:
-	transition_running = true
+	_prepare_black(0.0)
 
-	freeze_game()
-
-	background.modulate.a = 0.0
-	date_label.modulate.a = 0.0
-	subtitle_label.modulate.a = 0.0
-
-	show()
-
-	var tween := create_tween()
-
-	tween.tween_property(
-		background,
-		"modulate:a",
-		1.0,
-		fade_to_black_duration
-	).set_trans(Tween.TRANS_SINE).set_ease(
-		Tween.EASE_IN_OUT
-	)
-
-	await tween.finished
+	await _fade_background(1.0, fade_to_black_duration)
 
 
 func begin_from_black() -> void:
+	_prepare_black(1.0)
+
+
+func _prepare_black(alpha: float) -> void:
 	transition_running = true
-
 	freeze_game()
-
-	background.modulate.a = 1.0
+	background.modulate.a = alpha
 	date_label.modulate.a = 0.0
 	subtitle_label.modulate.a = 0.0
-
 	show()
 
 
@@ -96,43 +78,25 @@ func show_date(day: int) -> void:
 
 		subtitle_label.text = subtitle
 
+	await _animate_card(true)
+
+
+func _animate_card(with_subtitle: bool) -> void:
 	var tween := create_tween()
+	tween.tween_property(date_label, "modulate:a", 1.0, title_fade_in_duration)
 
-	tween.tween_property(
-		date_label,
-		"modulate:a",
-		1.0,
-		title_fade_in_duration
-	)
-
-	if not subtitle_label.text.is_empty():
-		tween.tween_property(
-			subtitle_label,
-			"modulate:a",
-			1.0,
-			subtitle_fade_in_duration
-		)
-	else:
-		tween.tween_interval(subtitle_fade_in_duration)
+	if with_subtitle:
+		if not subtitle_label.text.is_empty():
+			tween.tween_property(subtitle_label, "modulate:a", 1.0, subtitle_fade_in_duration)
+		else:
+			tween.tween_interval(subtitle_fade_in_duration)
 
 	tween.tween_interval(title_hold_duration)
-
-	tween.tween_property(
-		date_label,
-		"modulate:a",
-		0.0,
-		title_fade_out_duration
-	)
-
-	tween.parallel().tween_property(
-		subtitle_label,
-		"modulate:a",
-		0.0,
-		title_fade_out_duration
-	)
+	tween.tween_property(date_label, "modulate:a", 0.0, title_fade_out_duration)
+	if with_subtitle:
+		tween.parallel().tween_property(subtitle_label, "modulate:a", 0.0, title_fade_out_duration)
 
 	await tween.finished
-
 
 
 func reveal(duration_override: float = -1.0) -> void:
@@ -141,18 +105,7 @@ func reveal(duration_override: float = -1.0) -> void:
 	if duration_override >= 0.0:
 		duration = duration_override
 
-	var tween := create_tween()
-
-	tween.tween_property(
-		background,
-		"modulate:a",
-		0.0,
-		duration
-	).set_trans(Tween.TRANS_SINE).set_ease(
-		Tween.EASE_IN_OUT
-	)
-
-	await tween.finished
+	await _fade_background(0.0, duration)
 
 	hide()
 
@@ -160,6 +113,11 @@ func reveal(duration_override: float = -1.0) -> void:
 
 	release_game()
 
+
+func _fade_background(alpha: float, duration: float) -> void:
+	var tween := create_tween()
+	tween.tween_property(background, "modulate:a", alpha, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tween.finished
 
 
 func finish_in_black() -> void:
@@ -185,7 +143,6 @@ func _exit_tree() -> void:
 	release_game()
 
 
-
 func show_opening_titles() -> void:
 	subtitle_label.modulate.a = 0.0
 
@@ -198,23 +155,4 @@ func show_opening_titles() -> void:
 func show_opening_card(text: String) -> void:
 	date_label.text = text
 	date_label.modulate.a = 0.0
-
-	var tween := create_tween()
-
-	tween.tween_property(
-		date_label,
-		"modulate:a",
-		1.0,
-		title_fade_in_duration
-	)
-
-	tween.tween_interval(title_hold_duration)
-
-	tween.tween_property(
-		date_label,
-		"modulate:a",
-		0.0,
-		title_fade_out_duration
-	)
-
-	await tween.finished
+	await _animate_card(false)
