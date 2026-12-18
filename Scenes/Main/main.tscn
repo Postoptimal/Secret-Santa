@@ -447,9 +447,10 @@ warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthMana
 player = NodePath("../../World/Characters/MainCharacterBody2D")
 wind_sounds = Array[AudioStream]([ExtResource("23_grni5"), ExtResource("24_rkyyk"), ExtResource("25_de47j")])
 window_sources = [NodePath("../../World/Cottage/WindSources/Window"), NodePath("../../World/Cottage/WindSources/Window2"), NodePath("../../World/Cottage/WindSources/Window3"), NodePath("../../World/Cottage/WindSources/Window4"), NodePath("../../World/Cottage/WindSources/Window5")]
-isolation_day = 8
-window_volume_db = -30.0
-window_hearing_distance = 128.0
+early_volume_db = 0.0
+heavy_volume_db = 5.0
+window_volume_db = 0.0
+window_hearing_distance = 100.0
 
 [node name="WindAudio" type="AudioStreamPlayer2D" parent="Systems/AmbienceManager" unique_id=378773005]
 panning_strength = 0.5
@@ -863,19 +864,19 @@ position = Vector2(240, 42)
 [node name="WindSources" type="Node2D" parent="World/Cottage" unique_id=438157302]
 
 [node name="Window" type="Marker2D" parent="World/Cottage/WindSources" unique_id=955693784]
-position = Vector2(56, -58)
+position = Vector2(56, -79)
 
 [node name="Window2" type="Marker2D" parent="World/Cottage/WindSources" unique_id=1049372312]
-position = Vector2(200, -58)
+position = Vector2(200, -79)
 
 [node name="Window3" type="Marker2D" parent="World/Cottage/WindSources" unique_id=32140602]
-position = Vector2(200, 68)
+position = Vector2(216, 80)
 
 [node name="Window4" type="Marker2D" parent="World/Cottage/WindSources" unique_id=1762219707]
-position = Vector2(72, 116)
+position = Vector2(72, 131)
 
 [node name="Window5" type="Marker2D" parent="World/Cottage/WindSources" unique_id=1923515414]
-position = Vector2(-56, 116)
+position = Vector2(-57, 133)
 
 [node name="Bookcase" parent="World/Cottage" unique_id=1355242143 instance=ExtResource("3_2a143")]
 position = Vector2(70, -46)

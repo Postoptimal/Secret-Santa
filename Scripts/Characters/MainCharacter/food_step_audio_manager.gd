@@ -23,7 +23,11 @@ func _on_frame_changed() -> void:
 	if get_tree().paused:
 		return
 
-	if sprite.animation != &"walking":
+	if sprite.animation not in [
+		&"walking",
+		&"walking_no_eyes",
+		&"walking_bloodied"
+	]:
 		return
 
 	if not footstep_frames.has(sprite.frame):

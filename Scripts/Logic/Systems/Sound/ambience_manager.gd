@@ -209,9 +209,19 @@ func play_wind(player_index: int) -> bool:
 
 
 func update_wind_positions() -> void:
-	if current_wind_mode == WindMode.EARLY or current_wind_mode == WindMode.HEAVY:
-		for audio in wind_players:
-			audio.global_position = player.global_position
+	match current_wind_mode:
+		WindMode.EARLY, WindMode.HEAVY:
+			for audio in wind_players:
+				audio.global_position = player.global_position
+
+		WindMode.WINDOW:
+			var window := get_nearest_window()
+
+			if window == null:
+				return
+
+			for audio in wind_players:
+				audio.global_position = window.global_position
 
 
 func get_nearest_window() -> Marker2D:

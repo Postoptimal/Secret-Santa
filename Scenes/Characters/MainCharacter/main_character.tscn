@@ -425,7 +425,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walking_bloodied",
-"speed": 6.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -583,7 +583,7 @@ position = Vector2(0, -15)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NodesToFlip" unique_id=1982432910]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"walking_bloodied"
+animation = &"walking"
 flip_h = true
 
 [node name="Neck" type="Node2D" parent="." unique_id=1537329447]
