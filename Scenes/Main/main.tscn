@@ -821,7 +821,7 @@ fill_frame_sequence = PackedInt32Array(0, 1, 2, 3, 4, 6, 7, 8, 9)
 position = Vector2(-17, 373)
 storage_texture = ExtResource("68_bsshe")
 capacity = 5
-starting_items = Array[ExtResource("44_ijo8c")]([ExtResource("45_bn4n1"), ExtResource("46_k5cnm"), ExtResource("45_bn4n1"), ExtResource("45_bn4n1")])
+starting_items = Array[ExtResource("44_ijo8c")]([ExtResource("45_bn4n1"), ExtResource("46_k5cnm"), ExtResource("45_bn4n1"), ExtResource("45_bn4n1"), ExtResource("46_k5cnm")])
 fill_hframes = 5
 fill_frame_sequence = PackedInt32Array(0, 1, 2, 3, 4)
 
@@ -1211,12 +1211,12 @@ position = Vector2(1260, -57)
 [node name="ClothingDiscovery" type="Node2D" parent="World/HorrorEvents" unique_id=245509311]
 
 [node name="FishermanClothing" parent="World/HorrorEvents/ClothingDiscovery" unique_id=1966108472 instance=ExtResource("41_nsdex")]
-position = Vector2(1451, -15)
+position = Vector2(1273, -28)
 clothing_texture = ExtResource("59_mwrwv")
 enabled = false
 
 [node name="SophiaClothing" parent="World/HorrorEvents/ClothingDiscovery" unique_id=15786571 instance=ExtResource("41_nsdex")]
-position = Vector2(1509, 1)
+position = Vector2(1184, -79)
 clothing_texture = ExtResource("60_ffe66")
 enabled = false
 
