@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://da3cbjt8otsd8" path="res://Scripts/Characters/Fisherman/fisherman.gd" id="1_fscr"]
 [ext_resource type="Texture2D" uid="uid://bmxxml8s0ujyh" path="res://Assets/Art/Characters/fisherman.png" id="2_fsprt"]
+[ext_resource type="Shader" uid="uid://cxur5tmow336q" path="res://Shaders/Characters/sanity_distortion.gdshader" id="2_ifp8b"]
 [ext_resource type="Script" uid="uid://bacohwkrjh88g" path="res://Scripts/Logic/InteractableAreas/interactable_area.gd" id="3_ftalk"]
 [ext_resource type="Script" uid="uid://butxpb03fjp7b" path="res://Scripts/Logic/StateEngine/state_engine_script.gd" id="4_feng"]
 [ext_resource type="Script" uid="uid://4rc0fsrayyvf" path="res://Scripts/Characters/Fisherman/States/idle.gd" id="5_fidle"]
@@ -9,9 +10,58 @@
 [ext_resource type="Script" uid="uid://cyt420og3y8gm" path="res://Scripts/Characters/Fisherman/States/fishing.gd" id="7_ffishing"]
 [ext_resource type="Script" uid="uid://bass5f5q4v7jf" path="res://Scripts/Characters/Fisherman/States/sitting.gd" id="8_fsitting"]
 [ext_resource type="Script" uid="uid://do3vit27elhyi" path="res://Scripts/Characters/Fisherman/States/absent.gd" id="9_fabsent"]
+[ext_resource type="PackedScene" uid="uid://bphyjvrekvpwj" path="res://Scenes/Characters/Cold_breath.tscn" id="10_eakr8"]
+[ext_resource type="Script" uid="uid://didpik8eduoja" path="res://Scripts/Characters/Fisherman/cold_shivering.gd" id="12_04jlm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bsshe"]
+shader = ExtResource("2_ifp8b")
+shader_parameter/cold_amount = 0.0
+shader_parameter/cold_colour = Color(0.72, 0.88, 1, 1)
+shader_parameter/cold_shiver_offset = 0.0
+shader_parameter/distortion = 0.0
+shader_parameter/distortion_time = 0.0
+shader_parameter/sprite_height = 32.0
+shader_parameter/sprite_bottom = 16.0
+shader_parameter/sprite_center_x = 0.0
+shader_parameter/vertical_stretch = 0.08
+shader_parameter/horizontal_stretch = 0.045
+shader_parameter/sway_amount = 0.7
+shader_parameter/movement_speed = 0.5
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fisherman"]
-animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"fish", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"idle", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"sit", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("2_fsprt")}], "loop": true, "name": &"walk", "speed": 5.0}]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fsprt")
+}],
+"loop": 1,
+"name": &"fish",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fsprt")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fsprt")
+}],
+"loop": 1,
+"name": &"sit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fsprt")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 4.0
@@ -25,6 +75,7 @@ motion_mode = 1
 script = ExtResource("1_fscr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1580346212]
+material = SubResource("ShaderMaterial_bsshe")
 sprite_frames = SubResource("SpriteFrames_fisherman")
 animation = &"idle"
 
@@ -35,8 +86,8 @@ shape = SubResource("CircleShape2D_body")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1580346214]
 path_desired_distance = 4.0
 target_desired_distance = 4.0
-radius = 4.0
 navigation_layers = 5
+radius = 4.0
 
 [node name="TalkArea" type="Area2D" parent="." unique_id=1580346215]
 script = ExtResource("3_ftalk")
@@ -63,3 +114,10 @@ script = ExtResource("8_fsitting")
 
 [node name="Absent" type="Node" parent="FishermanStateEngine" unique_id=1580346222]
 script = ExtResource("9_fabsent")
+
+[node name="ColdBreath" parent="." unique_id=968840583 instance=ExtResource("10_eakr8")]
+
+[node name="ColdShivering" type="Node" parent="." unique_id=1264081274 node_paths=PackedStringArray("cold_breath", "sprite")]
+script = ExtResource("12_04jlm")
+cold_breath = NodePath("../ColdBreath")
+sprite = NodePath("../AnimatedSprite2D")

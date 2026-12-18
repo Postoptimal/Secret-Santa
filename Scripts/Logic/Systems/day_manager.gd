@@ -26,6 +26,17 @@ var is_introduction: bool:
 	get:
 		return current_day == 0
 
+## The statistic list remains the single source of truth for game state.
+var game_state: int:
+	get:
+		return int(get_world_stats().get_value_of(Stats.GAME_STATE))
+	set(value):
+		get_world_stats().set_value_of(Stats.GAME_STATE, value)
+
+var is_regular_day: bool:
+	get:
+		return not is_introduction and not is_epilogue
+
 var current_day: int:
 	get:
 		return int(get_world_stats().get_value_of(Stats.DAY))
@@ -113,40 +124,28 @@ func start_day(day: int) -> void:
 
 	var config := calendar.get_day(day)
 
-	current_day = day
-
-	opening_night_duration = config.opening_night_duration
-	opening_night_finished = opening_night_duration <= 0.0
-
-	total_duration = config.duration + opening_night_duration
-
-	remaining_time = total_duration
-	is_night = not opening_night_finished
-	timer_running = true
-
-	_apply_day_config(config)
-
-	day_started.emit(current_day)
-	time_changed.emit(remaining_time)
+	_begin_day(day, config, true)
 
 
 func start_introduction() -> void:
-	current_day = 0
+	_begin_day(0, introduction_config, false)
 
-	opening_night_duration = 0.0
-	opening_night_finished = true
 
-	total_duration = 0.0
-	remaining_time = 0.0
+func _begin_day(day: int, config: DayConfig, timed: bool, clear_roof := false) -> void:
+	current_day = day
+	opening_night_duration = config.opening_night_duration if timed else 0.0
+	opening_night_finished = opening_night_duration <= 0.0
+	total_duration = config.duration + opening_night_duration if timed else 0.0
+	remaining_time = total_duration
+	is_night = not opening_night_finished
+	timer_running = timed
 
-	is_night = false
-	timer_running = false
-
-	_apply_day_config(introduction_config)
+	_apply_day_config(config)
+	if clear_roof:
+		get_world_stats().set_value_of("roof", 0)
 
 	day_started.emit(current_day)
 	time_changed.emit(remaining_time)
-
 
 
 func _apply_day_config(config: DayConfig) -> void:
@@ -159,15 +158,8 @@ func _apply_day_config(config: DayConfig) -> void:
 			config.snow_amount
 		)
 
-		var roof_style: int = 0
-
-		if config.snowfall or config.snow_amount > 0:
-			roof_style = config.snow_amount + 1
-
-		get_world_stats().set_value_of(
-			"roof",
-			roof_style
-		)
+		var roof_style := config.snow_amount + 1 if config.snowfall or config.snow_amount > 0 else 0
+		get_world_stats().set_value_of("roof", roof_style)
 
 
 func deduct_time(amount: float) -> void:
@@ -190,7 +182,7 @@ func pause_timer() -> void:
 
 
 func resume_timer() -> void:
-	if is_introduction or is_epilogue:
+	if not is_regular_day:
 		return
 
 	if remaining_time > 0.0:
@@ -212,8 +204,16 @@ func get_elapsed_time() -> float:
 	return total_duration - remaining_time
 
 
+func get_normal_duration(minimum: float = -INF) -> float:
+	return maxf(total_duration - opening_night_duration, minimum)
+
+
+func get_daylight_duration(minimum: float = -INF) -> float:
+	return get_normal_duration(minimum) * get_calendar().daytime_ratio
+
+
 func update_day_phase() -> void:
-	if is_introduction or is_epilogue:
+	if not is_regular_day:
 		return
 
 	var elapsed := get_elapsed_time()
@@ -230,15 +230,7 @@ func update_day_phase() -> void:
 	if is_night:
 		return
 
-	var normal_duration := total_duration - opening_night_duration
-
-	var daytime_duration := (
-		normal_duration * get_calendar().daytime_ratio
-	)
-
-	var nighttime_start := (
-		opening_night_duration + daytime_duration
-	)
+	var nighttime_start := opening_night_duration + get_daylight_duration()
 
 	if elapsed >= nighttime_start:
 		is_night = true
@@ -257,16 +249,4 @@ func start_epilogue() -> void:
 	epilogue_config.lake_frozen = false
 	epilogue_config.isolated = false
 
-	current_day = get_calendar().get_final_day() + 1
-	opening_night_duration = 0.0
-	opening_night_finished = true
-	total_duration = 0.0
-	remaining_time = 0.0
-	is_night = false
-	timer_running = false
-
-	_apply_day_config(epilogue_config)
-	get_world_stats().set_value_of("roof", 0)
-
-	day_started.emit(current_day)
-	time_changed.emit(remaining_time)
+	_begin_day(get_calendar().get_final_day() + 1, epilogue_config, false, true)

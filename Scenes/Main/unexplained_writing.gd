@@ -1,17 +1,15 @@
-extends Node
+extends ScriptedHorrorEvent
 
 @export var discovery_day: int = 6
 
 @export var manuscript_page: ManuscriptPage
-
-@onready var horror_manager: ScriptedHorrorManager = get_parent()
 
 var event_available: bool = false
 var writing_discovered: bool = false
 
 
 func _ready() -> void:
-	horror_manager.day_changed.connect(_on_day_changed)
+	super._ready()
 
 	manuscript_page.interacted.connect(
 		_on_writing_discovered
@@ -45,10 +43,4 @@ func _on_writing_discovered(
 	manuscript_page.enabled = false
 	manuscript_page.hide()
 
-	horror_manager.request_narrative(
-		&"unexplained_writing_discovered"
-	)
-
-	horror_manager.complete_event(
-		&"unexplained_writing"
-	)
+	finish_discovery(&"unexplained_writing_discovered", &"unexplained_writing")

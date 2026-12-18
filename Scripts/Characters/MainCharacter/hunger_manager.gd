@@ -8,22 +8,29 @@ signal player_ate
 
 @export var day_manager: DayManager
 
+@export_group("Hunger Animation")
+@export var hunger_animation: StringName = &"hunger"
+
 @export_group("Hunger Audio")
 @export var hunger_sound: AudioStream
 @export var hungry_volume_db: float = -18.0
 @export var starving_volume_db: float = -10.0
 
 @export_group("Feedback Timing")
-@export var hungry_interval: float = 45.0
-@export var starving_interval: float = 20.0
-@export var hungry_initial_delay: float = 8.0
-@export var starving_initial_delay: float = 3.0
+@export var hungry_interval: float = 22.5
+@export var starving_interval: float = 10.0
+@export var hungry_initial_delay: float = 4.0
+@export var starving_initial_delay: float = 1.5
 
+@onready var player = get_parent()
 @onready var player_stats: StatisticList = $"../StatisticList"
 @onready var hunger: StatisticNumber = $"../StatisticList/Hunger"
+@onready var sprite: AnimatedSprite2D = $"../NodesToFlip/AnimatedSprite2D"
+@onready var locomotion_visuals: LocomotionVisuals = $"../LocomotionVisuals"
 
-var last_evaluated_day: int = -1
-var time_until_feedback: float = 0.0
+var last_evaluated_day := -1
+var time_until_feedback := 0.0
+var hunger_feedback_active := false
 
 
 func _ready() -> void:
@@ -34,6 +41,9 @@ func _ready() -> void:
 
 	player_stats.set_value_of(Stats.ATE_TODAY, false)
 
+	sprite.animation_finished.connect(_on_animation_completed)
+	sprite.animation_looped.connect(_on_animation_completed)
+
 	if day_manager != null:
 		day_manager.day_started.connect(_on_day_started)
 
@@ -41,23 +51,74 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if hunger_sound == null:
+	if hunger_feedback_active:
+		if not player.activity_active:
+			hunger_feedback_active = false
 		return
 
-	if not can_play_hunger_feedback():
+	if not can_count_hunger_feedback():
 		return
 
-	time_until_feedback -= delta
+	time_until_feedback = maxf(0.0, time_until_feedback - delta)
 
-	if time_until_feedback > 0.0:
+	if time_until_feedback == 0.0 and can_play_hunger_feedback():
+		start_hunger_feedback()
+
+
+func start_hunger_feedback() -> void:
+	if not sprite.sprite_frames.has_animation(hunger_animation):
 		return
+
+	if not player.start_activity(hunger_animation):
+		return
+
+	hunger_feedback_active = true
+
+	time_until_feedback = (
+		starving_interval
+		if is_critically_hungry()
+		else hungry_interval
+	)
 
 	play_hunger_feedback()
 
-	if is_critically_hungry():
-		time_until_feedback = starving_interval
-	else:
-		time_until_feedback = hungry_interval
+
+func _on_animation_completed() -> void:
+	if hunger_feedback_active and sprite.animation == hunger_animation:
+		call_deferred("_finish_hunger_feedback")
+
+
+func _finish_hunger_feedback() -> void:
+	if not hunger_feedback_active:
+		return
+
+	hunger_feedback_active = false
+
+	if player.activity_active and player.activity_animation == hunger_animation:
+		player.finish_activity()
+
+
+func can_count_hunger_feedback() -> bool:
+	return (
+		is_instance_valid(day_manager)
+		and get_hunger() > 0
+		and not is_starving()
+		and not get_tree().paused
+		and not day_manager.is_introduction
+		and not day_manager.is_epilogue
+		and day_manager.timer_running
+		and day_manager.get_world_stats().get_value_of(Stats.GAME_STATE)
+			== Stats.GameState.PLAYING
+	)
+
+
+func can_play_hunger_feedback() -> bool:
+	return (
+		can_count_hunger_feedback()
+		and not player.activity_active
+		and player_stats.get_value_of("canmove") == true
+		and not locomotion_visuals.is_inside_unlocked_bedroom()
+	)
 
 
 func get_config() -> HungerConfig:
@@ -115,44 +176,15 @@ func is_critically_hungry() -> bool:
 	)
 
 
-func can_play_hunger_feedback() -> bool:
-	if day_manager == null:
-		return false
-
-	if get_hunger() <= 0 or is_starving():
-		return false
-
-	if get_tree().paused:
-		return false
-
-	if day_manager.is_introduction or day_manager.is_epilogue:
-		return false
-
-	if not day_manager.timer_running:
-		return false
-
-	if day_manager.get_world_stats().get_value_of(
-		Stats.GAME_STATE
-	) != Stats.GameState.PLAYING:
-		return false
-
-	if get_parent().get("activity_active") == true:
-		return false
-
-	return player_stats.get_value_of("canmove") == true
-
-
 func play_hunger_feedback() -> void:
-	if hunger_sound == null:
+	if hunger_sound == null or SfxPlayer.is_playing(hunger_sound):
 		return
 
-	if SfxPlayer.is_playing(hunger_sound):
-		return
-
-	var volume: float = hungry_volume_db
-
-	if is_critically_hungry():
-		volume = starving_volume_db
+	var volume := (
+		starving_volume_db
+		if is_critically_hungry()
+		else hungry_volume_db
+	)
 
 	SfxPlayer.play(
 		hunger_sound,
@@ -173,10 +205,11 @@ func stop_hunger_feedback() -> void:
 
 
 func reset_feedback_timer() -> void:
-	if is_critically_hungry():
-		time_until_feedback = starving_initial_delay
-	else:
-		time_until_feedback = hungry_initial_delay
+	time_until_feedback = (
+		starving_initial_delay
+		if is_critically_hungry()
+		else hungry_initial_delay
+	)
 
 
 func _on_day_started(_day: int) -> void:
@@ -188,7 +221,6 @@ func _on_day_started(_day: int) -> void:
 
 func _on_hunger_changed(old_value: float, new_value: float) -> void:
 	hunger_changed.emit(old_value, new_value)
-
 	reset_feedback_timer()
 
 	if new_value <= 0.0:

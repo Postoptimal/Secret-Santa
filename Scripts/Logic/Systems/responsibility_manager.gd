@@ -1,9 +1,8 @@
-extends Node
+extends DaySystem
 class_name ResponsibilityManager
 
-signal responsibilities_evaluated(day: int, penalty: float)
+signal responsibilities_evaluated(day: int, penalty: float, penalties: Dictionary)
 
-@export var day_manager: DayManager
 @export var typewriter: Typewriter
 @export var hunger_manager: HungerManager
 @export var hearth: Hearth
@@ -117,25 +116,31 @@ func is_safe_position(world_position: Vector2) -> bool:
 	return false
 
 
+## Only moved, unsecured items are counted; static decorations are ignored.
+func is_unsecured_world_item(item: ItemNode) -> bool:
+	return (
+		item != null
+		and not item.is_queued_for_deletion()
+		and item.item_instance != null
+		and item.item_instance.has_ever_moved
+		and not is_safe_position(item.global_position)
+	)
+
+
+func get_unsecured_world_items() -> Array[ItemNode]:
+	var items: Array[ItemNode] = []
+	for node in get_tree().get_nodes_in_group(&"world_items"):
+		var item := node as ItemNode
+		if is_unsecured_world_item(item):
+			items.append(item)
+	return items
+
+
 func get_unsafe_items() -> Array[ItemInstance]:
 	var unsafe_items: Array[ItemInstance] = []
 
-	for node in get_tree().get_nodes_in_group(&"world_items"):
-		var item := node as ItemNode
-
-		if item == null or item.is_queued_for_deletion():
-			continue
-
-		var instance := item.item_instance
-
-		if instance == null:
-			continue
-
-		if not instance.has_ever_moved:
-			continue
-
-		if not is_safe_position(item.global_position):
-			unsafe_items.append(instance)
+	for item in get_unsecured_world_items():
+		unsafe_items.append(item.item_instance)
 
 	if player_inventory != null:
 		var player := player_inventory.get_parent() as Node2D
@@ -188,18 +193,20 @@ func get_negligence_penalties() -> Dictionary:
 		if checklist[responsibility]:
 			continue
 
-		if responsibility == "writing":
-			penalties[responsibility] = GameBalance.get_active().responsibilities.writing_neglect_penalty
-		else:
-			penalties[responsibility] = GameBalance.get_active().responsibilities.negligence_penalty
+		var config := GameBalance.get_active().responsibilities
+		penalties[responsibility] = config.writing_neglect_penalty if responsibility == "writing" else config.negligence_penalty
 
 	return penalties
 
 
 func get_total_negligence_penalty() -> float:
+	return _sum_penalties(get_negligence_penalties())
+
+
+func _sum_penalties(penalties: Dictionary) -> float:
 	var total: float = 0.0
 
-	for penalty in get_negligence_penalties().values():
+	for penalty in penalties.values():
 		total += float(penalty)
 
 	return total
@@ -215,7 +222,7 @@ func evaluate_responsibilities() -> void:
 	last_evaluated_day = day_manager.current_day
 
 	var penalties := get_negligence_penalties()
-	var total_penalty := get_total_negligence_penalty()
+	var total_penalty := _sum_penalties(penalties)
 
 	print("===== NEGLIGENCE EVALUATION =====")
 
@@ -228,5 +235,6 @@ func evaluate_responsibilities() -> void:
 
 	responsibilities_evaluated.emit(
 		last_evaluated_day,
-		total_penalty
+		total_penalty,
+		penalties
 	)

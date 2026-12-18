@@ -187,10 +187,7 @@ func fishing_is_available() -> bool:
 	if not is_instance_valid(fishing_day_manager):
 		return false
 
-	if fishing_day_manager.is_introduction:
-		return false
-
-	if fishing_day_manager.is_epilogue:
+	if not fishing_day_manager.is_regular_day:
 		return false
 
 	var config: DayConfig = fishing_day_manager.get_day_config()
@@ -214,17 +211,10 @@ func set_fishing_spot_active(
 
 func refresh_fishing_availability() -> void:
 	if not fishing_is_available():
-		for spot in fishing_spots:
-			set_fishing_spot_active(spot, false)
-
-		active_fishing_spot = null
+		_clear_fishing_spots()
 		return
 
-	if not is_instance_valid(active_fishing_spot):
-		select_next_fishing_spot()
-		return
-
-	if not active_fishing_spot.is_available():
+	if not is_instance_valid(active_fishing_spot) or not active_fishing_spot.is_available():
 		select_next_fishing_spot()
 		return
 
@@ -235,13 +225,16 @@ func refresh_fishing_availability() -> void:
 		)
 
 
+func _clear_fishing_spots() -> void:
+	for spot in fishing_spots:
+		set_fishing_spot_active(spot, false)
+	active_fishing_spot = null
+
+
 func select_next_fishing_spot() -> void:
 	var previous_spot := active_fishing_spot
 
-	for spot in fishing_spots:
-		set_fishing_spot_active(spot, false)
-
-	active_fishing_spot = null
+	_clear_fishing_spots()
 
 	if not fishing_is_available():
 		return
@@ -249,21 +242,13 @@ func select_next_fishing_spot() -> void:
 	var candidates: Array[ResourceSource] = []
 
 	for spot in fishing_spots:
-		if not is_instance_valid(spot):
-			continue
-
-		if not spot.is_available():
-			continue
-
-		if spot == previous_spot:
+		if not is_instance_valid(spot) or not spot.is_available() or spot == previous_spot:
 			continue
 
 		candidates.append(spot)
 
-	if candidates.is_empty():
-		if is_instance_valid(previous_spot):
-			if previous_spot.is_available():
-				candidates.append(previous_spot)
+	if candidates.is_empty() and is_instance_valid(previous_spot) and previous_spot.is_available():
+		candidates.append(previous_spot)
 
 	if candidates.is_empty():
 		return

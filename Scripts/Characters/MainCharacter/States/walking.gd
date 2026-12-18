@@ -1,7 +1,21 @@
+
 extends State
 
+var visuals: LocomotionVisuals
+
+
 func enter() -> void:
-	context.animated_sprite_2d.play("walking")
+	visuals = context.get_node("LocomotionVisuals")
+	visuals.enter_locomotion(true)
+
+
+func exit() -> void:
+	visuals.exit_locomotion()
+
+
+func update(_delta: float) -> void:
+	visuals.update_locomotion()
+
 
 func physics_update(_delta: float) -> void:
 	if context.velocity == Vector2.ZERO:

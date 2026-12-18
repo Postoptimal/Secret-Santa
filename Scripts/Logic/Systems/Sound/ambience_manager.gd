@@ -46,13 +46,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if not is_instance_valid(player):
-		return
-
-	if not is_instance_valid(day_manager):
-		return
-
-	if not is_instance_valid(warmth_manager):
+	if not is_instance_valid(player) or not is_instance_valid(day_manager) or not is_instance_valid(warmth_manager):
 		return
 
 	update_wind()
@@ -102,10 +96,7 @@ func update_wind() -> void:
 
 
 func get_wind_mode() -> WindMode:
-	if not wind_enabled:
-		return WindMode.NONE
-
-	if not day_manager.timer_running:
+	if not wind_enabled or not day_manager.timer_running:
 		return WindMode.NONE
 
 	var day := day_manager.current_day
@@ -116,13 +107,7 @@ func get_wind_mode() -> WindMode:
 	if day == 5:
 		var config := day_manager.get_day_config()
 
-		if config == null:
-			return WindMode.NONE
-
-		if not day_manager.is_night:
-			return WindMode.NONE
-
-		if day_manager.get_elapsed_time() < config.opening_night_duration:
+		if config == null or not day_manager.is_night or day_manager.get_elapsed_time() < config.opening_night_duration:
 			return WindMode.NONE
 
 	if day >= isolation_day:
@@ -144,8 +129,7 @@ func get_wind_mode() -> WindMode:
 
 
 func change_wind_mode(new_mode: WindMode) -> void:
-	for audio in wind_players:
-		audio.stop()
+	setup_wind()
 
 	current_wind_mode = new_mode
 	current_wind_player = 0
@@ -179,12 +163,8 @@ func play_wind(player_index: int) -> bool:
 	var audio := wind_players[player_index]
 
 	match current_wind_mode:
-		WindMode.EARLY:
-			audio.volume_db = early_volume_db
-			audio.global_position = player.global_position
-
-		WindMode.HEAVY:
-			audio.volume_db = heavy_volume_db
+		WindMode.EARLY, WindMode.HEAVY:
+			audio.volume_db = early_volume_db if current_wind_mode == WindMode.EARLY else heavy_volume_db
 			audio.global_position = player.global_position
 
 		WindMode.WINDOW:

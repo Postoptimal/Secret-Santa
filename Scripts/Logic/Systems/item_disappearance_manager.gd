@@ -6,7 +6,7 @@ signal items_disappeared(day: int, item_names: Array[String])
 
 @export var end_of_day_manager: EndOfDayManager
 @export var responsibility_manager: ResponsibilityManager
-@export var narrative_textbox: CanvasLayer
+@export var narrative_textbox: NarrativeTextbox
 
 @export var enabled: bool = true
 @export var threatening_disappearance_start_day: int = 5
@@ -43,7 +43,7 @@ func _process(_delta: float) -> void:
 	if not can_show_narrative():
 		return
 
-	if narrative_textbox.call("show_line", pending_prose_id):
+	if narrative_textbox.show_line(pending_prose_id):
 		shown_narratives.append(pending_prose_id)
 	else:
 		push_warning("Could not display: " + pending_prose_id)
@@ -92,18 +92,11 @@ func is_item_eligible(item: ItemNode, day: int) -> bool:
 	if not enabled or day < 1 or item == null:
 		return false
 
-	if item.is_queued_for_deletion():
+	if not responsibility_manager.is_unsecured_world_item(item):
 		return false
 
 	var instance := item.item_instance
-
-	if instance == null or instance.definition == null:
-		return false
-
-	if not instance.has_ever_moved:
-		return false
-
-	if responsibility_manager.is_safe_position(item.global_position):
+	if instance.definition == null:
 		return false
 
 	if is_threatening(day):
@@ -163,9 +156,8 @@ func can_show_narrative() -> bool:
 		and not end_of_day_manager.evaluation_running
 		and (transition == null or not transition.transition_running)
 		and day.timer_running
-		and day.get_world_stats().get_value_of(Stats.GAME_STATE) == Stats.GameState.PLAYING
-		and not narrative_textbox.get("is_open")
-		and not narrative_textbox.get("is_closing")
+		and day.game_state == Stats.GameState.PLAYING
+		and narrative_textbox.is_available()
 	)
 
 

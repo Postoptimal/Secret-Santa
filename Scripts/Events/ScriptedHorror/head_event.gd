@@ -1,5 +1,5 @@
 
-extends Node
+extends ScriptedHorrorEvent
 
 @export var event_day: int = 10
 
@@ -31,14 +31,12 @@ extends Node
 @export var key_resource: ItemResource
 @export var key_position: Marker2D
 
-@onready var horror_manager: ScriptedHorrorManager = get_parent()
-
 var event_triggered: bool = false
 var head_examined: bool = false
 
 
 func _ready() -> void:
-	horror_manager.day_changed.connect(_on_day_changed)
+	super._ready()
 
 	fisherman_head.interacted.connect(
 		_on_head_examined
@@ -172,19 +170,9 @@ func spawn_bedroom_key() -> void:
 		push_warning("[HORROR] Bedroom key position not configured.")
 		return
 
-	var spawned := key_scene.instantiate()
-
-	if not spawned is ItemNode:
-		spawned.free()
+	if ItemNode.spawn_at_marker(key_scene, key_resource, key_position) == null:
 		push_warning("[HORROR] Invalid key scene.")
 		return
-
-	var key := spawned as ItemNode
-
-	key.item_resource = key_resource
-
-	key_position.get_parent().add_child(key)
-	key.global_position = key_position.global_position
 
 	print("[HORROR] Fisherman's bedroom key is available.")
 
@@ -204,10 +192,4 @@ func _on_head_examined(
 
 	spawn_bedroom_key()
 
-	horror_manager.request_narrative(
-		&"fisherman_head_examined"
-	)
-
-	horror_manager.complete_event(
-		&"head_event"
-	)
+	finish_discovery(&"fisherman_head_examined", &"head_event")

@@ -1,11 +1,8 @@
 
-extends Node
+extends DaySequence
 class_name EpilogueManager
 
-@export var day_manager: DayManager
-@export var day_transition: DayTransition
 @export var sanity_manager: SanityManager
-@export var warmth_manager: WarmthManager
 @export var dynamic_horror_manager: DynamicHorrorManager
 @export var typewriter: Typewriter
 
@@ -56,8 +53,7 @@ func clear_dynamic_horror() -> void:
 	if not is_instance_valid(dynamic_horror_manager):
 		return
 
-	dynamic_horror_manager.cancel_pending_event()
-	dynamic_horror_manager.cancel_active_event()
+	dynamic_horror_manager.cancel_transient_events()
 
 	for event in dynamic_horror_manager.get_active_persistent_events():
 		if is_instance_valid(event):
@@ -73,10 +69,7 @@ func clear_horror_objects() -> void:
 
 
 func disable_horror_branch(node: Node) -> void:
-	if node is CanvasItem:
-		node.hide()
-
-	elif node is CanvasLayer:
+	if node is CanvasItem or node is CanvasLayer:
 		node.hide()
 
 	if node is InteractableArea:
@@ -123,16 +116,7 @@ func restrict_survival_interactions() -> void:
 		if not node is InteractableArea:
 			continue
 
-		if node is Typewriter:
-			continue
-
-		if node is ResponsibilityNote:
-			continue
-
-		if node is Door:
-			continue
-
-		if node is CatInteraction:
+		if node is Typewriter or node is ResponsibilityNote or node is Door or node is CatInteraction:
 			continue
 
 		node.enabled = false
@@ -149,10 +133,7 @@ func complete_epilogue() -> void:
 
 	day_manager.pause_timer()
 
-	day_manager.get_world_stats().set_value_of(
-		Stats.GAME_STATE,
-		Stats.GameState.WON
-	)
+	day_manager.game_state = Stats.GameState.WON
 
 	await day_transition.fade_to_black()
 
