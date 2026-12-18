@@ -1,6 +1,6 @@
 extends TutorialDisplay
 
-enum DisplayMode { TUTORIAL, DILIGENCE, NEGLIGENCE }
+enum DisplayMode { TUTORIAL, DILIGENCE, NEGLIGENCE, DOMESTIC }
 
 @export_group("Feedback")
 @export var feedback_duration := 3.0
@@ -8,6 +8,10 @@ enum DisplayMode { TUTORIAL, DILIGENCE, NEGLIGENCE }
 @export var fade_duration := 0.35
 @export var diligence_colour := Color("#F3D28E")
 @export var negligence_colour := Color("#D58C80")
+
+@export_group("Domestic Thoughts")
+@export_range(0.0, 15.0, 0.5) var domestic_thought_delay := 3.0
+@export_range(1.0, 10.0, 0.5) var domestic_thought_duration := 4.0
 
 const NEGLIGENCE_THRESHOLDS: Array[float] = [0.75, 0.50, 0.30, 0.20, 0.10]
 const MAX_NEGLIGENCE_ENDING := 8
@@ -43,11 +47,14 @@ var pending_negligence := PackedStringArray()
 var negligence_queue := PackedStringArray()
 
 var display_mode := DisplayMode.TUTORIAL
+var domestic_thoughts := DomesticThoughts.new()
 
 
 func _ready() -> void:
 	setup_display(80.0)
 	hint_label.modulate.a = 0.0
+	domestic_thoughts.delay = domestic_thought_delay
+	domestic_thoughts.duration = domestic_thought_duration
 
 	call_deferred("register_targets")
 
@@ -110,6 +117,7 @@ func register_targets() -> void:
 
 func _process(delta: float) -> void:
 	if not can_show_tutorial():
+		domestic_thoughts.interrupt()
 		hint_label.modulate.a = 0.0
 		hide()
 		return
@@ -128,9 +136,24 @@ func _process(delta: float) -> void:
 	else:
 		message = get_tutorial_message()
 
+		if message.is_empty():
+			message = domestic_thoughts.get_message(
+				introduction_manager.day_manager,
+				introduction_manager.warmth_manager,
+				delta
+			)
+
+			if not message.is_empty():
+				next_mode = DisplayMode.DOMESTIC
+
+	if next_mode in [DisplayMode.NEGLIGENCE, DisplayMode.DILIGENCE] or (
+		next_mode == DisplayMode.TUTORIAL and not message.is_empty()
+	):
+		domestic_thoughts.interrupt()
+
 	update_display(message, next_mode, delta)
 
-	if next_mode == DisplayMode.TUTORIAL:
+	if next_mode in [DisplayMode.TUTORIAL, DisplayMode.DOMESTIC]:
 		return
 
 	if display_mode != next_mode:

@@ -5,6 +5,10 @@ extends Node2D
 @export var warmth_manager: WarmthManager
 @export var hearth: Hearth
 @export var outdoor_visibility: ColorRect
+@export var sunlight_dust: Array[CPUParticles2D] = []
+@export var sunlight_rays: Array[ColorRect] = []
+@export var sunlight_fade_in := 5.0
+@export var sunlight_fade_out := 3.0
 
 @export_group("Act I")
 @export var act_one_sunrise := Color("#ffc49a")
@@ -37,6 +41,14 @@ extends Node2D
 @export_range(0.0, 1.0) var outdoor_night_multiplier := 0.78
 @export_range(0.0, 1.0) var snowy_day_multiplier := 0.82
 @export_range(0.0, 1.0) var snowy_night_multiplier := 0.48
+
+@export_group("Early Cottage Atmosphere")
+@export var last_cozy_day := 5
+@export var cozy_day_colour := Color("#FFF0D6")
+@export var cozy_night_colour := Color("#E6BA8A")
+@export_range(0.0, 1.0, 0.05) var cozy_strength := 0.70
+@export_range(0.01, 0.4) var cozy_morning_fraction := 0.25
+@export_range(0.01, 0.4) var cozy_dusk_fraction := 0.30
 
 @export_group("Hearth")
 @export var hearth_colour := Color("#ffb76b")
@@ -76,6 +88,7 @@ var fog_radius := 57.5
 var snow_amount := 0.0
 var blizzard_amount := 0.0
 var fog_colour := Color.WHITE
+var sunlight_visibility := 0.0
 
 func _ready() -> void:
 	if day_manager == null or warmth_manager == null or hearth == null:
@@ -114,6 +127,10 @@ func _update_lighting(delta: float, force: bool) -> void:
 	match location:
 		WarmthManager.Location.COTTAGE:
 			multiplier = lerpf(cottage_day_multiplier, cottage_night_multiplier, darkness)
+
+			if day <= last_cozy_day and not day_manager.is_epilogue:
+				var cozy_colour := cozy_day_colour.lerp(cozy_night_colour, darkness)
+				colour = colour.lerp(cozy_colour, cozy_strength)
 		WarmthManager.Location.SHED:
 			multiplier = lerpf(shed_day_multiplier, shed_night_multiplier, darkness)
 		WarmthManager.Location.OUTDOORS:
@@ -123,6 +140,7 @@ func _update_lighting(delta: float, force: bool) -> void:
 	ambient_light.color = ambient_light.color.lerp(target, weight)
 	_update_hearth(delta)
 	_update_fog(outdoors, weather, darkness, weight)
+	_update_sunlight_dust(delta)
 
 func _get_cycle() -> Dictionary:
 	if day_manager.is_epilogue:
@@ -151,6 +169,13 @@ func _get_cycle() -> Dictionary:
 	var nighttime_length := normal - daylight_length
 	var night_start := opening + daylight_length
 	var special := day_manager.current_day == 10
+	var cozy := day_manager.current_day <= last_cozy_day and not special
+	var morning_colour_fraction := (
+		maxf(morning_fraction, cozy_morning_fraction) if cozy else morning_fraction
+	)
+	var dusk_colour_fraction := (
+		maxf(dusk_fraction, cozy_dusk_fraction) if cozy else dusk_fraction
+	)
 
 	if elapsed < opening:
 		if special:
@@ -160,7 +185,7 @@ func _get_cycle() -> Dictionary:
 
 	if elapsed < night_start:
 		var progress := clampf((elapsed - opening) / maxf(daylight_length, 0.001), 0.0, 1.0)
-		if progress < morning_fraction:
+		if progress < morning_colour_fraction:
 			var morning := _smooth(progress / maxf(morning_fraction, 0.001))
 			if special:
 				var tint: Color
@@ -169,10 +194,12 @@ func _get_cycle() -> Dictionary:
 				else:
 					tint = sunrise.lerp(daylight, _smooth((morning - 0.5) * 2.0))
 				return {"colour": tint, "darkness": lerpf(1.0, 0.0, morning)}
-			return {"colour": sunrise.lerp(daylight, morning), "darkness": lerpf(0.35, 0.0, morning)}
-		if progress >= 1.0 - dusk_fraction:
+			var morning_colour := _smooth(progress / maxf(morning_colour_fraction, 0.001))
+			return {"colour": sunrise.lerp(daylight, morning_colour), "darkness": lerpf(0.35, 0.0, morning)}
+		if progress >= 1.0 - dusk_colour_fraction:
 			var sunset := _smooth((progress - (1.0 - dusk_fraction)) / maxf(dusk_fraction, 0.001))
-			return {"colour": daylight.lerp(dusk, sunset), "darkness": lerpf(0.0, 0.35, sunset)}
+			var sunset_colour := _smooth((progress - (1.0 - dusk_colour_fraction)) / maxf(dusk_colour_fraction, 0.001))
+			return {"colour": daylight.lerp(dusk, sunset_colour), "darkness": lerpf(0.0, 0.35, sunset)}
 		return {"colour": daylight, "darkness": 0.0}
 
 	var night_progress := clampf((elapsed - night_start) / maxf(nighttime_length, 0.001), 0.0, 1.0)
@@ -289,3 +316,46 @@ func _update_fog(outdoors: bool, weather: Dictionary, darkness: float, weight: f
 	fog_material.set_shader_parameter("blizzard_amount", blizzard_amount)
 	fog_material.set_shader_parameter("weather_time", animation_time)
 	outdoor_visibility.visible = fog_amount > 0.001 or snow_amount > 0.001
+
+func _update_sunlight_dust(delta: float) -> void:
+	var indoors := (
+		warmth_manager.current_location
+		== WarmthManager.Location.COTTAGE
+	)
+
+	var active := (
+		indoors
+		and day_manager.current_day >= 1
+		and day_manager.current_day <= last_cozy_day
+		and not day_manager.is_night
+	)
+
+	var duration := sunlight_fade_in if active else sunlight_fade_out
+
+	sunlight_visibility = move_toward(
+		sunlight_visibility,
+		1.0 if active else 0.0,
+		delta / maxf(duration, 0.001)
+	)
+
+	if not indoors:
+		sunlight_visibility = 0.0
+
+	for particles in sunlight_dust:
+		if is_instance_valid(particles):
+			particles.visible = indoors
+			particles.emitting = active
+
+	for ray in sunlight_rays:
+		if not is_instance_valid(ray):
+			continue
+
+		ray.visible = indoors
+
+		var material := ray.material as ShaderMaterial
+
+		if material != null:
+			material.set_shader_parameter(
+				"ray_visibility",
+				smoothstep(0.0, 1.0, sunlight_visibility)
+			)
