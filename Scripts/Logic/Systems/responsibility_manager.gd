@@ -1,7 +1,8 @@
 extends Node
 class_name ResponsibilityManager
 
-signal responsibilities_evaluated(day: int, penalty: float)
+signal responsibilities_evaluated(day: int, penalty: float, penalties: Dictionary)
+
 
 @export var day_manager: DayManager
 @export var typewriter: Typewriter
@@ -206,20 +207,18 @@ func get_total_negligence_penalty() -> float:
 
 
 func evaluate_responsibilities() -> void:
-	if last_evaluated_day == day_manager.current_day:
-		return
-
-	if sanity_manager == null:
+	if last_evaluated_day == day_manager.current_day or sanity_manager == null:
 		return
 
 	last_evaluated_day = day_manager.current_day
 
 	var penalties := get_negligence_penalties()
-	var total_penalty := get_total_negligence_penalty()
+	var total_penalty := 0.0
 
 	print("===== NEGLIGENCE EVALUATION =====")
 
 	for responsibility in penalties:
+		total_penalty += float(penalties[responsibility])
 		print(responsibility, ": ", penalties[responsibility])
 
 	print("Total sanity penalty: ", total_penalty)
@@ -228,5 +227,6 @@ func evaluate_responsibilities() -> void:
 
 	responsibilities_evaluated.emit(
 		last_evaluated_day,
-		total_penalty
+		total_penalty,
+		penalties
 	)

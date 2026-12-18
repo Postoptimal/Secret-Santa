@@ -209,4 +209,4 @@ func get_pause_tutorial_hint() -> String:
 	if pause_tutorial_completed:
 		return ""
 
-	return InputSettings.get_tutorial_hint("pause", "Pause")
+	return InputSettings.get_tutorial_hint("pause", NovelScript.get_text("Tutorial_Pause"))

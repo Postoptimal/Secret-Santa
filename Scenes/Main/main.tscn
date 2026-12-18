@@ -375,7 +375,7 @@ suitcase_spawn = NodePath("../../World/Exterior/SuitcaseSpawn")
 [node name="IntroductionTutorial" type="CanvasLayer" parent="Systems/IntroductionManager" unique_id=1741908559]
 script = ExtResource("12_ksp86")
 
-[node name="HeldItemTutorial" type="CanvasLayer" parent="Systems/IntroductionManager" unique_id=1140142905]
+[node name="InfoText" type="CanvasLayer" parent="Systems/IntroductionManager" unique_id=1140142905]
 script = ExtResource("13_gmav6")
 
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager")]

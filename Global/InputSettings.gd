@@ -731,27 +731,33 @@ func get_tutorial_binding_text(action_name: String) -> String:
 
 
 func get_tutorial_hint(action_name: String, instruction: String) -> String:
-	return get_tutorial_binding_text(action_name) + ": " + instruction
+	return "%s [%s]" % [
+		instruction,
+		get_tutorial_binding_text(action_name)
+	]
 
 
 func get_movement_tutorial_hint() -> String:
-	var up := get_tutorial_binding_text("move_up")
-	var left := get_tutorial_binding_text("move_left")
-	var down := get_tutorial_binding_text("move_down")
-	var right := get_tutorial_binding_text("move_right")
-
-	if up == "W / UP" and left == "A / LEFT" and down == "S / DOWN" and right == "D / RIGHT":
-		return "WASD / ARROW KEYS: Move"
-
-	if up == "W" and left == "A" and down == "S" and right == "D":
-		return "WASD: Move"
-
-	if up == "UP" and left == "LEFT" and down == "DOWN" and right == "RIGHT":
-		return "ARROW KEYS: Move"
-
-	return "Move: Up (%s)  Left (%s)  Down (%s)  Right (%s)" % [
-		up,
-		left,
-		down,
-		right
+	var bindings := [
+		get_tutorial_binding_text("move_up"),
+		get_tutorial_binding_text("move_left"),
+		get_tutorial_binding_text("move_down"),
+		get_tutorial_binding_text("move_right")
 	]
+
+	var keys: String
+
+	match bindings:
+		["W / UP", "A / LEFT", "S / DOWN", "D / RIGHT"]:
+			keys = "WASD / ARROW KEYS"
+
+		["W", "A", "S", "D"]:
+			keys = "WASD"
+
+		["UP", "LEFT", "DOWN", "RIGHT"]:
+			keys = "ARROW KEYS"
+
+		_:
+			keys = "Up: %s | Left: %s | Down: %s | Right: %s" % bindings
+
+	return "%s [%s]" % [NovelScript.get_text("Tutorial_Move"), keys]
