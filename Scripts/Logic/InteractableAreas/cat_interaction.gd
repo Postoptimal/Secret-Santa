@@ -19,9 +19,9 @@ enum VocalMood {
 
 @export_group("Audio Volume")
 @export var purring_volume_db: float = -12.0
-@export var meowing_volume_db: float = -10.0
-@export var angry_volume_db: float = -8.0
-@export var sad_volume_db: float = -10.0
+@export var meowing_volume_db: float = -12.0
+@export var angry_volume_db: float = -10.0
+@export var sad_volume_db: float = -12.0
 @export var feeding_volume_db: float = -15.0
 
 @export var cat_chop_volume_db := -12.0
