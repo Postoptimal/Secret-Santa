@@ -265,6 +265,7 @@ normal_meows = Array[AudioStream]([ExtResource("7_yy5xl"), ExtResource("8_xe8e7"
 angry_sound = ExtResource("9_jnbaa")
 sad_meows = Array[AudioStream]([ExtResource("10_pjpbf"), ExtResource("11_ck33e")])
 feeding_sound = ExtResource("6_tmww6")
+cat_chop_sound = ExtResource("11_ck33e")
 
 [node name="VocalAudio" type="AudioStreamPlayer2D" parent="CatInteraction" unique_id=1125679002]
 max_distance = 180.0

@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://djref4phgcbkv" path="res://Scripts/UI/Settings/settings.gd" id="1_dfq54"]
 [ext_resource type="AudioStream" uid="uid://fy5f6aswgy7c" path="res://Assets/Audio/SFX/UI/settings_land.mp3" id="2_7yuyr"]
-[ext_resource type="AudioStream" uid="uid://brlsii31k4pcw" path="res://Assets/Audio/SFX/UI/menu_click.wav" id="2_n8st6"]
 [ext_resource type="AudioStream" uid="uid://bkqfsw2ooppax" path="res://Assets/Audio/SFX/UI/ui_hover.wav" id="3_dkbde"]
+[ext_resource type="AudioStream" uid="uid://dk6sqjga7gmn0" path="res://Assets/Audio/SFX/Typewriter Roll TEST.wav" id="3_hx2sp"]
 [ext_resource type="Shader" uid="uid://dyjtejd4wpkda" path="res://Shaders/Background/trippy_background.gdshader" id="4_btyfq"]
 [ext_resource type="Script" uid="uid://sytxw8s1a7fi" path="res://Scripts/UI/Settings/key_configuration_panel.gd" id="6_hx2sp"]
 
@@ -45,10 +45,40 @@ offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dfq54")
+main_menu_scene = null
+win_screen_scene = null
+lose_screen_scene = null
+scene_transition_duration = null
 show_debug_button = true
+starting_panel_index = null
+panel_transition_duration = null
+panel_rotation_angle_degrees = null
+fake_pivot_x_offset = null
+fake_pivot_y_ratio = null
+inactive_panel_scale = null
+active_panel_scale = null
+use_panel_landing_juice = null
+panel_landing_overshoot_degrees = null
+panel_landing_punch_scale = null
+panel_landing_settle_duration = null
 panel_land_sound = ExtResource("2_7yuyr")
-click_sound = ExtResource("2_n8st6")
+use_active_button_visuals = null
+active_button_modulate = null
+inactive_button_modulate = null
+focus_sound_button_on_start = null
+focus_clicked_category_button = null
+click_sound = ExtResource("3_hx2sp")
 hover_sound = SubResource("AudioStreamRandomizer_btyfq")
+button_hover_scale = null
+button_down_scale = null
+button_up_scale = null
+button_hover_duration = null
+button_down_duration = null
+button_up_duration = null
+slider_visual_edge_padding = null
+show_slider_percentage_labels = null
+percentage_label_min_width = null
+percentage_label_suffix = null
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=527442295]
 z_index = -100

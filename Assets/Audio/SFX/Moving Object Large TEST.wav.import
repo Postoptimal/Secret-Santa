@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://gxrvitjepf8f"
+path="res://.godot/imported/Moving Object Large TEST.wav-03f160a49476e8ec614e4fcb02b0416c.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Moving Object Large TEST.wav"
+dest_files=["res://.godot/imported/Moving Object Large TEST.wav-03f160a49476e8ec614e4fcb02b0416c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

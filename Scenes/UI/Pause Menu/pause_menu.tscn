@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://es66sk8nxklc" path="res://Scripts/UI/Pause Menu/pause_menu.gd" id="1_2cja2"]
 [ext_resource type="AudioStream" uid="uid://b2xj0yxkadp0t" path="res://Assets/Audio/Rando.tres" id="2_o8ah4"]
-[ext_resource type="AudioStream" uid="uid://brlsii31k4pcw" path="res://Assets/Audio/SFX/UI/menu_click.wav" id="2_r2i2h"]
-[ext_resource type="AudioStream" uid="uid://dx08sm30svaqh" path="res://Assets/Audio/SFX/UI/new_game.wav" id="4_oykix"]
+[ext_resource type="AudioStream" uid="uid://dk6sqjga7gmn0" path="res://Assets/Audio/SFX/Typewriter Roll TEST.wav" id="3_io0rp"]
 
 [node name="PauseMenu" type="Control" unique_id=624797746]
 process_mode = 3
@@ -15,9 +14,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2cja2")
 button_hover_sound = ExtResource("2_o8ah4")
-button_click_sound = ExtResource("2_r2i2h")
+button_click_sound = ExtResource("3_io0rp")
 slider_hover_sound = ExtResource("2_o8ah4")
-slider_grab_sound = ExtResource("4_oykix")
+slider_grab_sound = ExtResource("3_io0rp")
 slider_visual_edge_padding = 0.07
 
 [node name="Dimmer" type="ColorRect" parent="." unique_id=1648767168]

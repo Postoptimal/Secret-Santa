@@ -1,4 +1,3 @@
-
 extends InteractableArea
 class_name Typewriter
 
@@ -7,6 +6,10 @@ signal epilogue_novel_finished
 
 @export var day_manager: DayManager
 @export var fisherman_head: FishermanHead
+
+@export_group("Seating")
+@export var writing_seat: Marker2D
+@export var sitting_z_index := -1
 
 @export_group("Audio")
 @export var writing_sound: AudioStream
@@ -74,6 +77,16 @@ func _on_interact(inventory_node: Inventory) -> void:
 			player.finish_activity()
 			return
 
+	var previous_position: Vector2 = player.global_position
+	var previous_z_index: int = player.z_index
+	var seated := is_instance_valid(writing_seat)
+	var seated_position := previous_position
+
+	if seated:
+		seated_position = writing_seat.global_position
+		player.global_position = seated_position
+		player.z_index = sitting_z_index
+
 	var sprite: AnimatedSprite2D = player.animated_sprite_2d
 	var previous_process_mode := sprite.process_mode
 
@@ -87,6 +100,12 @@ func _on_interact(inventory_node: Inventory) -> void:
 		sprite.process_mode = previous_process_mode
 
 	if is_instance_valid(player):
+		if seated:
+			if player.global_position.is_equal_approx(seated_position):
+				player.global_position = previous_position
+
+			player.z_index = previous_z_index
+
 		player.finish_activity()
 
 	if finishing_novel and prose_shown:

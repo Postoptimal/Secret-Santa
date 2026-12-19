@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dns60fkt2mpks"
+path="res://.godot/imported/Stomach Growl TEST.wav-1d9eca4172eb942559c050e424333a64.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Stomach Growl TEST.wav"
+dest_files=["res://.godot/imported/Stomach Growl TEST.wav-1d9eca4172eb942559c050e424333a64.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

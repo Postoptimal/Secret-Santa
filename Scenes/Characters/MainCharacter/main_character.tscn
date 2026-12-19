@@ -643,6 +643,7 @@ indoor_sounds = Array[AudioStream]([ExtResource("24_hodrl"), ExtResource("25_pcs
 outdoor_sounds = Array[AudioStream]([ExtResource("29_ehqey"), ExtResource("30_qj465"), ExtResource("31_76y3w"), ExtResource("32_g6b77"), ExtResource("33_k1qbb")])
 snow_sounds = Array[AudioStream]([ExtResource("34_6a5b7"), ExtResource("35_8ug8d"), ExtResource("36_osr2t"), ExtResource("37_eqp42"), ExtResource("38_b2j2k")])
 footstep_frames = PackedInt32Array(0, 3)
+ghost_chance_high_sanity = 1.0
 
 [node name="WarmthManager" type="Node" parent="." unique_id=723618904]
 script = ExtResource("16_5kgk2")

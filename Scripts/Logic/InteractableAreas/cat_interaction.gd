@@ -15,6 +15,7 @@ enum VocalMood {
 @export var angry_sound: AudioStream
 @export var sad_meows: Array[AudioStream] = []
 @export var feeding_sound: AudioStream
+@export var cat_chop_sound: AudioStream
 
 @export_group("Audio Volume")
 @export var purring_volume_db: float = -12.0
@@ -22,6 +23,8 @@ enum VocalMood {
 @export var angry_volume_db: float = -8.0
 @export var sad_volume_db: float = -10.0
 @export var feeding_volume_db: float = -15.0
+
+@export var cat_chop_volume_db := -12.0
 
 @export_group("Vocalisation")
 @export var normal_interval: Vector2 = Vector2(25.0, 45.0)
@@ -45,6 +48,11 @@ enum VocalMood {
 
 @onready var cat: Cat = get_parent() as Cat
 @onready var vocal_audio: AudioStreamPlayer2D = $VocalAudio
+
+@export_group("Blood")
+@export var blood_layer: TileMapLayer
+@export var blood_source_id := 0
+@export var blood_atlas_coords := Vector2i(0, 0)
 
 var vocal_delay: float = 0.0
 var last_mood: int = -1
@@ -406,13 +414,19 @@ func kill_cat(inventory_node: Inventory) -> void:
 	if not player.start_activity(&"chopping"):
 		return
 
-	cat.kill_for_food()
+	var blood_position := cat.global_position
 
-	await get_tree().create_timer(killing_duration, false).timeout
+	if cat.kill_for_food():
+		spawn_blood(blood_position)
+		play_cat_chop()
+
+	await get_tree().create_timer(
+		killing_duration,
+		false
+	).timeout
 
 	if is_instance_valid(player) and player.activity_animation == &"chopping":
 		player.finish_activity()
-
 
 func feed_cat(inventory_node: Inventory) -> void:
 	var food_instance := inventory_node.take_top_instance()
@@ -483,3 +497,33 @@ func pet_cat(inventory_node: Inventory) -> void:
 	player.finish_activity()
 
 	reset_vocal_delay()
+
+
+func spawn_blood(world_position: Vector2) -> void:
+	if not is_instance_valid(blood_layer):
+		return
+
+	var cell := blood_layer.local_to_map(
+		blood_layer.to_local(world_position)
+	)
+
+	blood_layer.set_cell(
+		cell,
+		blood_source_id,
+		blood_atlas_coords
+	)
+
+func play_cat_chop() -> void:
+	if cat_chop_sound == null:
+		return
+
+	var audio := AudioStreamPlayer2D.new()
+
+	audio.stream = cat_chop_sound
+	audio.bus = &"Ghost"
+	audio.volume_db = cat_chop_volume_db
+
+	add_child(audio)
+
+	audio.finished.connect(audio.queue_free)
+	audio.play()
