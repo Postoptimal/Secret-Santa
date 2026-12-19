@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c7mice3xrb8v2"
+path="res://.godot/imported/Bush Rustle 04 TEST.wav-12f204f58680f8e0ce9f4e571dab3310.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/cAtSSounds/Bush Rustle 04 TEST.wav"
+dest_files=["res://.godot/imported/Bush Rustle 04 TEST.wav-12f204f58680f8e0ce9f4e571dab3310.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

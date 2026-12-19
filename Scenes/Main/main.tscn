@@ -66,11 +66,14 @@
 [ext_resource type="AudioStream" uid="uid://cp3c7fdvx5g1o" path="res://Assets/Audio/SFX/Bush Rustle TEST.wav" id="36_7cnx4"]
 [ext_resource type="AudioStream" uid="uid://dfvcvhavrw11t" path="res://Assets/Audio/SFX/Fishing TEST.wav" id="36_trpbr"]
 [ext_resource type="AudioStream" uid="uid://c20mev86kikl2" path="res://Assets/Audio/SFX/Cricket TEST.wav" id="37_34iop"]
+[ext_resource type="AudioStream" uid="uid://bid2688wa4v3o" path="res://Assets/Audio/SFX/cAtSSounds/Bush Rustle 02 TEST.wav" id="37_a6jub"]
+[ext_resource type="AudioStream" uid="uid://36kphtmo4den" path="res://Assets/Audio/SFX/cAtSSounds/Bush Rustle 03 TEST.wav" id="38_fqjse"]
 [ext_resource type="AudioStream" uid="uid://ckcub35owvrjw" path="res://Assets/Audio/SFX/Amb Calm Outdoor Loop TEST.wav" id="38_is2sg"]
 [ext_resource type="AudioStream" uid="uid://vkbemw1gojnj" path="res://Assets/Audio/SFX/cAtSSounds/Cat Meow 01 TEST.wav" id="38_qwify"]
 [ext_resource type="Texture2D" uid="uid://bgc4qwwt6d4wa" path="res://Assets/Art/Items/FishingSpot.png" id="39_e8ucg"]
 [ext_resource type="AudioStream" uid="uid://df8u4hlp0l57f" path="res://Assets/Audio/SFX/Amb Hvy Wind Outdoor Loop TEST.wav" id="39_qwify"]
 [ext_resource type="AudioStream" uid="uid://buqlf4apn15cb" path="res://Assets/Audio/SFX/cAtSSounds/Cat Meow 02 TEST.wav" id="39_ry0cr"]
+[ext_resource type="AudioStream" uid="uid://c7mice3xrb8v2" path="res://Assets/Audio/SFX/cAtSSounds/Bush Rustle 04 TEST.wav" id="39_uq8sy"]
 [ext_resource type="AudioStream" uid="uid://deial8wy18muu" path="res://Assets/Audio/SFX/cAtSSounds/Cat Sad 01 TEST.wav" id="40_a6jub"]
 [ext_resource type="TileSet" uid="uid://clqujotswvt2f" path="res://Resources/Tilesets/CottageInterior.tres" id="40_cotts"]
 [ext_resource type="Texture2D" uid="uid://dxvv2eb1nhitj" path="res://Assets/Art/Environment/WorldElements/house_walls_side.png" id="41_house"]
@@ -79,13 +82,17 @@
 [ext_resource type="Texture2D" uid="uid://dv0jy8m520gtk" path="res://Assets/Art/Environment/WorldElements/house_walls.png" id="43_house"]
 [ext_resource type="Texture2D" uid="uid://dgona0rckatx0" path="res://Assets/Art/Environment/WorldElements/house_door.png" id="44_house"]
 [ext_resource type="Script" uid="uid://daoggem176bsa" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="44_ijo8c"]
+[ext_resource type="AudioStream" uid="uid://cucq13q3d8yi7" path="res://Assets/Audio/SFX/cAtSSounds/Drip 01 TESTv2.wav" id="44_w6w48"]
 [ext_resource type="Resource" uid="uid://cwgeht0vh7kqt" path="res://Resources/Items/rotten_food.tres" id="45_bn4n1"]
+[ext_resource type="AudioStream" uid="uid://dxv5ad2xus6up" path="res://Assets/Audio/SFX/cAtSSounds/Drip 02 TESTv2.wav" id="45_ff26i"]
 [ext_resource type="Texture2D" uid="uid://b81lqxhw4kqu3" path="res://Assets/Art/Environment/WorldElements/house_roof.png" id="45_house"]
 [ext_resource type="TileSet" uid="uid://c2lmwlu1vbe4n" path="res://Resources/Tilesets/SwitchablePaths.tres" id="45_lno2l"]
 [ext_resource type="TileSet" uid="uid://bwsgoayudyda8" path="res://Resources/Tilesets/Collision.tres" id="46_coll"]
 [ext_resource type="PackedScene" uid="uid://crwjv4iu6adi3" path="res://Scenes/Interactables/Horror/fisherman_head.tscn" id="46_gw1lt"]
 [ext_resource type="TileSet" uid="uid://b4g6jewbqsiab" path="res://Resources/Tilesets/SwitchableRocks.tres" id="46_h282k"]
 [ext_resource type="Resource" uid="uid://b5mwtpgoy36ju" path="res://Resources/Items/canned_food.tres" id="46_k5cnm"]
+[ext_resource type="AudioStream" uid="uid://dm57bbr6e5llu" path="res://Assets/Audio/SFX/cAtSSounds/Drip 03 TESTv2.wav" id="46_paebm"]
+[ext_resource type="AudioStream" uid="uid://bghfi1ox5dsuw" path="res://Assets/Audio/SFX/cAtSSounds/Drip 04 TESTv2.wav" id="47_27e81"]
 [ext_resource type="PackedScene" uid="uid://0yj48je76liy" path="res://Scenes/UI/Textbox/textbox.tscn" id="48_c8mgu"]
 [ext_resource type="Script" uid="uid://b8kw3ab2y7ieq" path="res://Scripts/Areas/MainWorld/house_roof_snow.gd" id="48_roofsc"]
 [ext_resource type="PackedScene" uid="uid://ilhcms2j1w5l" path="res://Scenes/Interactables/Horror/fisherman_corpse.tscn" id="49_ow7bd"]
@@ -522,11 +529,16 @@ window_volume_db = 0.0
 window_hearing_distance = 100.0
 bird_sounds = Array[AudioStream]([ExtResource("33_8jed3"), ExtResource("34_kdal6"), ExtResource("35_xb262")])
 first_bird_day = 0
-bush_sounds = Array[AudioStream]([ExtResource("36_7cnx4")])
+bush_sounds = Array[AudioStream]([ExtResource("36_7cnx4"), ExtResource("37_a6jub"), ExtResource("38_fqjse"), ExtResource("39_uq8sy")])
 bush_volume_db = -14.0
+bush_interval = Vector2(12, 30)
 cricket_sounds = Array[AudioStream]([ExtResource("37_34iop")])
 cats = [NodePath("../../World/Characters/Cat1_George"), NodePath("../../World/Characters/Cat2_Jorge")]
 ghost_meow_sounds = Array[AudioStream]([ExtResource("38_qwify"), ExtResource("39_ry0cr"), ExtResource("40_a6jub")])
+drip_sounds = Array[AudioStream]([ExtResource("44_w6w48"), ExtResource("45_ff26i"), ExtResource("46_paebm"), ExtResource("47_27e81")])
+drip_volume_db = 0.0
+drip_cluster_interval = Vector2(1, 20)
+drip_gap_interval = Vector2(0.2, 0.4)
 calm_outdoor_sound = ExtResource("38_is2sg")
 heavy_outdoor_sound = ExtResource("39_qwify")
 
@@ -678,7 +690,7 @@ style_statistic = NodePath("../../../StatisticList/SnowAmount")
 
 [node name="WorldElementsTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=916757985]
 z_index = -2
-tile_map_data = PackedByteArray("AABgAAkAAAABAAAAAABdAPn/AAACAAAAAABlAPL/AAACAAAAAABiAOv/AAABAAAAAABlAO7/AAABAAAAAABSAO7/AAABAAAAAABJAOT/AAABAAAAAABJAOX/AAAAAAAAAABCAOb/AAAAAAAAAABDAOb/AAABAAAAAABlAAoAAAAAAAAAAABmAAoAAAABAAAAAABrAAQAAAAAAAAAAABkAAIAAAABAAAAAABuAAwAAAAAAAAAAABxABUAAAABAAAAAAB5ABMAAAAAAAAAAAByABYAAAABAAAAAABaABgAAgAAAAAAAAB3AAsAAgAAAAAAAABdABAAAwADAA8AAABQAP3/AwAAAAQAAABoAAQABAAAAAAAAABgAPj/BAAAAAAAAAB0APn/BAAAAAAAAABlAPH/BAAAAAAAAABRAOb/BAAAAAAAAABHAOb/BAAAAAAAAABbAAMABAAAAAAAAABbAAQABAAAAAAAAABaAAQABAAAAAAAAABYAAUABAAAAAAAAABZAAUABAAAAAAAAABWAAMABAAAAAAAAABVAAEABAAAAAAAAABcAA0ABAABAAAAAABuABYABAABAAAAAABNAAMABAABAAAAAABPAO//BAABAAAAAABBAOT/BAABAAAAAABNANv/BAABAAAAAABUAN//BAABAAAAAABiANv/BAABAAAAAAB4AN7/BAABAAAAAAB4APb/BAABAAAAAAB6AAIABAABAAAAAAB7AAgABAABAAAAAAB7ABAABAABAAAAAAB6ABgABAABAAAAAABnAAkABAAAAAEAAABnAPv/BAABAAEAAABmAPX/BAABAAEAAABoAPX/BAABAAEAAABgAPL/BAABAAEAAABmABAABAABAAEAAABhABQABAABAAEAAABSABAABAABAAEAAABeAAcABAACAAEAAABzABMABAACAAEAAAA=")
+tile_map_data = PackedByteArray("AABgAAkAAAABAAAAAABdAPn/AAACAAAAAABlAPL/AAACAAAAAABiAOv/AAABAAAAAABlAO7/AAABAAAAAABSAO7/AAABAAAAAABJAOT/AAABAAAAAABJAOX/AAAAAAAAAABCAOb/AAAAAAAAAABDAOb/AAABAAAAAABlAAoAAAAAAAAAAABmAAoAAAABAAAAAABrAAQAAAAAAAAAAABkAAIAAAABAAAAAABuAAwAAAAAAAAAAABxABUAAAABAAAAAAB5ABMAAAAAAAAAAAByABYAAAABAAAAAABaABgAAgAAAAAAAAB3AAsAAgAAAAAAAABdABAAAwADAA8AAABoAAQABAAAAAAAAABgAPj/BAAAAAAAAAB0APn/BAAAAAAAAABlAPH/BAAAAAAAAABRAOb/BAAAAAAAAABHAOb/BAAAAAAAAABbAAMABAAAAAAAAABbAAQABAAAAAAAAABaAAQABAAAAAAAAABYAAUABAAAAAAAAABZAAUABAAAAAAAAABWAAMABAAAAAAAAABVAAEABAAAAAAAAABcAA0ABAABAAAAAABuABYABAABAAAAAABNAAMABAABAAAAAABPAO//BAABAAAAAABBAOT/BAABAAAAAABNANv/BAABAAAAAABUAN//BAABAAAAAABiANv/BAABAAAAAAB4AN7/BAABAAAAAAB4APb/BAABAAAAAAB6AAIABAABAAAAAAB7AAgABAABAAAAAAB7ABAABAABAAAAAAB6ABgABAABAAAAAABnAAkABAAAAAEAAABnAPv/BAABAAEAAABmAPX/BAABAAEAAABoAPX/BAABAAEAAABgAPL/BAABAAEAAABmABAABAABAAEAAABhABQABAABAAEAAABSABAABAABAAEAAABeAAcABAACAAEAAABzABMABAACAAEAAAA=")
 tile_set = ExtResource("20_m6uf5")
 
 [node name="InteractablesTileMapLayer" type="TileMapLayer" parent="World/Exterior" unique_id=66231197]
@@ -1182,6 +1194,7 @@ bedroom_mask = NodePath("../../../../Lighting/FishermanBedroomMask")
 day_manager = NodePath("../../../../Systems/DayManager")
 
 [node name="FoodStepAudioManager" parent="World/Characters/MainCharacterBody2D" index="7" unique_id=44612280 node_paths=PackedStringArray("footprint_parent")]
+volume_db = -22.0
 footprint_parent = NodePath("../../../Exterior/SophiaFootPrints")
 left_footprint = SubResource("AtlasTexture_f3rlp")
 right_footprint = SubResource("AtlasTexture_bfmqs")

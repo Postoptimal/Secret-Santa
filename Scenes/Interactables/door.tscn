@@ -13,9 +13,10 @@ script = ExtResource("1_83irr")
 door_sfx = ExtResource("2_j2o8d")
 unlock_sfx = ExtResource("3_j2o8d")
 locked_sfx = ExtResource("4_j2o8d")
-door_sound_duration = 0.0
-locked_sound_duration = 0.5
-door_volume_db = -8.0
+door_sound_duration = -4.0
+unlock_sound_duration = -2.0
+locked_sound_duration = -1.0
+door_volume_db = -10.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1938371566]
 

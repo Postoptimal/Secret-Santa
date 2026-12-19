@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cucq13q3d8yi7"
+path="res://.godot/imported/Drip 01 TESTv2.wav-a16b2af055168f2b6f6017d1c258a793.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/cAtSSounds/Drip 01 TESTv2.wav"
+dest_files=["res://.godot/imported/Drip 01 TESTv2.wav-a16b2af055168f2b6f6017d1c258a793.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
