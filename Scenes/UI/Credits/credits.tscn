@@ -6,7 +6,7 @@
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="3_orgit"]
 [ext_resource type="Texture2D" uid="uid://c6rgx2equ2k5k" path="res://Assets/Art/UI Stuff/Credits PP/Cube512 - Cube 512.png" id="5_m4ayf"]
 [ext_resource type="Texture2D" uid="uid://csstev73xrt2s" path="res://Assets/Art/Characters/128brainrot_taube.png" id="5_sha5a"]
-[ext_resource type="Texture2D" uid="uid://bc2vhekgxyrla" path="res://Assets/Art/UI Stuff/Credits PP/IMG_4048 - Jerry.png" id="6_ohr5b"]
+[ext_resource type="Texture2D" uid="uid://cqvf67lebr2wv" path="res://Assets/Art/UI Stuff/Credits PP/IMG_4066 - Jerry Luan.png" id="6_ptc7m"]
 [ext_resource type="Texture2D" uid="uid://hj67se23g0vy" path="res://Assets/Art/UI Stuff/Credits PP/Screenshot_4 - C Witteveen.png" id="7_sa3ct"]
 [ext_resource type="Texture2D" uid="uid://w77jqni3vhbh" path="res://Assets/Art/UI Stuff/Credits PP/IMG_4696 - Charles K..png" id="8_ohr5b"]
 [ext_resource type="Texture2D" uid="uid://ce775agnok8q3" path="res://Assets/Art/UI Stuff/Credits PP/christmas.png" id="9_bh47x"]
@@ -118,7 +118,7 @@ card_title = "Sephyrsan"
 card_description = "Director"
 title_font_size = 30
 description_font_size = 18
-picture_texture = ExtResource("6_ohr5b")
+picture_texture = ExtResource("6_ptc7m")
 
 [node name="Row_02" type="HBoxContainer" parent="scroll" unique_id=2017768810]
 layout_mode = 2
@@ -252,22 +252,7 @@ title_font_size = 30
 description_font_size = 18
 picture_texture = ExtResource("5_sha5a")
 
-[node name="Person_13" parent="scroll/Row_08" unique_id=1578904735 instance=ExtResource("2_nrxth")]
-layout_mode = 2
-mouse_filter = 1
-card_title = "nazz"
-card_description = "SFX"
-title_font_size = 30
-description_font_size = 18
-picture_texture = ExtResource("5_sha5a")
-
-[node name="Row_09" type="HBoxContainer" parent="scroll" unique_id=1359396517]
-layout_mode = 2
-size_flags_vertical = 6
-theme_override_constants/separation = 200
-alignment = 1
-
-[node name="Person_14" parent="scroll/Row_09" unique_id=1980095973 instance=ExtResource("2_nrxth")]
+[node name="Person_14" parent="scroll/Row_08" unique_id=1980095973 instance=ExtResource("2_nrxth")]
 layout_mode = 2
 mouse_filter = 1
 card_title = "banjobanana"
@@ -275,6 +260,12 @@ card_description = "Voice Acting"
 title_font_size = 30
 description_font_size = 18
 picture_texture = ExtResource("17_d7rb6")
+
+[node name="Row_09" type="HBoxContainer" parent="scroll" unique_id=1359396517]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 200
+alignment = 1
 
 [node name="Person_15" parent="scroll/Row_09" unique_id=445674265 instance=ExtResource("2_nrxth")]
 layout_mode = 2
@@ -285,13 +276,7 @@ title_font_size = 30
 description_font_size = 18
 picture_texture = ExtResource("17_ddw07")
 
-[node name="Row_10" type="HBoxContainer" parent="scroll" unique_id=334667316]
-layout_mode = 2
-size_flags_vertical = 6
-theme_override_constants/separation = 200
-alignment = 1
-
-[node name="Person_16" parent="scroll/Row_10" unique_id=2117878829 instance=ExtResource("2_nrxth")]
+[node name="Person_16" parent="scroll/Row_09" unique_id=2117878829 instance=ExtResource("2_nrxth")]
 layout_mode = 2
 mouse_filter = 1
 card_title = "googler"
@@ -299,6 +284,12 @@ card_description = "Art"
 title_font_size = 30
 description_font_size = 18
 picture_texture = ExtResource("5_sha5a")
+
+[node name="Row_10" type="HBoxContainer" parent="scroll" unique_id=334667316]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 200
+alignment = 1
 
 [node name="Person_17" parent="scroll/Row_10" unique_id=164226116 instance=ExtResource("2_nrxth")]
 layout_mode = 2
