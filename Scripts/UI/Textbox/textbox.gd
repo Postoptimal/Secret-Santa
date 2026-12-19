@@ -15,12 +15,14 @@ signal sequence_completed
 
 @onready var narrative_panel: PanelContainer = $PanelContainer
 @onready var textbox: RichTextLabel = %Textbox
-@onready var marker: Polygon2D = $PanelContainer/Marker
+@onready var marker: AnimatedSprite2D = $PanelContainer/Marker
+
 
 @onready var document_panel: PanelContainer = $DocumentPanel
 @onready var document_title: Label = $DocumentPanel/VBoxContainer/Title
 @onready var document_left: RichTextLabel = $DocumentPanel/VBoxContainer/Columns/Left
 @onready var document_right: RichTextLabel = $DocumentPanel/VBoxContainer/Columns/Right
+@onready var belonging_hint: Label = $DocumentPanel/VBoxContainer/Hints/BelongingHint
 
 const PAUSE_CHARACTERS: Array[String] = [
 	"!", ".", "-", "?"
@@ -84,10 +86,12 @@ func show_line(id: String, prose_override: String = "") -> bool:
 	document_mode = false
 
 	document_panel.hide()
+	
 	narrative_panel.show()
+	var tween = create_tween()
+	tween.tween_property(narrative_panel, "position", Vector2(0.0, 231), 0.5).set_trans(Tween.TRANS_CUBIC)
 
 	open_interface()
-
 	current_id = id
 	change_line(prose)
 
@@ -158,10 +162,12 @@ func show_document(
 		)
 
 		document_right.show()
+		belonging_hint.show()
 	else:
 		document_left.text = "\n\n".join(passages)
 		document_right.text = ""
 		document_right.hide()
+		belonging_hint.hide()
 
 	document_panel.show()
 
@@ -202,7 +208,7 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if document_mode:
-		close_textbox()
+		close_textbox("document")
 		return
 
 	if animate_text:
@@ -278,13 +284,13 @@ func advance_line() -> void:
 	var next_id: String = NovelScript.get_next_text(current_id)
 
 	if next_id.is_empty():
-		close_textbox()
+		close_textbox("narrative")
 		return
 
 	var prose: String = NovelScript.get_text(next_id)
 
 	if prose.strip_edges().is_empty():
-		close_textbox()
+		close_textbox("narrative")
 		return
 
 	current_id = next_id
@@ -306,7 +312,7 @@ func finish_text_animation() -> void:
 	marker.show()
 
 
-func close_textbox() -> void:
+func close_textbox(type:String) -> void:
 	if not is_open or is_closing:
 		return
 
@@ -315,7 +321,10 @@ func close_textbox() -> void:
 
 	stop_typing_audio()
 	sentence_pause_timer.stop()
-
+	if type == "narrative":
+		var tween = create_tween()
+		tween.tween_property(narrative_panel, "position", Vector2(0.0, 359), 0.5).set_trans(Tween.TRANS_CUBIC)
+		await tween.finished
 	marker.hide()
 	document_panel.hide()
 	hide()

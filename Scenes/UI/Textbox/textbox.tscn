@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://b8hb0rl0fh8n3" path="res://Scripts/UI/Textbox/textbox.gd" id="1_rd8sq"]
 [ext_resource type="AudioStream" uid="uid://dtt2hqxwbk0mu" path="res://Assets/Audio/SFX/Typewriter/Typewriter Single 01 TEST.wav" id="2_jjrk1"]
 [ext_resource type="AudioStream" uid="uid://c68lf4jup141p" path="res://Assets/Audio/SFX/Typewriter/Typewriter Single 02 TEST.wav" id="3_d27gc"]
+[ext_resource type="Texture2D" uid="uid://drm1l4k5p6xog" path="res://Assets/Art/UI Stuff/Textbox.png" id="4_d27gc"]
+[ext_resource type="Texture2D" uid="uid://sywo5ujlomd7" path="res://Assets/Art/UI Stuff/Taskbox.png" id="4_x465q"]
+[ext_resource type="Texture2D" uid="uid://dbqhyepl6am7j" path="res://Assets/Art/UI Stuff/Marker.png" id="5_hh7cb"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rd8sq"]
 random_pitch = 1.0656005
@@ -11,22 +14,58 @@ streams_count = 2
 stream_0/stream = ExtResource("2_jjrk1")
 stream_1/stream = ExtResource("3_d27gc")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukqxg"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
-bg_color = Color(0.8980392, 0.8352941, 0.7019608, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hh7cb"]
+content_margin_left = 384.0
+content_margin_top = 34.0
+content_margin_right = 379.0
+content_margin_bottom = 24.0
+texture = ExtResource("4_x465q")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w51f7"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.08627451, 0.13333334, 0.07058824, 0.5372549)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_opejl"]
+content_margin_left = 70.0
+content_margin_top = 64.0
+content_margin_right = 75.0
+texture = ExtResource("4_d27gc")
+region_rect = Rect2(3, 102.5, 317, 77.5)
 
 [sub_resource type="Theme" id="Theme_xef34"]
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_w51f7")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_opejl")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x465q"]
+atlas = ExtResource("5_hh7cb")
+region = Rect2(0, 0, 22, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ts2ge"]
+atlas = ExtResource("5_hh7cb")
+region = Rect2(22, 0, 22, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnmsg"]
+atlas = ExtResource("5_hh7cb")
+region = Rect2(0, 8, 22, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52tgh"]
+atlas = ExtResource("5_hh7cb")
+region = Rect2(22, 8, 22, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2aut5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x465q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ts2ge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rnmsg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52tgh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Textbox" type="CanvasLayer" unique_id=1986213271]
 layer = 60
@@ -34,14 +73,14 @@ script = ExtResource("1_rd8sq")
 typing_sound = SubResource("AudioStreamRandomizer_rd8sq")
 characters_per_sound = 3
 
-[node name="DocumentPanel" type="PanelContainer" parent="." unique_id=604151246]
+[node name="DocumentPanel" type="PanelContainer" parent="." unique_id=2016710632]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
-theme_override_styles/panel = SubResource("StyleBoxFlat_ukqxg")
+theme_override_styles/panel = SubResource("StyleBoxTexture_hh7cb")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="DocumentPanel" unique_id=357141225]
 layout_mode = 2
@@ -57,7 +96,7 @@ horizontal_alignment = 1
 [node name="Columns" type="HBoxContainer" parent="DocumentPanel/VBoxContainer" unique_id=1933833630]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 16
+theme_override_constants/separation = 48
 
 [node name="Left" type="RichTextLabel" parent="DocumentPanel/VBoxContainer/Columns" unique_id=1569560382]
 layout_mode = 2
@@ -66,6 +105,7 @@ theme_override_colors/default_color = Color(0.21176471, 0.16862746, 0.13333334, 
 theme_override_constants/line_separation = 1
 theme_override_font_sizes/normal_font_size = 12
 text = "test text"
+horizontal_alignment = 1
 
 [node name="Right" type="RichTextLabel" parent="DocumentPanel/VBoxContainer/Columns" unique_id=1449397174]
 layout_mode = 2
@@ -74,20 +114,34 @@ theme_override_colors/default_color = Color(0.21176471, 0.16862746, 0.13333334, 
 theme_override_constants/line_separation = 1
 theme_override_font_sizes/normal_font_size = 12
 text = "test text"
+horizontal_alignment = 1
 
-[node name="CloseHint" type="Label" parent="DocumentPanel/VBoxContainer" unique_id=1930232932]
+[node name="Hints" type="HBoxContainer" parent="DocumentPanel/VBoxContainer" unique_id=1598898981]
+layout_mode = 2
+theme_override_constants/separation = 244
+
+[node name="CloseHint" type="Label" parent="DocumentPanel/VBoxContainer/Hints" unique_id=1930232932]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.47058824, 0.39215687, 0.3137255, 1)
 theme_override_font_sizes/font_size = 10
 text = "Press Space to close"
-horizontal_alignment = 1
+
+[node name="BelongingHint" type="Label" parent="DocumentPanel/VBoxContainer/Hints" unique_id=304972471]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47058824, 0.39215687, 0.3137255, 1)
+theme_override_font_sizes/font_size = 10
+text = "Would he appreciate it if I 
+took care of his 
+tools as well?"
+horizontal_alignment = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=761841377]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -129.0
+offset_top = -1.0
+offset_bottom = 128.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = SubResource("Theme_xef34")
@@ -95,11 +149,16 @@ theme = SubResource("Theme_xef34")
 [node name="Textbox" type="RichTextLabel" parent="PanelContainer" unique_id=1791254458]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/default_color = Color(0.21176471, 0.16862746, 0.13333334, 1)
 bbcode_enabled = true
-text = "Absolute rough nights"
+text = "Absolute rough nights. Test test test test test test test test test test test test eeeee"
+visible_characters_behavior = 1
 
-[node name="Marker" type="Polygon2D" parent="PanelContainer" unique_id=672371702]
-polygon = PackedVector2Array(600, 97, 632, 110, 600, 120)
+[node name="Marker" type="AnimatedSprite2D" parent="PanelContainer" unique_id=766878117]
+position = Vector2(565, 123)
+sprite_frames = SubResource("SpriteFrames_2aut5")
+autoplay = "default"
+frame_progress = 0.24637164
 
 [node name="SentencePauseTimer" type="Timer" parent="." unique_id=2147212018]
 wait_time = 0.1
