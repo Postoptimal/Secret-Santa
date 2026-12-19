@@ -50,6 +50,12 @@ class_name AmbienceManager
 @export var ghost_meow_volume_db := -23.0
 @export var ghost_meow_interval := Vector2(25.0, 60.0)
 
+@export_group("Cottage Drips")
+@export var drip_sounds: Array[AudioStream] = []
+@export var drip_volume_db := -27.0
+@export var drip_cluster_interval := Vector2(12.0, 30.0)
+@export var drip_gap_interval := Vector2(0.20, 0.85)
+
 @export_group("Wildlife Panning")
 @export var ambient_pan_distance := Vector2(45.0, 150.0)
 @export_range(0.0, 3.0, 0.1) var ambient_panning_strength := 1.8
@@ -88,13 +94,15 @@ var birds := AmbientCue.new()
 var bushes := AmbientCue.new()
 var crickets := AmbientCue.new()
 var ghost_meows := AmbientCue.new()
+var drips := AmbientCue.new()
+var drips_remaining := 0
 var current_background: AudioStream
 
 
 func _ready() -> void:
 	setup_wind()
 
-	for cue in [birds, bushes, crickets, ghost_meows]:
+	for cue in [birds, bushes, crickets, ghost_meows, drips]:
 		cue.audio = AudioStreamPlayer2D.new()
 		cue.audio.bus = &"SFX"
 		cue.audio.attenuation = 0.0
@@ -103,6 +111,8 @@ func _ready() -> void:
 		add_child(cue.audio)
 		
 	ghost_meows.audio.bus = &"Ghost"
+	if AudioServer.get_bus_index(&"Drips") != -1:
+		drips.audio.bus = &"Drips"
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(player) or not is_instance_valid(day_manager) or not is_instance_valid(warmth_manager):
@@ -111,6 +121,7 @@ func _process(delta: float) -> void:
 	update_wind()
 	update_outdoor_ambience(delta)
 	update_ghost_meows(delta)
+	update_drips(delta)
 
 
 func _exit_tree() -> void:
@@ -142,7 +153,7 @@ func get_random_sound(
 
 func can_play_ambience() -> bool:
 	return (
-		day_manager.timer_running
+		(day_manager.timer_running or day_manager.is_introduction)
 		and not day_manager.is_epilogue
 		and not SceneManager.is_changing_scene
 	)
@@ -186,13 +197,13 @@ func update_outdoor_ambience(delta: float) -> void:
 
 	update_cue(
 		bushes, bush_sounds,
-		outdoors and day >= 1,
+		outdoors and day >= 0,
 		bush_interval, bush_volume_db, delta
 	)
 
 	update_cue(
 		crickets, cricket_sounds,
-		outdoors and day >= 1 and day <= last_cricket_day and night and not storm,
+		outdoors and day >= 0 and day <= last_cricket_day and night and not storm,
 		cricket_interval, cricket_volume_db, delta
 	)
 
@@ -203,7 +214,7 @@ func update_outdoor_ambience(delta: float) -> void:
 		if storm:
 			background = heavy_outdoor_sound
 			background_volume = heavy_outdoor_volume_db
-		elif day >= 1 and day <= last_calm_day:
+		elif day >= 0 and day <= last_calm_day:
 			background = calm_outdoor_sound
 
 	update_background(background, background_volume)
@@ -223,22 +234,33 @@ func update_cue(
 
 	if not cue.active:
 		cue.active = true
-		cue.time_remaining = randf_range(minf(interval.x, interval.y), maxf(interval.x, interval.y))
+		cue.time_remaining = random_interval(interval)
 
 	cue.time_remaining -= delta
 
 	if cue.time_remaining > 0.0:
 		return
 
-	cue.time_remaining = randf_range(minf(interval.x, interval.y), maxf(interval.x, interval.y))
+	cue.time_remaining = random_interval(interval)
 
 	if cue.audio.playing:
 		return
 
+	play_cue(cue, sounds, volume)
+
+
+func play_cue(
+	cue: AmbientCue,
+	sounds: Array[AudioStream],
+	volume: float,
+	reposition: bool = true
+) -> bool:
 	var sound := get_random_sound(sounds, cue.last_sound)
 
-	if sound != null:
-		cue.last_sound = sound
+	if sound == null:
+		return false
+
+	if reposition:
 		var distance := randf_range(
 			minf(ambient_pan_distance.x, ambient_pan_distance.y),
 			maxf(ambient_pan_distance.x, ambient_pan_distance.y)
@@ -248,9 +270,60 @@ func update_cue(
 		cue.audio.global_position = player.global_position + Vector2(
 			side * distance, randf_range(-20.0, 20.0)
 		)
-		cue.audio.stream = sound
-		cue.audio.volume_db = volume
-		cue.audio.play()
+
+	cue.last_sound = sound
+	cue.audio.stream = sound
+	cue.audio.volume_db = volume
+	cue.audio.play()
+	return true
+
+
+# COTTAGE DRIPS
+
+func update_drips(delta: float) -> void:
+	var allowed := (
+		can_play_ambience()
+		and day_manager.current_day >= 0
+		and warmth_manager.current_location == WarmthManager.Location.COTTAGE
+	)
+
+	if not allowed or drip_sounds.is_empty():
+		stop_cue(drips)
+		drips_remaining = 0
+		return
+
+	if not drips.active:
+		drips.active = true
+		drips.time_remaining = random_interval(drip_cluster_interval)
+
+	# Leave actual silence between sounds, even with different clip lengths.
+	if drips.audio.playing:
+		return
+
+	drips.time_remaining -= delta
+
+	if drips.time_remaining > 0.0:
+		return
+
+	var new_cluster := drips_remaining == 0
+
+	if new_cluster:
+		var roll := randf()
+		drips_remaining = 1 if roll < 0.65 else (2 if roll < 0.93 else 3)
+
+	if not play_cue(drips, drip_sounds, drip_volume_db, new_cluster):
+		drips_remaining = 0
+		drips.time_remaining = random_interval(drip_cluster_interval)
+		return
+
+	drips_remaining -= 1
+	drips.time_remaining = random_interval(
+		drip_gap_interval if drips_remaining > 0 else drip_cluster_interval
+	)
+
+
+func random_interval(interval: Vector2) -> float:
+	return randf_range(minf(interval.x, interval.y), maxf(interval.x, interval.y))
 
 
 func stop_cue(cue: AmbientCue) -> void:

@@ -60,6 +60,14 @@ extends Node2D
 @export_range(0.0, 0.5) var flicker_strength := 0.08
 @export var flicker_speed := 3.0
 
+@export_group("Hearth Hallucinations")
+@export var hearth_hallucination_day := 6
+@export_range(0.01, 1.0) var hearth_hallucination_threshold := 0.75
+@export var hearth_hallucination_duration := 1.2
+@export var hearth_hallucination_interval := 25.0
+@export var critical_hearth_interval := 6.0
+@export_range(0.0, 1.0) var maximum_hearth_dim := 0.95
+
 @export_group("Outdoor Visibility")
 @export var clear_night_radius := 55.0
 @export var snowy_day_radius := 57.5
@@ -89,6 +97,9 @@ var snow_amount := 0.0
 var blizzard_amount := 0.0
 var fog_colour := Color.WHITE
 var sunlight_visibility := 0.0
+var hearth_disturbance_remaining := 0.0
+var hearth_disturbance_wait := -1.0
+var hearth_flame_base_alpha := -1.0
 
 func _ready() -> void:
 	if day_manager == null or warmth_manager == null or hearth == null:
@@ -279,7 +290,68 @@ func _update_hearth(delta: float) -> void:
 	hearth_light.enabled = hearth_visibility > 0.0
 	var t := animation_time * flicker_speed
 	var flicker := sin(t * 2.3) * 0.5 + sin(t * 4.7) * 0.3 + sin(t * 7.1) * 0.2
-	hearth_light.energy = hearth_energy * _smooth(hearth_visibility) * (1.0 + flicker * flicker_strength)
+	var disturbance := get_hearth_disturbance(delta, lit)
+	hearth_light.energy = hearth_energy * _smooth(hearth_visibility) * (1.0 + flicker * flicker_strength) * disturbance
+
+	if is_instance_valid(hearth.flames):
+		if hearth_flame_base_alpha < 0.0:
+			hearth_flame_base_alpha = hearth.flames.self_modulate.a
+
+		hearth.flames.self_modulate.a = hearth_flame_base_alpha * disturbance
+
+
+func get_hearth_disturbance(delta: float, lit: bool) -> float:
+	var sanity_manager := hearth.sanity_manager
+	var intensity := 0.0
+
+	if (
+		lit
+		and is_instance_valid(sanity_manager)
+		and day_manager.current_day >= hearth_hallucination_day
+		and not day_manager.is_epilogue
+		and day_manager.timer_running
+		and warmth_manager.current_location == WarmthManager.Location.COTTAGE
+	):
+		intensity = clampf(
+			(hearth_hallucination_threshold - sanity_manager.get_sanity_ratio())
+			/ maxf(hearth_hallucination_threshold, 0.001),
+			0.0,
+			1.0
+		)
+
+	if intensity <= 0.0:
+		hearth_disturbance_remaining = 0.0
+		hearth_disturbance_wait = -1.0
+		return 1.0
+
+	if hearth_disturbance_remaining > 0.0:
+		hearth_disturbance_remaining = maxf(0.0, hearth_disturbance_remaining - delta)
+
+		var progress := 1.0 - hearth_disturbance_remaining / maxf(hearth_hallucination_duration, 0.001)
+		var envelope := smoothstep(0.0, 0.06, progress) * (
+			1.0 - smoothstep(0.94, 1.0, progress)
+		)
+
+		var pulse := 0.95 + sin(progress * TAU * 2.0) * 0.05
+		var strength := pow(intensity, 0.30)
+
+		return 1.0 - envelope * pulse * strength * maximum_hearth_dim
+
+	if hearth_disturbance_wait < 0.0:
+		hearth_disturbance_wait = lerpf(
+			hearth_hallucination_interval,
+			critical_hearth_interval,
+			intensity
+		) * randf_range(0.8, 1.2)
+
+	hearth_disturbance_wait -= delta
+
+	if hearth_disturbance_wait <= 0.0:
+		hearth_disturbance_remaining = hearth_hallucination_duration
+		hearth_disturbance_wait = -1.0
+
+	return 1.0
+
 
 func _update_fog(outdoors: bool, weather: Dictionary, darkness: float, weight: float) -> void:
 	if fog_material == null or outdoor_visibility == null:
