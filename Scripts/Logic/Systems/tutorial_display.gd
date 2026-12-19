@@ -9,6 +9,7 @@ class_name TutorialDisplay
 @export var bottom_margin := 12.0
 
 var hint_label: Label
+var inventory_bar: InventoryBar
 
 
 func setup_display(label_height: float) -> void:
@@ -37,6 +38,24 @@ func setup_display(label_height: float) -> void:
 	hide()
 
 
+func get_idle_visibility() -> float:
+	if not is_instance_valid(inventory_bar):
+		var manager := get_parent() as IntroductionManager
+
+		if manager == null or not is_instance_valid(manager.warmth_manager):
+			return 0.0
+
+		var player := manager.warmth_manager.get_parent()
+		inventory_bar = player.get_node_or_null(
+			"InventoryCanvas/InventoryBar"
+		) as InventoryBar
+
+	if not is_instance_valid(inventory_bar):
+		return 0.0
+
+	return inventory_bar.idle_visibility
+
+
 func combine_hints(messages: Array) -> String:
 	var hints := PackedStringArray()
 
@@ -48,4 +67,7 @@ func combine_hints(messages: Array) -> String:
 
 
 func tutorial_hint(action_name: String, text_id: String) -> String:
-	return InputSettings.get_tutorial_hint(action_name, NovelScript.get_text(text_id))
+	return InputSettings.get_tutorial_hint(
+		action_name,
+		NovelScript.get_text(text_id)
+	)
