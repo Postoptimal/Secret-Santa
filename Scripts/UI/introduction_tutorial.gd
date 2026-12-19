@@ -126,4 +126,6 @@ func show_hint(message: String) -> void:
 		introduction_manager.get_pause_tutorial_hint()
 	])
 
+	hint_label.modulate.a = 1.0
+
 	show()

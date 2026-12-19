@@ -87,10 +87,16 @@ func get_reaction(target: Area2D) -> Reaction:
 	if target is CatInteraction:
 		return Reaction.HORROR if target.is_horror_interaction(inventory) else Reaction.HEART
 
-	if target.is_in_group(&"indicator_heart"):
-		return Reaction.HEART
-
 	if target.is_in_group(&"day_zero_fisherman"):
+		var branko := target.get_parent() as Fisherman
+
+		if is_instance_valid(branko) and is_instance_valid(branko.day_manager):
+			if branko.day_manager.current_day >= 3:
+				return Reaction.HEART
+
+		return Reaction.FAMILIAR if has_interacted_before(target) else Reaction.QUESTION
+
+	if target.is_in_group(&"indicator_heart"):
 		return Reaction.HEART
 
 	if target is FishermanHead:
@@ -121,6 +127,35 @@ func get_reaction(target: Area2D) -> Reaction:
 	return Reaction.QUESTION
 
 
+func get_item_familiarity_key(item: ItemResource) -> Variant:
+	if not item.item_id.is_empty():
+		return item.item_id
+
+	return item
+
+
+func get_interactable_familiarity_key(target: Area2D) -> String:
+	if target is ResourceSource:
+		var output: ItemResource = target.output_item
+
+		if output != null:
+			return "resource_source:%s:%s:%s" % [
+				output.item_id,
+				target.required_item_id,
+				target.collection_animation
+			]
+
+	if target is Storage:
+		return "storage:%d" % target.accepted_category
+
+	var target_script := target.get_script() as Script
+
+	if target_script != null:
+		return target_script.resource_path
+
+	return target.get_class()
+
+
 func has_interacted_before(target: Area2D) -> bool:
 	if target is InteractableAreaPickup:
 		var item: ItemResource = target.get_item_resource()
@@ -128,14 +163,13 @@ func has_interacted_before(target: Area2D) -> bool:
 		if item == null:
 			return false
 
-		return familiar_items.has(item)
+		return familiar_items.has(get_item_familiarity_key(item))
 
 	if target is ReadableObject:
-		if target.has_been_read:
-			return true
+		return target.has_been_read
 
 	return familiar_interactables.has(
-		target.get_instance_id()
+		get_interactable_familiarity_key(target)
 	)
 
 
@@ -147,12 +181,15 @@ func mark_interaction(target: Area2D) -> void:
 		var item: ItemResource = target.get_item_resource()
 
 		if item != null:
-			familiar_items[item] = true
+			familiar_items[get_item_familiarity_key(item)] = true
 
 		return
 
+	if target is ReadableObject:
+		return
+
 	familiar_interactables[
-		target.get_instance_id()
+		get_interactable_familiarity_key(target)
 	] = true
 
 
@@ -171,7 +208,7 @@ func interact() -> bool:
 
 		if picked_up:
 			if item != null:
-				familiar_items[item] = true
+				familiar_items[get_item_familiarity_key(item)] = true
 
 			play_interaction_animation()
 
@@ -188,7 +225,6 @@ func interact() -> bool:
 
 			return entered
 
-		# Capture the reaction first: discovering the head can change its reaction.
 		var reaction := get_reaction(target)
 		var interacted: bool = target.do_interactable_interaction(inventory)
 

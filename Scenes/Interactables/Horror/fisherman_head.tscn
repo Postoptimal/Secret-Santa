@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rjw7dlv3fa46" path="res://Scripts/Interactables/Horror/fisherman_head.gd" id="1_3hamu"]
 [ext_resource type="Texture2D" uid="uid://durl5lk42q1cq" path="res://Assets/Art/Resources/fish.png" id="2_38f2m"]
-[ext_resource type="AudioStream" uid="uid://cujtg8fmfkmki" path="res://Assets/Audio/SFX/hallo.wav" id="3_bnwef"]
+[ext_resource type="AudioStream" uid="uid://c1hrspxtdabk8" path="res://Assets/Audio/SFX/cAtSSounds/humforjeroxia.ogg" id="3_bnwef"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ka624"]
 
@@ -36,4 +36,4 @@ texture_scale = 0.5
 stream = ExtResource("3_bnwef")
 volume_db = 10.0
 max_distance = 180.0
-bus = &"SFX"
+bus = &"Ghost"
