@@ -1,6 +1,8 @@
 
 shader_type canvas_item;
 
+#include "res://Shaders/OutlineShaders/interaction_outline.gdshaderinc"
+
 uniform float cold_amount : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 cold_colour : source_color = vec4(0.72, 0.88, 1.0, 1.0);
 uniform float cold_shiver_offset = 0.0;
@@ -78,4 +80,6 @@ void fragment() {
 		mix(original.rgb, frozen_colour, cold_amount),
 		original.a
 	);
+
+	COLOR = apply_interaction_outline(TEXTURE, UV, TEXTURE_PIXEL_SIZE, COLOR);
 }

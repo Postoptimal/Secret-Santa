@@ -141,6 +141,7 @@
 [ext_resource type="Texture2D" uid="uid://dyr8pa7uames4" path="res://Assets/Art/Environment/blood_splatters.png" id="109_3y3q2"]
 [ext_resource type="Shader" uid="uid://dd7hi8ojdcxra" path="res://Shaders/Lighting/godrays.gdshader" id="109_bvbcq"]
 [ext_resource type="Script" uid="uid://cwdhwckwfxdnh" path="res://Scripts/Events/day_visibility.gd" id="110_mnhym"]
+[ext_resource type="Script" uid="uid://dq0gbgrhv1ov6" path="res://Scripts/Logic/TilesetSwitchingTiles/outline_tile_map_layer.gd" id="90_outlay"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ehqey"]
 random_pitch = 1.0594631
@@ -980,6 +981,7 @@ y_sort_enabled = true
 tile_map_data = PackedByteArray("AAD2//z/AAAAAAIAAAAFAPz/AAAAAAIAAAAGAPz/AAAAAAIAAAAOAPz/AAAAAAIAAAAPAPz/AAAAAAIAAADx//3/AAAAAAcAAADy//3/AAABAAcAAADz//3/AAACABEAAAD0//3/AAABABEAAAD2//3/AAAAAAMAAAAFAP3/AAAAAAMAAAAGAP3/AAAAAAMAAAAMAP3/AgAAAAAAAAAOAP3/AAAAAAMAAAAPAP3/AAAAAAMAAAAMAP7/AAAEAAkAAAD//wIAAgACAAAAAAAAAAIAAgADAAAAAAABAAIAAgAEAAAAAAD//wMAAgACAAIAAAAAAAMAAgADAAIAAAABAAMAAgAEAAIAAAANAAMAAAABABEAAAAAAAQAAAAEAAkAAAAHAAUAAAADABAAAAAFAAYAAAAEABEAAAAGAAYAAAAEABAAAAAHAAYAAAADABEAAAAFAAIAAgAAAAAAAAAKAP3/AgAAAAAAAAALAP3/AgAAAAAAAAD3//3/AAAEAAoAAAA=")
 tile_set = ExtResource("40_cotts")
 metadata/_edit_lock_ = true
+script = ExtResource("90_outlay")
 
 [node name="CottageCollisionTileMapLayer" type="TileMapLayer" parent="World/Cottage" unique_id=1820333873]
 tile_map_data = PackedByteArray("AAD7//3/AAAAAA4AFwD+//3/AAAAAA4AFQAAAP3/AAAAAA4AFgD7//7/AAAAAA4AGAAOAAMAAAAAAA4AGQAPAAMAAAAAAA4AGgA=")
@@ -1032,12 +1034,14 @@ position = Vector2(-73, 60)
 day_manager = NodePath("../../../Systems/DayManager")
 cooked_food = ExtResource("10_es6iu")
 
-[node name="DiningTable" parent="World/Cottage" unique_id=1803890707 node_paths=PackedStringArray("day_manager", "hunger_manager", "sanity_manager", "fisherman") instance=ExtResource("11_es6iu")]
+[node name="DiningTable" parent="World/Cottage" unique_id=1803890707 node_paths=PackedStringArray("day_manager", "hunger_manager", "sanity_manager", "fisherman", "outline_tile_layer") instance=ExtResource("11_es6iu")]
 position = Vector2(7, 39)
 day_manager = NodePath("../../../Systems/DayManager")
 hunger_manager = NodePath("../../Characters/MainCharacterBody2D/HungerManager")
 sanity_manager = NodePath("../../Characters/MainCharacterBody2D/SanityManager")
 fisherman = NodePath("../../Characters/Fisherman")
+outline_tile_layer = NodePath("../CottageFurnitureTileMapLayer")
+outline_tile_cells = Array[Vector2i]([Vector2i(-1, 2), Vector2i(0, 2), Vector2i(1, 2), Vector2i(-1, 3), Vector2i(0, 3), Vector2i(1, 3)])
 
 [node name="CatSadSleep" type="Marker2D" parent="World/Cottage/DiningTable" unique_id=1759098641]
 position = Vector2(0, -9)
@@ -1398,35 +1402,39 @@ position = Vector2(-95, -23)
 
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 
-[node name="InsideDoorToOutside" parent="World/Doors" unique_id=1975151513 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
+[node name="InsideDoorToOutside" parent="World/Doors" unique_id=1975151513 node_paths=PackedStringArray("destination", "day_manager", "outline_nodes") instance=ExtResource("12_4e4y2")]
 position = Vector2(8, 104)
 destination = NodePath("../OutsideDestinationFromIn")
 day_manager = NodePath("../../../Systems/DayManager")
+outline_nodes = [NodePath("../../Cottage/CottageFrontDoor")]
 
 [node name="InsideDestination" type="Marker2D" parent="World/Doors" unique_id=355987725]
 position = Vector2(8, 84)
 
-[node name="OutsideDoorToInside" parent="World/Doors" unique_id=1192249356 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
+[node name="OutsideDoorToInside" parent="World/Doors" unique_id=1192249356 node_paths=PackedStringArray("destination", "day_manager", "outline_nodes") instance=ExtResource("12_4e4y2")]
 position = Vector2(1312, -60)
 destination = NodePath("../InsideDestination")
 day_manager = NodePath("../../../Systems/DayManager")
 destination_location = 1
+outline_nodes = [NodePath("../../Exterior/House/Main/Door")]
 
 [node name="OutsideDestinationFromIn" type="Marker2D" parent="World/Doors" unique_id=224953209]
 position = Vector2(1312, -40)
 
-[node name="OutsideToShed" parent="World/Doors" unique_id=1481991819 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
+[node name="OutsideToShed" parent="World/Doors" unique_id=1481991819 node_paths=PackedStringArray("destination", "day_manager", "outline_nodes") instance=ExtResource("12_4e4y2")]
 position = Vector2(1102, -248)
 destination = NodePath("../ShedDestinationFromOutside")
 day_manager = NodePath("../../../Systems/DayManager")
 locked = true
 key_id = &"shed_key"
 destination_location = 2
+outline_nodes = [NodePath("../../Exterior/ShedExterior/ShedFrontDoor")]
 
-[node name="ShedToOutside" parent="World/Doors" unique_id=1238481560 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
+[node name="ShedToOutside" parent="World/Doors" unique_id=1238481560 node_paths=PackedStringArray("destination", "day_manager", "outline_nodes") instance=ExtResource("12_4e4y2")]
 position = Vector2(8, 452)
 destination = NodePath("../OutsideDestinationFromShed")
 day_manager = NodePath("../../../Systems/DayManager")
+outline_nodes = [NodePath("../../Shed/ShedFrontDoor")]
 
 [node name="OutsideDestinationFromShed" type="Marker2D" parent="World/Doors" unique_id=1765047310]
 position = Vector2(1102, -226)

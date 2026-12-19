@@ -1,5 +1,5 @@
 @tool
-extends TileMapLayer
+extends OutlineTileMapLayer
 
 @export var switch_distance: int
 @export var style_statistic: StatisticEnum
