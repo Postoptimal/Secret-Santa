@@ -44,6 +44,12 @@ class_name AmbienceManager
 @export var cricket_volume_db := -30.0
 @export var cricket_interval := Vector2(8.0, 20.0)
 
+@export_group("Ghost Meows")
+@export var cats: Array[Cat] = []
+@export var ghost_meow_sounds: Array[AudioStream] = []
+@export var ghost_meow_volume_db := -23.0
+@export var ghost_meow_interval := Vector2(25.0, 60.0)
+
 @export_group("Wildlife Panning")
 @export var ambient_pan_distance := Vector2(45.0, 150.0)
 @export_range(0.0, 3.0, 0.1) var ambient_panning_strength := 1.8
@@ -81,20 +87,22 @@ class AmbientCue:
 var birds := AmbientCue.new()
 var bushes := AmbientCue.new()
 var crickets := AmbientCue.new()
+var ghost_meows := AmbientCue.new()
 var current_background: AudioStream
 
 
 func _ready() -> void:
 	setup_wind()
 
-	for cue in [birds, bushes, crickets]:
+	for cue in [birds, bushes, crickets, ghost_meows]:
 		cue.audio = AudioStreamPlayer2D.new()
 		cue.audio.bus = &"SFX"
 		cue.audio.attenuation = 0.0
 		cue.audio.max_distance = 1000.0
 		cue.audio.panning_strength = ambient_panning_strength
 		add_child(cue.audio)
-
+		
+	ghost_meows.audio.bus = &"Ghost"
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(player) or not is_instance_valid(day_manager) or not is_instance_valid(warmth_manager):
@@ -102,6 +110,7 @@ func _process(delta: float) -> void:
 
 	update_wind()
 	update_outdoor_ambience(delta)
+	update_ghost_meows(delta)
 
 
 func _exit_tree() -> void:
@@ -131,12 +140,34 @@ func get_random_sound(
 
 # OUTDOOR AMBIENCE
 
-func can_play_outdoors() -> bool:
+func can_play_ambience() -> bool:
 	return (
 		day_manager.timer_running
 		and not day_manager.is_epilogue
-		and warmth_manager.current_location == WarmthManager.Location.OUTDOORS
 		and not SceneManager.is_changing_scene
+	)
+
+
+func can_play_outdoors() -> bool:
+	return (
+		can_play_ambience()
+		and warmth_manager.current_location == WarmthManager.Location.OUTDOORS
+	)
+
+
+func has_dead_cat() -> bool:
+	for cat in cats:
+		if is_instance_valid(cat) and not cat.is_alive:
+			return true
+
+	return false
+
+
+func update_ghost_meows(delta: float) -> void:
+	update_cue(
+		ghost_meows, ghost_meow_sounds,
+		can_play_ambience() and has_dead_cat(),
+		ghost_meow_interval, ghost_meow_volume_db, delta
 	)
 
 
