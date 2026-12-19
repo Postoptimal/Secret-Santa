@@ -101,21 +101,21 @@
 [ext_resource type="Texture2D" uid="uid://ly04pgso8oqr" path="res://Assets/Art/Environment/WorldElements/house_roof_side_snow.png" id="50_rssnow"]
 [ext_resource type="PackedScene" uid="uid://q636evw3bqck" path="res://Scenes/Interactables/Horror/manuscript_page.tscn" id="51_pmku7"]
 [ext_resource type="Resource" uid="uid://d3cwwg4kvfw7" path="res://Resources/Items/folklore_book.tres" id="55_lgjqy"]
-[ext_resource type="Texture2D" uid="uid://ds3sibctx1xol" path="res://Assets/Art/Items/Flute.png" id="56_pt420"]
-[ext_resource type="Texture2D" uid="uid://hkdgh2xvj4mg" path="res://Assets/Art/Items/Fisherman'sClothing.png" id="59_mwrwv"]
+[ext_resource type="Texture2D" uid="uid://ds3sibctx1xol" path="res://Assets/Art/Items/flute.png" id="56_pt420"]
+[ext_resource type="Texture2D" uid="uid://hkdgh2xvj4mg" path="res://Assets/Art/Items/fishermans_clothing.png" id="59_mwrwv"]
 [ext_resource type="Script" uid="uid://nj2dv70kmbkg" path="res://Scripts/Items/bedroom_door.gd" id="60_7omb8"]
-[ext_resource type="Texture2D" uid="uid://csnsb588b2l4b" path="res://Assets/Art/Items/SophiasClothes.png" id="60_ffe66"]
-[ext_resource type="Texture2D" uid="uid://dpp5fmulh8dao" path="res://Assets/Art/Items/FishermansHead.png" id="62_ctsk4"]
+[ext_resource type="Texture2D" uid="uid://csnsb588b2l4b" path="res://Assets/Art/Items/sophias_clothes.png" id="60_ffe66"]
+[ext_resource type="Texture2D" uid="uid://dpp5fmulh8dao" path="res://Assets/Art/Items/fishermans_head.png" id="62_ctsk4"]
 [ext_resource type="Texture2D" uid="uid://8mmroe2v4m6x" path="res://Assets/Art/Items/FisherBelongings.png" id="62_ibl6o"]
 [ext_resource type="PackedScene" uid="uid://bm52o5b11qtwq" path="res://Scenes/Interactables/readable_object.tscn" id="63_de47j"]
-[ext_resource type="Texture2D" uid="uid://cqpjp6q504ilo" path="res://Assets/Art/Items/FishermansCorpse.png" id="64_ctsk4"]
+[ext_resource type="Texture2D" uid="uid://cqpjp6q504ilo" path="res://Assets/Art/Items/fishermans_corpse.png" id="64_ctsk4"]
 [ext_resource type="Texture2D" uid="uid://b1svx4twtrpf2" path="res://Assets/Art/Items/Page.png" id="64_ukqxg"]
 [ext_resource type="Script" uid="uid://ckjqbwl8bwyfa" path="res://Scripts/Logic/Systems/Lighting/lighting_controller.gd" id="64_wyvfc"]
 [ext_resource type="Shader" uid="uid://bquhtoytnls1m" path="res://Shaders/Lighting/outdoor_visibility.gdshader" id="65_5dnw0"]
 [ext_resource type="Texture2D" uid="uid://c3uqnoqtbmp3h" path="res://Assets/Art/Items/Cupboard.png" id="65_6kgfc"]
 [ext_resource type="Shader" uid="uid://vr4c4c0qjag6" path="res://Shaders/Lighting/bedroom_concealment.gdshader" id="65_e05v0"]
 [ext_resource type="Script" uid="uid://5fw4f6v61n4d" path="res://Scripts/Logic/InteractableAreas/ReadableObjects/responsibility_note.gd" id="65_lgjqy"]
-[ext_resource type="Texture2D" uid="uid://dqbw6a13gkeoi" path="res://Assets/Art/Items/Knife.png" id="65_salio"]
+[ext_resource type="Texture2D" uid="uid://dqbw6a13gkeoi" path="res://Assets/Art/Items/knife.png" id="65_salio"]
 [ext_resource type="Script" uid="uid://bw4x3qb58f8wr" path="res://Scripts/Logic/Systems/Lighting/bedroom_concealment.gd" id="66_mwrwv"]
 [ext_resource type="Texture2D" uid="uid://cm62b3mv4ecjk" path="res://Assets/Art/Items/Shelf.png" id="68_bsshe"]
 [ext_resource type="Resource" uid="uid://r81k63k06u1n" path="res://Resources/Items/newspaper.tres" id="68_lgjqy"]
@@ -137,6 +137,7 @@
 [ext_resource type="Texture2D" uid="uid://djhxrpafw6g4x" path="res://Assets/Art/FootPrints.png" id="83_f3rlp"]
 [ext_resource type="AudioStream" uid="uid://dns60fkt2mpks" path="res://Assets/Audio/SFX/Stomach Growl TEST.wav" id="84_mnhym"]
 [ext_resource type="Script" uid="uid://bdgpw6ofvd5og" path="res://Scripts/Characters/Fisherman/phantom_branko.gd" id="95_xb262"]
+[ext_resource type="Shader" uid="uid://buyero8clbfwy" path="res://Shaders/Characters/sanitytendrils.gdshader" id="102_gva58"]
 [ext_resource type="Script" uid="uid://cmq1iwtqb2opo" path="res://Scripts/Events/ScriptedHorror/mysterious_footprints.gd" id="107_o1d17"]
 [ext_resource type="TileSet" uid="uid://s8o1kj77flmh" path="res://Resources/Tilesets/Footsteppies.tres" id="108_063o3"]
 [ext_resource type="Texture2D" uid="uid://dyr8pa7uames4" path="res://Assets/Art/Environment/blood_splatters.png" id="109_3y3q2"]
@@ -252,6 +253,32 @@ region = Rect2(0, 32, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_bfmqs"]
 atlas = ExtResource("83_f3rlp")
 region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iq4ag"]
+resource_local_to_scene = true
+shader = ExtResource("102_gva58")
+shader_parameter/intensity = 0.0
+shader_parameter/opacity = 1.0
+shader_parameter/time = 0.0
+shader_parameter/pixel_size = 2.0
+shader_parameter/maximum_reach = 42.0
+shader_parameter/distortion_reach = 48.0
+shader_parameter/distortion_strength = 40.0000019
+shader_parameter/movement_speed = 0.5
+shader_parameter/smear_brightness = 0.650000030875
+shader_parameter/black_core = 0.2800000133
+shader_parameter/darkness_curve = 0.90000003949012
+shader_parameter/resting_mass_opacity = 0.65
+shader_parameter/warp_extension = 1.6000000285
+shader_parameter/warp_frequency = 0.085
+shader_parameter/warp_movement = 2.5
+shader_parameter/sideways_strength = 1.0000000475
+shader_parameter/corner_blend_width = 36.0
+shader_parameter/loss_pulse = 0.0
+shader_parameter/pulse_warp_boost = 0.6
+shader_parameter/pulse_colour = Color(1, 1, 1, 1)
+shader_parameter/pulse_colour_strength = 0.25
+shader_parameter/pulse_colour_curve = 1.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7cnx4"]
 
@@ -882,6 +909,7 @@ position = Vector2(12, 128)
 shape = SubResource("RectangleShape2D_ff26i")
 
 [node name="Cottage" type="Node2D" parent="World" unique_id=100388319]
+z_index = -10
 y_sort_enabled = true
 
 [node name="GodRays" type="CPUParticles2D" parent="World/Cottage" unique_id=899684666]
@@ -1120,6 +1148,7 @@ script = ExtResource("76_aqijj")
 day_manager = NodePath("../../../../Systems/DayManager")
 
 [node name="Shed" type="Node2D" parent="World" unique_id=1803459584]
+z_index = -10
 y_sort_enabled = true
 
 [node name="ShedFrontDoor" type="Sprite2D" parent="World/Shed" unique_id=2129090520]
@@ -1203,6 +1232,8 @@ position = Vector2(1307, 5)
 paths_tile_map_layer = NodePath("../../Exterior/SwitchablePathsTileMapLayer")
 
 [node name="Inventory" parent="World/Characters/MainCharacterBody2D" index="1" unique_id=157927435 node_paths=PackedStringArray("drop_parent")]
+held_item_scale = Vector2(1, 1)
+held_item_gap = 0.0
 drop_parent = NodePath("../../../Items")
 
 [node name="HeldItemReader" parent="World/Characters/MainCharacterBody2D/Inventory" index="0" unique_id=733929860 node_paths=PackedStringArray("day_manager")]
@@ -1239,6 +1270,9 @@ starving_volume_db = -15.0
 
 [node name="BackBufferCopy" parent="World/Characters/MainCharacterBody2D/Visuals/SanityCanvas" parent_id_path=PackedInt32Array(1168722903, 479192746) index="0" unique_id=1995516996]
 position = Vector2(-6, 11)
+
+[node name="SanityOverlay" parent="World/Characters/MainCharacterBody2D/Visuals/SanityCanvas" parent_id_path=PackedInt32Array(1168722903, 479192746) index="1" unique_id=42645554]
+material = SubResource("ShaderMaterial_iq4ag")
 
 [node name="InteractionArea" parent="World/Characters/MainCharacterBody2D/NodesToRotate" parent_id_path=PackedInt32Array(1168722903, 291068939) index="0" unique_id=586412066 node_paths=PackedStringArray("introduction_manager")]
 introduction_manager = NodePath("../../../../../Systems/IntroductionManager")
