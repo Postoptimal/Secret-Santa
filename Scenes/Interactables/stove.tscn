@@ -10,6 +10,10 @@ region = Rect2(64, 32, 16, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
 
+[sub_resource type="Gradient" id="Gradient_73ihl"]
+offsets = PackedFloat32Array(0, 0.21052632, 0.6625767, 1)
+colors = PackedColorArray(0.84705883, 0.8352941, 0.8117647, 0, 0.84705883, 0.8352941, 0.8117647, 0.5019608, 0.84705883, 0.8352941, 0.8117647, 0.2509804, 0.84705883, 0.8352941, 0.8117647, 0)
+
 [node name="Stove" type="Area2D" unique_id=372348621]
 script = ExtResource("1_hxvvn")
 cooking_sound = ExtResource("2_73ihl")
@@ -19,3 +23,22 @@ texture = SubResource("AtlasTexture_uj86s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=679453463]
 shape = SubResource("RectangleShape2D_715ky")
+
+[node name="Steam" type="CPUParticles2D" parent="." unique_id=1968185731]
+z_index = 2
+position = Vector2(2, 5)
+emitting = false
+amount = 12
+lifetime = 1.8
+one_shot = true
+explosiveness = 0.1
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -3)
+initial_velocity_min = 4.0
+initial_velocity_max = 8.0
+scale_amount_min = 0.8
+scale_amount_max = 1.8
+color_ramp = SubResource("Gradient_73ihl")

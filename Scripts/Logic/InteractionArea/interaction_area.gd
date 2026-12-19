@@ -245,10 +245,7 @@ func play_interaction_animation(target: Node = null) -> void:
 			return
 
 	if target is DiningTable:
-		player.play_timed_activity(
-			&"eating",
-			eating_duration
-		)
+		target.play_eating_activity(player, eating_duration)
 
 	elif target is Stove:
 		player.play_timed_activity(

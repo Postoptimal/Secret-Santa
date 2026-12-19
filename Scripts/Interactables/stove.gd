@@ -10,6 +10,7 @@ signal food_cooked
 @export var cooking_sound: AudioStream
 @export var cooking_volume_db: float = -10.0
 
+@onready var steam := get_node_or_null("Steam") as CPUParticles2D
 
 func can_interact(inventory_node: Inventory) -> bool:
 	if not super.can_interact(inventory_node):
@@ -54,7 +55,19 @@ func _on_interact(inventory_node: Inventory) -> void:
 			false,
 			cooking_volume_db
 		)
+	
+	if is_instance_valid(steam):
+		steam.restart()
+		steam.emitting = true
+		
+	var warmth_manager := inventory_node.get_parent().get_node_or_null(
+		"WarmthManager"
+	) as WarmthManager
 
+	if warmth_manager != null:
+		warmth_manager.change_warmth(
+			warmth_manager.get_config().cooking_warmth_gain
+		)
 	food_cooked.emit()
 
 	print("Cooked: ", result.name)

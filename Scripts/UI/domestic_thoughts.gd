@@ -12,20 +12,22 @@ var elapsed := 0.0
 func get_message(
 	day: DayManager,
 	warmth: WarmthManager,
-	delta: float
+	delta: float,
+	force: bool = false
 ) -> String:
 	if (
 		day == null
 		or warmth == null
 		or day.current_day < 1
-		or day.current_day > 5
+		or day.current_day > 8
 		or warmth.current_location != WarmthManager.Location.COTTAGE
 	):
 		interrupt()
 		return ""
 
 	var phase := "Night" if day.is_night else "Day"
-	var id := "Domestic_%s_%d" % [phase, day.current_day]
+	var prefix := "Loss" if day.current_day >= 5 else "Domestic"
+	var id := "%s_%s_%d" % [prefix, phase, day.current_day]
 
 	if current_id != id:
 		interrupt()
@@ -33,6 +35,9 @@ func get_message(
 
 	if shown.has(id):
 		return ""
+
+	if force:
+		elapsed = maxf(elapsed, delay)
 
 	elapsed += delta
 

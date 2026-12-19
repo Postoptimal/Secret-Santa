@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://bptq7sf2tpj7q"]
 
 [ext_resource type="Script" uid="uid://da3cbjt8otsd8" path="res://Scripts/Characters/Fisherman/fisherman.gd" id="1_fscr"]
-[ext_resource type="Texture2D" uid="uid://bmxxml8s0ujyh" path="res://Assets/Art/Characters/fisherman.png" id="2_fsprt"]
 [ext_resource type="Shader" uid="uid://cxur5tmow336q" path="res://Shaders/Characters/sanity_distortion.gdshader" id="2_ifp8b"]
+[ext_resource type="Texture2D" uid="uid://bax1fop3ge815" path="res://Assets/Art/Characters/FishermanFishingSide.png" id="3_epbph"]
 [ext_resource type="Script" uid="uid://bacohwkrjh88g" path="res://Scripts/Logic/InteractableAreas/interactable_area.gd" id="3_ftalk"]
 [ext_resource type="Script" uid="uid://butxpb03fjp7b" path="res://Scripts/Logic/StateEngine/state_engine_script.gd" id="4_feng"]
+[ext_resource type="Texture2D" uid="uid://ccggaj1d8gecd" path="res://Assets/Art/Characters/Fishermanidle.png" id="4_tbj1u"]
+[ext_resource type="Texture2D" uid="uid://j6d0s55cybvt" path="res://Assets/Art/Characters/branko_sitting (1).png" id="5_10sbp"]
 [ext_resource type="Script" uid="uid://4rc0fsrayyvf" path="res://Scripts/Characters/Fisherman/States/idle.gd" id="5_fidle"]
 [ext_resource type="Script" uid="uid://4tpbtc0onljp" path="res://Scripts/Characters/Fisherman/States/walking.gd" id="6_fwalking"]
 [ext_resource type="Script" uid="uid://cyt420og3y8gm" path="res://Scripts/Characters/Fisherman/States/fishing.gd" id="7_ffishing"]
@@ -30,11 +32,58 @@ shader_parameter/horizontal_stretch = 0.045
 shader_parameter/sway_amount = 0.7
 shader_parameter/movement_speed = 0.5
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofoms"]
+atlas = ExtResource("3_epbph")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t4a8"]
+atlas = ExtResource("3_epbph")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11fc8"]
+atlas = ExtResource("4_tbj1u")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wfsk"]
+atlas = ExtResource("4_tbj1u")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5w8h"]
+atlas = ExtResource("4_tbj1u")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cn6ce"]
+atlas = ExtResource("4_tbj1u")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm6ab"]
+atlas = ExtResource("5_10sbp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_300td"]
+atlas = ExtResource("4_tbj1u")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o14ws"]
+atlas = ExtResource("4_tbj1u")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drany"]
+atlas = ExtResource("4_tbj1u")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bxw3"]
+atlas = ExtResource("4_tbj1u")
+region = Rect2(32, 32, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_fisherman"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_fsprt")
+"texture": SubResource("AtlasTexture_ofoms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t4a8")
 }],
 "loop": 1,
 "name": &"fish",
@@ -42,7 +91,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_fsprt")
+"texture": SubResource("AtlasTexture_11fc8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wfsk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5w8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cn6ce")
 }],
 "loop": 1,
 "name": &"idle",
@@ -50,7 +108,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_fsprt")
+"texture": SubResource("AtlasTexture_mm6ab")
 }],
 "loop": 1,
 "name": &"sit",
@@ -58,7 +116,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_fsprt")
+"texture": SubResource("AtlasTexture_300td")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o14ws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_drany")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bxw3")
 }],
 "loop": 1,
 "name": &"walk",
@@ -84,7 +151,9 @@ script = ExtResource("1_fscr")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1580346212]
 material = SubResource("ShaderMaterial_bsshe")
 sprite_frames = SubResource("SpriteFrames_fisherman")
-animation = &"idle"
+animation = &"walk"
+frame = 1
+frame_progress = 0.14311557
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1580346213]
 position = Vector2(0, 4)

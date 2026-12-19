@@ -11,5 +11,9 @@ class_name WarmthConfig
 @export var indoor_unheated_late_rate: float = -1.0
 @export var indoor_heated_rate: float = 5.0
 
+@export_group("Food")
+@export var cooking_warmth_gain := 10.0
+@export var cooked_food_warmth_gain := 5.0
+
 @export_group("Sleeping")
 @export var sleeping_unheated_penalty: float = -20.0
