@@ -33,6 +33,29 @@ class_name AmbienceManager
 @export var minimum_bird_interval := 8.0
 @export var maximum_bird_interval := 20.0
 
+@export_group("Bush Rustles")
+@export var bush_sounds: Array[AudioStream] = []
+@export var bush_volume_db := -28.0
+@export var bush_interval := Vector2(18.0, 40.0)
+
+@export_group("Crickets")
+@export var cricket_sounds: Array[AudioStream] = []
+@export var last_cricket_day := 5
+@export var cricket_volume_db := -30.0
+@export var cricket_interval := Vector2(8.0, 20.0)
+
+@export_group("Wildlife Panning")
+@export var ambient_pan_distance := Vector2(45.0, 150.0)
+@export_range(0.0, 3.0, 0.1) var ambient_panning_strength := 1.8
+
+@export_group("Outdoor Ambience")
+@export var calm_outdoor_sound: AudioStream
+@export var heavy_outdoor_sound: AudioStream
+@export var last_calm_day := 5
+@export var calm_outdoor_volume_db := -30.0
+@export var heavy_outdoor_volume_db := -23.0
+@export var ambience_fade_duration := 1.0
+
 @onready var wind_players: Array[AudioStreamPlayer2D] = [
 	$WindAudio,
 	$WindAudioOverlap
@@ -49,13 +72,28 @@ var current_wind_mode: WindMode = WindMode.NONE
 var current_wind_player := 0
 var last_wind_sound: AudioStream
 
-var last_bird_sound: AudioStream
-var bird_time_remaining := 0.0
-var birds_active := false
+class AmbientCue:
+	var audio: AudioStreamPlayer2D
+	var last_sound: AudioStream
+	var time_remaining := 0.0
+	var active := false
+
+var birds := AmbientCue.new()
+var bushes := AmbientCue.new()
+var crickets := AmbientCue.new()
+var current_background: AudioStream
 
 
 func _ready() -> void:
 	setup_wind()
+
+	for cue in [birds, bushes, crickets]:
+		cue.audio = AudioStreamPlayer2D.new()
+		cue.audio.bus = &"SFX"
+		cue.audio.attenuation = 0.0
+		cue.audio.max_distance = 1000.0
+		cue.audio.panning_strength = ambient_panning_strength
+		add_child(cue.audio)
 
 
 func _process(delta: float) -> void:
@@ -63,11 +101,11 @@ func _process(delta: float) -> void:
 		return
 
 	update_wind()
-	update_birds(delta)
+	update_outdoor_ambience(delta)
 
 
 func _exit_tree() -> void:
-	SfxPlayer.stop_audio(last_bird_sound, true, 0.5)
+	SfxPlayer.stop_audio(current_background, true, ambience_fade_duration)
 
 
 # SHARED SOUND SELECTION
@@ -91,61 +129,121 @@ func get_random_sound(
 	return available.pick_random()
 
 
-# BIRDS
+# OUTDOOR AMBIENCE
 
-func can_play_birds() -> bool:
+func can_play_outdoors() -> bool:
 	return (
-		birds_enabled
-		and not bird_sounds.is_empty()
-		and day_manager.timer_running
-		and day_manager.current_day >= first_bird_day
-		and day_manager.current_day <= last_bird_day
-		and not day_manager.is_night
+		day_manager.timer_running
+		and not day_manager.is_epilogue
 		and warmth_manager.current_location == WarmthManager.Location.OUTDOORS
 		and not SceneManager.is_changing_scene
 	)
 
 
-func reset_bird_timer() -> void:
-	bird_time_remaining = randf_range(
-		minimum_bird_interval,
-		maximum_bird_interval
+func update_outdoor_ambience(delta: float) -> void:
+	var outdoors := can_play_outdoors()
+	var day := day_manager.current_day
+	var night := day_manager.is_night
+	var storm := current_wind_mode in [WindMode.EARLY, WindMode.HEAVY]
+
+	update_cue(
+		birds, bird_sounds,
+		outdoors and birds_enabled and day >= first_bird_day and day <= last_bird_day and not night,
+		Vector2(minimum_bird_interval, maximum_bird_interval),
+		bird_volume_db, delta
 	)
 
-
-func update_birds(delta: float) -> void:
-	if not can_play_birds():
-		if birds_active:
-			birds_active = false
-			SfxPlayer.stop_audio(last_bird_sound, true, 0.5)
-
-		return
-
-	if not birds_active:
-		birds_active = true
-		reset_bird_timer()
-
-	bird_time_remaining -= delta
-
-	if bird_time_remaining > 0.0:
-		return
-
-	reset_bird_timer()
-
-	if SfxPlayer.is_playing(last_bird_sound):
-		return
-
-	var sound := get_random_sound(bird_sounds, last_bird_sound)
-
-	if sound == null:
-		return
-
-	last_bird_sound = sound
-
-	SfxPlayer.play(
-		sound, false, false,
-		0.5, false, bird_volume_db
+	update_cue(
+		bushes, bush_sounds,
+		outdoors and day >= 1,
+		bush_interval, bush_volume_db, delta
 	)
+
+	update_cue(
+		crickets, cricket_sounds,
+		outdoors and day >= 1 and day <= last_cricket_day and night and not storm,
+		cricket_interval, cricket_volume_db, delta
+	)
+
+	var background: AudioStream = null
+	var background_volume := calm_outdoor_volume_db
+
+	if outdoors:
+		if storm:
+			background = heavy_outdoor_sound
+			background_volume = heavy_outdoor_volume_db
+		elif day >= 1 and day <= last_calm_day:
+			background = calm_outdoor_sound
+
+	update_background(background, background_volume)
+
+
+func update_cue(
+	cue: AmbientCue,
+	sounds: Array[AudioStream],
+	allowed: bool,
+	interval: Vector2,
+	volume: float,
+	delta: float
+) -> void:
+	if not allowed or sounds.is_empty():
+		stop_cue(cue)
+		return
+
+	if not cue.active:
+		cue.active = true
+		cue.time_remaining = randf_range(minf(interval.x, interval.y), maxf(interval.x, interval.y))
+
+	cue.time_remaining -= delta
+
+	if cue.time_remaining > 0.0:
+		return
+
+	cue.time_remaining = randf_range(minf(interval.x, interval.y), maxf(interval.x, interval.y))
+
+	if cue.audio.playing:
+		return
+
+	var sound := get_random_sound(sounds, cue.last_sound)
+
+	if sound != null:
+		cue.last_sound = sound
+		var distance := randf_range(
+			minf(ambient_pan_distance.x, ambient_pan_distance.y),
+			maxf(ambient_pan_distance.x, ambient_pan_distance.y)
+		)
+		var side := -1.0 if randf() < 0.5 else 1.0
+
+		cue.audio.global_position = player.global_position + Vector2(
+			side * distance, randf_range(-20.0, 20.0)
+		)
+		cue.audio.stream = sound
+		cue.audio.volume_db = volume
+		cue.audio.play()
+
+
+func stop_cue(cue: AmbientCue) -> void:
+	if not cue.active:
+		return
+
+	cue.active = false
+
+	if cue.audio.playing:
+		var fade := cue.audio.create_tween()
+		fade.tween_property(cue.audio, "volume_db", -60.0, 0.5)
+		fade.tween_callback(cue.audio.stop)
+
+
+func update_background(sound: AudioStream, volume: float) -> void:
+	if sound == current_background:
+		if sound == null or SfxPlayer.is_playing(sound):
+			return
+	else:
+		SfxPlayer.stop_audio(current_background, true, ambience_fade_duration)
+		current_background = sound
+
+	if sound != null:
+		SfxPlayer.play(sound, false, false, ambience_fade_duration, true, volume, 0.0, false, true)
 
 
 # WIND

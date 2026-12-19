@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dk6sqjga7gmn0"
+path="res://.godot/imported/Typewriter Roll TEST.wav-516f5f8aef95bcd1dd9701c30cd090f1.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Typewriter Roll TEST.wav"
+dest_files=["res://.godot/imported/Typewriter Roll TEST.wav-516f5f8aef95bcd1dd9701c30cd090f1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

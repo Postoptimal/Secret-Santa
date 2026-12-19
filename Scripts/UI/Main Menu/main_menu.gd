@@ -27,6 +27,10 @@ extends Control
 
 func _ready() -> void:
 	get_tree().paused = false
+	
+	gameplay_panel.tutorial_toggle.pressed.connect(
+		func(): SfxPlayer.play(click_sound)
+)
 
 	var buttons: Array[Button] = [
 		new_game_button,
@@ -58,7 +62,7 @@ func _on_new_game_button_pressed() -> void:
 	if SceneManager.is_changing_scene:
 		return
 
-	SfxPlayer.play(click_sound)
+	SfxPlayer.play(new_game_sound)
 
 	menu_buttons.hide()
 	new_game_overlay.show()
@@ -70,9 +74,13 @@ func _on_start_game_confirmed() -> void:
 	_open_scene(
 		new_game_scene,
 		new_game_transition_duration,
-		new_game_sound
+		click_sound
 	)
 
+
+func _on_settings_button_pressed() -> void:
+	SfxPlayer.play(click_sound)
+	$Settings.visible = true
 
 func _on_new_game_cancelled() -> void:
 	SfxPlayer.play(click_sound)
@@ -82,9 +90,6 @@ func _on_new_game_cancelled() -> void:
 
 	new_game_button.grab_focus()
 
-
-func _on_settings_button_pressed() -> void:
-	$Settings.visible = true
 
 
 func _on_load_pressed() -> void:

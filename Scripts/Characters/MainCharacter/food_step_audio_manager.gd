@@ -21,12 +21,30 @@ extends Node
 @export var footprint_lifetime := 30.0
 @export var footprint_fade_duration := 5.0
 
+@export_group("Unexplained Footsteps")
+@export var ghost_footsteps_enabled := true
+@export var ghost_first_day := 6
+@export_range(0.0, 1.0, 0.01) var ghost_chance_high_sanity := 0.02
+@export_range(0.0, 1.0, 0.01) var ghost_chance_low_sanity := 0.20
+@export var ghost_minimum_walk_time := 0.7
+@export var ghost_cooldown := 20.0
+@export var ghost_first_delay := 0.25
+@export var ghost_step_interval := 0.35
+@export var ghost_volume_db := -21.0
+
 @onready var player: CharacterBody2D = get_parent()
 @onready var sprite: AnimatedSprite2D = $"../NodesToFlip/AnimatedSprite2D"
 @onready var warmth_manager: WarmthManager = $"../WarmthManager"
 @onready var feet: CollisionShape2D = $"../CollisionShape2D"
 
+@onready var sanity_manager: SanityManager = $"../SanityManager"
+
 var left_step := true
+var walking_time := 0.0
+var ghost_steps_left := 0
+var ghost_step_delay := 0.0
+var ghost_cooldown_left := 0.0
+var ghost_sounds: Array[AudioStream] = []
 
 
 func _ready() -> void:
@@ -55,8 +73,10 @@ func _on_frame_changed() -> void:
 
 	spawn_footprint()
 
-	var sounds := get_footstep_sounds()
+	play_step(get_footstep_sounds(), volume_db)
 
+
+func play_step(sounds: Array[AudioStream], step_volume: float) -> void:
 	if sounds.is_empty():
 		return
 
@@ -71,7 +91,59 @@ func _on_frame_changed() -> void:
 		false,
 		0.5,
 		false,
-		volume_db
+		step_volume
+	)
+
+
+func _process(delta: float) -> void:
+	if not can_play_ghost_steps():
+		walking_time = 0.0
+		ghost_steps_left = 0
+		return
+
+	ghost_cooldown_left = maxf(0.0, ghost_cooldown_left - delta)
+
+	if is_player_walking():
+		walking_time += delta
+		ghost_steps_left = 0
+		return
+
+	if walking_time > 0.0:
+		if walking_time >= ghost_minimum_walk_time and ghost_cooldown_left <= 0.0:
+			var sanity := clampf(sanity_manager.get_sanity_ratio(), 0.0, 1.0)
+			var chance := lerpf(ghost_chance_low_sanity, ghost_chance_high_sanity, sanity)
+
+			if randf() < chance:
+				ghost_sounds = get_footstep_sounds()
+				ghost_steps_left = randi_range(1, 2)
+				ghost_step_delay = ghost_first_delay
+				ghost_cooldown_left = ghost_cooldown
+
+		walking_time = 0.0
+
+	if ghost_steps_left > 0:
+		ghost_step_delay -= delta
+
+		if ghost_step_delay <= 0.0:
+			play_step(ghost_sounds, ghost_volume_db)
+			ghost_steps_left -= 1
+			ghost_step_delay = ghost_step_interval
+
+
+func can_play_ghost_steps() -> bool:
+	var day := warmth_manager.day_manager
+
+	return (
+		ghost_footsteps_enabled
+		and is_instance_valid(day)
+		and is_instance_valid(sanity_manager)
+		and day.current_day >= ghost_first_day
+		and not day.is_epilogue
+		and day.timer_running
+		and day.game_state == Stats.GameState.PLAYING
+		and not get_tree().paused
+		and not player.get("activity_active")
+		and player.get("statistic_list").get_value_of("canmove") == true
 	)
 
 
@@ -147,6 +219,10 @@ func spawn_footprint() -> void:
 
 
 func clear_footprints(_day: int) -> void:
+	walking_time = 0.0
+	ghost_steps_left = 0
+	ghost_cooldown_left = 0.0
+
 	if not is_instance_valid(footprint_parent):
 		return
 

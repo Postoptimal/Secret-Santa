@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ckcub35owvrjw"
+path="res://.godot/imported/Amb Calm Outdoor Loop TEST.wav-863bc2a69b8f62ad22beec750a2e318b.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Amb Calm Outdoor Loop TEST.wav"
+dest_files=["res://.godot/imported/Amb Calm Outdoor Loop TEST.wav-863bc2a69b8f62ad22beec750a2e318b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
