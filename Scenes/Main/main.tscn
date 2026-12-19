@@ -1229,6 +1229,9 @@ empty_chair_spot = NodePath("../../Cottage/DiningTable/CatSadApproach")
 empty_chair_seat = NodePath("../../Cottage/DiningTable/CatSadSleep")
 chair_z_index = 1
 
+[node name="CatInteraction" parent="World/Characters/Cat1_George" index="3" unique_id=2082268808 node_paths=PackedStringArray("blood_layer")]
+blood_layer = NodePath("../../../HorrorEvents/CatBloodLayer")
+
 [node name="Cat2_Jorge" parent="World/Characters" unique_id=1167368135 node_paths=PackedStringArray("day_manager", "sanity_manager", "hearth", "hearth_rest_spot", "empty_chair_spot", "empty_chair_seat") groups=["day_zero_hidden"] instance=ExtResource("19_4ohmo")]
 position = Vector2(248, 8)
 day_manager = NodePath("../../../Systems/DayManager")
@@ -1246,6 +1249,9 @@ hearth_rest_duration = Vector2(8, 20)
 empty_chair_spot = NodePath("../../Cottage/DiningTable/CatSadApproach")
 empty_chair_seat = NodePath("../../Cottage/DiningTable/CatSadSleep")
 chair_z_index = 1
+
+[node name="CatInteraction" parent="World/Characters/Cat2_Jorge" index="3" unique_id=2082268808 node_paths=PackedStringArray("blood_layer")]
+blood_layer = NodePath("../../../HorrorEvents/CatBloodLayer")
 
 [node name="Fisherman" parent="World/Characters" unique_id=1332208055 node_paths=PackedStringArray("textbox", "introduction_manager", "day_manager", "welcome_spot", "lake_spot", "chair_seat") instance=ExtResource("80_fisher")]
 z_index = 1
@@ -1552,6 +1558,13 @@ tile_set = SubResource("TileSet_o1d17")
 script = ExtResource("110_mnhym")
 day_manager = NodePath("../../../Systems/DayManager")
 
+[node name="CatBloodLayer" type="TileMapLayer" parent="World/HorrorEvents" unique_id=185426660 node_paths=PackedStringArray("day_manager")]
+z_index = -1
+tile_set = SubResource("TileSet_o1d17")
+script = ExtResource("110_mnhym")
+day_manager = NodePath("../../../Systems/DayManager")
+first_day = 1
+
 [node name="Lighting" type="Node2D" parent="." unique_id=608779483 node_paths=PackedStringArray("day_manager", "warmth_manager", "hearth", "outdoor_visibility", "sunlight_dust", "sunlight_rays")]
 process_mode = 3
 script = ExtResource("64_wyvfc")
@@ -1716,5 +1729,7 @@ vertical_alignment = 1
 visible = false
 
 [editable path="World/Characters/MainCharacterBody2D"]
+[editable path="World/Characters/Cat1_George"]
+[editable path="World/Characters/Cat2_Jorge"]
 [editable path="World/Characters/Fisherman"]
 [editable path="World/HorrorEvents/FishermanHearth/FishermanHead"]
