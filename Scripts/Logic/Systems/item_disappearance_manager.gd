@@ -14,6 +14,15 @@ signal items_disappeared(day: int, item_names: Array[String])
 @export var threatening_disappearance_count: int = 2
 @export var mundane_decorative_items: Array[ItemResource] = []
 
+@export_group("Axe Relocation")
+@export var axe_relocation_spot: Marker2D
+@export_range(0.0, 1.0, 0.01) var axe_relocation_chance := 0.10
+
+const AXE_RESOURCE = preload("res://Resources/Items/axe.tres")
+const ITEM_SCENE = preload("res://Scenes/Objects/Template_Object.tscn")
+const AXE_RANDOM_PROSE := "Axe_misplaced_random_1"
+const AXE_DAY_SIX_PROSE := "Axe_misplaced_day6_1"
+
 const MUNDANE_PROSE := "Item_disappearance_1"
 const THREATENING_PROSE := "Item_disappearance_2"
 
@@ -22,9 +31,15 @@ var shown_narratives: Array[String] = []
 var pending_prose_id := ""
 var pending_narrative_day := -1
 
+var last_relocation_day := -1
+var random_axe_relocated := false
+var day_six_axe_relocated := false
+
 
 func _ready() -> void:
 	end_of_day_manager.day_completed.connect(evaluate_disappearances)
+	end_of_day_manager.day_manager.day_started.connect(_on_day_started)
+	call_deferred("_check_initial_relocation")
 	set_process(false)
 
 
@@ -165,3 +180,105 @@ func clear_pending_narrative() -> void:
 	pending_prose_id = ""
 	pending_narrative_day = -1
 	set_process(false)
+
+
+# AXE RELOCATION
+
+
+func _check_initial_relocation() -> void:
+	_on_day_started(end_of_day_manager.day_manager.current_day)
+
+
+func _on_day_started(day: int) -> void:
+	if day == last_relocation_day or day < 6:
+		return
+
+	last_relocation_day = day
+
+	if day > end_of_day_manager.day_manager.get_calendar().get_final_day():
+		for node in get_tree().get_nodes_in_group(&"world_items"):
+			var pickup := node.get_node_or_null("InteractableAreaPickup") as InteractableAreaPickup
+			if pickup != null:
+				pickup.clear_misplaced_prose()
+		return
+
+	if not is_instance_valid(axe_relocation_spot):
+		return
+
+	if day == 6:
+		if not day_six_axe_relocated:
+			day_six_axe_relocated = relocate_axe(AXE_DAY_SIX_PROSE, true)
+	elif not random_axe_relocated and randf() < axe_relocation_chance:
+		random_axe_relocated = relocate_axe(AXE_RANDOM_PROSE)
+
+
+func is_axe(instance: ItemInstance) -> bool:
+	return (
+		instance != null
+		and instance.definition != null
+		and instance.definition.item_id == &"axe"
+	)
+
+
+func relocate_axe(prose_id: String, restore_missing: bool = false) -> bool:
+	# Prefer relocating the actual existing world node.
+	for node in get_tree().get_nodes_in_group(&"world_items"):
+		var item := node as ItemNode
+		if item == null or item.is_queued_for_deletion() or not is_axe(item.item_instance):
+			continue
+
+		if not restore_missing and item.global_position.distance_to(axe_relocation_spot.global_position) < 1.0:
+			return false
+
+		return place_relocated_axe(item, prose_id)
+
+	# If Sophia is carrying it, transfer the same instance out of inventory.
+	var inventory := responsibility_manager.player_inventory
+	if is_instance_valid(inventory):
+		for instance in inventory.held_instances:
+			if is_axe(instance):
+				if not spawn_relocated_axe(instance, prose_id):
+					return false
+				inventory.remove_item_instance(instance)
+				return true
+
+	# Preserve the instance if it has been put into storage.
+	for node in get_tree().current_scene.find_children("*", "", true, false):
+		var storage := node as Storage
+		if storage == null:
+			continue
+
+		for instance in storage.stored_items:
+			if is_axe(instance):
+				if not spawn_relocated_axe(instance, prose_id):
+					return false
+				storage.stored_items.erase(instance)
+				storage.storage_changed.emit()
+				return true
+
+	# Day six is guaranteed, even if ordinary theft destroyed the axe.
+	return restore_missing and spawn_relocated_axe(ItemInstance.new(AXE_RESOURCE), prose_id)
+
+
+func spawn_relocated_axe(instance: ItemInstance, prose_id: String) -> bool:
+	var item := ITEM_SCENE.instantiate() as ItemNode
+	item.item_resource = instance.definition
+	item.item_instance = instance
+	axe_relocation_spot.get_parent().add_child(item)
+
+	if not place_relocated_axe(item, prose_id):
+		item.queue_free()
+		return false
+
+	return true
+
+
+func place_relocated_axe(item: ItemNode, prose_id: String) -> bool:
+	var pickup := item.get_node_or_null("InteractableAreaPickup") as InteractableAreaPickup
+	if pickup == null:
+		push_warning("Axe relocation: pickup area not found.")
+		return false
+
+	item.global_position = axe_relocation_spot.global_position
+	pickup.set_misplaced_prose(prose_id, narrative_textbox)
+	return true

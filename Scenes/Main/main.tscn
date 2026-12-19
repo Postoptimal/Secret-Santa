@@ -117,6 +117,9 @@
 [ext_resource type="Texture2D" uid="uid://u0vld06dl1qh" path="res://Assets/Art/Environment/WorldElements/shed_roof.png" id="78_ltroof"]
 [ext_resource type="Texture2D" uid="uid://b8hqbkon0oyev" path="res://Assets/Art/Environment/WorldElements/shed_snow.png" id="79_ltsnow"]
 [ext_resource type="PackedScene" uid="uid://bptq7sf2tpj7q" path="res://Scenes/Characters/Fisherman/fisherman.tscn" id="80_fisher"]
+[ext_resource type="Texture2D" uid="uid://djhxrpafw6g4x" path="res://Assets/Art/FootPrints.png" id="83_f3rlp"]
+[ext_resource type="Script" uid="uid://cmq1iwtqb2opo" path="res://Scripts/Events/ScriptedHorror/mysterious_footprints.gd" id="107_o1d17"]
+[ext_resource type="TileSet" uid="uid://s8o1kj77flmh" path="res://Resources/Tilesets/Footsteppies.tres" id="108_063o3"]
 [ext_resource type="Shader" uid="uid://dd7hi8ojdcxra" path="res://Shaders/Lighting/godrays.gdshader" id="109_bvbcq"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ehqey"]
@@ -213,6 +216,14 @@ agent_radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8oboy"]
 size = Vector2(128, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3rlp"]
+atlas = ExtResource("83_f3rlp")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfmqs"]
+atlas = ExtResource("83_f3rlp")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7hh8c"]
 atlas = ExtResource("68_vkja6")
@@ -457,11 +468,12 @@ player = NodePath("../../../World/Characters/MainCharacterBody2D")
 event_parent = NodePath("../../../World/HorrorEvents/DynamicEvents")
 day_manager = NodePath("../../DayManager")
 
-[node name="ItemDisappearanceManager" type="Node" parent="Systems" unique_id=1365383747 node_paths=PackedStringArray("end_of_day_manager", "responsibility_manager", "narrative_textbox")]
+[node name="ItemDisappearanceManager" type="Node" parent="Systems" unique_id=1365383747 node_paths=PackedStringArray("end_of_day_manager", "responsibility_manager", "narrative_textbox", "axe_relocation_spot")]
 script = ExtResource("23_bn4n1")
 end_of_day_manager = NodePath("../EndOfDayManager")
 responsibility_manager = NodePath("../ResponsibilityManager")
 narrative_textbox = NodePath("../../Textbox")
+axe_relocation_spot = NodePath("../../World/Items/AxeRelocationSpot")
 
 [node name="EpilogueManager" type="Node" parent="Systems" unique_id=608927792 node_paths=PackedStringArray("sanity_manager", "dynamic_horror_manager", "typewriter", "day_transition", "warmth_manager", "day_manager")]
 script = ExtResource("22_juxqm")
@@ -800,6 +812,11 @@ scale_amount_min = 2.5
 scale_amount_max = 4.5
 color_ramp = SubResource("Gradient_q8f0v")
 
+[node name="SophiaFootPrints" type="Node2D" parent="World/Exterior" unique_id=1612757806]
+modulate = Color(0.4392157, 0.4392157, 0.5019608, 1)
+z_index = -2
+texture_filter = 1
+
 [node name="Cottage" type="Node2D" parent="World" unique_id=100388319]
 y_sort_enabled = true
 
@@ -1133,6 +1150,14 @@ bedroom_door = NodePath("../../../Doors/CottageToFishermanRoom")
 bedroom_mask = NodePath("../../../../Lighting/FishermanBedroomMask")
 day_manager = NodePath("../../../../Systems/DayManager")
 
+[node name="FoodStepAudioManager" parent="World/Characters/MainCharacterBody2D" index="7" unique_id=44612280 node_paths=PackedStringArray("footprint_parent")]
+footprint_parent = NodePath("../../../Exterior/SophiaFootPrints")
+left_footprint = SubResource("AtlasTexture_f3rlp")
+right_footprint = SubResource("AtlasTexture_bfmqs")
+foot_spacing = 1.0
+half_snow_alpha = 0.85
+full_snow_alpha = 1.0
+
 [node name="WarmthManager" parent="World/Characters/MainCharacterBody2D" index="8" unique_id=723618904 node_paths=PackedStringArray("day_manager")]
 day_manager = NodePath("../../../../Systems/DayManager")
 
@@ -1294,6 +1319,9 @@ day_manager = NodePath("../../../Systems/DayManager")
 first_day = 5
 enabled = false
 
+[node name="AxeRelocationSpot" type="Marker2D" parent="World/Items" unique_id=1303817050]
+position = Vector2(-95, -23)
+
 [node name="Doors" type="Node2D" parent="World" unique_id=95320349]
 
 [node name="InsideDoorToOutside" parent="World/Doors" unique_id=1975151513 node_paths=PackedStringArray("destination", "day_manager") instance=ExtResource("12_4e4y2")]
@@ -1437,6 +1465,31 @@ texture = ExtResource("59_mwrwv")
 position = Vector2(182, -20)
 
 [node name="DynamicEvents" type="Node2D" parent="World/HorrorEvents" unique_id=1495256175]
+
+[node name="MysteriousFootprints" type="Node2D" parent="World/HorrorEvents" unique_id=1405735371 node_paths=PackedStringArray("day_manager")]
+script = ExtResource("107_o1d17")
+day_manager = NodePath("../../../Systems/DayManager")
+
+[node name="Day6" type="TileMapLayer" parent="World/HorrorEvents/MysteriousFootprints" unique_id=1320095416]
+visible = false
+modulate = Color(0.2509804, 0.2509804, 0.3137255, 1)
+z_index = -2
+tile_map_data = PackedByteArray("AABSAP3/AAABAAMAAABSAP7/AAABAAEAAABSAP//AAABAAMAAABSAAAAAAABAAEAAABSAAEAAAABAAMAAABSAAIAAAABAAEAAABTAAMAAAABAAIAAABUAAMAAAABAAAAAABVAAMAAAABAAIAAABWAAMAAAABAAAAAABXAAMAAAABAAIAAABYAAMAAAABAAAAAABZAAMAAAABAAIAAABaAAMAAAABAAQAAABTAP3/AAADAAEAAABTAP7/AAAAAAUAAABTAP//AAADAAMAAABTAAAAAAADAAMAAABTAAEAAAADAAMAAABTAAIAAAADAAMAAABUAAIAAAADAAIAAABVAAIAAAADAAIAAABWAAIAAAADAAIAAABXAAIAAAADAAIAAABYAAIAAAADAAIAAABZAAIAAAADAAIAAABaAAIAAAADAAIAAABbAAIAAAADAAIAAABbAAMAAAADAAUAAABcAAIAAAADAAMAAABcAAMAAAACAAMAAABbAAQAAAADAAMAAABbAAUAAAADAAIAAABcAAUAAAADAAIAAABdAAUAAAADAAAAAABeAAUAAAADAAIAAABfAAUAAAACAAAAAABfAAQAAAACAAAAAABfAAMAAAACAAAAAABfAAEAAAACAAAAAABfAAIAAAACAAAAAABeAAEAAAAAAAIAAABeAAAAAAAAAAAAAABfAAAAAAACAAAAAABfAP//AAACAAAAAABeAP//AAAAAAIAAABeAP7/AAAAAAAAAABdAP7/AAAAAAEAAABcAP7/AAAAAAMAAABbAP7/AAAAAAEAAABaAP7/AAAAAAMAAABZAP7/AAAAAAEAAABYAP7/AAAAAAMAAABXAP7/AAAAAAEAAABWAP7/AAAAAAMAAABVAP7/AAAAAAEAAABUAP7/AAAAAAMAAABfAP7/AAACAAAAAABfAP3/AAACAAEAAABeAP3/AAACAAEAAABdAP3/AAACAAEAAABcAP3/AAACAAEAAABbAP3/AAACAAEAAABaAP3/AAACAAEAAABZAP3/AAACAAEAAABYAP3/AAACAAEAAABXAP3/AAACAAEAAABWAP3/AAACAAEAAABVAP3/AAACAAEAAABUAP3/AAACAAEAAAA=")
+tile_set = ExtResource("108_063o3")
+
+[node name="Day7" type="TileMapLayer" parent="World/HorrorEvents/MysteriousFootprints" unique_id=413190654]
+visible = false
+modulate = Color(0.2509804, 0.2509804, 0.3137255, 1)
+z_index = -2
+tile_map_data = PackedByteArray("AABTAPz/AAABAAAAAABUAPz/AAABAAIAAABVAPz/AAABAAAAAABWAPz/AAABAAIAAABXAPz/AAABAAAAAABYAPz/AAABAAIAAABZAPz/AAAAAAAAAABZAPv/AAAAAAIAAABaAPr/AAAAAAAAAABbAPn/AAAAAAIAAABbAPj/AAAAAAAAAABbAPb/AAAAAAAAAABbAPf/AAAAAAIAAABbAPT/AAAAAAAAAABbAPX/AAAAAAIAAABbAPL/AAAAAAAAAABbAPP/AAAAAAIAAABaAPL/AAAAAAEAAABZAPL/AAAAAAMAAABXAPL/AAAAAAMAAABYAPL/AAAAAAEAAABWAPH/AAAAAAAAAABWAPD/AAAAAAIAAABVAPD/AAAAAAEAAABUAPD/AAAAAAMAAABTAPD/AAAAAAEAAABQAPD/AAAAAAMAAABOAPH/AAAAAAMAAABPAPH/AAAAAAEAAABMAPL/AAAAAAMAAABNAPL/AAAAAAEAAABKAPP/AAAAAAMAAABLAPP/AAAAAAEAAABIAPP/AAAAAAMAAABJAPP/AAAAAAEAAABIAPT/AAABAAEAAABIAPb/AAABAAMAAABIAPf/AAABAAEAAABIAPj/AAABAAMAAABIAPn/AAABAAEAAABIAPr/AAABAAMAAABJAPv/AAABAAQAAABKAPv/AAABAAQAAABKAPr/AAABAAQAAAA=")
+tile_set = ExtResource("108_063o3")
+
+[node name="Day8" type="TileMapLayer" parent="World/HorrorEvents/MysteriousFootprints" unique_id=1621710697]
+visible = false
+modulate = Color(0.2509804, 0.2509804, 0.3137255, 1)
+z_index = -2
+tile_map_data = PackedByteArray("AABMAPr/AAABAAMAAABMAPv/AAABAAEAAABMAPz/AAABAAMAAABMAP3/AAABAAEAAABNAP7/AAABAAIAAABOAP7/AAABAAAAAABPAP7/AAABAAIAAABQAP7/AAABAAAAAABRAP7/AAAAAAIAAABRAP3/AAAAAAAAAABRAPz/AAAAAAQAAAA=")
+tile_set = ExtResource("108_063o3")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=608779483 node_paths=PackedStringArray("day_manager", "warmth_manager", "hearth", "outdoor_visibility", "sunlight_dust", "sunlight_rays")]
 process_mode = 3
