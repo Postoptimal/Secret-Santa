@@ -45,31 +45,27 @@ func start_event() -> bool:
 
 
 func finish_event() -> void:
-	if not is_active or has_finished:
-		return
-
-	is_active = false
-	has_finished = true
-
-	_on_event_finished()
-
-	print("[HORROR] Event completed: ", definition.event_id)
-
-	event_finished.emit(definition.event_id)
+	_end_event(false)
 
 
 func cancel_event() -> void:
+	_end_event(true)
+
+
+func _end_event(cancelled: bool) -> void:
 	if not is_active or has_finished:
 		return
 
 	is_active = false
 	has_finished = true
-
 	_on_event_finished()
 
-	print("[HORROR] Event cancelled: ", definition.event_id)
-
-	event_cancelled.emit(definition.event_id)
+	if cancelled:
+		print("[HORROR] Event cancelled: ", definition.event_id)
+		event_cancelled.emit(definition.event_id)
+	else:
+		print("[HORROR] Event completed: ", definition.event_id)
+		event_finished.emit(definition.event_id)
 
 
 func request_narrative(narrative_id: StringName) -> void:

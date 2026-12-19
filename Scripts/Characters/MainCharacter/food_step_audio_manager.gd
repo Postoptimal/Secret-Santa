@@ -23,7 +23,11 @@ func _on_frame_changed() -> void:
 	if get_tree().paused:
 		return
 
-	if sprite.animation != &"walking":
+	if sprite.animation not in [
+		&"walking",
+		&"walking_no_eyes",
+		&"walking_bloodied"
+	]:
 		return
 
 	if not footstep_frames.has(sprite.frame):
@@ -65,6 +69,9 @@ func is_player_walking() -> bool:
 func get_footstep_sounds() -> Array[AudioStream]:
 	if warmth_manager.current_location != WarmthManager.Location.OUTDOORS:
 		return indoor_sounds
+
+	if player.call("is_on_path"):
+		return outdoor_sounds
 
 	var day_manager := warmth_manager.day_manager
 

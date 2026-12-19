@@ -1,7 +1,57 @@
 [gd_scene format=3 uid="uid://b1ld20rur0pae"]
 
 [ext_resource type="Script" uid="uid://cbtuc3tf5jhpx" path="res://Scripts/UI/Lose/loss_screen.gd" id="1_b2ddn"]
+[ext_resource type="AudioStream" uid="uid://b2xj0yxkadp0t" path="res://Assets/Audio/Rando.tres" id="2_3gtk4"]
+[ext_resource type="Texture2D" uid="uid://3vvmvk1n7nmn" path="res://Assets/Art/Screens/DeathScreens/StarveDeath/Sophia.png" id="2_j57l2"]
+[ext_resource type="Texture2D" uid="uid://dfvuxavdgtxrh" path="res://Assets/Art/Screens/DeathScreens/StarveDeath/Cat1.png" id="3_obywi"]
 [ext_resource type="FontFile" uid="uid://c0ti0iouqg1m2" path="res://Assets/Fonts/Ruler 9.ttf" id="4_fq71i"]
+[ext_resource type="Texture2D" uid="uid://b4of36ckyuxq8" path="res://Assets/Art/Screens/DeathScreens/StarveDeath/Cat2.png" id="4_l4jyg"]
+[ext_resource type="Texture2D" uid="uid://tinhvnw8lir" path="res://Assets/Art/Screens/DeathScreens/Spotlight.png" id="5_dh3nm"]
+[ext_resource type="Texture2D" uid="uid://cos0gx6vnwlko" path="res://Assets/Art/Screens/DeathScreens/Game over.png" id="6_2tg5o"]
+[ext_resource type="Texture2D" uid="uid://d3tnlgnedlds2" path="res://Assets/Art/Screens/DeathScreens/ColdDeath/Snow.png" id="7_dh3nm"]
+[ext_resource type="Texture2D" uid="uid://bwfe50gpqhhsa" path="res://Assets/Art/Screens/DeathScreens/ColdDeath/SophiaCold.png" id="8_2tg5o"]
+[ext_resource type="Shader" uid="uid://bma845xva8xwo" path="res://Shaders/Effects/loss_screen.gdshader" id="8_b0wrk"]
+[ext_resource type="Texture2D" uid="uid://djr8nretgd8kh" path="res://Assets/Art/Screens/DeathScreens/SanityDeath/Sophia.png" id="9_b0wrk"]
+[ext_resource type="Shader" uid="uid://bhv1khhmu1pt7" path="res://Shaders/Background/menu_snow.gdshader" id="10_2tg5o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obywi"]
+atlas = ExtResource("5_dh3nm")
+region = Rect2(0, 0, 640, 360)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l4jyg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obywi")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ho8uo"]
+shader = ExtResource("10_2tg5o")
+shader_parameter/snow_colour = Color(1, 1, 1, 1)
+shader_parameter/outline_colour = Color(0.1, 0.14, 0.18, 1)
+shader_parameter/storm = 0.7870000373825
+shader_parameter/wind_strength = 1.0
+shader_parameter/speed_multiplier = 2.0
+shader_parameter/flake_size = 1.0
+shader_parameter/outline_width = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xou6f"]
+shader = ExtResource("8_b0wrk")
+shader_parameter/color_levels = 20.702000888345
+shader_parameter/chromatic_aberration = 0.008
+shader_parameter/blur_amount = 0.0
+shader_parameter/brightness = 1.2
+shader_parameter/saturation = 1.2270000582825
+shader_parameter/color_offset_multiplier = 0.004
+shader_parameter/black_offset_multiplier = 0.1
+shader_parameter/color_offset = 0.005
 
 [node name="LossScreen" type="Control" unique_id=890772856]
 z_index = 121
@@ -12,8 +62,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b2ddn")
+button_hover_sound = ExtResource("2_3gtk4")
 
-[node name="Background" type="ColorRect" parent="." unique_id=2039157118]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=641995471]
+visible = false
+position = Vector2(320, 180)
+sprite_frames = SubResource("SpriteFrames_l4jyg")
+autoplay = "default"
+
+[node name="StarveDeath" type="Control" parent="." unique_id=1621579249]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" type="ColorRect" parent="StarveDeath" unique_id=2039157118]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,11 +86,119 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
+[node name="Sophia" type="TextureRect" parent="StarveDeath" unique_id=1287427401]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("2_j57l2")
+
+[node name="Cat1" type="TextureRect" parent="StarveDeath" unique_id=1989315275]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("3_obywi")
+
+[node name="Cat2" type="TextureRect" parent="StarveDeath" unique_id=735695330]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("4_l4jyg")
+
+[node name="FreezingDeath" type="Control" parent="." unique_id=1943300077]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" type="ColorRect" parent="FreezingDeath" unique_id=2046524065]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 596.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Snow" type="TextureRect" parent="FreezingDeath" unique_id=1650852755]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("7_dh3nm")
+
+[node name="Sophia" type="TextureRect" parent="FreezingDeath" unique_id=357916838]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("8_2tg5o")
+
+[node name="SnowShader" type="ColorRect" parent="FreezingDeath" unique_id=1725834434]
+material = SubResource("ShaderMaterial_ho8uo")
+layout_mode = 0
+offset_right = 645.0
+offset_bottom = 367.0
+
+[node name="SanityDeath" type="Control" parent="." unique_id=1349645070]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="SanityDeath" unique_id=732750878]
+layout_mode = 0
+offset_right = 641.0
+offset_bottom = 364.0
+color = Color(0, 0, 0, 1)
+
+[node name="Sophia" type="TextureRect" parent="SanityDeath" unique_id=1960654030]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_b0wrk")
+
+[node name="GameOver" type="TextureRect" parent="." unique_id=1738479578]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("6_2tg5o")
+
+[node name="SpotLight" type="TextureRect" parent="." unique_id=547727528]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("5_dh3nm")
+
+[node name="Glitch" type="ColorRect" parent="." unique_id=346255791]
+z_index = 2
+material = SubResource("ShaderMaterial_xou6f")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1183512054]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = 240.0
+offset_right = -458.0
+offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 20
@@ -36,10 +207,12 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1701448372]
+z_index = 3
 layout_mode = 2
 alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=758215022]
+visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fq71i")
@@ -55,5 +228,13 @@ text = "Try Again"
 layout_mode = 2
 text = "Main Menu"
 
+[node name="Timer" type="Timer" parent="." unique_id=2023031950]
+wait_time = 0.1
+autostart = true
+
+[connection signal="visibility_changed" from="StarveDeath" to="." method="_on_starve_death_visibility_changed"]
+[connection signal="visibility_changed" from="FreezingDeath" to="." method="_on_freezing_death_visibility_changed"]
+[connection signal="visibility_changed" from="SanityDeath" to="." method="_on_sanity_death_visibility_changed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

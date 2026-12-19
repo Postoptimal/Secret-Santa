@@ -1,19 +1,19 @@
-extends Node
+extends DaySystem
 class_name ScriptedHorrorManager
 
 signal day_changed(day: int)
 signal narrative_requested(event_id: StringName)
 signal event_completed(event_id: StringName)
 
-@export var day_manager: DayManager
-@export var narrative_textbox: CanvasLayer
+@export var narrative_textbox: NarrativeTextbox
 
 const NARRATIVE_IDS: Dictionary = {
 	&"unexplained_writing_discovered": "Unexplained_writing_1",
 	&"fisherman_clothing_discovered": "Fisherman_clothing_discovered_1",
 	&"sophia_clothing_discovered": "Sophia_clothing_discovered_1",
 	&"fisherman_head_examined": "Fisherman_head_examined_1",
-	&"fisherman_corpse_discovered": "Fisherman_corpse_discovered_1"
+	&"fisherman_corpse_discovered": "Fisherman_corpse_discovered_1",
+	&"branko_belongings_discovered": "Branko_belongings_1",
 }
 
 var pending_narratives: Array[String] = []
@@ -24,10 +24,7 @@ func _ready() -> void:
 	narrative_requested.connect(_on_narrative_requested)
 
 	if narrative_textbox != null:
-		narrative_textbox.connect(
-			"sequence_completed",
-			_show_next_narrative
-		)
+		narrative_textbox.sequence_completed.connect(_show_next_narrative)
 
 	call_deferred("_sync_current_day")
 
@@ -77,16 +74,13 @@ func _show_next_narrative() -> void:
 	if narrative_textbox == null:
 		return
 
-	if narrative_textbox.get("is_open"):
-		return
-
-	if narrative_textbox.get("is_closing"):
+	if not narrative_textbox.is_available():
 		return
 
 	while not pending_narratives.is_empty():
 		var prose_id: String = pending_narratives.pop_front()
 
-		if narrative_textbox.call("show_line", prose_id):
+		if narrative_textbox.show_line(prose_id):
 			return
 
 		push_warning(

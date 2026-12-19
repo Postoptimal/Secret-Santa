@@ -1,90 +1,57 @@
-extends Node
+extends ScriptedHorrorEvent
 
 @export var discovery_day: int = 8
+@export var belongings_day: int = 5
 
 @export var fisherman_clothing: InteractableArea
 @export var sophia_clothing: InteractableArea
+@export var fisherman_belongings: InteractableArea
 
-@onready var horror_manager: ScriptedHorrorManager = get_parent()
-
-var fisherman_discovered: bool = false
-var sophia_discovered: bool = false
-var event_completed: bool = false
+var discovered: Array[InteractableArea] = []
+var event_completed := false
 
 
 func _ready() -> void:
-	horror_manager.day_changed.connect(_on_day_changed)
+	super._ready()
 
-	fisherman_clothing.interacted.connect(
-		_on_fisherman_clothing_discovered
-	)
+	_connect_discovery(fisherman_clothing, &"fisherman_clothing_discovered", true)
+	_connect_discovery(sophia_clothing, &"sophia_clothing_discovered", true)
+	_connect_discovery(fisherman_belongings, &"branko_belongings_discovered", false)
 
-	sophia_clothing.interacted.connect(
-		_on_sophia_clothing_discovered
-	)
+
+func _connect_discovery(object: InteractableArea, narrative_id: StringName, hide_after: bool) -> void:
+	if object != null:
+		object.interacted.connect(
+			_on_discovered.bind(object, narrative_id, hide_after)
+		)
 
 
 func _on_day_changed(day: int) -> void:
-	var available := day >= discovery_day
-
-	fisherman_clothing.visible = (
-		available and not fisherman_discovered
-	)
-
-	sophia_clothing.visible = (
-		available and not sophia_discovered
-	)
-
-	fisherman_clothing.enabled = fisherman_clothing.visible
-	sophia_clothing.enabled = sophia_clothing.visible
-
-	if day == discovery_day:
-		print("[HORROR] Clothing discovery available.")
+	_update_object(fisherman_clothing, day >= discovery_day, true)
+	_update_object(sophia_clothing, day >= discovery_day, true)
+	_update_object(fisherman_belongings, day >= belongings_day, false)
 
 
-func _on_fisherman_clothing_discovered(
-	_inventory_node: Inventory
-) -> void:
-	if fisherman_discovered:
+func _update_object(object: InteractableArea, available: bool, hide_after: bool) -> void:
+	if object == null:
 		return
 
-	fisherman_discovered = true
-	fisherman_clothing.enabled = false
-	fisherman_clothing.hide()
-
-	horror_manager.request_narrative(
-		&"fisherman_clothing_discovered"
-	)
-
-	check_completion()
+	object.visible = available and (not hide_after or object not in discovered)
+	object.enabled = available and object not in discovered
 
 
-func _on_sophia_clothing_discovered(
-	_inventory_node: Inventory
-) -> void:
-	if sophia_discovered:
+func _on_discovered(_inventory: Inventory, object: InteractableArea, narrative_id: StringName, hide_after: bool) -> void:
+	if object in discovered:
 		return
 
-	sophia_discovered = true
-	sophia_clothing.enabled = false
-	sophia_clothing.hide()
+	discovered.append(object)
+	object.enabled = false
 
-	horror_manager.request_narrative(
-		&"sophia_clothing_discovered"
-	)
+	if hide_after:
+		object.hide()
 
-	check_completion()
+	horror_manager.request_narrative(narrative_id)
 
-
-func check_completion() -> void:
-	if event_completed:
-		return
-
-	if not fisherman_discovered or not sophia_discovered:
-		return
-
-	event_completed = true
-
-	horror_manager.complete_event(
-		&"clothing_discovery"
-	)
+	if not event_completed and fisherman_clothing in discovered and sophia_clothing in discovered:
+		event_completed = true
+		horror_manager.complete_event(&"clothing_discovery")

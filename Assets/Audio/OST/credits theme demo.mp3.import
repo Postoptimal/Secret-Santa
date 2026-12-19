@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dih4r7vvg4k8c"
+path="res://.godot/imported/credits theme demo.mp3-9d892516724df7201c32d2ce78c53dac.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/OST/credits theme demo.mp3"
+dest_files=["res://.godot/imported/credits theme demo.mp3-9d892516724df7201c32d2ce78c53dac.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

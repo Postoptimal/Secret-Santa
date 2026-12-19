@@ -4,15 +4,21 @@ extends CharacterBody2D
 @onready var statistic_list: StatisticList = $StatisticList
 @onready var animated_sprite_2d: AnimatedSprite2D = $NodesToFlip/AnimatedSprite2D
 @onready var nodes_to_flip: Node2D = $NodesToFlip
-@onready var interaction_area: InteractionArea = $NodesToFlip/InteractionArea
+@onready var nodes_to_rotate: Node2D = $NodesToRotate
 @onready var warmth_manager: WarmthManager = $WarmthManager
 @onready var holding_point: Node2D = $HoldingPoint
+@onready var body_collision: CollisionShape2D = $CollisionShape2D
+@onready var interaction_area: InteractionArea = $NodesToRotate/InteractionArea
 
 @export var animation_engine: StateEngine
 
 @export_group("Snow Movement")
 @export_range(0.1, 1.0, 0.05) var half_snow_speed_multiplier: float = 0.85
 @export_range(0.1, 1.0, 0.05) var full_snow_speed_multiplier: float = 0.70
+
+@export_group("Path Movement")
+@export var paths_tile_map_layer: TileMapLayer
+@export_range(1.0, 2.0, 0.05) var path_speed_multiplier: float = 1.20
 
 var activity_active: bool = false
 var activity_animation: StringName = &"idle"
@@ -38,9 +44,15 @@ func _physics_process(_delta: float) -> void:
 			statistic_list.get_value_of("inputdirection")
 			* statistic_list.get_value_of("walkspeed")
 			* get_snow_speed_multiplier()
+			* get_path_speed_multiplier()
 		)
 	else:
 		velocity = Vector2.ZERO
+
+	if statistic_list.get_value_of("inputdirection") != Vector2.ZERO:
+		nodes_to_rotate.rotation = Vector2(1, 0).angle_to(
+			statistic_list.get_value_of("inputdirection")
+		)
 
 	if velocity.x > 0:
 		nodes_to_flip.scale.x = 1.0
@@ -89,6 +101,32 @@ func get_snow_speed_multiplier() -> float:
 			return 1.0
 
 
+func is_on_path() -> bool:
+	if not is_instance_valid(paths_tile_map_layer):
+		return false
+
+	if warmth_manager == null:
+		return false
+
+	if warmth_manager.current_location != WarmthManager.Location.OUTDOORS:
+		return false
+
+	var cell := paths_tile_map_layer.local_to_map(
+		paths_tile_map_layer.to_local(
+			body_collision.global_position
+		)
+	)
+
+	return paths_tile_map_layer.get_cell_source_id(cell) != -1
+
+
+func get_path_speed_multiplier() -> float:
+	if is_on_path():
+		return path_speed_multiplier
+
+	return 1.0
+
+
 func start_activity(animation_name: StringName) -> bool:
 	if activity_active or animation_engine == null:
 		return false
@@ -126,6 +164,7 @@ func play_timed_activity(
 ) -> void:
 	if duration <= 0.0:
 		return
+
 	if get_tree().paused:
 		return
 

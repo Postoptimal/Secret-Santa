@@ -17,6 +17,7 @@ extends Node
 # These scenes always stop the music.
 @export var scenes_that_stop_music: Array[String] = [
 	"main_menu",
+	"main"
 ]
 
 # Add scene music here.
@@ -25,8 +26,7 @@ extends Node
 # Values can be AudioStreams or resource paths.
 #MAKE SURE THEY ARE MP3s!
 @export var scene_music: Dictionary = {
-	"main": preload("res://Assets/Audio/OST/Sous Les Donkehs (1).mp3"),
-	"credits": preload("res://Assets/Audio/OST/something3.mp3"),
+	"lose_screen": preload("uid://dg4ftm6coa6cc")
 }
 
 # Music that should start after the new scene has loaded.
@@ -70,7 +70,7 @@ func play_prepared_scene_music() -> void:
 		prepared_music = null
 		return
 
-	MusicPlayer.play(prepared_music, true, false, default_fade_in_duration, true)
+	MusicPlayer.play(prepared_music, true, false, default_fade_in_duration, true, -5.0)
 
 	prepared_music = null
 

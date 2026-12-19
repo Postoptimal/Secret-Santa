@@ -1,13 +1,11 @@
 
-extends Node
+extends DaySequence
 class_name EndOfDayManager
 
 signal day_completed(day: int)
 
-@export var day_manager: DayManager
 @export var responsibility_manager: ResponsibilityManager
 @export var hunger_manager: HungerManager
-@export var warmth_manager: WarmthManager
 @export var death_manager: DeathManager
 @export var bed: Bed
 @export var wake_up_position: Marker2D
@@ -15,8 +13,7 @@ signal day_completed(day: int)
 @export var arrival_end_position: Marker2D
 @export_range(1.0, 200.0, 1.0) var arrival_walk_speed: float = 45.0
 @export var introduction_manager: IntroductionManager
-@export var day_transition: DayTransition
-@export var narrative_textbox: CanvasLayer
+@export var narrative_textbox: NarrativeTextbox
 @export var epilogue_manager: EpilogueManager
 @export var head_event: Node
 
@@ -25,19 +22,19 @@ var total_cats_starved: int = 0
 
 var evaluation_running: bool:
 	get:
-		return _get_game_state() == Stats.GameState.EVALUATING_DAY
+		return day_manager.game_state == Stats.GameState.EVALUATING_DAY
 	set(value):
 		if value:
-			_set_game_state(Stats.GameState.EVALUATING_DAY)
-		elif _get_game_state() == Stats.GameState.EVALUATING_DAY:
-			_set_game_state(Stats.GameState.PLAYING)
+			day_manager.game_state = Stats.GameState.EVALUATING_DAY
+		elif day_manager.game_state == Stats.GameState.EVALUATING_DAY:
+			day_manager.game_state = Stats.GameState.PLAYING
 
 var game_completed: bool:
 	get:
-		return _get_game_state() == Stats.GameState.WON
+		return day_manager.game_state == Stats.GameState.WON
 	set(value):
 		if value:
-			_set_game_state(Stats.GameState.WON)
+			day_manager.game_state = Stats.GameState.WON
 
 
 func _ready() -> void:
@@ -108,7 +105,7 @@ func show_introduction() -> void:
 		push_warning("EndOfDayManager: IntroductionManager not assigned.")
 
 	if is_instance_valid(narrative_textbox):
-		if narrative_textbox.call("show_line", "Opening_1"):
+		if narrative_textbox.show_line("Opening_1"):
 			await narrative_textbox.sequence_completed
 
 	if input_locked and is_instance_valid(player):
@@ -150,44 +147,8 @@ func play_arrival_walk(player) -> void:
 
 
 func move_player_to_arrival_position() -> void:
-	if arrival_position == null:
-		push_warning("EndOfDayManager: Arrival position not assigned.")
-		return
-
-	var player := warmth_manager.get_parent() as CharacterBody2D
-
-	if player == null:
-		return
-
-	player.velocity = Vector2.ZERO
-	player.global_position = arrival_position.global_position
-
-	warmth_manager.set_location(
-		WarmthManager.Location.OUTDOORS
-	)
-
-
-func reset_camera() -> void:
-	var camera := get_viewport().get_camera_2d()
-
-	if camera != null:
-		camera.reset_smoothing()
-		camera.force_update_scroll()
-
-
-func _get_game_state() -> int:
-	return int(
-		day_manager.get_world_stats().get_value_of(
-			Stats.GAME_STATE
-		)
-	)
-
-
-func _set_game_state(state: Stats.GameState) -> void:
-	day_manager.get_world_stats().set_value_of(
-		Stats.GAME_STATE,
-		state
-	)
+	move_player_to(arrival_position, WarmthManager.Location.OUTDOORS,
+		"EndOfDayManager: Arrival position not assigned.")
 
 
 func _on_player_slept(day: int) -> void:
@@ -247,11 +208,7 @@ func _evaluate_day(
 		await day_transition.fade_to_black()
 
 	if death_manager.is_dead:
-		evaluation_running = false
-
-		if day_transition != null:
-			day_transition.finish_in_black()
-
+		_finish_failed_evaluation()
 		return
 
 	last_completed_day = day
@@ -267,11 +224,7 @@ func _evaluate_day(
 		day_completed.emit(day)
 
 		if death_manager.is_dead:
-			evaluation_running = false
-
-			if day_transition != null:
-				day_transition.finish_in_black()
-
+			_finish_failed_evaluation()
 			return
 
 		if not cats_starved.is_empty():
@@ -316,6 +269,12 @@ func _evaluate_day(
 		day_manager.resume_timer()
 
 
+func _finish_failed_evaluation() -> void:
+	evaluation_running = false
+	if day_transition != null:
+		day_transition.finish_in_black()
+
+
 func evaluate_cat_hunger() -> PackedStringArray:
 	var starved_cat_names := PackedStringArray()
 
@@ -354,7 +313,7 @@ func show_cat_starvation_narrative(
 	var prose: String = NovelScript.get_text(prose_id)
 	prose = prose.replace("{cats}", names)
 
-	if narrative_textbox.call("show_line", prose_id, prose):
+	if narrative_textbox.show_line(prose_id, prose):
 		await narrative_textbox.sequence_completed
 
 
@@ -374,18 +333,5 @@ func _on_final_day_completed() -> void:
 
 
 func return_player_to_bed() -> void:
-	if wake_up_position == null:
-		push_warning("EndOfDayManager: Wake-up position not assigned.")
-		return
-
-	var player := warmth_manager.get_parent() as CharacterBody2D
-
-	if player == null:
-		return
-
-	player.velocity = Vector2.ZERO
-	player.global_position = wake_up_position.global_position
-
-	warmth_manager.set_location(
-		WarmthManager.Location.COTTAGE
-	)
+	move_player_to(wake_up_position, WarmthManager.Location.COTTAGE,
+		"EndOfDayManager: Wake-up position not assigned.")

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bphyjvrekvpwj"]
+
+[ext_resource type="Script" uid="uid://b42bpdvboc6bw" path="res://Scripts/Characters/cold_breath.gd" id="1_30lym"]
+
+[sub_resource type="Gradient" id="Gradient_ehqey"]
+colors = PackedColorArray(0.8980392, 0.95686275, 1, 0.7019608, 0.8980392, 0.95686275, 1, 0)
+
+[node name="ColdBreath" type="CPUParticles2D" unique_id=968840583]
+z_index = 1
+texture_filter = 1
+emitting = false
+lifetime = 0.65
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(0, 1)
+spread = 40.0
+gravity = Vector2(0, 3)
+initial_velocity_min = 5.0
+initial_velocity_max = 12.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_ehqey")
+script = ExtResource("1_30lym")

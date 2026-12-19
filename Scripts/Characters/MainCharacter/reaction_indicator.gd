@@ -6,6 +6,7 @@ extends Sprite2D
 @export var question_texture: Texture2D
 @export var horror_texture: Texture2D
 @export var heart_texture: Texture2D
+@export var heart_colour: Color = Color("#FF5757")
 
 @export_group("Animation")
 @export_range(0.1, 2.0, 0.05) var indicator_scale: float = 0.5
@@ -13,7 +14,7 @@ extends Sprite2D
 @export var disappearance_duration: float = 0.2
 
 @onready var player = get_parent()
-@onready var interaction_area: InteractionArea = $"../NodesToFlip/InteractionArea"
+@onready var interaction_area: InteractionArea = $"../NodesToRotate/InteractionArea"
 @onready var inventory: Inventory = $"../Inventory"
 
 var current_reaction: int = InteractionArea.Reaction.NONE
@@ -71,6 +72,7 @@ func show_reaction(
 
 	texture = reaction_texture
 	scale = Vector2.ZERO
+	self_modulate = heart_colour if reaction == InteractionArea.Reaction.HEART else Color.WHITE
 	self_modulate.a = 1.0
 
 	show()
@@ -212,6 +214,7 @@ func can_show_reaction() -> bool:
 		Stats.GAME_STATE
 	) != Stats.GameState.PLAYING:
 		return false
+
 
 	var introduction_manager := interaction_area.introduction_manager
 
