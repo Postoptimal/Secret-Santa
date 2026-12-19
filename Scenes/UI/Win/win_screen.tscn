@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dt30isdi8d860" path="res://Assets/Art/Items/PageStackVariations.png" id="2_gkoo6"]
 [ext_resource type="FontFile" uid="uid://c0ti0iouqg1m2" path="res://Assets/Fonts/Ruler 9.ttf" id="2_hwpyl"]
 [ext_resource type="AudioStream" uid="uid://b2xj0yxkadp0t" path="res://Assets/Audio/Rando.tres" id="2_m1ifn"]
+[ext_resource type="AudioStream" uid="uid://dk6sqjga7gmn0" path="res://Assets/Audio/SFX/Typewriter Roll TEST.wav" id="3_i3tof"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cif1l"]
 atlas = ExtResource("2_gkoo6")
@@ -19,6 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dwgyp")
 button_hover_sound = ExtResource("2_m1ifn")
+button_click_sound = ExtResource("3_i3tof")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=251528665]
 layout_mode = 1
