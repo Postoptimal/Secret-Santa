@@ -120,7 +120,9 @@
 [ext_resource type="Texture2D" uid="uid://djhxrpafw6g4x" path="res://Assets/Art/FootPrints.png" id="83_f3rlp"]
 [ext_resource type="Script" uid="uid://cmq1iwtqb2opo" path="res://Scripts/Events/ScriptedHorror/mysterious_footprints.gd" id="107_o1d17"]
 [ext_resource type="TileSet" uid="uid://s8o1kj77flmh" path="res://Resources/Tilesets/Footsteppies.tres" id="108_063o3"]
+[ext_resource type="Texture2D" uid="uid://dyr8pa7uames4" path="res://Assets/Art/Environment/blood_splatters.png" id="109_3y3q2"]
 [ext_resource type="Shader" uid="uid://dd7hi8ojdcxra" path="res://Shaders/Lighting/godrays.gdshader" id="109_bvbcq"]
+[ext_resource type="Script" uid="uid://cwdhwckwfxdnh" path="res://Scripts/Events/day_visibility.gd" id="110_mnhym"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ehqey"]
 random_pitch = 1.0594631
@@ -246,6 +248,16 @@ size = Vector2(30, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_prkih"]
 size = Vector2(16, 48)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_063o3"]
+texture = ExtResource("109_3y3q2")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_o1d17"]
+sources/0 = SubResource("TileSetAtlasSource_063o3")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_715ky"]
 shader = ExtResource("65_e05v0")
@@ -919,7 +931,7 @@ tile_set = ExtResource("40_cotts")
 
 [node name="CottageDecorTileMapLayer" type="TileMapLayer" parent="World/Cottage" unique_id=711949504]
 z_index = -2
-tile_map_data = PackedByteArray("AADy//v/AAABAA4AAAD1//v/AAACABAAAAD9//v/AAADAAoAAAAFAPv/AAABABAAAAAGAPv/AAACABAAAADy//z/AAABAA8AAAD9//z/AAADAAsAAAALAP3/AAAAAAgAAAAMAP3/AAABAAgAAAANAP3/AAACAAgAAAALAP7/AAAAAAkAAAAMAP7/AAABAAkAAAANAP7/AAACAAkAAAAPAAAAAAADAAkAAAD+/wEAAAAAAAoAAAD//wEAAAABAAoAAAAAAAEAAAABAAoAAAABAAEAAAABAAoAAAACAAEAAAACAAoAAAD+/wIAAAAAAAsAAAD//wIAAAABAAsAAAAAAAIAAAABAAsAAAABAAIAAAABAAsAAAACAAIAAAACAAsAAAD+/wMAAAAAAAsAAAD//wMAAAABAAsAAAAAAAMAAAABAAsAAAABAAMAAAABAAsAAAACAAMAAAACAAsAAAD+/wQAAAAAAAwAAAD//wQAAAABAAwAAAAAAAQAAAABAAwAAAABAAQAAAABAAwAAAACAAQAAAACAAwAAADy//7/AwAAAAAAAAD0/wIAAwAAAAAAAGDz/wAAAwACAAAAADD2//7/AwACAAAAADD1/wAAAwADAAAAAADy/wMAAwADAAAAAAD2/wMAAwABAAAAAADz//v/AwABAAAAAADy////AwAAAAAAAGD4/wAAAwAAAAAAAADx//7/BAACAAAAAAD3/wIAAAAEABEAAAD2//v/AAABABAAAAD3//v/AAACABAAAAD0//v/AAABABAAAAAKAPv/AAABABAAAAALAPv/AAACABAAAAANAPv/AAABABAAAAAOAPv/AAACABAAAADz//7/AAADAAkAAAA=")
+tile_map_data = PackedByteArray("AADy//v/AAABAA4AAAD1//v/AAACABAAAAD9//v/AAADAAoAAAAFAPv/AAABABAAAAAGAPv/AAACABAAAADy//z/AAABAA8AAAD9//z/AAADAAsAAAALAP3/AAAAAAgAAAAMAP3/AAABAAgAAAANAP3/AAACAAgAAAALAP7/AAAAAAkAAAAMAP7/AAABAAkAAAANAP7/AAACAAkAAAAPAAAAAAADAAkAAAD+/wEAAAAAAAoAAAD//wEAAAABAAoAAAAAAAEAAAABAAoAAAABAAEAAAABAAoAAAACAAEAAAACAAoAAAD+/wIAAAAAAAsAAAD//wIAAAABAAsAAAAAAAIAAAABAAsAAAABAAIAAAABAAsAAAACAAIAAAACAAsAAAD+/wMAAAAAAAsAAAD//wMAAAABAAsAAAAAAAMAAAABAAsAAAABAAMAAAABAAsAAAACAAMAAAACAAsAAAD+/wQAAAAAAAwAAAD//wQAAAABAAwAAAAAAAQAAAABAAwAAAABAAQAAAABAAwAAAACAAQAAAACAAwAAADx//7/BAACAAAAAAD3/wIAAAAEABEAAAD2//v/AAABABAAAAD3//v/AAACABAAAAD0//v/AAABABAAAAAKAPv/AAABABAAAAALAPv/AAACABAAAAANAPv/AAABABAAAAAOAPv/AAACABAAAADz//7/AAADAAkAAAA=")
 tile_set = ExtResource("40_cotts")
 
 [node name="CottageFrontWallTileMapLayer" type="TileMapLayer" parent="World/Cottage" unique_id=1952099019]
@@ -1490,6 +1502,13 @@ modulate = Color(0.2509804, 0.2509804, 0.3137255, 1)
 z_index = -2
 tile_map_data = PackedByteArray("AABMAPr/AAABAAMAAABMAPv/AAABAAEAAABMAPz/AAABAAMAAABMAP3/AAABAAEAAABNAP7/AAABAAIAAABOAP7/AAABAAAAAABPAP7/AAABAAIAAABQAP7/AAABAAAAAABRAP7/AAAAAAIAAABRAP3/AAAAAAAAAABRAPz/AAAAAAQAAAA=")
 tile_set = ExtResource("108_063o3")
+
+[node name="BloodLayer" type="TileMapLayer" parent="World/HorrorEvents" unique_id=1517527650 node_paths=PackedStringArray("day_manager")]
+z_index = -1
+tile_map_data = PackedByteArray("AADy////AAAAAAAAAAD1/wAAAAADAAAAAADz/wMAAAACAAAAAADz//v/AAABAAAAAAD2/wEAAAADAAAAAADy/wIAAAADAAAAAABMAPr/AAACAAAAADBfAAMAAAACAAAAAAByAAsAAAABAAAAAABuAAsAAAADAAAAAABvAAkAAAAAAAAAAABdAO//AAABAAAAAABaAOz/AAADAAAAAABeAOv/AAABAAAAAABeAO3/AAACAAAAAABWAA4AAAAAAAAAAABUAA8AAAADAAAAAABSAA0AAAACAAAAAABUAAsAAAAAAAAAAABTABYAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_o1d17")
+script = ExtResource("110_mnhym")
+day_manager = NodePath("../../../Systems/DayManager")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=608779483 node_paths=PackedStringArray("day_manager", "warmth_manager", "hearth", "outdoor_visibility", "sunlight_dust", "sunlight_rays")]
 process_mode = 3
