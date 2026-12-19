@@ -1,5 +1,5 @@
-
 extends Node
+class_name WarmthVisuals
 
 @export_group("References")
 @export var warmth_manager: WarmthManager
@@ -38,15 +38,24 @@ var shiver_time := 0.0
 var previous_shiver_level: int = 0
 var previously_losing_warmth: bool = false
 
+var cinematic_shiver_remaining := 0.0
+var cinematic_shiver_duration := 0.0
+var cinematic_shiver_strength := 0.0
+
 
 func _ready() -> void:
 	if warmth_manager == null:
-		push_warning("[WARMTH VISUALS] WarmthManager not assigned.")
+		push_warning(
+			"[WARMTH VISUALS] WarmthManager not assigned."
+		)
+
 		set_process(false)
 		return
 
 	if sprites.is_empty():
-		push_warning("[WARMTH VISUALS] No sprites assigned.")
+		push_warning(
+			"[WARMTH VISUALS] No sprites assigned."
+		)
 
 	cold_amount = _get_target_cold()
 
@@ -122,7 +131,50 @@ func get_shiver_level() -> int:
 	return 0
 
 
+func play_cinematic_shiver(
+	duration: float,
+	strength: float
+) -> void:
+	cinematic_shiver_duration = maxf(
+		duration,
+		0.01
+	)
+
+	cinematic_shiver_remaining = cinematic_shiver_duration
+
+	cinematic_shiver_strength = maxf(
+		strength,
+		0.0
+	)
+
+
 func update_shivering(delta: float) -> void:
+	# Cinematic shivering overrides normal temperature logic.
+	if cinematic_shiver_remaining > 0.0:
+		cinematic_shiver_remaining = maxf(
+			0.0,
+			cinematic_shiver_remaining - delta
+		)
+
+		var elapsed := (
+			cinematic_shiver_duration
+			- cinematic_shiver_remaining
+		)
+
+		var envelope := sin(
+			PI * elapsed / cinematic_shiver_duration
+		)
+
+		shiver_offset = sin(
+			elapsed * TAU * shiver_frequency
+		) * cinematic_shiver_strength * envelope
+
+		if cinematic_shiver_remaining == 0.0:
+			shiver_offset = 0.0
+
+		return
+
+	# Regular temperature-based shivering.
 	var level := get_shiver_level()
 	var losing_warmth := is_losing_warmth()
 
@@ -168,7 +220,10 @@ func update_shivering(delta: float) -> void:
 
 		return
 
-	var duration := maxf(shiver_duration, 0.01)
+	var duration := maxf(
+		shiver_duration,
+		0.01
+	)
 
 	var cycle := fposmod(
 		shiver_time,

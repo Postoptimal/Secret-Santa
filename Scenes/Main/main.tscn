@@ -58,6 +58,7 @@
 [ext_resource type="AudioStream" uid="uid://dk0h2tn2gxeho" path="res://Assets/Audio/SFX/HowlingWind2.ogg" id="24_rkyyk"]
 [ext_resource type="AudioStream" uid="uid://dpl74nkl4coqf" path="res://Assets/Audio/SFX/HowlingWind3.ogg" id="25_de47j"]
 [ext_resource type="Resource" uid="uid://b84avhyc55cs8" path="res://Resources/Horror/Dynamic/brainrot_taube.tres" id="27_ff26i"]
+[ext_resource type="AudioStream" uid="uid://bgvo5vbdp1dd" path="res://Scripts/EndingTrack.ogg" id="30_gva58"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
 [ext_resource type="Script" uid="uid://dkfx33xd5cmds" path="res://Scripts/Logic/Systems/overworld_resource_manager.gd" id="32_v3dpk"]
 [ext_resource type="AudioStream" uid="uid://chroebfqnwjai" path="res://Assets/Audio/SFX/BIRDS (very religious).mp3" id="33_8jed3"]
@@ -102,13 +103,13 @@
 [ext_resource type="PackedScene" uid="uid://q636evw3bqck" path="res://Scenes/Interactables/Horror/manuscript_page.tscn" id="51_pmku7"]
 [ext_resource type="Resource" uid="uid://d3cwwg4kvfw7" path="res://Resources/Items/folklore_book.tres" id="55_lgjqy"]
 [ext_resource type="Texture2D" uid="uid://ds3sibctx1xol" path="res://Assets/Art/Items/Flute.png" id="56_pt420"]
-[ext_resource type="Texture2D" uid="uid://hkdgh2xvj4mg" path="res://Assets/Art/Items/fishermans_clothing.png" id="59_mwrwv"]
+[ext_resource type="Texture2D" uid="uid://hkdgh2xvj4mg" path="res://Assets/Art/Items/Fisherman'sClothing.png" id="59_mwrwv"]
 [ext_resource type="Script" uid="uid://nj2dv70kmbkg" path="res://Scripts/Items/bedroom_door.gd" id="60_7omb8"]
-[ext_resource type="Texture2D" uid="uid://csnsb588b2l4b" path="res://Assets/Art/Items/sophias_clothes.png" id="60_ffe66"]
-[ext_resource type="Texture2D" uid="uid://dpp5fmulh8dao" path="res://Assets/Art/Items/fishermans_head.png" id="62_ctsk4"]
+[ext_resource type="Texture2D" uid="uid://csnsb588b2l4b" path="res://Assets/Art/Items/SophiasClothes.png" id="60_ffe66"]
+[ext_resource type="Texture2D" uid="uid://dpp5fmulh8dao" path="res://Assets/Art/Items/FishermansHead.png" id="62_ctsk4"]
 [ext_resource type="Texture2D" uid="uid://8mmroe2v4m6x" path="res://Assets/Art/Items/FisherBelongings.png" id="62_ibl6o"]
 [ext_resource type="PackedScene" uid="uid://bm52o5b11qtwq" path="res://Scenes/Interactables/readable_object.tscn" id="63_de47j"]
-[ext_resource type="Texture2D" uid="uid://cqpjp6q504ilo" path="res://Assets/Art/Items/fishermans_corpse.png" id="64_ctsk4"]
+[ext_resource type="Texture2D" uid="uid://cqpjp6q504ilo" path="res://Assets/Art/Items/FishermansCorpse.png" id="64_ctsk4"]
 [ext_resource type="Texture2D" uid="uid://b1svx4twtrpf2" path="res://Assets/Art/Items/Page.png" id="64_ukqxg"]
 [ext_resource type="Script" uid="uid://ckjqbwl8bwyfa" path="res://Scripts/Logic/Systems/Lighting/lighting_controller.gd" id="64_wyvfc"]
 [ext_resource type="Shader" uid="uid://bquhtoytnls1m" path="res://Shaders/Lighting/outdoor_visibility.gdshader" id="65_5dnw0"]
@@ -515,11 +516,21 @@ responsibility_manager = NodePath("../ResponsibilityManager")
 narrative_textbox = NodePath("../../Textbox")
 axe_relocation_spot = NodePath("../../World/Items/AxeRelocationSpot")
 
-[node name="EpilogueManager" type="Node" parent="Systems" unique_id=608927792 node_paths=PackedStringArray("sanity_manager", "dynamic_horror_manager", "typewriter", "day_transition", "warmth_manager", "day_manager")]
+[node name="EpilogueManager" type="Node" parent="Systems" unique_id=608927792 node_paths=PackedStringArray("sanity_manager", "dynamic_horror_manager", "typewriter", "cottage_exit", "narrative_textbox", "ending_camera", "ending_camera_destination", "day_transition", "warmth_manager", "day_manager")]
 script = ExtResource("22_juxqm")
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
 dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
 typewriter = NodePath("../../World/Items/Typewriter")
+cottage_exit = NodePath("../../World/Doors/InsideDoorToOutside")
+narrative_textbox = NodePath("../../Textbox")
+initial_hold_duration = 2.5
+ending_camera = NodePath("../../World/EndingCamera")
+ending_camera_destination = NodePath("../../World/EndingCamera/EndingCameraDestination")
+title_delay = 3.0
+background_fade_delay = 1.8
+ending_music = ExtResource("30_gva58")
+ending_music_volume_db = -16.0
+ending_music_fade_in = 8.0
 day_transition = NodePath("../../DayTransition")
 warmth_manager = NodePath("../../World/Characters/MainCharacterBody2D/WarmthManager")
 day_manager = NodePath("../DayManager")
@@ -1599,6 +1610,15 @@ tile_set = SubResource("TileSet_o1d17")
 script = ExtResource("110_mnhym")
 day_manager = NodePath("../../../Systems/DayManager")
 first_day = 1
+
+[node name="EndingCamera" type="Camera2D" parent="World" unique_id=963021243]
+enabled = false
+
+[node name="EndingCameraDestination" type="Marker2D" parent="World/EndingCamera" unique_id=168086199]
+position = Vector2(1680, 197)
+
+[node name="EndingFadeBoundary" type="Marker2D" parent="World/EndingCamera" unique_id=2125214590]
+position = Vector2(1896, 193)
 
 [node name="Lighting" type="Node2D" parent="." unique_id=608779483 node_paths=PackedStringArray("day_manager", "warmth_manager", "hearth", "outdoor_visibility", "sunlight_dust", "sunlight_rays")]
 process_mode = 3

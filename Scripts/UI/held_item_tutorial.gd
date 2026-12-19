@@ -13,13 +13,22 @@ enum DisplayMode { TUTORIAL, DILIGENCE, NEGLIGENCE, DOMESTIC }
 @export_range(0.0, 15.0, 0.5) var domestic_thought_delay := 3.0
 @export_range(1.0, 10.0, 0.5) var domestic_thought_duration := 4.0
 
-const NEGLIGENCE_THRESHOLDS: Array[float] = [0.75, 0.50, 0.30, 0.20, 0.10]
+const NEGLIGENCE_THRESHOLDS: Array[float] = [
+	0.75, 0.50, 0.30, 0.20, 0.10
+]
+
 const MAX_NEGLIGENCE_ENDING := 8
 
 const STORAGE_ACTIONS: Dictionary = {
-	ItemResource.Category.FOOD: [&"store_food", "Tutorial_Store_Food"],
-	ItemResource.Category.RESOURCE: [&"store_firewood", "Tutorial_Store_Firewood"],
-	ItemResource.Category.NARRATIVE: [&"store_literature", "Tutorial_Store_Literature"]
+	ItemResource.Category.FOOD: [
+		&"store_food", "Tutorial_Store_Food"
+	],
+	ItemResource.Category.RESOURCE: [
+		&"store_firewood", "Tutorial_Store_Firewood"
+	],
+	ItemResource.Category.NARRATIVE: [
+		&"store_literature", "Tutorial_Store_Literature"
+	]
 }
 
 @onready var introduction_manager: IntroductionManager = get_parent() as IntroductionManager
@@ -65,7 +74,10 @@ func register_targets() -> void:
 		return
 
 	var player := introduction_manager.warmth_manager.get_parent()
-	inventory = player.get_node_or_null("Inventory") as Inventory
+
+	inventory = player.get_node_or_null(
+		"Inventory"
+	) as Inventory
 
 	if inventory == null or get_tree().current_scene == null:
 		return
@@ -73,40 +85,64 @@ func register_targets() -> void:
 	for node in get_tree().current_scene.find_children("*", "", true, false):
 		if node is ResourceSource:
 			sources.append(node)
-			node.resource_generated.connect(_on_resource_generated.bind(node))
+
+			node.resource_generated.connect(
+				_on_resource_generated.bind(node)
+			)
 
 		elif node is Hearth:
 			hearths.append(node)
-			node.hearth_lit.connect(_complete.bind(&"light_hearth"))
+
+			node.hearth_lit.connect(
+				_complete.bind(&"light_hearth")
+			)
 
 		elif node is Stove:
 			stoves.append(node)
-			node.food_cooked.connect(_complete.bind(&"cook_food"))
+
+			node.food_cooked.connect(
+				_complete.bind(&"cook_food")
+			)
 
 		elif node is DiningTable:
 			tables.append(node)
-			node.food_eaten.connect(func(_food): _complete(&"eat_food"))
+
+			node.food_eaten.connect(
+				func(_food): _complete(&"eat_food")
+			)
 
 		elif node is CatInteraction:
 			cats.append(node)
-			node.cat_fed.connect(func(_food): _complete(&"feed_cat"))
+
+			node.cat_fed.connect(
+				func(_food): _complete(&"feed_cat")
+			)
 
 		elif node is Storage:
 			storages.append(node)
 			storage_counts[node] = node.get_item_count()
-			node.storage_changed.connect(_on_storage_changed.bind(node))
+
+			node.storage_changed.connect(
+				_on_storage_changed.bind(node)
+			)
 
 		elif node is Door:
 			doors.append(node)
-			node.door_unlocked.connect(_on_door_unlocked.bind(node))
+
+			node.door_unlocked.connect(
+				_on_door_unlocked.bind(node)
+			)
 
 		elif node is HeldItemReader:
-			node.document_read.connect(func(_item): _complete(&"read_document"))
+			node.document_read.connect(
+				func(_item): _complete(&"read_document")
+			)
 
 		elif node is ResponsibilityNote:
 			responsibility_note = node
 
 	register_responsibility_feedback()
+
 	targets_ready = true
 
 
@@ -119,6 +155,28 @@ func _process(delta: float) -> void:
 		hide()
 		return
 
+	# EPILOGUE THOUGHT
+	if introduction_manager.day_manager.is_epilogue:
+		var epilogue := get_tree().current_scene.get_node_or_null(
+			"Systems/EpilogueManager"
+		) as EpilogueManager
+
+		var thought := ""
+
+		if is_instance_valid(epilogue) and epilogue.novel_finished:
+			thought = NovelScript.get_text(
+				"Ending_Leave_Prompt"
+			)
+
+		update_display(
+			thought,
+			DisplayMode.DOMESTIC,
+			delta
+		)
+
+		return
+
+	# REGULAR THOUGHTS AND TUTORIALS
 	var next_mode := DisplayMode.TUTORIAL
 	var message := ""
 
@@ -138,7 +196,6 @@ func _process(delta: float) -> void:
 		message = get_feedback_message()
 
 	else:
-		# Thoughts run independently of tutorial settings.
 		message = get_domestic_message(delta)
 
 		if not message.is_empty():
@@ -146,19 +203,35 @@ func _process(delta: float) -> void:
 		else:
 			message = get_tutorial_message()
 
-	if next_mode in [DisplayMode.DILIGENCE, DisplayMode.NEGLIGENCE]:
+	if next_mode in [
+		DisplayMode.DILIGENCE,
+		DisplayMode.NEGLIGENCE
+	]:
 		domestic_thoughts.interrupt()
 
-	var displayed := update_display(message, next_mode, delta)
+	var displayed := update_display(
+		message,
+		next_mode,
+		delta
+	)
 
-	if displayed and next_mode in [DisplayMode.DILIGENCE, DisplayMode.NEGLIGENCE]:
-		feedback_remaining = maxf(0.0, feedback_remaining - delta)
+	if displayed and next_mode in [
+		DisplayMode.DILIGENCE,
+		DisplayMode.NEGLIGENCE
+	]:
+		feedback_remaining = maxf(
+			0.0,
+			feedback_remaining - delta
+		)
 
 		if feedback_remaining == 0.0:
 			advance_feedback(next_mode)
 
 
-func get_domestic_message(delta: float, force: bool = false) -> String:
+func get_domestic_message(
+	delta: float,
+	force: bool = false
+) -> String:
 	return domestic_thoughts.get_message(
 		introduction_manager.day_manager,
 		introduction_manager.warmth_manager,
@@ -186,8 +259,15 @@ func update_display(
 	next_mode: DisplayMode,
 	delta: float
 ) -> bool:
-	var fade_step := delta / maxf(fade_duration, 0.001)
-	var changing_message := next_mode == DisplayMode.NEGLIGENCE and hint_label.text != message
+	var fade_step := delta / maxf(
+		fade_duration,
+		0.001
+	)
+
+	var changing_message := (
+		next_mode == DisplayMode.NEGLIGENCE
+		and hint_label.text != message
+	)
 
 	if display_mode != next_mode or changing_message:
 		if hint_label.modulate.a > 0.0:
@@ -207,16 +287,21 @@ func update_display(
 		return false
 
 	hint_label.text = message
+
 	hint_label.add_theme_color_override(
 		"font_color",
 		get_display_colour()
 	)
 
-	hint_label.modulate.a = move_toward(
-	hint_label.modulate.a,
-	1.0,
-	fade_step
-	)
+	if next_mode == DisplayMode.TUTORIAL:
+		hint_label.modulate.a = 1.0
+
+	else:
+		hint_label.modulate.a = move_toward(
+			hint_label.modulate.a,
+			1.0,
+			fade_step
+		)
 
 	visible = hint_label.modulate.a > 0.0
 
@@ -232,6 +317,9 @@ func get_display_colour() -> Color:
 			return negligence_colour
 
 		DisplayMode.DOMESTIC:
+			if introduction_manager.day_manager.is_epilogue:
+				return diligence_colour
+
 			return diligence_colour if domestic_thoughts.is_comforting_thought() else negligence_colour
 
 	return font_colour
@@ -259,10 +347,17 @@ func can_show_info() -> bool:
 	if day == null or day.is_introduction:
 		return false
 
-	if not day.timer_running or get_tree().paused or introduction_manager.day_transition.transition_running:
+	# Day 13 has no running timer, but thoughts
+	# should remain available.
+	if not day.timer_running and not day.is_epilogue:
 		return false
 
-	if day.get_world_stats().get_value_of(Stats.GAME_STATE) != Stats.GameState.PLAYING:
+	if get_tree().paused or introduction_manager.day_transition.transition_running:
+		return false
+
+	if day.get_world_stats().get_value_of(
+		Stats.GAME_STATE
+	) != Stats.GameState.PLAYING:
 		return false
 
 	return is_eating() or (
@@ -314,19 +409,39 @@ func register_responsibility_feedback() -> void:
 	if manager == null:
 		return
 
-	manager.day_manager.day_started.connect(_reset_responsibility_feedback)
-	manager.responsibilities_evaluated.connect(_on_responsibilities_evaluated)
+	manager.day_manager.day_started.connect(
+		_reset_responsibility_feedback
+	)
 
-	manager.typewriter.writing_performed.connect(_on_responsibility_changed)
-	manager.hunger_manager.player_ate.connect(_on_responsibility_changed)
-	manager.hearth.hearth_lit.connect(_on_responsibility_changed)
+	manager.responsibilities_evaluated.connect(
+		_on_responsibilities_evaluated
+	)
+
+	manager.typewriter.writing_performed.connect(
+		_on_responsibility_changed
+	)
+
+	manager.hunger_manager.player_ate.connect(
+		_on_responsibility_changed
+	)
+
+	manager.hearth.hearth_lit.connect(
+		_on_responsibility_changed
+	)
 
 	for cat in manager.cats:
-		cat.cat_ate.connect(_on_responsibility_changed)
-		cat.cat_petted.connect(_on_responsibility_changed)
+		cat.cat_ate.connect(
+			_on_responsibility_changed
+		)
+
+		cat.cat_petted.connect(
+			_on_responsibility_changed
+		)
 
 	if manager.fisherman_head != null:
-		manager.fisherman_head.head_petted.connect(_on_responsibility_changed)
+		manager.fisherman_head.head_petted.connect(
+			_on_responsibility_changed
+		)
 
 
 func _reset_responsibility_feedback(_day: int) -> void:
@@ -343,7 +458,10 @@ func _reset_responsibility_feedback(_day: int) -> void:
 	)
 
 
-func note_diligence(text_id: String, repeatable: bool = false) -> void:
+func note_diligence(
+	text_id: String,
+	repeatable: bool = false
+) -> void:
 	if not repeatable and completed_responsibilities.has(text_id):
 		return
 
@@ -368,9 +486,18 @@ func _on_responsibility_changed(_day: int = -1) -> void:
 		"Diligence_Writing": checklist.get("writing", false),
 		"Diligence_Meals": checklist.get("eating", false),
 		"Diligence_Heating": checklist.get("heating", false),
-		"Diligence_Feeding_Cats": group_completed(checklist, "feeding_"),
-		"Diligence_Comforting_Cats": group_completed(checklist, "petting_cat_"),
-		"Diligence_Branko": checklist.get("petting_branko", false)
+		"Diligence_Feeding_Cats": group_completed(
+			checklist,
+			"feeding_"
+		),
+		"Diligence_Comforting_Cats": group_completed(
+			checklist,
+			"petting_cat_"
+		),
+		"Diligence_Branko": checklist.get(
+			"petting_branko",
+			false
+		)
 	}
 
 	for text_id in tasks:
@@ -378,7 +505,10 @@ func _on_responsibility_changed(_day: int = -1) -> void:
 			note_diligence(text_id)
 
 
-func group_completed(checklist: Dictionary, prefix: String) -> bool:
+func group_completed(
+	checklist: Dictionary,
+	prefix: String
+) -> bool:
 	var found := false
 
 	for task in checklist:
@@ -395,12 +525,18 @@ func get_feedback_message() -> String:
 	var thoughts := PackedStringArray()
 
 	for text_id in feedback_ids:
-		thoughts.append(NovelScript.get_text(text_id))
+		thoughts.append(
+			NovelScript.get_text(text_id)
+		)
 
 	var shortcut := ""
 
 	if GameData.tutorials_enabled:
-		shortcut = NovelScript.get_text("Feedback_Check_Responsibilities") % InputSettings.get_tutorial_binding_text("open_tasks")
+		shortcut = NovelScript.get_text(
+			"Feedback_Check_Responsibilities"
+		) % InputSettings.get_tutorial_binding_text(
+			"open_tasks"
+		)
 
 	return combine_hints([
 		" ".join(thoughts),
@@ -432,7 +568,10 @@ func _on_responsibilities_evaluated(
 			neglected_ids.append(text_id)
 
 	var starting_severity := get_negligence_severity()
-	var template := NovelScript.get_text("Feedback_Negligence_Template")
+
+	var template := NovelScript.get_text(
+		"Feedback_Negligence_Template"
+	)
 
 	for i in range(neglected_ids.size()):
 		var severity := mini(
@@ -442,8 +581,12 @@ func _on_responsibilities_evaluated(
 
 		pending_negligence.append(
 			template % [
-				NovelScript.get_text(neglected_ids[i]),
-				NovelScript.get_text("Negligence_Ending_%d" % severity)
+				NovelScript.get_text(
+					neglected_ids[i]
+				),
+				NovelScript.get_text(
+					"Negligence_Ending_%d" % severity
+				)
 			]
 		)
 
@@ -469,7 +612,9 @@ func get_responsibility_hint() -> String:
 		return ""
 
 	if responsibility_note.needs_discovery_tutorial():
-		return NovelScript.get_text("Tutorial_Discover_Responsibilities")
+		return NovelScript.get_text(
+			"Tutorial_Discover_Responsibilities"
+		)
 
 	if responsibility_note.needs_shortcut_tutorial():
 		return tutorial_hint(
@@ -487,7 +632,9 @@ func get_hint(item: ItemResource) -> String:
 	var readable := item as ReadableItemResource
 
 	if readable != null and not is_completed(&"read_document"):
-		if not readable.get_prose_ids(introduction_manager.day_manager.current_day).is_empty():
+		if not readable.get_prose_ids(
+			introduction_manager.day_manager.current_day
+		).is_empty():
 			return tutorial_hint(
 				"read_held_item",
 				"Tutorial_Read"
@@ -496,39 +643,74 @@ func get_hint(item: ItemResource) -> String:
 	if not item.item_id.is_empty() and can_use_source(item.item_id):
 		match item.item_id:
 			&"fishing_rod":
-				actions.append(NovelScript.get_text("Tutorial_Fishing"))
+				actions.append(
+					NovelScript.get_text(
+						"Tutorial_Fishing"
+					)
+				)
 
 			&"axe":
-				actions.append(NovelScript.get_text("Tutorial_Woodcutting"))
+				actions.append(
+					NovelScript.get_text(
+						"Tutorial_Woodcutting"
+					)
+				)
 
 			_:
 				actions.append(
-					NovelScript.get_text("Tutorial_Use_Item") % item.name
+					NovelScript.get_text(
+						"Tutorial_Use_Item"
+					) % item.name
 				)
 
 	if item.item_id == &"firewood" and can_hint(&"light_hearth", hearths):
-		actions.append(NovelScript.get_text("Tutorial_Light_Hearth"))
+		actions.append(
+			NovelScript.get_text(
+				"Tutorial_Light_Hearth"
+			)
+		)
 
 	if item.can_be_cooked and can_hint(&"cook_food", stoves):
-		actions.append(NovelScript.get_text("Tutorial_Cook"))
+		actions.append(
+			NovelScript.get_text(
+				"Tutorial_Cook"
+			)
+		)
 
 	if item.edible_by_sophia and can_hint(&"eat_food", tables):
-		actions.append(NovelScript.get_text("Tutorial_Eat"))
+		actions.append(
+			NovelScript.get_text(
+				"Tutorial_Eat"
+			)
+		)
 
 	if item.edible_by_cats and can_hint(&"feed_cat", cats):
-		actions.append(NovelScript.get_text("Tutorial_Feed_Cat"))
+		actions.append(
+			NovelScript.get_text(
+				"Tutorial_Feed_Cat"
+			)
+		)
 
 	if item.category == ItemResource.Category.KEY and not is_completed(key_action(item.item_id)):
 		for door in doors:
 			if is_instance_valid(door) and door.locked and door.key_id == item.item_id and door.can_interact(inventory):
-				actions.append(NovelScript.get_text("Tutorial_Unlock_Door"))
+				actions.append(
+					NovelScript.get_text(
+						"Tutorial_Unlock_Door"
+					)
+				)
+
 				break
 
 	var storage_id := storage_action(item.category)
 
 	if not storage_id.is_empty() and can_hint(storage_id, storages):
 		actions.append(
-			NovelScript.get_text(String(STORAGE_ACTIONS[item.category][1]))
+			NovelScript.get_text(
+				String(
+					STORAGE_ACTIONS[item.category][1]
+				)
+			)
 		)
 
 	if actions.is_empty():
@@ -540,8 +722,14 @@ func get_hint(item: ItemResource) -> String:
 	)
 
 
-func can_hint(action: StringName, targets: Array) -> bool:
-	return not is_completed(action) and any_can_interact(targets)
+func can_hint(
+	action: StringName,
+	targets: Array
+) -> bool:
+	return (
+		not is_completed(action)
+		and any_can_interact(targets)
+	)
 
 
 func any_can_interact(targets: Array) -> bool:
@@ -564,11 +752,15 @@ func can_use_source(item_id: StringName) -> bool:
 
 
 func source_action(item_id: StringName) -> StringName:
-	return StringName("use_" + String(item_id))
+	return StringName(
+		"use_" + String(item_id)
+	)
 
 
 func key_action(item_id: StringName) -> StringName:
-	return StringName("unlock_" + String(item_id))
+	return StringName(
+		"unlock_" + String(item_id)
+	)
 
 
 func storage_action(category: ItemResource.Category) -> StringName:
@@ -587,33 +779,52 @@ func _complete(action: StringName) -> void:
 		completed[action] = true
 
 
-func _on_resource_generated(_item: ItemNode, source: ResourceSource) -> void:
+func _on_resource_generated(
+	_item: ItemNode,
+	source: ResourceSource
+) -> void:
 	if source.required_item_id.is_empty():
 		return
 
-	_complete(source_action(source.required_item_id))
+	_complete(
+		source_action(source.required_item_id)
+	)
 
 	if not is_instance_valid(responsibility_note) or not responsibility_note.has_been_read:
 		return
 
 	match source.required_item_id:
 		&"fishing_rod":
-			note_diligence("Diligence_Fishing", true)
+			note_diligence(
+				"Diligence_Fishing",
+				true
+			)
 
 		&"axe":
-			note_diligence("Diligence_Woodcutting", true)
+			note_diligence(
+				"Diligence_Woodcutting",
+				true
+			)
 
 
 func _on_door_unlocked(door: Door) -> void:
 	if not door.key_id.is_empty() and inventory.has_item_id(door.key_id):
-		_complete(key_action(door.key_id))
+		_complete(
+			key_action(door.key_id)
+		)
 
 
 func _on_storage_changed(storage: Storage) -> void:
-	var previous_count: int = storage_counts.get(storage, 0)
+	var previous_count: int = storage_counts.get(
+		storage,
+		0
+	)
+
 	var current_count := storage.get_item_count()
 
 	storage_counts[storage] = current_count
 
 	if current_count > previous_count:
-		_complete(storage_action(storage.accepted_category))
+		_complete(
+			storage_action(storage.accepted_category)
+		)
