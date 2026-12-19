@@ -265,21 +265,6 @@ normal_meows = Array[AudioStream]([ExtResource("7_yy5xl"), ExtResource("8_xe8e7"
 angry_sound = ExtResource("9_jnbaa")
 sad_meows = Array[AudioStream]([ExtResource("10_pjpbf"), ExtResource("11_ck33e")])
 feeding_sound = ExtResource("6_tmww6")
-purring_volume_db = null
-meowing_volume_db = null
-angry_volume_db = null
-sad_volume_db = null
-feeding_volume_db = null
-normal_interval = null
-angry_interval = null
-sad_interval = null
-angry_hunger_threshold = null
-purr_fade_duration = null
-greeting_distance = null
-greeting_chance = null
-affectionate_meow_chance = null
-enabled = null
-required_item_id = null
 
 [node name="VocalAudio" type="AudioStreamPlayer2D" parent="CatInteraction" unique_id=1125679002]
 max_distance = 180.0

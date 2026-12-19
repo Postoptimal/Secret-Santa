@@ -5,6 +5,7 @@ signal cat_starved
 signal cat_died
 signal cat_ate
 signal cat_petted
+signal chair_visited
 
 @export_group("Survival")
 @export var day_manager: DayManager
@@ -27,6 +28,12 @@ signal cat_petted
 @export var hearth_rest_spot: Marker2D
 @export_range(0.0, 1.0, 0.05) var hearth_rest_chance := 0.5
 @export var hearth_rest_duration := Vector2(8.0, 14.0)
+
+@export_group("Empty Chair")
+@export var empty_chair_spot: Marker2D
+@export var empty_chair_seat: Marker2D
+@export_range(0.0, 1.0, 0.05) var chair_visit_chance := 0.15
+@export var chair_z_index := 0
 
 @export_group("Affection")
 @export var petting_hearts: AffectionParticles
@@ -53,6 +60,11 @@ var is_missing: bool = false
 var corpse_collected := false
 var default_sprite_transform: Transform2D
 
+var visiting_chair := false
+var chair_occupied := false
+var chair_return_position: Vector2
+var chair_previous_z_index: int
+
 
 func _ready() -> void:
 	default_sprite_transform = animated_sprite_2d.transform
@@ -73,11 +85,15 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 
+	if chair_occupied and not is_empty_chair_available():
+		leave_chair()
+		start_idle()
+
 	if is_walking:
 		update_movement(delta)
 		return
 
-	if is_sleeping_at_hearth() != (animated_sprite_2d.animation == &"sleep"):
+	if is_sleeping_at_rest_spot() != (animated_sprite_2d.animation == &"sleep"):
 		start_idle()
 
 	idle_time_remaining -= delta
@@ -87,6 +103,7 @@ func _physics_process(delta: float) -> void:
 
 
 func start_idle() -> void:
+	visiting_chair = false
 	is_walking = false
 	velocity = Vector2.ZERO
 
@@ -94,7 +111,7 @@ func start_idle() -> void:
 		play_animation(&"dead")
 		return
 
-	var sleeping := is_sleeping_at_hearth()
+	var sleeping := is_sleeping_at_rest_spot()
 	var duration := (
 		hearth_rest_duration
 		if sleeping
@@ -109,7 +126,12 @@ func start_walking() -> void:
 	if NavigationServer2D.map_get_iteration_id(navigation_agent.get_navigation_map()) == 0:
 		return
 
-	if can_rest_at_hearth() and not is_resting_at_hearth() and randf() < hearth_rest_chance:
+	leave_chair()
+	visiting_chair = should_visit_empty_chair()
+
+	if visiting_chair:
+		target_position = empty_chair_spot.global_position
+	elif can_rest_at_hearth() and not is_resting_at_hearth() and randf() < hearth_rest_chance:
 		target_position = hearth_rest_spot.global_position
 	else:
 		var direction := Vector2.RIGHT.rotated(randf() * TAU)
@@ -120,6 +142,52 @@ func start_walking() -> void:
 	blocked_time = 0.0
 	is_walking = true
 	play_animation(&"walk")
+
+
+func is_empty_chair_available() -> bool:
+	return (
+		is_available()
+		and is_instance_valid(day_manager)
+		and day_manager.current_day >= 5
+		and day_manager.current_day <= 8
+		and is_instance_valid(empty_chair_spot)
+	)
+
+
+func should_visit_empty_chair() -> bool:
+	return (
+		is_empty_chair_available()
+		and global_position.distance_to(empty_chair_spot.global_position) > 8.0
+		and randf() < chair_visit_chance
+	)
+
+
+func arrive_at_empty_chair() -> void:
+	if not is_empty_chair_available():
+		return
+
+	if global_position.distance_to(empty_chair_spot.global_position) > 8.0:
+		return
+
+	if is_instance_valid(empty_chair_seat):
+		chair_return_position = global_position
+		chair_previous_z_index = z_index
+		chair_occupied = true
+		global_position = empty_chair_seat.global_position
+		z_index = chair_z_index
+		$CollisionShape2D.set_deferred("disabled", true)
+
+	chair_visited.emit()
+
+
+func leave_chair() -> void:
+	if not chair_occupied:
+		return
+
+	chair_occupied = false
+	global_position = chair_return_position
+	z_index = chair_previous_z_index
+	$CollisionShape2D.set_deferred("disabled", false)
 
 
 func can_rest_at_hearth() -> bool:
@@ -137,12 +205,12 @@ func is_resting_at_hearth() -> bool:
 	)
 
 
-func is_sleeping_at_hearth() -> bool:
+func is_sleeping_at_rest_spot() -> bool:
 	return (
 		is_available()
 		and movement_enabled
 		and not is_walking
-		and is_resting_at_hearth()
+		and (chair_occupied or is_resting_at_hearth())
 		and animated_sprite_2d.sprite_frames != null
 		and animated_sprite_2d.sprite_frames.has_animation(&"sleep")
 	)
@@ -150,6 +218,9 @@ func is_sleeping_at_hearth() -> bool:
 
 func update_movement(delta: float) -> void:
 	if navigation_agent.is_navigation_finished():
+		if visiting_chair:
+			arrive_at_empty_chair()
+
 		start_idle()
 		return
 
@@ -252,6 +323,7 @@ func die(sanity_penalty: float) -> bool:
 	if not is_alive:
 		return false
 
+	leave_chair()
 	is_alive = false
 	movement_enabled = false
 	is_walking = false

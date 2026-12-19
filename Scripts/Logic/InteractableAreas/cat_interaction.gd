@@ -52,7 +52,9 @@ var purring_active: bool = false
 var fade_tween: Tween
 
 var sophia_in_range: bool = false
-var hearth_sleeping := false
+var rest_sleeping := false
+var pending_rest_purr := false
+var chair_meow_pending := false
 
 
 func _ready() -> void:
@@ -60,6 +62,7 @@ func _ready() -> void:
 
 	vocal_audio.finished.connect(_on_vocal_finished)
 	cat.cat_died.connect(stop_vocal)
+	cat.chair_visited.connect(_on_chair_visited)
 
 
 func _process(delta: float) -> void:
@@ -71,11 +74,15 @@ func _process(delta: float) -> void:
 	if not can_play_cat_audio():
 		stop_vocal()
 		last_mood = -1
-		hearth_sleeping = false
+		rest_sleeping = false
+		pending_rest_purr = false
+		chair_meow_pending = false
 		return
 
 	if cat.is_being_petted or purring_active:
-		hearth_sleeping = false
+		rest_sleeping = false
+		pending_rest_purr = false
+		chair_meow_pending = false
 		return
 
 	if fade_tween != null:
@@ -88,7 +95,15 @@ func _process(delta: float) -> void:
 		last_mood = mood
 		reset_vocal_delay()
 
-	if update_hearth_purring(mood) or vocal_audio.playing:
+	if chair_meow_pending:
+		chair_meow_pending = false
+
+		if not sad_meows.is_empty():
+			play_vocal(sad_meows[0], sad_volume_db)
+
+		reset_vocal_delay()
+
+	if update_rest_purring(mood) or vocal_audio.playing:
 		return
 
 	vocal_delay -= delta
@@ -98,19 +113,31 @@ func _process(delta: float) -> void:
 		reset_vocal_delay()
 
 
-func update_hearth_purring(mood: int) -> bool:
+func _on_chair_visited() -> void:
+	chair_meow_pending = true
+
+
+func update_rest_purring(mood: int) -> bool:
 	var sleeping := (
-		cat.is_sleeping_at_hearth()
+		cat.is_sleeping_at_rest_spot()
 		and mood == VocalMood.NORMAL
 	)
 
-	if sleeping != hearth_sleeping:
-		hearth_sleeping = sleeping
-		stop_vocal()
+	if sleeping != rest_sleeping:
+		rest_sleeping = sleeping
+		pending_rest_purr = false
 		reset_vocal_delay()
 
-		if sleeping and randf() < hearth_purr_chance:
-			play_vocal(purring_sound, hearth_purr_volume_db)
+		# Let the chair arrival meow finish before the purr.
+		if not sleeping or not cat.chair_occupied:
+			stop_vocal()
+
+		if sleeping:
+			pending_rest_purr = cat.chair_occupied or randf() < hearth_purr_chance
+
+	if sleeping and pending_rest_purr and not vocal_audio.playing:
+		pending_rest_purr = false
+		play_vocal(purring_sound, hearth_purr_volume_db)
 
 	return sleeping
 

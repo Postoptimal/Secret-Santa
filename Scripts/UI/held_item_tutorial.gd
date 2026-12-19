@@ -125,7 +125,19 @@ func _process(delta: float) -> void:
 	var next_mode := DisplayMode.TUTORIAL
 	var message := ""
 
-	if not negligence_queue.is_empty():
+	if is_eating():
+		if is_eating_alone():
+			message = domestic_thoughts.get_message(
+				introduction_manager.day_manager,
+				introduction_manager.warmth_manager,
+				delta,
+				true
+			)
+
+			if not message.is_empty():
+				next_mode = DisplayMode.DOMESTIC
+
+	elif not negligence_queue.is_empty():
 		next_mode = DisplayMode.NEGLIGENCE
 		message = negligence_queue[0]
 
@@ -210,8 +222,16 @@ func update_display(
 		match display_mode:
 			DisplayMode.DILIGENCE:
 				colour = diligence_colour
+
 			DisplayMode.NEGLIGENCE:
 				colour = negligence_colour
+
+			DisplayMode.DOMESTIC:
+				colour = (
+					diligence_colour
+					if introduction_manager.day_manager.current_day < 5
+					else negligence_colour
+		)
 
 		hint_label.add_theme_color_override("font_color", colour)
 
@@ -261,6 +281,9 @@ func can_show_tutorial() -> bool:
 
 	if day.get_world_stats().get_value_of(Stats.GAME_STATE) != Stats.GameState.PLAYING:
 		return false
+
+	if is_eating():
+		return true
 
 	return (
 		not inventory.get_parent().activity_active
@@ -584,3 +607,34 @@ func _on_storage_changed(storage: Storage) -> void:
 
 func _on_document_read(_item: ReadableItemResource) -> void:
 	_complete(&"read_document")
+
+func is_eating() -> bool:
+	if not is_instance_valid(inventory):
+		return false
+
+	var player := inventory.get_parent()
+
+	return (
+		player.activity_active
+		and player.activity_animation == &"eating"
+	)
+
+
+func is_eating_alone() -> bool:
+	if not is_eating():
+		return false
+
+	for table in tables:
+		if not is_instance_valid(table):
+			continue
+
+		var fisherman = table.fisherman
+
+		if (
+			is_instance_valid(fisherman)
+			and fisherman.is_visible_in_tree()
+			and fisherman.get_state_name() == &"sitting"
+		):
+			return false
+
+	return true

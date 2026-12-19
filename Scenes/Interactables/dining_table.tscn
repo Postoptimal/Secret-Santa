@@ -3,12 +3,17 @@
 [ext_resource type="Script" uid="uid://b3ryxpa2u6qlv" path="res://Scripts/Interactables/dining_table.gd" id="1_qk75u"]
 [ext_resource type="Texture2D" uid="uid://dnfa8qma5ld2" path="res://Assets/Art/Environment/Tilesets/house_inside_tileset.png" id="2_drbrg"]
 [ext_resource type="AudioStream" uid="uid://b0ykflyaeqxwn" path="res://Assets/Audio/SFX/Eating TEST.wav" id="2_pg28w"]
+[ext_resource type="Texture2D" uid="uid://bwe6vhxnfdopm" path="res://Assets/Art/Resources/cooked_food.png" id="4_n1lky"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bp1vr"]
 atlas = ExtResource("2_drbrg")
 region = Rect2(64, 112, 16, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
+
+[sub_resource type="Gradient" id="Gradient_pg28w"]
+offsets = PackedFloat32Array(0, 0.21052632, 0.6625767, 1)
+colors = PackedColorArray(0.84705883, 0.8352941, 0.8117647, 0, 0.84705883, 0.8352941, 0.8117647, 0.5019608, 0.84705883, 0.8352941, 0.8117647, 0.2509804, 0.84705883, 0.8352941, 0.8117647, 0)
 
 [node name="DiningTable" type="Area2D" unique_id=1803890707]
 script = ExtResource("1_qk75u")
@@ -20,3 +25,53 @@ offset = Vector2(0, -14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=760376406]
 shape = SubResource("RectangleShape2D_715ky")
+
+[node name="Steam" type="CPUParticles2D" parent="." unique_id=1224337448]
+z_index = 2
+position = Vector2(0, 16)
+emitting = false
+amount = 12
+lifetime = 1.8
+one_shot = true
+explosiveness = 0.1
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -3)
+initial_velocity_min = 4.0
+initial_velocity_max = 8.0
+scale_amount_min = 0.8
+scale_amount_max = 1.8
+color_ramp = SubResource("Gradient_pg28w")
+
+[node name="BrankoSteam" type="CPUParticles2D" parent="." unique_id=1247013563]
+z_index = 2
+emitting = false
+amount = 12
+lifetime = 1.8
+one_shot = true
+explosiveness = 0.1
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -3)
+initial_velocity_min = 4.0
+initial_velocity_max = 8.0
+scale_amount_min = 0.8
+scale_amount_max = 1.8
+color_ramp = SubResource("Gradient_pg28w")
+
+[node name="SophiaMeal" type="Sprite2D" parent="." unique_id=1218891166]
+z_index = 3
+position = Vector2(0, 12)
+texture = ExtResource("4_n1lky")
+
+[node name="BrankoMeal" type="Sprite2D" parent="." unique_id=1169529613]
+z_index = 3
+position = Vector2(0, -5)
+texture = ExtResource("4_n1lky")
+
+[node name="SophiaSeat" type="Marker2D" parent="." unique_id=1082747212]
+position = Vector2(0, 23)
