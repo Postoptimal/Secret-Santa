@@ -42,6 +42,7 @@ window/size/extend_to_title=true
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
+mouse_cursor/custom_image="uid://85f85j7ir03w"
 
 [file_customization]
 
