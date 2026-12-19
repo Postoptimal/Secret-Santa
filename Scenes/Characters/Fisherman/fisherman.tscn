@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://do3vit27elhyi" path="res://Scripts/Characters/Fisherman/States/absent.gd" id="9_fabsent"]
 [ext_resource type="PackedScene" uid="uid://bphyjvrekvpwj" path="res://Scenes/Characters/Cold_breath.tscn" id="10_eakr8"]
 [ext_resource type="Script" uid="uid://didpik8eduoja" path="res://Scripts/Characters/Fisherman/cold_shivering.gd" id="12_04jlm"]
+[ext_resource type="Texture2D" uid="uid://lp2f3bek0xf7" path="res://Assets/Art/Characters/Emotions/Heart.png" id="13_5jboy"]
+[ext_resource type="Script" uid="uid://b2trdottv8svi" path="res://Scenes/Misc/affection_particles.gd" id="14_4vt0t"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bsshe"]
 shader = ExtResource("2_ifp8b")
@@ -69,6 +71,10 @@ radius = 4.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_talk"]
 radius = 12.0
 
+[sub_resource type="Gradient" id="Gradient_epbph"]
+offsets = PackedFloat32Array(0, 0.54385966, 1)
+colors = PackedColorArray(1, 0.34117648, 0.34117648, 1, 0.8509804, 0.2, 0.2901961, 1, 0.8509804, 0.2, 0.2901961, 0)
+
 [node name="Fisherman" type="CharacterBody2D" unique_id=1580346211]
 collision_layer = 4
 collision_mask = 0
@@ -122,3 +128,21 @@ script = ExtResource("9_fabsent")
 script = ExtResource("12_04jlm")
 cold_breath = NodePath("../ColdBreath")
 sprite = NodePath("../AnimatedSprite2D")
+
+[node name="PettingHearts" type="CPUParticles2D" parent="." unique_id=1713777451]
+position = Vector2(0, -11)
+emitting = false
+amount = 3
+texture = ExtResource("13_5jboy")
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.6
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -2)
+initial_velocity_min = 6.0
+initial_velocity_max = 10.0
+scale_amount_min = 0.2
+scale_amount_max = 0.5
+color_ramp = SubResource("Gradient_epbph")
+script = ExtResource("14_4vt0t")
