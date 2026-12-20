@@ -4,6 +4,30 @@
 [ext_resource type="AudioStream" uid="uid://b2xj0yxkadp0t" path="res://Assets/Audio/Rando.tres" id="2_o8ah4"]
 [ext_resource type="AudioStream" uid="uid://dk6sqjga7gmn0" path="res://Assets/Audio/SFX/Typewriter Roll TEST.wav" id="3_io0rp"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ul85d"]
+bg_color = Color(0.5529412, 0.6156863, 0.6313726, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t0skr"]
+bg_color = Color(0.12044708, 0.14587012, 0.15220088, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.912335, 0.9292723, 0.93303794, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8ah4"]
+bg_color = Color(0.5529412, 0.6156863, 0.6313726, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.912335, 0.9292723, 0.93303794, 1)
+
 [node name="PauseMenu" type="Control" unique_id=624797746]
 process_mode = 3
 layout_mode = 3
@@ -44,7 +68,7 @@ offset_bottom = 97.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
-color = Color(0, 0, 0, 1)
+color = Color(0.23137255, 0.22352941, 0.2784314, 1)
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=667545618]
 custom_minimum_size = Vector2(250, 250)
@@ -163,6 +187,8 @@ text = "Show tutorial hints"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ul85d")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t0skr")
 text = "Resume
 "
 
@@ -170,12 +196,16 @@ text = "Resume
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_o8ah4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t0skr")
 text = "Restart"
 
 [node name="MainMenuButton" type="Button" parent="VBoxContainer2/CenterContainer/MarginContainer/VBoxContainer2" unique_id=328698613]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_o8ah4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t0skr")
 text = "Main Menu"
 
 [node name="ControlsColumn" type="VBoxContainer" parent="." unique_id=1466072178]
