@@ -50,9 +50,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -149.99983
-offset_top = -150.0
+offset_top = -170.0
 offset_right = 150.00018
-offset_bottom = 150.0
+offset_bottom = 170.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_my0f0")
@@ -62,6 +62,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 15.0
+offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 33
@@ -71,6 +73,7 @@ theme_override_constants/margin_bottom = 10
 
 [node name="PrimaContainer" type="VBoxContainer" parent="Paper/PaperMarg" unique_id=1202485466]
 layout_mode = 2
+theme_override_constants/separation = 3
 
 [node name="Title" type="Label" parent="Paper/PaperMarg/PrimaContainer" unique_id=200602116]
 layout_mode = 2
@@ -87,7 +90,7 @@ vertical_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="Paper/PaperMarg/PrimaContainer" unique_id=1792947495]
 layout_mode = 2
-theme_override_constants/separation = 26
+theme_override_constants/separation = 8
 theme_override_styles/separator = SubResource("StyleBoxEmpty_ok1dp")
 
 [node name="CatContainer01" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer" unique_id=1911543371]
@@ -130,6 +133,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(1, 0, 0, 1)
 theme_override_colors/caret_color = Color(0.41215235, 0.41215238, 0.41215336, 1)
+theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_4x4fu")
 placeholder_text = "Insert Name"
 max_length = 15
@@ -163,11 +167,15 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0pbv1")
 
 [node name="TextureRect" type="TextureRect" parent="Paper/PaperMarg/PrimaContainer/CatContainer02/Panel" unique_id=64854894]
-custom_minimum_size = Vector2(70, 60)
+custom_minimum_size = Vector2(65, 55)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 2.5
+offset_top = 7.5
+offset_right = -2.5
+offset_bottom = -7.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_ok1dp")
@@ -196,6 +204,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(1, 0, 0, 1)
 theme_override_colors/caret_color = Color(0.41215235, 0.41215238, 0.41215336, 1)
+theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_4x4fu")
 placeholder_text = "Insert Name"
 max_length = 15
@@ -238,6 +247,22 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vcpm1")
+
+[node name="RoughModeToggle" type="CheckBox" parent="Paper/PaperMarg/PrimaContainer" unique_id=1623340358]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+text = "Rough Mode?"
+
+[node name="RoughModeWarning" type="Label" parent="Paper/PaperMarg/PrimaContainer" unique_id=1195389956]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Rough Mode is not recommended for a first playthrough. But feel free to try ;)"
+autowrap_mode = 3
 
 [node name="Butts" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer" unique_id=1894386417]
 layout_mode = 2
