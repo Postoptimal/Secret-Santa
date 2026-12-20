@@ -76,22 +76,43 @@ func prepare_rough_tileset() -> void:
 	if source == null or source.texture == null:
 		return
 
-	# Keep the original cells and collision, but draw the artwork as sprites.
+	# Copy tile data and collision, but use separate sprites for the artwork.
+	# Keep the original three-row atlas attached to the collision-only tiles.
 	var rough_source := source.duplicate(false) as TileSetAtlasSource
+	var normal_image := source.texture.get_image()
+	var rough_image: Image
+	var rough_y_offset := 0
 
 	if rough_stone_atlas != null:
-		if rough_stone_atlas.get_size() == source.texture.get_size():
-			rough_source.texture = rough_stone_atlas
-		else:
-			push_warning("Standing stones: alternate atlas must match the original atlas dimensions.")
+		var candidate := rough_stone_atlas.get_image()
+		var normal_size := normal_image.get_size()
+		var rough_size := candidate.get_size()
+		var row_height := source.texture_region_size.y + source.separation.y
 
-	var atlas_image := rough_source.texture.get_image()
+		if rough_size.x == normal_size.x:
+			if rough_size.y == normal_size.y:
+				rough_image = candidate
+			elif rough_size.y == normal_size.y - row_height:
+				rough_image = candidate
+				rough_y_offset = row_height
+
+		if rough_image == null:
+			push_warning("Standing stones: bloody atlas must contain the two snowy rows, with or without the first row.")
+
+	stone_textures.clear()
 	for i in range(rough_source.get_tiles_count()):
 		var coords := rough_source.get_tile_id(i)
+		var region := source.get_tile_texture_region(coords)
+		var tile_image := normal_image.get_region(region)
+
+		# Snowless stones always retain the original artwork.
+		# A cropped bloody atlas starts at original row 1 (half snow).
+		if rough_image != null and coords.y > 0:
+			var rough_region := Rect2i(region.position - Vector2i(0, rough_y_offset), region.size)
+			tile_image = rough_image.get_region(rough_region)
+
 		rough_source.get_tile_data(coords, 0).modulate.a = 0.0
-		stone_textures[coords] = ImageTexture.create_from_image(
-			atlas_image.get_region(rough_source.get_tile_texture_region(coords))
-		)
+		stone_textures[coords] = ImageTexture.create_from_image(tile_image)
 
 	rough_tileset = normal_tileset.duplicate(false) as TileSet
 	rough_tileset.remove_source(landmark_source_id)
