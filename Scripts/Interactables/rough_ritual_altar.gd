@@ -1,6 +1,7 @@
 extends InteractableArea
 class_name RoughRitualAltar
 
+signal ritual_started
 signal ritual_completed
 
 const REQUIRED_CATS: Array[StringName] = [&"cat_1", &"cat_2"]
@@ -135,6 +136,8 @@ func perform_ritual(player) -> void:
 	var day_manager: DayManager = player.warmth_manager.day_manager
 	if is_instance_valid(day_manager):
 		day_manager.pause_timer()
+
+	ritual_started.emit()
 
 	if flash_tween != null:
 		flash_tween.kill()

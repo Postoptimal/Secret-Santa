@@ -5,7 +5,8 @@
 [ext_resource type="FontFile" uid="uid://c0ti0iouqg1m2" path="res://Assets/Fonts/Ruler 9.ttf" id="2_hwpyl"]
 [ext_resource type="AudioStream" uid="uid://b2xj0yxkadp0t" path="res://Assets/Audio/Rando.tres" id="2_m1ifn"]
 [ext_resource type="AudioStream" uid="uid://dk6sqjga7gmn0" path="res://Assets/Audio/SFX/Typewriter Roll TEST.wav" id="3_i3tof"]
-[ext_resource type="Texture2D" uid="uid://ba1fxqhubvndl" path="res://Assets/Art/UI Stuff/IMG_4056.png" id="4_318p8"]
+[ext_resource type="Texture2D" uid="uid://ccojnk6ckcc6q" path="res://Assets/IMG_4055.png" id="4_318p8"]
+
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cif1l"]
 atlas = ExtResource("2_gkoo6")

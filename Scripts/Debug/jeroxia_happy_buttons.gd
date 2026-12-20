@@ -50,6 +50,7 @@
 # Shift + B        : Preview random horror selection
 # Ctrl + B         : Spawn Taube
 # Ctrl + Shift + B : Display horror event history
+# Z                : Force spawn ritual altar (Rough Mode)
 
 extends Node
 class_name DebugController
@@ -57,6 +58,7 @@ class_name DebugController
 @export var enabled: bool = true
 @export var end_of_day_manager: EndOfDayManager
 @export var dynamic_horror_manager: DynamicHorrorManager
+@export var ritual_altar: RoughRitualAltar
 
 @onready var day: DayManager = end_of_day_manager.day_manager
 @onready var responsibilities: ResponsibilityManager = end_of_day_manager.responsibility_manager
@@ -177,6 +179,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 		KEY_V:
 			complete_perfect_day()
+
+		KEY_Z:
+			force_spawn_altar()
 
 		KEY_B:
 			if dynamic_horror_manager != null:
@@ -383,3 +388,20 @@ func complete_perfect_day() -> void:
 
 func is_player_busy() -> bool:
 	return warmth.get_parent().get("activity_active") == true
+
+
+func force_spawn_altar() -> void:
+	if day.get_calendar().winter_day_offset <= 0:
+		print("Force spawn altar: Rough Mode required.")
+		return
+
+	if not day.is_regular_day:
+		print("Force spawn altar: Start a regular day first.")
+		return
+
+	if not is_instance_valid(ritual_altar):
+		push_warning("DebugController: RitualAltar not assigned.")
+		return
+
+	ritual_altar.set_available(true)
+	print("[DEBUG] Ritual altar revealed.")

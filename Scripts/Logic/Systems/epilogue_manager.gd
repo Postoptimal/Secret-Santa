@@ -18,6 +18,15 @@ class_name EpilogueManager
 	"res://Scenes/UI/Win/win_screen.tscn"
 )
 
+@export_group("Ritual Ending")
+@export var ritual_altar: RoughRitualAltar
+@export var ritual_hold_duration := 1.0
+@export var ritual_zoom_duration := 8.0
+@export var ritual_ending_zoom := Vector2(1.0, 1.0)
+@export var ritual_music: AudioStream
+@export_range(-80.0, 12.0, 0.5) var ritual_music_volume_db := -12.0
+@export_range(0.0, 10.0, 0.1) var ritual_music_fade_in := 0.0
+
 @export_group("Background Fade")
 @export var background_fade_delay: float = 3.0
 @export var background_fade_duration: float = 2.0
@@ -30,13 +39,17 @@ class_name EpilogueManager
 var epilogue_started: bool = false
 var novel_finished: bool = false
 var epilogue_completed: bool = false
-var ending_music_started: bool = false
+var active_ending_music: AudioStream
 
 var background_fade_started: bool = false
 var background_fade_rect: ColorRect
 
 
 func _ready() -> void:
+	if is_instance_valid(ritual_altar):
+		ritual_altar.ritual_started.connect(_on_ritual_started)
+		ritual_altar.ritual_completed.connect(_on_ritual_completed)
+
 	if not is_instance_valid(typewriter):
 		typewriter = get_node_or_null(
 			"../../World/Items/Typewriter"
@@ -195,77 +208,114 @@ func _on_cottage_exit_used() -> void:
 
 
 func complete_epilogue() -> void:
-	if epilogue_completed:
+	if not begin_ending(false):
 		return
 
-	epilogue_completed = true
+	if not is_instance_valid(ending_camera_destination) or not prepare_ending_camera():
+		SceneManager.go("win_screen", 0.0)
+		return
 
+	# Preserve the regular ending's original timing.
+	await get_tree().create_timer(maxf(initial_hold_duration, 0.0)).timeout
+	start_camera_pan()
+
+	await get_tree().create_timer(maxf(title_delay, 0.0)).timeout
+
+	if not show_win_overlay():
+		return
+
+	await get_tree().create_timer(maxf(background_fade_delay, 0.0)).timeout
+	start_background_fade()
+
+
+func _on_ritual_started() -> void:
+	if day_manager.get_calendar().winter_day_offset <= 0:
+		return
+
+	if not day_manager.is_regular_day or epilogue_completed:
+		return
+
+	# The final offering interaction commits to the ending.
+	# Stop gameplay music, new activities and pause-menu access,
+	# without interrupting Sophia's scripted walk or animations.
 	day_manager.pause_timer()
 	day_manager.game_state = Stats.GameState.WON
 
-	var player = warmth_manager.get_parent()
+	if ritual_music != null:
+		play_ending_track(
+			ritual_music, ritual_music_volume_db, ritual_music_fade_in
+		)
+	else:
+		play_ending_track(
+			ending_music, ending_music_volume_db, ending_music_fade_in
+		)
 
-	if not is_instance_valid(player):
+
+func _on_ritual_completed() -> void:
+	if day_manager.get_calendar().winter_day_offset <= 0:
 		return
 
-	player.velocity = Vector2.ZERO
-	player.start_activity(&"idle")
-	player.statistic_list.set_value_of("canmove", false)
-	player.set_physics_process(false)
-
-	var inventory_canvas := player.get_node_or_null(
-		"InventoryCanvas"
-	) as CanvasLayer
-
-	if is_instance_valid(inventory_canvas):
-		inventory_canvas.hide()
-
-	# Immediately begin the equal-power music fade.
-	if ending_music != null:
-		ending_music_started = true
-
-		MusicPlayer.play(
-			ending_music,
-			true,
-			false,
-			ending_music_fade_in,
-			true,
-			ending_music_volume_db,
-			0.0,
-			false,
-			false
-		)
+	if not day_manager.is_regular_day or not begin_ending(true):
+		return
 
 	if not prepare_ending_camera():
 		SceneManager.go("win_screen", 0.0)
 		return
 
-	# Hold the camera on Sophia.
-	await get_tree().create_timer(
-		maxf(initial_hold_duration, 0.0)
-	).timeout
+	await get_tree().create_timer(maxf(ritual_hold_duration, 0.0)).timeout
 
-	start_camera_pan()
+	# Leave the detached camera exactly where it is. Zoom only.
+	var zoom_out := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	zoom_out.tween_property(
+		ending_camera, "zoom", ritual_ending_zoom,
+		maxf(ritual_zoom_duration, 0.01)
+	)
+	await zoom_out.finished
 
-	await get_tree().create_timer(
-		maxf(title_delay, 0.0)
-	).timeout
+	var fade := start_background_fade()
+	if fade != null:
+		await fade.finished
 
-	if not show_win_overlay():
-		return
+	show_win_overlay()
 
-	await get_tree().create_timer(
-		maxf(background_fade_delay, 0.0)
-	).timeout
 
-	start_background_fade()
+func begin_ending(preserve_activity: bool) -> bool:
+	if epilogue_completed:
+		return false
+
+	var player = warmth_manager.get_parent()
+
+	if not is_instance_valid(player):
+		return false
+
+	epilogue_completed = true
+	day_manager.pause_timer()
+	day_manager.game_state = Stats.GameState.WON
+
+	player.velocity = Vector2.ZERO
+
+	if not preserve_activity:
+		player.start_activity(&"idle")
+
+	player.statistic_list.set_value_of("canmove", false)
+	player.set_physics_process(false)
+
+	var inventory_canvas := player.get_node_or_null("InventoryCanvas") as CanvasLayer
+
+	if is_instance_valid(inventory_canvas):
+		inventory_canvas.hide()
+
+	if not preserve_activity:
+		play_ending_track(
+			ending_music, ending_music_volume_db, ending_music_fade_in
+		)
+
+	return true
 
 
 func prepare_ending_camera() -> bool:
-	if not is_instance_valid(ending_camera) or not is_instance_valid(ending_camera_destination):
-		push_error(
-			"EpilogueManager: Ending camera or destination missing."
-		)
+	if not is_instance_valid(ending_camera):
+		push_error("EpilogueManager: Ending camera missing.")
 		return false
 
 	var current_camera := get_viewport().get_camera_2d()
@@ -289,69 +339,52 @@ func prepare_ending_camera() -> bool:
 
 
 func start_camera_pan() -> void:
-	var duration := maxf(
-		pan_duration,
-		0.01
-	)
-
-	var pan := create_tween().set_parallel(true)
-
-	pan.set_trans(
-		Tween.TRANS_SINE
-	).set_ease(
-		Tween.EASE_IN_OUT
-	)
-
-	pan.tween_property(
-		ending_camera,
-		"global_position",
+	pan_camera_to(
 		ending_camera_destination.global_position,
-		duration
-	)
-
-	pan.tween_property(
-		ending_camera,
-		"zoom",
 		ending_zoom,
-		duration
+		pan_duration
 	)
 
 
-func start_background_fade() -> void:
+func pan_camera_to(destination: Vector2, zoom: Vector2, seconds: float) -> Tween:
+	var duration := maxf(seconds, 0.01)
+	var pan := create_tween().set_parallel(true)
+	pan.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	pan.tween_property(ending_camera, "global_position", destination, duration)
+	pan.tween_property(ending_camera, "zoom", zoom, duration)
+
+	return pan
+
+
+func start_background_fade() -> Tween:
 	if background_fade_started:
-		return
+		return null
 
 	background_fade_started = true
 
 	var layer := CanvasLayer.new()
-
 	layer.name = "EndingBackgroundFade"
 	layer.layer = 69
-
 	add_child(layer)
 
 	background_fade_rect = ColorRect.new()
-
 	background_fade_rect.color = Color.BLACK
 	background_fade_rect.modulate.a = 0.0
-	background_fade_rect.mouse_filter = (
-		Control.MOUSE_FILTER_IGNORE
-	)
-
+	background_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(background_fade_rect)
 
-	background_fade_rect.set_anchors_and_offsets_preset(
-		Control.PRESET_FULL_RECT
-	)
+	background_fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var fade := create_tween()
-
 	fade.tween_property(
 		background_fade_rect,
 		"modulate:a",
 		1.0,
 		maxf(background_fade_duration, 0.01)
 	)
+
+	return fade
 
 
 func show_win_overlay() -> bool:
@@ -386,6 +419,21 @@ func show_win_overlay() -> bool:
 	return true
 
 
+func play_ending_track(
+	track: AudioStream,
+	volume_db: float,
+	fade_in: float
+) -> void:
+	if track == null or active_ending_music != null:
+		return
+
+	active_ending_music = track
+	MusicPlayer.play(
+		track, true, false, fade_in, fade_in > 0.0,
+		volume_db, 0.0, false, false
+	)
+
+
 func _exit_tree() -> void:
-	if ending_music_started and is_instance_valid(MusicPlayer):
-		MusicPlayer.stop_audio(ending_music)
+	if active_ending_music != null and is_instance_valid(MusicPlayer):
+		MusicPlayer.stop_audio(active_ending_music)

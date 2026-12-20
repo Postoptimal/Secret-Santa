@@ -31,6 +31,7 @@
 [ext_resource type="Shader" uid="uid://buyero8clbfwy" path="res://Shaders/Characters/sanitytendrils.gdshader" id="18_76y3w"]
 [ext_resource type="Texture2D" uid="uid://dvocoxamxwd2b" path="res://Assets/Art/Characters/SophieWalk3.png" id="19_eqp42"]
 [ext_resource type="Texture2D" uid="uid://bvrx3sgxqf030" path="res://Assets/Art/Characters/SophieWalk2.png" id="20_b2j2k"]
+[ext_resource type="Texture2D" uid="uid://dkyl8mgij4o5g" path="res://Assets/Art/Characters/Sophiepet.png" id="20_vmpgg"]
 [ext_resource type="Script" uid="uid://boicbqdgi84ud" path="res://Scripts/Characters/MainCharacter/sanity_visuals.gd" id="21_2llub"]
 [ext_resource type="Script" uid="uid://kp3pee4pk21k" path="res://Scripts/Characters/MainCharacter/warmth_visuals.gd" id="22_bg6ep"]
 [ext_resource type="Script" uid="uid://dnd3l2xl1g61d" path="res://Scripts/Characters/MainCharacter/food_step_audio_manager.gd" id="23_n2wmt"]
@@ -256,6 +257,30 @@ region = Rect2(32, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_pcs70"]
 atlas = ExtResource("14_bbcvs")
 region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ht4a"]
+atlas = ExtResource("20_vmpgg")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvjr3"]
+atlas = ExtResource("20_vmpgg")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sism"]
+atlas = ExtResource("20_vmpgg")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nagbf"]
+atlas = ExtResource("20_vmpgg")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhicg"]
+atlas = ExtResource("20_vmpgg")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huimv"]
+atlas = ExtResource("20_vmpgg")
+region = Rect2(16, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nquxb"]
 atlas = ExtResource("15_qgkoa")
@@ -535,6 +560,29 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_2ht4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvjr3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sism")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nagbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhicg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huimv")
+}],
+"loop": 1,
+"name": &"petting",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_nquxb")
 }, {
 "duration": 1.0,
@@ -749,7 +797,7 @@ script = ExtResource("9_s6jhf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NodesToFlip" unique_id=1982432910]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"idle_no_eyes"
+animation = &"petting"
 flip_h = true
 
 [node name="Neck" type="Node2D" parent="." unique_id=1537329447]
@@ -851,11 +899,6 @@ current = true
 script = ExtResource("10_apu14")
 inventory = NodePath("../../Inventory")
 affection_hearts = NodePath("../../PettingHearts")
-interaction_duration = null
-cooking_duration = null
-eating_duration = null
-drop_distance = null
-drop_warning_duration = null
 metadata/_custom_type_script = "uid://dhk5im0ror16r"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NodesToRotate/InteractionArea" unique_id=836212353]

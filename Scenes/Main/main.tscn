@@ -60,6 +60,7 @@
 [ext_resource type="Resource" uid="uid://b84avhyc55cs8" path="res://Resources/Horror/Dynamic/brainrot_taube.tres" id="27_ff26i"]
 [ext_resource type="AudioStream" uid="uid://bgvo5vbdp1dd" path="res://Scripts/EndingTrack.ogg" id="30_gva58"]
 [ext_resource type="Script" uid="uid://m8clerky6nmt" path="res://Scripts/Logic/Statistics/statistic_bool.gd" id="30_statb"]
+[ext_resource type="AudioStream" uid="uid://dg4ftm6coa6cc" path="res://Assets/Audio/OST/the witch got you.mp3" id="30_ul85d"]
 [ext_resource type="Script" uid="uid://dkfx33xd5cmds" path="res://Scripts/Logic/Systems/overworld_resource_manager.gd" id="32_v3dpk"]
 [ext_resource type="AudioStream" uid="uid://chroebfqnwjai" path="res://Assets/Audio/SFX/BIRDS (very religious).mp3" id="33_8jed3"]
 [ext_resource type="AudioStream" uid="uid://dfojm3d23nmjt" path="res://Assets/Audio/SFX/Wood Chopping TEST.wav" id="34_01rk5"]
@@ -612,10 +613,11 @@ outline_colour = null
 outline_size = null
 bottom_margin = null
 
-[node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager")]
+[node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager", "ritual_altar")]
 script = ExtResource("7_v4agm")
 end_of_day_manager = NodePath("../EndOfDayManager")
 dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
+ritual_altar = NodePath("../../World/Exterior/RoughRitualAltar")
 
 [node name="HorrorManager" type="Node" parent="Systems" unique_id=482305246]
 
@@ -667,7 +669,7 @@ responsibility_manager = NodePath("../ResponsibilityManager")
 narrative_textbox = NodePath("../../Textbox")
 axe_relocation_spot = NodePath("../../World/Items/AxeRelocationSpot")
 
-[node name="EpilogueManager" type="Node" parent="Systems" unique_id=608927792 node_paths=PackedStringArray("sanity_manager", "dynamic_horror_manager", "typewriter", "cottage_exit", "narrative_textbox", "ending_camera", "ending_camera_destination", "day_transition", "warmth_manager", "day_manager")]
+[node name="EpilogueManager" type="Node" parent="Systems" unique_id=608927792 node_paths=PackedStringArray("sanity_manager", "dynamic_horror_manager", "typewriter", "cottage_exit", "narrative_textbox", "ending_camera", "ending_camera_destination", "ritual_altar", "day_transition", "warmth_manager", "day_manager")]
 script = ExtResource("22_juxqm")
 sanity_manager = NodePath("../../World/Characters/MainCharacterBody2D/SanityManager")
 dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
@@ -678,6 +680,9 @@ initial_hold_duration = 2.5
 ending_camera = NodePath("../../World/EndingCamera")
 ending_camera_destination = NodePath("../../World/EndingCamera/EndingCameraDestination")
 title_delay = 3.0
+ritual_altar = NodePath("../../World/Exterior/RoughRitualAltar")
+ritual_music = ExtResource("30_ul85d")
+ritual_music_fade_in = 4.0
 background_fade_delay = 1.8
 ending_music = ExtResource("30_gva58")
 ending_music_volume_db = -16.0
