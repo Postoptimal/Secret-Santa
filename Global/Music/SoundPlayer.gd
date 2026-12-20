@@ -28,6 +28,7 @@ var last_synced_playback_position: float = 0.0
 # The one required child AudioStreamPlayer.
 # Extra players are spawned automatically when sounds overlap.
 @onready var player: AudioStreamPlayer = $AudioStreamPlayer
+@onready var default_bus: StringName = player.bus
 
 
 # Plays audio with options for single playback, fading, start position, crossfade, and looping.
@@ -40,7 +41,8 @@ func play(
 	volume_db: float = 0.0,
 	start_position: float = 0.0,
 	crossfade: bool = false,
-	loop: Variant = null
+	loop: Variant = null,
+	bus_override: StringName = &""
 ) -> void:
 	if audio == null:
 		return
@@ -59,7 +61,7 @@ func play(
 		local_play_token = play_token
 
 	if crossfade:
-		_crossfade_to_player(audio, fade_duration, volume_db, safe_start_position, should_loop)
+		_crossfade_to_player(audio, fade_duration, volume_db, safe_start_position, should_loop, bus_override)
 		return
 
 	if single:
@@ -78,7 +80,8 @@ func play(
 		safe_start_position,
 		should_loop,
 		fade_in,
-		fade_duration
+		fade_duration,
+		bus_override
 	)
 
 
@@ -161,6 +164,43 @@ func is_playing(audio: AudioStream) -> bool:
 	return false
 
 
+# Fades a track to silence and pauses its actual playback position.
+func pause_audio(audio: AudioStream, fade_duration: float = 0.5) -> void:
+	for stream_player in _get_players(true):
+		if not _player_matches_audio(stream_player, audio) or stream_player.stream_paused:
+			continue
+
+		_kill_fade_tween(stream_player)
+		if fade_duration <= 0.0:
+			stream_player.volume_db = FADE_OUT_TARGET_VOLUME_DB
+			stream_player.stream_paused = true
+			continue
+
+		var tween := create_tween()
+		fade_tweens[stream_player] = tween
+		tween.tween_property(stream_player, "volume_db", FADE_OUT_TARGET_VOLUME_DB, fade_duration)
+		tween.tween_callback(stream_player.set.bind("stream_paused", true))
+		tween.tween_callback(_erase_fade_tween.bind(stream_player))
+
+
+# Resumes the same player, without starting or seeking the audio again.
+func resume_audio(audio: AudioStream, volume_db: float, fade_duration: float = 0.5) -> void:
+	for stream_player in _get_players(true):
+		if not _player_matches_audio(stream_player, audio):
+			continue
+
+		_kill_fade_tween(stream_player)
+		stream_player.stream_paused = false
+		if fade_duration <= 0.0:
+			stream_player.volume_db = volume_db
+			continue
+
+		var tween := create_tween()
+		fade_tweens[stream_player] = tween
+		tween.tween_property(stream_player, "volume_db", volume_db, fade_duration)
+		tween.tween_callback(_erase_fade_tween.bind(stream_player))
+
+
 # Stops all currently playing audio on this player.
 func stop(
 	fade_out: bool = false, fade_duration: float = 0.5, cancel_pending_single_plays: bool = true
@@ -184,7 +224,8 @@ func stop_audio(audio: AudioStream, fade_out: bool = false, fade_duration: float
 
 # Handles smooth crossfading between old players and a new player.
 func _crossfade_to_player(
-	audio: AudioStream, fade_duration: float, volume_db: float, start_position: float, loop: bool
+	audio: AudioStream, fade_duration: float, volume_db: float, start_position: float, loop: bool,
+	bus_override: StringName = &""
 ) -> void:
 	var old_players: Array[AudioStreamPlayer] = _get_players(true)
 	var new_player: AudioStreamPlayer = _get_or_create_free_player()
@@ -197,7 +238,7 @@ func _crossfade_to_player(
 	_kill_fade_tween(new_player)
 
 	# Start new audio silent, then blend it in.
-	_prepare_player(new_player, audio, FADE_OUT_TARGET_VOLUME_DB, loop)
+	_prepare_player(new_player, audio, FADE_OUT_TARGET_VOLUME_DB, loop, bus_override)
 	new_player.play(start_position)
 	last_synced_stream_player = new_player
 	last_synced_playback_position = max(start_position, 0.0)
@@ -294,13 +335,14 @@ func _start_player(
 	start_position: float,
 	loop: bool,
 	fade_in: bool,
-	fade_duration: float
+	fade_duration: float,
+	bus_override: StringName = &""
 ) -> void:
 	_kill_fade_tween(stream_player)
 
 	var start_volume_db: float = FADE_IN_START_VOLUME_DB if fade_in else volume_db
 
-	_prepare_player(stream_player, audio, start_volume_db, loop)
+	_prepare_player(stream_player, audio, start_volume_db, loop, bus_override)
 	stream_player.play(start_position)
 
 	last_synced_stream_player = stream_player
@@ -322,8 +364,10 @@ func _start_player(
 
 # Sets up a player with audio, volume, loop behaviour, and original-audio tracking.
 func _prepare_player(
-	stream_player: AudioStreamPlayer, audio: AudioStream, volume_db: float, loop: bool
+	stream_player: AudioStreamPlayer, audio: AudioStream, volume_db: float, loop: bool,
+	bus_override: StringName = &""
 ) -> void:
+	stream_player.bus = default_bus if bus_override.is_empty() else bus_override
 	stream_player.volume_db = volume_db
 	stream_player.stream = _make_playback_audio(audio, loop)
 	stream_player.set_meta(SOURCE_AUDIO_META_KEY, audio)
@@ -357,7 +401,7 @@ func _get_players(only_playing: bool = false) -> Array[AudioStreamPlayer]:
 		if stream_player == null:
 			continue
 
-		if only_playing and not stream_player.playing:
+		if only_playing and not stream_player.playing and not stream_player.stream_paused:
 			continue
 
 		audio_players.append(stream_player)
@@ -368,12 +412,12 @@ func _get_players(only_playing: bool = false) -> Array[AudioStreamPlayer]:
 # Gets a free player, or creates one if needed.
 func _get_or_create_free_player() -> AudioStreamPlayer:
 	for stream_player: AudioStreamPlayer in _get_players():
-		if not stream_player.playing:
+		if not stream_player.playing and not stream_player.stream_paused:
 			return stream_player
 
 	var new_player: AudioStreamPlayer = AudioStreamPlayer.new()
 	add_child(new_player)
-	new_player.bus = player.bus
+	new_player.bus = default_bus
 	return new_player
 
 
@@ -420,7 +464,9 @@ func _clear_player(stream_player: AudioStreamPlayer) -> void:
 		return
 
 	stream_player.stop()
+	stream_player.stream_paused = false
 	stream_player.stream = null
+	stream_player.bus = default_bus
 	stream_player.volume_db = 0.0
 	fade_tweens.erase(stream_player)
 

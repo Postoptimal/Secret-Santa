@@ -21,8 +21,14 @@ enum Reaction {
 @export_range(0.0, 5.0, 0.1) var cooking_duration: float = 2.0
 @export_range(0.0, 5.0, 0.1) var eating_duration: float = 2.0
 
+@export_group("Item Dropping")
+@export_range(8.0, 32.0, 1.0) var drop_distance: float = 14.0
+@export var drop_warning_duration: float = 3.0
+
 var familiar_interactables: Dictionary = {}
 var familiar_items: Dictionary = {}
+
+var drop_warning_remaining: float = 0.0
 
 
 func _ready() -> void:
@@ -30,6 +36,11 @@ func _ready() -> void:
 	set_collision_layer_value(1, false)
 	set_collision_mask_value(GlobalVariables.pickup_layer_value, true)
 	set_collision_mask_value(GlobalVariables.interactable_layer_value, true)
+
+
+func _process(delta: float) -> void:
+	if drop_warning_remaining > 0.0:
+		drop_warning_remaining = maxf(0.0, drop_warning_remaining - delta)
 
 
 func get_interaction_target() -> Area2D:
@@ -105,16 +116,10 @@ func get_reaction(target: Area2D) -> Reaction:
 
 		return Reaction.HORROR
 
-	if target is Clothing or target is ManuscriptPage:
+	if target is Clothing or target is ManuscriptPage or target.is_in_group(&"autonomous_manuscript"):
 		return Reaction.QUESTION
 
-	if target.is_in_group(&"autonomous_manuscript"):
-		return Reaction.QUESTION
-
-	if target is FishermanCorpse:
-		return Reaction.HORROR
-
-	if target.is_in_group(&"indicator_horror"):
+	if target is FishermanCorpse or target.is_in_group(&"indicator_horror"):
 		return Reaction.HORROR
 
 	if target is ReadableObject:
@@ -177,13 +182,6 @@ func mark_interaction(target: Area2D) -> void:
 	if not is_instance_valid(target):
 		return
 
-	if target is InteractableAreaPickup:
-		var item: ItemResource = target.get_item_resource()
-
-		if item != null:
-			familiar_items[get_item_familiarity_key(item)] = true
-
-		return
 
 	if target is ReadableObject:
 		return
@@ -201,7 +199,6 @@ func interact() -> bool:
 
 	if target is InteractableAreaPickup:
 		var item: ItemResource = target.get_item_resource()
-
 		var picked_up: bool = target.do_interactable_interaction(
 			inventory
 		)
@@ -324,7 +321,7 @@ func is_interaction_allowed(area: Area2D) -> bool:
 
 
 func drop_item() -> bool:
-	if inventory == null:
+	if inventory == null or inventory.is_empty():
 		return false
 
 	if is_introduction():
@@ -334,14 +331,47 @@ func drop_item() -> bool:
 		if not introduction_manager.can_drop_item(inventory):
 			return false
 
+	var player := inventory.get_parent() as CharacterBody2D
+
+	if player == null:
+		return false
+
+	var drop_position := get_item_drop_position(player)
+
+	if not ItemPlacement.can_drop_at(player, drop_position):
+		drop_warning_remaining = drop_warning_duration
+		return false
+
+	var drop_z_index := ItemPlacement.get_drop_z_index(
+		get_tree(),
+		drop_position
+	)
+
 	var dropped := inventory.drop_top_item(
-		get_drop_position()
+		drop_position,
+		drop_z_index
 	)
 
 	if dropped:
+		drop_warning_remaining = 0.0
 		play_interaction_animation()
 
 	return dropped
+
+
+func get_item_drop_position(
+	player: CharacterBody2D
+) -> Vector2:
+	var origin := ItemPlacement.get_player_foot_position(player)
+
+	var facing := (
+		get_drop_position() - player.global_position
+	).normalized()
+
+	if facing.is_zero_approx():
+		facing = Vector2.RIGHT.rotated(global_rotation)
+
+	return origin + facing * drop_distance
 
 
 func get_drop_position() -> Vector2:

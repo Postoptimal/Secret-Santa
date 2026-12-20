@@ -5,6 +5,7 @@ class_name Fisherman
 signal arrived(target_position: Vector2)
 signal state_changed(state_name: StringName)
 signal talked(dialogue_id: String)
+signal conversation_started(during_dinner: bool)
 
 @export var textbox: CanvasLayer
 @export var dialogue_id: String = ""
@@ -295,7 +296,7 @@ func update_regular_talk_availability() -> void:
 	talk_area.enabled = not dialogue_id.is_empty()
 
 
-func talk() -> void:
+func talk(during_dinner: bool = false) -> void:
 	if is_absent() or conversation_active or not talking_enabled:
 		return
 
@@ -303,10 +304,10 @@ func talk() -> void:
 		talk_during_introduction()
 		return
 
-	await play_regular_dialogue()
+	await play_regular_dialogue(during_dinner)
 
 
-func play_regular_dialogue() -> void:
+func play_regular_dialogue(during_dinner: bool = false) -> void:
 	if not is_instance_valid(textbox):
 		return
 
@@ -320,6 +321,7 @@ func play_regular_dialogue() -> void:
 
 	conversation_active = true
 	talk_area.enabled = false
+	conversation_started.emit(during_dinner)
 
 	await textbox.sequence_completed
 
@@ -360,6 +362,7 @@ func play_outdoor_introduction() -> void:
 
 	conversation_active = true
 	talk_area.enabled = false
+	conversation_started.emit(false)
 
 	await textbox.sequence_completed
 
@@ -384,6 +387,7 @@ func play_indoor_introduction() -> void:
 
 	conversation_active = true
 	talk_area.enabled = false
+	conversation_started.emit(false)
 
 	await textbox.sequence_completed
 

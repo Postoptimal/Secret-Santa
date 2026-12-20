@@ -39,7 +39,6 @@ signal chair_visited
 @export var petting_hearts: AffectionParticles
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var statistic_list: StatisticList = $StatisticList
 @onready var hunger: StatisticNumber = $StatisticList/Hunger
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 
@@ -47,7 +46,6 @@ var is_alive: bool = true
 var movement_enabled: bool = true
 
 var home_position: Vector2
-var target_position: Vector2
 var idle_time_remaining: float = 0.0
 var is_walking: bool = true
 var blocked_time := 0.0
@@ -55,6 +53,7 @@ var blocked_time := 0.0
 var last_eaten_day: int = -1
 var last_evaluated_day: int = -1
 var last_petted_day: int = -1
+var pettings_today: int = 0
 var is_being_petted: bool = false
 var is_missing: bool = false
 var corpse_collected := false
@@ -69,6 +68,7 @@ var chair_previous_z_index: int
 func _ready() -> void:
 	default_sprite_transform = animated_sprite_2d.transform
 	cat_name = GameData.get_cat_name(cat_id, cat_name)
+
 	if cat_sprite_frames != null:
 		animated_sprite_2d.sprite_frames = cat_sprite_frames
 
@@ -128,11 +128,14 @@ func start_walking() -> void:
 
 	leave_chair()
 	visiting_chair = should_visit_empty_chair()
+	var target_position: Vector2
 
 	if visiting_chair:
 		target_position = empty_chair_spot.global_position
+
 	elif can_rest_at_hearth() and not is_resting_at_hearth() and randf() < hearth_rest_chance:
 		target_position = hearth_rest_spot.global_position
+
 	else:
 		var direction := Vector2.RIGHT.rotated(randf() * TAU)
 		var distance := randf_range(wander_radius * 0.25, wander_radius)
@@ -141,6 +144,7 @@ func start_walking() -> void:
 	navigation_agent.target_position = target_position
 	blocked_time = 0.0
 	is_walking = true
+
 	play_animation(&"walk")
 
 
@@ -175,6 +179,7 @@ func arrive_at_empty_chair() -> void:
 		chair_occupied = true
 		global_position = empty_chair_seat.global_position
 		z_index = chair_z_index
+
 		$CollisionShape2D.set_deferred("disabled", true)
 
 	chair_visited.emit()
@@ -187,6 +192,7 @@ func leave_chair() -> void:
 	chair_occupied = false
 	global_position = chair_return_position
 	z_index = chair_previous_z_index
+
 	$CollisionShape2D.set_deferred("disabled", false)
 
 
@@ -228,12 +234,16 @@ func update_movement(delta: float) -> void:
 	var direction := global_position.direction_to(next_position)
 	var distance := global_position.distance_to(next_position)
 
-	velocity = direction * minf(walk_speed, distance / maxf(delta, 0.001))
+	velocity = direction * minf(
+		walk_speed,
+		distance / maxf(delta, 0.001)
+	)
 
 	if direction.x != 0.0:
 		animated_sprite_2d.flip_h = direction.x > 0.0
 
 	var previous_position := global_position
+
 	move_and_slide()
 
 	if global_position.distance_to(previous_position) < walk_speed * delta * 0.1:
@@ -272,7 +282,7 @@ func has_eaten_today() -> bool:
 
 
 func register_meal() -> bool:
-	if not is_alive or day_manager == null:
+	if not is_alive or day_manager == null or has_eaten_today():
 		return false
 
 	last_eaten_day = day_manager.current_day
@@ -324,16 +334,21 @@ func die(sanity_penalty: float) -> bool:
 		return false
 
 	leave_chair()
+
 	is_alive = false
 	movement_enabled = false
 	is_walking = false
 	velocity = Vector2.ZERO
 
 	var animation_tree := get_node_or_null("AnimationTree") as AnimationTree
+
 	if animation_tree != null:
 		animation_tree.active = false
+
 	animated_sprite_2d.transform = default_sprite_transform
+
 	play_animation(&"dead")
+
 	$CollisionShape2D.set_deferred("disabled", true)
 
 	if is_instance_valid(petting_hearts):
@@ -356,14 +371,19 @@ func can_collect_corpse() -> bool:
 	)
 
 
-func collect_corpse(inventory_node: Inventory, definition: ItemResource) -> bool:
+func collect_corpse(
+	inventory_node: Inventory,
+	definition: ItemResource
+) -> bool:
 	if not can_collect_corpse() or not inventory_node.can_hold(definition):
 		return false
 
 	var body := definition.duplicate() as ItemResource
 	body.name = "%s (dead)" % cat_name
+	body.set_meta(&"cat_id", cat_id)
 
 	var frames := animated_sprite_2d.sprite_frames
+
 	if frames != null and frames.has_animation(&"dead") and frames.get_frame_count(&"dead") > 0:
 		body.texture = frames.get_frame_texture(&"dead", 0)
 
@@ -372,6 +392,7 @@ func collect_corpse(inventory_node: Inventory, definition: ItemResource) -> bool
 
 	corpse_collected = true
 	hide()
+
 	return true
 
 
@@ -386,17 +407,23 @@ func register_petting() -> void:
 	if not is_alive or day_manager == null:
 		return
 
-	last_petted_day = day_manager.current_day
+	var day := day_manager.current_day
 
-	if sanity_manager != null:
-		sanity_manager.change_sanity(
-			GameBalance.get_active().cats.petting_sanity_gain
-		)
+	if last_petted_day != day:
+		pettings_today = 0
+
+	last_petted_day = day
+	pettings_today += 1
+
+	var config := GameBalance.get_active().cats
+
+	if sanity_manager != null and pettings_today <= config.daily_petting_reward_limit:
+		sanity_manager.change_sanity(config.petting_sanity_gain)
 
 	cat_petted.emit()
+
 	play_affection_hearts()
 
-	print(cat_id, " was petted.")
 
 func play_affection_hearts() -> void:
 	if is_available() and is_instance_valid(petting_hearts):

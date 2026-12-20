@@ -6,7 +6,6 @@ extends CharacterBody2D
 @onready var nodes_to_flip: Node2D = $NodesToFlip
 @onready var nodes_to_rotate: Node2D = $NodesToRotate
 @onready var warmth_manager: WarmthManager = $WarmthManager
-@onready var holding_point: Node2D = $HoldingPoint
 @onready var body_collision: CollisionShape2D = $CollisionShape2D
 @onready var interaction_area: InteractionArea = $NodesToRotate/InteractionArea
 
@@ -138,9 +137,6 @@ func start_activity(animation_name: StringName) -> bool:
 	activity_animation = animation_name
 	velocity = Vector2.ZERO
 
-	if animation_name in [&"chopping", &"fishing", &"eating"]:
-		holding_point.hide()
-
 	animation_engine.transition_to_new_state(&"activity")
 
 	return true
@@ -152,8 +148,6 @@ func finish_activity() -> void:
 
 	activity_active = false
 	activity_animation = &"idle"
-
-	holding_point.show()
 
 	animation_engine.transition_to_new_state(&"idle")
 

@@ -362,15 +362,15 @@ func can_interact(inventory_node: Inventory) -> bool:
 	if cat.day_manager == null or not cat.day_manager.timer_running:
 		return false
 
-	if cat.is_missing or not cat.is_visible_in_tree():
-		return false
-
 	if not cat.is_alive:
 		return (
 			not cat.day_manager.is_epilogue
 			and cat.can_collect_corpse()
 			and inventory_node.can_hold(corpse_item)
 		)
+
+	if cat.is_missing or not cat.is_visible_in_tree():
+		return false
 
 	if cat.is_being_petted:
 		return false
@@ -379,10 +379,18 @@ func can_interact(inventory_node: Inventory) -> bool:
 		return cat.day_manager.remaining_time >= GameBalance.get_active().activities.petting_duration
 
 	if has_axe(inventory_node):
-		return not cat.day_manager.is_epilogue
-
+		return (
+			cat.day_manager.current_day >= 5
+			and not cat.day_manager.is_epilogue
+		)
+	
 	var held_item := inventory_node.get_top_item()
-	return held_item != null and held_item.edible_by_cats
+
+	return (
+		held_item != null
+		and held_item.edible_by_cats
+		and not cat.has_eaten_today()
+	)
 
 
 func has_axe(inventory_node: Inventory) -> bool:

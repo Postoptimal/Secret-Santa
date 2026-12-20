@@ -224,7 +224,7 @@ func _evaluate_day(
 
 		var cats_starved := evaluate_cat_hunger()
 
-		warmth_manager.apply_sleeping_penalty()
+		warmth_manager.apply_sleeping_penalty(_collapsed)
 
 		day_completed.emit(day)
 

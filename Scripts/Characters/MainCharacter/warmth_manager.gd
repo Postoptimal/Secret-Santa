@@ -48,13 +48,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if day_manager == null:
+	if day_manager == null or not day_manager.timer_running:
 		return
 
-	if not day_manager.timer_running:
-		return
-
-	change_warmth(get_warmth_rate() * delta)
+	var rate := get_warmth_rate()
+	if rate != 0.0:
+		change_warmth(rate * delta)
 
 
 func get_config() -> WarmthConfig:
@@ -105,14 +104,21 @@ func get_warmth_rate() -> float:
 
 	var config := get_config()
 
+	if current_location == Location.COTTAGE and hearth_lit:
+		return config.indoor_heated_rate
+
+	if (
+		day_manager.current_day >= 1
+		and day_manager.current_day <= config.early_daytime_warmth_last_day
+		and not day_manager.is_night
+	):
+		return config.early_daytime_warmth_gain
+
 	if current_location == Location.OUTDOORS:
 		if day_manager.is_night:
 			return config.outdoor_night_rate
 
 		return config.outdoor_day_rate
-
-	if current_location == Location.COTTAGE and hearth_lit:
-		return config.indoor_heated_rate
 
 	if is_heating_required():
 		return config.indoor_unheated_late_rate
@@ -120,11 +126,14 @@ func get_warmth_rate() -> float:
 	return config.indoor_unheated_early_rate
 
 
-func apply_sleeping_penalty() -> void:
-	if not is_heating_required():
+func apply_sleeping_penalty(collapsed: bool = false) -> void:
+	if hearth_lit:
+		if not collapsed:
+			set_warmth(get_config().maximum_warmth)
+
 		return
 
-	if not hearth_lit:
+	if is_heating_required():
 		change_warmth(get_config().sleeping_unheated_penalty)
 
 

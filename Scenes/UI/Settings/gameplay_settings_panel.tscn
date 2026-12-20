@@ -48,7 +48,7 @@ text = "Please name your first cat:"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "George"
+text = "Monkey"
 max_length = 20
 
 [node name="Cat2Row" type="HBoxContainer" parent="GameplayMargin/GameplayVBox" unique_id=943377355]
@@ -64,7 +64,7 @@ text = "And name your second cat:"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Jorge"
+text = "Ruairi"
 max_length = 20
 
 [node name="HSeparator" type="HSeparator" parent="GameplayMargin/GameplayVBox" unique_id=753262025]
@@ -75,6 +75,20 @@ unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
 text = "Show tutorial hints?"
+
+[node name="RoughModeToggle" type="CheckButton" parent="GameplayMargin/GameplayVBox" unique_id=765401295]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rough Mode?"
+
+[node name="RoughModeWarning" type="Label" parent="GameplayMargin/GameplayVBox" unique_id=85495313]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8352941, 0.54901963, 0.5019608, 1)
+theme_override_font_sizes/font_size = 12
+text = "Rough Mode is not recommended for a first playthrough. But feel free to try ;)"
+autowrap_mode = 3
 
 [node name="ButtonRow" type="HBoxContainer" parent="GameplayMargin/GameplayVBox" unique_id=422120597]
 layout_mode = 2
