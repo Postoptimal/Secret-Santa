@@ -612,8 +612,11 @@ script = ExtResource("12_ksp86")
 [node name="GameplayMessageDisplay" type="CanvasLayer" parent="Systems/IntroductionManager" unique_id=1140142905]
 script = ExtResource("13_gmav6")
 
-[node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598]
+[node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager", "ritual_altar")]
 script = ExtResource("7_v4agm")
+end_of_day_manager = NodePath("../EndOfDayManager")
+dynamic_horror_manager = NodePath("../HorrorManager/DynamicHorrorManager")
+ritual_altar = NodePath("../../World/Exterior/RoughRitualAltar")
 
 [node name="HorrorManager" type="Node" parent="Systems" unique_id=482305246]
 
