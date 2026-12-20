@@ -6,13 +6,13 @@
 [ext_resource type="AudioStream" uid="uid://b2xj0yxkadp0t" path="res://Assets/Audio/Rando.tres" id="3_fa2q1"]
 [ext_resource type="Texture2D" uid="uid://bbuhbs342lw40" path="res://Assets/Art/UI Stuff/mainMenu_bg_v01.png" id="5_h21ai"]
 [ext_resource type="Texture2D" uid="uid://ve8ywr6x7k4j" path="res://Assets/Art/UI Stuff/mainMenu_Sophie_v01.png" id="6_d6joe"]
+[ext_resource type="Texture2D" uid="uid://df7bsi1kujer6" path="res://Assets/Art/UI Stuff/Logo.png" id="7_0dtpw"]
 [ext_resource type="PackedScene" uid="uid://b1n8nxp3dtvt" path="res://Scenes/UI/Settings/settings_modal.tscn" id="7_h5u6l"]
 [ext_resource type="Texture2D" uid="uid://dxtjb76y8f6c8" path="res://Assets/Art/UI Stuff/NewGameButton.png" id="8_0dtpw"]
 [ext_resource type="Texture2D" uid="uid://lgepjn8mvrkk" path="res://Assets/Art/UI Stuff/SettingsButton.png" id="9_6asrm"]
 [ext_resource type="Script" uid="uid://erqb3qxa8ao5" path="res://Scripts/UI/Main Menu/ambient_sound_scape.gd" id="9_cfcp5"]
 [ext_resource type="Texture2D" uid="uid://dlyk7770esm24" path="res://Assets/Art/UI Stuff/CreditsButton.png" id="10_1kc1o"]
 [ext_resource type="AudioStream" uid="uid://vsp0fmskfasi" path="res://Assets/Audio/SFX/HowlingWind1.ogg" id="10_h21ai"]
-[ext_resource type="Texture2D" uid="uid://ba1fxqhubvndl" path="res://Assets/Art/UI Stuff/IMG_4056.png" id="11_4sedx"]
 [ext_resource type="AudioStream" uid="uid://chroebfqnwjai" path="res://Assets/Audio/SFX/BIRDS (very religious).mp3" id="11_d6joe"]
 [ext_resource type="Texture2D" uid="uid://vmo0m0iwl2pu" path="res://Assets/Art/Characters/brainrot_taube.png" id="14_00bu5"]
 [ext_resource type="PackedScene" uid="uid://bl5aoe53golsm" path="res://Scenes/UI/Main Menu/cat_adoption.tscn" id="17_6asrm"]
@@ -53,7 +53,7 @@ expand_mode = 2
 [node name="title" type="Sprite2D" parent="." unique_id=482242617]
 position = Vector2(141, 48.000004)
 scale = Vector2(0.12, 0.12)
-texture = ExtResource("11_4sedx")
+texture = ExtResource("7_0dtpw")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1660010953]
 custom_minimum_size = Vector2(25, 0)
@@ -112,10 +112,6 @@ flat = true
 clip_text = true
 icon_alignment = 1
 
-[node name="Settings" parent="." unique_id=933147905 instance=ExtResource("7_h5u6l")]
-visible = false
-layout_mode = 1
-
 [node name="AmbientSoundScape" type="Node" parent="." unique_id=1346028329]
 script = ExtResource("9_cfcp5")
 wind_sound = ExtResource("10_h21ai")
@@ -149,7 +145,12 @@ bus = &"SFX"
 pitch_scale = 1.25
 bus = &"SFX"
 
-[node name="cat_adoption" parent="." unique_id=1409678526 instance=ExtResource("17_6asrm")]
+[node name="Modals" type="Node" parent="." unique_id=1939172217]
+
+[node name="cat_adoption" parent="Modals" unique_id=1409678526 instance=ExtResource("17_6asrm")]
+visible = false
+
+[node name="Settings" parent="Modals" unique_id=933147905 instance=ExtResource("7_h5u6l")]
 visible = false
 
 [connection signal="pressed" from="VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]

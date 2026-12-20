@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ba1fxqhubvndl"
-path="res://.godot/imported/IMG_4056.png-a411d34bc7717143b2cdfee524616c32.ctex"
+uid="uid://bd0xjdd1a5m3a"
+path="res://.godot/imported/long_butt.png-844698391353abc2d8cd8a2213125853.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/UI Stuff/IMG_4056.png"
-dest_files=["res://.godot/imported/IMG_4056.png-a411d34bc7717143b2cdfee524616c32.ctex"]
+source_file="res://Assets/Art/UI Stuff/long_butt.png"
+dest_files=["res://.godot/imported/long_butt.png-844698391353abc2d8cd8a2213125853.ctex"]
 
 [params]
 

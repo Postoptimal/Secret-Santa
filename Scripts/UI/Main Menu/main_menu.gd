@@ -21,7 +21,8 @@ extends Control
 @onready var credits_button: Button = $VBoxContainer/Load
 
 @onready var menu_buttons: VBoxContainer = $VBoxContainer
-@onready var new_game_overlay: CanvasLayer = $cat_adoption
+@onready var new_game_overlay: CanvasLayer = $Modals/cat_adoption
+@onready var settings_overlay: CanvasLayer
 #@onready var gameplay_panel: GameplaySettingsPanel = $NewGameOverlay/CenterContainer/GameplaySettingsPanel
 
 # Other menu visuals
@@ -115,7 +116,7 @@ func _on_new_game_cancelled() -> void:
 
 
 func _on_settings_button_pressed() -> void:
-	$Settings.visible = true
+	$Modals/Settings.visible = true
 
 
 func _on_load_pressed() -> void:
