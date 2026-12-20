@@ -4,10 +4,24 @@
 [ext_resource type="TileSet" uid="uid://oltiw87j7m0w" path="res://Resources/Tilesets/SwitchableTerrain.tres" id="2_84qk0"]
 [ext_resource type="PackedScene" uid="uid://6ygx4fc342gq" path="res://Scenes/UI/Credits/credits_person.tscn" id="2_nrxth"]
 [ext_resource type="TileSet" uid="uid://cxt28k656bsfk" path="res://Resources/Tilesets/SwitchableWorldElements.tres" id="3_orgit"]
+[ext_resource type="Texture2D" uid="uid://c6rgx2equ2k5k" path="res://Assets/Art/UI Stuff/Credits PP/Cube512 - Cube 512.png" id="5_m4ayf"]
 [ext_resource type="Texture2D" uid="uid://csstev73xrt2s" path="res://Assets/Art/Characters/128brainrot_taube.png" id="5_sha5a"]
+[ext_resource type="Texture2D" uid="uid://cqvf67lebr2wv" path="res://Assets/Art/UI Stuff/Credits PP/IMG_4066 - Jerry Luan.png" id="6_ptc7m"]
+[ext_resource type="Texture2D" uid="uid://hj67se23g0vy" path="res://Assets/Art/UI Stuff/Credits PP/Screenshot_4 - C Witteveen.png" id="7_sa3ct"]
+[ext_resource type="Texture2D" uid="uid://w77jqni3vhbh" path="res://Assets/Art/UI Stuff/Credits PP/IMG_4696 - Charles K..png" id="8_ohr5b"]
+[ext_resource type="Texture2D" uid="uid://ce775agnok8q3" path="res://Assets/Art/UI Stuff/Credits PP/christmas.png" id="9_bh47x"]
+[ext_resource type="Texture2D" uid="uid://cth0q4soat6t5" path="res://Assets/Art/UI Stuff/Credits PP/Kethon - Keith Y (KETHON).PNG" id="10_6evah"]
+[ext_resource type="Texture2D" uid="uid://cejv88sgi30ft" path="res://Assets/Art/UI Stuff/Credits PP/Luxio_Inspired - ImKrishnaLol.png" id="11_qq5it"]
+[ext_resource type="Texture2D" uid="uid://dtnempfbirnll" path="res://Assets/Art/UI Stuff/Credits PP/trail sniffer - mystic Magnetism.png" id="12_c1w1e"]
+[ext_resource type="Texture2D" uid="uid://hja5bwecc8wl" path="res://Assets/Art/UI Stuff/Credits PP/41f7e655c2e43f240b03d45583abb96a (1) - nbn 2.jpg" id="13_7slp8"]
+[ext_resource type="Texture2D" uid="uid://b31x1qf5755ad" path="res://Assets/Art/UI Stuff/Credits PP/Qrazy - Sky P.png" id="14_7slp8"]
+[ext_resource type="Texture2D" uid="uid://c8y2raqq6knuq" path="res://Assets/Art/UI Stuff/Credits PP/Soup - Bruno.png" id="15_ddw07"]
+[ext_resource type="Texture2D" uid="uid://yqmdrok4usu4" path="res://Assets/Art/UI Stuff/Credits PP/Bubbles_gun_pfp.png" id="17_d7rb6"]
+[ext_resource type="Texture2D" uid="uid://dhiv7ghxw0y4n" path="res://Assets/Art/UI Stuff/Credits PP/Screenshot_2026-12-19_at_12.22.59_PM.png" id="17_ddw07"]
+[ext_resource type="Texture2D" uid="uid://bpdpfru6ehpq5" path="res://Assets/Art/UI Stuff/Credits PP/843d8355564d698ba93be84e38d2d3de.png" id="19_ptc7m"]
 
 [sub_resource type="Animation" id="Animation_nrxth"]
-length = 1.9666667
+length = 1.8666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -18,7 +32,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(240, 180)]
+"values": [Vector2(240, 400)]
 }
 
 [sub_resource type="Animation" id="Animation_68nu0"]
@@ -32,10 +46,10 @@ tracks/0/path = NodePath("scroll:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 5.1),
+"times": PackedFloat32Array(0, 40.6579),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(220, 400), Vector2(220, 0)]
+"values": [Vector2(220, 400), Vector2(220, -1500)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_orgit"]
@@ -74,8 +88,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -80.0
+offset_top = 220.0
 offset_right = 120.00006
-offset_bottom = 450.00012
+offset_bottom = 1570.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 150
@@ -87,23 +102,23 @@ size_flags_vertical = 6
 theme_override_constants/separation = 200
 alignment = 1
 
-[node name="Person_L" parent="scroll/Row_01" unique_id=253336201 instance=ExtResource("2_nrxth")]
+[node name="Person_1" parent="scroll/Row_01" unique_id=253336201 instance=ExtResource("2_nrxth")]
 layout_mode = 2
 mouse_filter = 1
-card_title = "Taube"
-card_description = "Schlafen gehen"
+card_title = "Cube512"
+card_description = "Director"
 title_font_size = 30
 description_font_size = 18
-picture_texture = ExtResource("5_sha5a")
+picture_texture = ExtResource("5_m4ayf")
 
-[node name="Person_R" parent="scroll/Row_01" unique_id=1048480731 instance=ExtResource("2_nrxth")]
+[node name="Person_2" parent="scroll/Row_01" unique_id=1048480731 instance=ExtResource("2_nrxth")]
 layout_mode = 2
 mouse_filter = 1
-card_title = "Taube"
-card_description = "Schlafen gehen"
+card_title = "Sephyrsan"
+card_description = "Director"
 title_font_size = 30
 description_font_size = 18
-picture_texture = ExtResource("5_sha5a")
+picture_texture = ExtResource("6_ptc7m")
 
 [node name="Row_02" type="HBoxContainer" parent="scroll" unique_id=2017768810]
 layout_mode = 2
@@ -111,23 +126,29 @@ size_flags_vertical = 6
 theme_override_constants/separation = 200
 alignment = 1
 
-[node name="Person_L" parent="scroll/Row_02" unique_id=964119875 instance=ExtResource("2_nrxth")]
+[node name="Person_4" parent="scroll/Row_02" unique_id=1860111001 instance=ExtResource("2_nrxth")]
 layout_mode = 2
 mouse_filter = 1
-card_title = "Taube"
-card_description = "Schlafen gehen"
+card_title = "Chris \"Dr. Jeroxia\" Witteveen"
+card_description = "Game Design, Programming, Narrative, Mentor"
 title_font_size = 30
 description_font_size = 18
-picture_texture = ExtResource("5_sha5a")
+picture_texture = ExtResource("7_sa3ct")
 
-[node name="Person_R" parent="scroll/Row_02" unique_id=1860111001 instance=ExtResource("2_nrxth")]
+[node name="Row_05" type="HBoxContainer" parent="scroll" unique_id=1311478290]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="Person_3" parent="scroll/Row_05" unique_id=964119875 instance=ExtResource("2_nrxth")]
 layout_mode = 2
 mouse_filter = 1
-card_title = "Taube"
-card_description = "Schlafen gehen"
+card_title = "Apoidea Soundworks"
+card_description = "SFX"
 title_font_size = 30
 description_font_size = 18
-picture_texture = ExtResource("5_sha5a")
+picture_texture = ExtResource("8_ohr5b")
 
 [node name="Row_03" type="HBoxContainer" parent="scroll" unique_id=1686592583]
 layout_mode = 2
@@ -135,23 +156,23 @@ size_flags_vertical = 6
 theme_override_constants/separation = 200
 alignment = 1
 
-[node name="Person_L" parent="scroll/Row_03" unique_id=1329496989 instance=ExtResource("2_nrxth")]
+[node name="Person_5" parent="scroll/Row_03" unique_id=1329496989 instance=ExtResource("2_nrxth")]
 layout_mode = 2
 mouse_filter = 1
-card_title = "Taube"
-card_description = "Schlafen gehen"
+card_title = "Christmas Spectre"
+card_description = "UI/UX Design"
 title_font_size = 30
 description_font_size = 18
-picture_texture = ExtResource("5_sha5a")
+picture_texture = ExtResource("9_bh47x")
 
-[node name="Person_R" parent="scroll/Row_03" unique_id=555983739 instance=ExtResource("2_nrxth")]
+[node name="Person_6" parent="scroll/Row_03" unique_id=555983739 instance=ExtResource("2_nrxth")]
 layout_mode = 2
 mouse_filter = 1
-card_title = "Taube"
-card_description = "Schlafen gehen"
+card_title = "Kethon"
+card_description = "Art"
 title_font_size = 30
 description_font_size = 18
-picture_texture = ExtResource("5_sha5a")
+picture_texture = ExtResource("10_6evah")
 
 [node name="Row_04" type="HBoxContainer" parent="scroll" unique_id=1361413055]
 layout_mode = 2
@@ -159,23 +180,125 @@ size_flags_vertical = 6
 theme_override_constants/separation = 200
 alignment = 1
 
-[node name="Person_L" parent="scroll/Row_04" unique_id=1490276402 instance=ExtResource("2_nrxth")]
+[node name="Person_7" parent="scroll/Row_04" unique_id=1490276402 instance=ExtResource("2_nrxth")]
 layout_mode = 2
 mouse_filter = 1
-card_title = "Taube"
-card_description = "Schlafen gehen"
+card_title = "Krishna \"K\" Gupta"
+card_description = "Narrative"
+title_font_size = 30
+description_font_size = 18
+picture_texture = ExtResource("11_qq5it")
+
+[node name="Row_06" type="HBoxContainer" parent="scroll" unique_id=831816626]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="Person_8" parent="scroll/Row_06" unique_id=1184574896 instance=ExtResource("2_nrxth")]
+layout_mode = 2
+mouse_filter = 1
+card_title = "mystic magnetism"
+card_description = "Art"
+title_font_size = 30
+description_font_size = 18
+picture_texture = ExtResource("12_c1w1e")
+
+[node name="Person_9" parent="scroll/Row_06" unique_id=1109113479 instance=ExtResource("2_nrxth")]
+layout_mode = 2
+mouse_filter = 1
+card_title = "nbn_d"
+card_description = "Music"
+title_font_size = 30
+description_font_size = 18
+picture_texture = ExtResource("13_7slp8")
+
+[node name="Row_07" type="HBoxContainer" parent="scroll" unique_id=863311838]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="Person_10" parent="scroll/Row_07" unique_id=2107321109 instance=ExtResource("2_nrxth")]
+layout_mode = 2
+mouse_filter = 1
+card_title = "Quinten L. Prendergast"
+card_description = "Music"
+title_font_size = 30
+description_font_size = 18
+picture_texture = ExtResource("14_7slp8")
+
+[node name="Person_11" parent="scroll/Row_07" unique_id=547487983 instance=ExtResource("2_nrxth")]
+layout_mode = 2
+mouse_filter = 1
+card_title = "Soup"
+card_description = "Art"
+title_font_size = 30
+description_font_size = 18
+picture_texture = ExtResource("15_ddw07")
+
+[node name="Row_08" type="HBoxContainer" parent="scroll" unique_id=1225117360]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="Person_12" parent="scroll/Row_08" unique_id=1274361599 instance=ExtResource("2_nrxth")]
+layout_mode = 2
+mouse_filter = 1
+card_title = "voided varranty"
+card_description = "Programming"
 title_font_size = 30
 description_font_size = 18
 picture_texture = ExtResource("5_sha5a")
 
-[node name="Person_R" parent="scroll/Row_04" unique_id=1184574896 instance=ExtResource("2_nrxth")]
+[node name="Person_14" parent="scroll/Row_08" unique_id=1980095973 instance=ExtResource("2_nrxth")]
 layout_mode = 2
 mouse_filter = 1
-card_title = "Taube"
-card_description = "Schlafen gehen"
+card_title = "banjobanana"
+card_description = "Voice Acting"
+title_font_size = 30
+description_font_size = 18
+picture_texture = ExtResource("17_d7rb6")
+
+[node name="Row_09" type="HBoxContainer" parent="scroll" unique_id=1359396517]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="Person_15" parent="scroll/Row_09" unique_id=445674265 instance=ExtResource("2_nrxth")]
+layout_mode = 2
+mouse_filter = 1
+card_title = "Nanners"
+card_description = "Music"
+title_font_size = 30
+description_font_size = 18
+picture_texture = ExtResource("17_ddw07")
+
+[node name="Person_16" parent="scroll/Row_09" unique_id=2117878829 instance=ExtResource("2_nrxth")]
+layout_mode = 2
+mouse_filter = 1
+card_title = "googler"
+card_description = "Art"
 title_font_size = 30
 description_font_size = 18
 picture_texture = ExtResource("5_sha5a")
+
+[node name="Row_10" type="HBoxContainer" parent="scroll" unique_id=334667316]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="Person_17" parent="scroll/Row_10" unique_id=164226116 instance=ExtResource("2_nrxth")]
+layout_mode = 2
+mouse_filter = 1
+card_title = "Osaker"
+card_description = "Art"
+title_font_size = 30
+description_font_size = 18
+picture_texture = ExtResource("19_ptc7m")
 
 [node name="Label" type="Label" parent="." unique_id=1276462474]
 layout_mode = 1
@@ -195,7 +318,7 @@ libraries/ = SubResource("AnimationLibrary_orgit")
 autoplay = &"credits"
 
 [node name="Timer" type="Timer" parent="." unique_id=2114901188]
-wait_time = 10.0
+wait_time = 45.0
 autostart = true
 
 [connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]

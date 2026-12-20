@@ -184,6 +184,8 @@ func _on_head_examined(
 		return
 
 	head_examined = true
+	if is_instance_valid(humming_audio):
+		humming_audio.stop()
 
 	if is_instance_valid(red_light):
 		red_light.enabled = false

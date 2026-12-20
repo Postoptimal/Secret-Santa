@@ -19,6 +19,7 @@ signal day_completed(day: int)
 
 var last_completed_day: int = -1
 var total_cats_starved: int = 0
+var introduction_finished: bool = false
 
 var evaluation_running: bool:
 	get:
@@ -93,6 +94,8 @@ func show_introduction() -> void:
 
 	if day_transition != null:
 		await day_transition.reveal()
+		
+	introduction_finished = true
 
 	if input_locked:
 		await play_arrival_walk(player)
@@ -110,6 +113,8 @@ func show_introduction() -> void:
 
 	if input_locked and is_instance_valid(player):
 		player.finish_activity()
+		
+	
 
 
 func play_arrival_walk(player) -> void:

@@ -40,7 +40,7 @@ extends Control
 @export var click_sound: AudioStream
 @export var hover_sound: AudioStream
 
-@export_group("Button Juice")"res://Assets/Audio/SFX/Typewriter Roll TEST.wav"
+@export_group("Button Juice")
 @export var button_hover_scale: Vector2 = Vector2(1.06, 1.06)
 @export var button_down_scale: Vector2 = Vector2(0.94, 0.94)
 @export var button_up_scale: Vector2 = Vector2(1.08, 1.08)

@@ -46,7 +46,7 @@ fisherman_night = 3
 [sub_resource type="Resource" id="DayConfig_day05"]
 script = ExtResource("2_day")
 duration = 180.0
-snow_amount = 0
+snow_amount = 1
 minimum_sanity = 25.0
 opening_night_duration = 5.0
 snowfall = true
