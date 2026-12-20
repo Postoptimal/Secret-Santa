@@ -20,7 +20,7 @@ signal phantom_vanished(is_fishing: bool)
 @export var sitting_animation: StringName = &"sit"
 @export var fishing_animation: StringName = &"fish"
 @export var window_offset := Vector2(0, 32)
-@export var window_z_index := 0
+@export var window_z_index := -14
 @export var window_disappear_distance := 24.0
 @export_range(0.0, 1.0) var writing_window_chance := 0.80
 @export var writing_disappear_distance := 8.0
@@ -63,6 +63,8 @@ class Phantom:
 
 
 var phantoms: Array[Phantom] = []
+var ritual_phantoms: Array[AnimatedSprite2D] = []
+var ritual_reveal: Tween
 var day_manager: DayManager
 var player: Node2D
 var time_until_check := 0.0
@@ -352,6 +354,8 @@ func try_window_at(
 
 	var phantom := phantoms.back() as Phantom
 
+	# Render behind the translucent glass and both rows of window tiles.
+	phantom.sprite.z_as_relative = false
 	phantom.sprite.z_index = window_z_index
 	phantom.opacity = window_phantom_colour.a
 	phantom.sprite.modulate = window_phantom_colour
@@ -375,8 +379,8 @@ func add_window_backlight(phantom: Phantom) -> void:
 		window_backlight_offset
 	)
 
-	# Illuminate the scenery behind Branko.
-	light.range_z_max = window_z_index - 1
+	# The glass and window wall must still receive the backlight.
+	light.range_z_max = -9
 	light.enabled = false
 
 	phantom.sprite.add_child(light)
@@ -446,33 +450,85 @@ func spawn_phantom(
 	persistent: bool = false
 ) -> void:
 	var phantom := Phantom.new()
-	var sprite := AnimatedSprite2D.new()
-
-	sprite.sprite_frames = fisherman_sprite.sprite_frames
-	sprite.centered = fisherman_sprite.centered
-	sprite.offset = fisherman_sprite.offset
-	sprite.scale = fisherman_sprite.scale
-	sprite.texture_filter = fisherman_sprite.texture_filter
-
-	sprite.z_index = z_index
-	sprite.flip_h = flip
-
-	sprite.modulate = phantom_colour
-	sprite.modulate.a = 0.0
-
-	sprite.animation = animation_name
-	sprite.set_frame_and_progress(0, 0.0)
-
-	get_parent().add_child(sprite)
-
-	sprite.global_position = spawn_position
-
-	phantom.sprite = sprite
+	phantom.sprite = create_phantom_sprite(spawn_position, animation_name, flip)
 	phantom.fixed_radius = fixed_radius
 	phantom.persistent = persistent
 	phantom.opacity = phantom_colour.a
 
 	phantoms.append(phantom)
+
+
+func create_phantom_sprite(
+	spawn_position: Vector2,
+	animation_name: StringName,
+	flip: bool
+) -> AnimatedSprite2D:
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = fisherman_sprite.sprite_frames
+	sprite.centered = fisherman_sprite.centered
+	sprite.offset = fisherman_sprite.offset
+	sprite.scale = fisherman_sprite.scale
+	sprite.texture_filter = fisherman_sprite.texture_filter
+	sprite.z_index = z_index
+	sprite.flip_h = flip
+	sprite.modulate = phantom_colour
+	sprite.modulate.a = 0.0
+	sprite.animation = animation_name
+	sprite.set_frame_and_progress(0, 0.0)
+
+	get_parent().add_child(sprite)
+	sprite.global_position = spawn_position
+	return sprite
+
+
+func spawn_ritual_circle(
+	center: Vector2,
+	count: int,
+	radius: float,
+	reveal_duration: float
+) -> void:
+	clear_ritual_phantoms()
+	clear_phantoms()
+
+	if not is_instance_valid(fisherman_sprite):
+		return
+
+	var frames := fisherman_sprite.sprite_frames
+	if count <= 0 or frames == null or not frames.has_animation(idle_animation):
+		return
+
+	# Keep these outside the ordinary sightings list: the day's timer is
+	# stopped during the ending, and the ritual ghosts must not despawn.
+	ritual_reveal = create_tween().set_parallel(true)
+	var fade_duration := maxf(reveal_duration * 0.5, 0.01)
+
+	for i in range(count):
+		# Begin at the bottom, leaving room above Sophia during the rise.
+		var angle := PI / 2.0 + TAU * float(i) / float(count)
+		var offset := Vector2.from_angle(angle) * radius
+		var sprite := create_phantom_sprite(center + offset, idle_animation, offset.x > 0.0)
+		sprite.name = "RitualPhantom%d" % (i + 1)
+		sprite.z_as_relative = false
+		sprite.z_index = 2
+		ritual_phantoms.append(sprite)
+
+		var delay := fade_duration * float(i) / maxf(float(count - 1), 1.0)
+		ritual_reveal.tween_property(
+			sprite, "modulate:a", phantom_colour.a, fade_duration
+		).set_delay(delay)
+
+
+func clear_ritual_phantoms() -> void:
+	if ritual_reveal != null:
+		ritual_reveal.kill()
+		ritual_reveal = null
+
+	for sprite in ritual_phantoms:
+		if is_instance_valid(sprite):
+			sprite.hide()
+			sprite.queue_free()
+
+	ritual_phantoms.clear()
 
 
 func update_phantoms(
@@ -563,3 +619,4 @@ func clear_phantoms() -> void:
 
 func _exit_tree() -> void:
 	clear_phantoms()
+	clear_ritual_phantoms()

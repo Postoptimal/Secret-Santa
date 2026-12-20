@@ -142,10 +142,10 @@
 [ext_resource type="Script" uid="uid://bjeb7w2kt5u02" path="res://Scripts/Areas/MainWorld/switchable_decor_tile_map_layer.gd" id="83_idxvj"]
 [ext_resource type="AudioStream" uid="uid://dns60fkt2mpks" path="res://Assets/Audio/SFX/Stomach Growl TEST.wav" id="84_mnhym"]
 [ext_resource type="Script" uid="uid://d3snfa3xtuok8" path="res://Scripts/Logic/Systems/rough_standing_stones.gd" id="86_vskdo"]
-[ext_resource type="Texture2D" uid="uid://dhdf2c6w2ffy6" path="res://Assets/LandMarks.png" id="87_3seqj"]
 [ext_resource type="Script" uid="uid://depcdpq8cikr2" path="res://Scripts/Interactables/rough_ritual_altar.gd" id="88_kodlx"]
-[ext_resource type="Texture2D" uid="uid://vmo0m0iwl2pu" path="res://Assets/Art/Characters/brainrot_taube.png" id="89_ul85d"]
+[ext_resource type="Texture2D" uid="uid://djmw824q7t0s2" path="res://Assets/Art/Environment/WorldElements/LandMarksEasterEgg.png" id="88_ul85d"]
 [ext_resource type="Script" uid="uid://dq0gbgrhv1ov6" path="res://Scripts/Logic/TilesetSwitchingTiles/outline_tile_map_layer.gd" id="90_outlay"]
+[ext_resource type="Texture2D" uid="uid://dkdrs5sc4ubrg" path="res://Assets/Art/Environment/WorldElements/BloodSummoningCircle.png" id="90_ul85d"]
 [ext_resource type="Script" uid="uid://bdgpw6ofvd5og" path="res://Scripts/Characters/Fisherman/phantom_branko.gd" id="95_xb262"]
 [ext_resource type="Shader" uid="uid://buyero8clbfwy" path="res://Shaders/Characters/sanitytendrils.gdshader" id="102_gva58"]
 [ext_resource type="Script" uid="uid://cmq1iwtqb2opo" path="res://Scripts/Events/ScriptedHorror/mysterious_footprints.gd" id="107_o1d17"]
@@ -158,6 +158,7 @@
 [ext_resource type="AudioStream" uid="uid://c4hhdbvbpodye" path="res://Assets/Audio/OST/Santa Jam Day Theme (Master).wav" id="144_27e81"]
 [ext_resource type="AudioStream" uid="uid://dh30x8qablnr4" path="res://Assets/Audio/OST/Fisherman motif (new).ogg" id="152_h32ul"]
 [ext_resource type="AudioStream" uid="uid://cg2ii6nro00xm" path="res://Assets/Audio/OST/FishermansRizz.ogg" id="153_vskdo"]
+[ext_resource type="AudioStream" uid="uid://bb3y3l40eckqq" path="res://Assets/Audio/OST/night theme.mp3" id="157_46cow"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ehqey"]
 random_pitch = 1.0594631
@@ -325,6 +326,9 @@ texture = ExtResource("82_4sg7i")
 [sub_resource type="TileSet" id="TileSet_12jxn"]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_l01ky")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ul85d"]
+atlas = ExtResource("88_ul85d")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3seqj"]
 radius = 20.0
@@ -599,19 +603,6 @@ script = ExtResource("12_ksp86")
 
 [node name="GameplayMessageDisplay" type="CanvasLayer" parent="Systems/IntroductionManager" unique_id=1140142905]
 script = ExtResource("13_gmav6")
-feedback_duration = null
-negligence_duration = null
-fade_duration = null
-diligence_colour = null
-negligence_colour = null
-domestic_thought_delay = null
-domestic_thought_duration = null
-bedtime_warning_time = null
-font_size = null
-font_colour = null
-outline_colour = null
-outline_size = null
-bottom_margin = null
 
 [node name="JeroxiaHappyButtons" type="Node" parent="Systems" unique_id=1231771598 node_paths=PackedStringArray("end_of_day_manager", "dynamic_horror_manager", "ritual_altar")]
 script = ExtResource("7_v4agm")
@@ -1072,17 +1063,17 @@ sanity_manager = NodePath("../../Characters/MainCharacterBody2D/SanityManager")
 rock_layer = NodePath("../SwitchableRocksTileMapLayer")
 ritual_altar = NodePath("../RoughRitualAltar")
 maximum_interaction_sanity = 26.0
-rough_stone_atlas = ExtResource("87_3seqj")
+rough_stone_atlas = SubResource("AtlasTexture_ul85d")
 
-[node name="RoughRitualAltar" type="Area2D" parent="World/Exterior" unique_id=1037762006 node_paths=PackedStringArray("ritual_center")]
+[node name="RoughRitualAltar" type="Area2D" parent="World/Exterior" unique_id=1037762006 node_paths=PackedStringArray("ritual_center", "phantom_branko")]
 position = Vector2(1399, 3)
 script = ExtResource("88_kodlx")
 ghost_meows = Array[AudioStream]([ExtResource("40_a6jub")])
 ritual_center = NodePath("RitualCenter")
+phantom_branko = NodePath("../../Characters/PhantomBranko")
 
 [node name="Sprite2D" type="Sprite2D" parent="World/Exterior/RoughRitualAltar" unique_id=1418489792]
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("89_ul85d")
+texture = ExtResource("90_ul85d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Exterior/RoughRitualAltar" unique_id=1728979441]
 shape = SubResource("CircleShape2D_3seqj")
@@ -1577,12 +1568,13 @@ writing_seat = NodePath("Marker2D")
 [node name="Marker2D" type="Marker2D" parent="World/Items/Typewriter" unique_id=1680648232]
 position = Vector2(0, 18)
 
-[node name="ResponsibilityNote" parent="World/Items" unique_id=414960743 node_paths=PackedStringArray("responsibility_manager", "day_manager", "required_examined_head") groups=["day_zero_hidden"] instance=ExtResource("63_de47j")]
+[node name="ResponsibilityNote" parent="World/Items" unique_id=414960743 node_paths=PackedStringArray("responsibility_manager", "ritual_stones", "day_manager", "required_examined_head") groups=["day_zero_hidden"] instance=ExtResource("63_de47j")]
 z_index = 5
 position = Vector2(-8, 38)
 script = ExtResource("65_lgjqy")
 responsibility_manager = NodePath("../../../Systems/ResponsibilityManager")
 task_shortcut_enabled = true
+ritual_stones = NodePath("../../Exterior/RoughStandingStones")
 sprite_texture = ExtResource("64_ukqxg")
 document_title = "Household Duties"
 document_columns = 2
@@ -2034,6 +2026,8 @@ script = ExtResource("143_paebm")
 end_of_day_manager = NodePath("../Systems/EndOfDayManager")
 daytime_track = ExtResource("144_27e81")
 daytime_volume_db = -16.0
+nighttime_track = ExtResource("157_46cow")
+nighttime_volume_db = -24.0
 fisherman = NodePath("../World/Characters/Fisherman")
 phantom_branko = NodePath("../World/Characters/PhantomBranko")
 dining_table = NodePath("../World/Cottage/DiningTable")
