@@ -112,10 +112,6 @@ flat = true
 clip_text = true
 icon_alignment = 1
 
-[node name="Settings" parent="." unique_id=933147905 instance=ExtResource("7_h5u6l")]
-visible = false
-layout_mode = 1
-
 [node name="AmbientSoundScape" type="Node" parent="." unique_id=1346028329]
 script = ExtResource("9_cfcp5")
 wind_sound = ExtResource("10_h21ai")
@@ -149,7 +145,12 @@ bus = &"SFX"
 pitch_scale = 1.25
 bus = &"SFX"
 
-[node name="cat_adoption" parent="." unique_id=1409678526 instance=ExtResource("17_6asrm")]
+[node name="Modals" type="Node" parent="." unique_id=1939172217]
+
+[node name="cat_adoption" parent="Modals" unique_id=1409678526 instance=ExtResource("17_6asrm")]
+visible = false
+
+[node name="Settings" parent="Modals" unique_id=933147905 instance=ExtResource("7_h5u6l")]
 visible = false
 
 [connection signal="pressed" from="VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]

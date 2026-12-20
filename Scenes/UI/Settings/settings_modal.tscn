@@ -3,31 +3,14 @@
 [ext_resource type="Script" uid="uid://b4dd3iuga2yqx" path="res://Scripts/UI/Settings/settings_modal.gd" id="1_dflya"]
 [ext_resource type="AudioStream" uid="uid://dk6sqjga7gmn0" path="res://Assets/Audio/SFX/Typewriter Roll TEST.wav" id="2_yix8h"]
 [ext_resource type="AudioStream" uid="uid://dtt2hqxwbk0mu" path="res://Assets/Audio/SFX/Typewriter/Typewriter Single 01 TEST.wav" id="3_augvp"]
-[ext_resource type="Shader" uid="uid://dyjtejd4wpkda" path="res://Shaders/Background/trippy_background.gdshader" id="5_2w4lq"]
+[ext_resource type="Texture2D" uid="uid://bd0xjdd1a5m3a" path="res://Assets/Art/UI Stuff/long_butt.png" id="5_augvp"]
 [ext_resource type="Script" uid="uid://sytxw8s1a7fi" path="res://Scripts/UI/Settings/key_configuration_panel.gd" id="6_0lhal"]
+[ext_resource type="Texture2D" uid="uid://dnyxx42xwkcps" path="res://Assets/Art/UI Stuff/UIMenuButtonSide.png" id="7_wlq6q"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7yuyr"]
-shader = ExtResource("5_2w4lq")
-shader_parameter/base_colour = Color(0.001, 0.001, 0.003, 1)
-shader_parameter/colour_red = Color(0.85, 0.16, 0.18, 1)
-shader_parameter/colour_orange = Color(0.9, 0.45, 0.12, 1)
-shader_parameter/colour_yellow = Color(0.95, 0.82, 0.18, 1)
-shader_parameter/colour_green = Color(0.2, 0.72, 0.28, 1)
-shader_parameter/colour_blue = Color(0.16, 0.42, 0.9, 1)
-shader_parameter/colour_indigo = Color(0.34, 0.22, 0.72, 1)
-shader_parameter/colour_violet = Color(0.62, 0.2, 0.78, 1)
-shader_parameter/base_colour_strength = 0.035
-shader_parameter/swirl_colour_strength = 0.24
-shader_parameter/movement_speed = 0.35
-shader_parameter/colour_cycle_speed = 0.1
-shader_parameter/scale = 7.0
-shader_parameter/softness = 0.72
-shader_parameter/curve_strength = 0.18
-shader_parameter/curve_scale = 4.5
-shader_parameter/swirl_density = 16.0
-shader_parameter/swirl_thickness = 0.022
-shader_parameter/swirl_spin_speed = 0.45
-shader_parameter/black_cutoff = 0.035
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sxpug"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlq6q"]
+bg_color = Color(0.23137255, 0.22352941, 0.2784314, 1)
 
 [node name="Settings" type="Control" unique_id=933147905]
 layout_mode = 3
@@ -42,16 +25,59 @@ script = ExtResource("1_dflya")
 click_sound = ExtResource("2_yix8h")
 hover_sound = ExtResource("3_augvp")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=527442295]
-z_index = -100
-material = SubResource("ShaderMaterial_7yuyr")
+[node name="ColorRect" type="ColorRect" parent="." unique_id=852914758]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.12591085, 0.12591085, 0.12591082, 1)
+color = Color(0, 0, 0, 0.61960787)
+
+[node name="button bars" type="Control" parent="." unique_id=1074934354]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="button bars" unique_id=862071835]
+layout_mode = 0
+offset_left = 111.185
+offset_top = 179.0
+offset_right = 161.185
+offset_bottom = 184.0
+color = Color(0.5529412, 0.6156863, 0.6313726, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="button bars" unique_id=83158807]
+layout_mode = 0
+offset_left = 111.185
+offset_top = 214.0
+offset_right = 161.185
+offset_bottom = 219.0
+color = Color(0.5529412, 0.6156863, 0.6313726, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="button bars" unique_id=1430388438]
+layout_mode = 0
+offset_left = 111.185
+offset_top = 248.0
+offset_right = 161.185
+offset_bottom = 253.0
+color = Color(0.5529412, 0.6156863, 0.6313726, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="button bars" unique_id=507036897]
+layout_mode = 0
+offset_left = 111.185
+offset_top = 283.0
+offset_right = 161.185
+offset_bottom = 288.0
+color = Color(0.5529412, 0.6156863, 0.6313726, 1)
+
+[node name="TextureRect" type="TextureRect" parent="button bars" unique_id=542137656]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 25.0
+offset_right = 175.0
+offset_bottom = 365.0
+texture = ExtResource("7_wlq6q")
 
 [node name="MainMargin" type="MarginContainer" parent="." unique_id=1033341221]
 layout_mode = 1
@@ -84,44 +110,75 @@ offset_top = -48.0
 offset_right = 91.0
 offset_bottom = 48.0
 grow_vertical = 2
-theme_override_constants/separation = 8
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 0.395)
+offset_transform_visual_only = false
+theme_override_constants/separation = 3
 
 [node name="SoundSettingsButton" type="Button" parent="MainMargin/MainLayout/LeftColumn/LeftMenu" unique_id=2119214072]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sxpug")
 text = "Sound"
+icon = ExtResource("5_augvp")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="DisplaySettingsButton" type="Button" parent="MainMargin/MainLayout/LeftColumn/LeftMenu" unique_id=1883571894]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sxpug")
 text = "Display
 "
+icon = ExtResource("5_augvp")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="KeyConfigurationButton" type="Button" parent="MainMargin/MainLayout/LeftColumn/LeftMenu" unique_id=511694962]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sxpug")
 text = "Controls
 "
+icon = ExtResource("5_augvp")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="DebugButton" type="Button" parent="MainMargin/MainLayout/LeftColumn/LeftMenu" unique_id=494420119]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sxpug")
 text = "Debug Menu <3"
+icon = ExtResource("5_augvp")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="BackButton" type="Button" parent="MainMargin/MainLayout/LeftColumn/LeftMenu" unique_id=2046775153]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sxpug")
 text = "Back"
+icon = ExtResource("5_augvp")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="ContentRoot" type="Control" parent="MainMargin/MainLayout" unique_id=440447840]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(304, 0)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.09, 0.02)
+offset_transform_visual_only = false
 
 [node name="SoundSettingsPanel" type="PanelContainer" parent="MainMargin/MainLayout/ContentRoot" unique_id=138489164]
 unique_name_in_owner = true
@@ -132,6 +189,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wlq6q")
 
 [node name="SoundMargin" type="MarginContainer" parent="MainMargin/MainLayout/ContentRoot/SoundSettingsPanel" unique_id=1283504348]
 layout_mode = 2
@@ -229,6 +287,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wlq6q")
 
 [node name="DisplayMargin" type="MarginContainer" parent="MainMargin/MainLayout/ContentRoot/DisplaySettingsPanel" unique_id=1691056904]
 layout_mode = 2
@@ -262,6 +321,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wlq6q")
 script = ExtResource("6_0lhal")
 
 [node name="KeyMargin" type="MarginContainer" parent="MainMargin/MainLayout/ContentRoot/KeyConfigurationPanel" unique_id=1960347988]
@@ -314,6 +374,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wlq6q")
 
 [node name="DebugMargin" type="MarginContainer" parent="MainMargin/MainLayout/ContentRoot/DebugPanel" unique_id=479600904]
 layout_mode = 2
