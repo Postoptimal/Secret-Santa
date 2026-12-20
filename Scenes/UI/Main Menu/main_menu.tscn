@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://ve8ywr6x7k4j" path="res://Assets/Art/UI Stuff/mainMenu_Sophie_v01.png" id="6_d6joe"]
 [ext_resource type="PackedScene" uid="uid://b1n8nxp3dtvt" path="res://Scenes/UI/Settings/settings_modal.tscn" id="7_h5u6l"]
 [ext_resource type="Texture2D" uid="uid://dxtjb76y8f6c8" path="res://Assets/Art/UI Stuff/NewGameButton.png" id="8_0dtpw"]
-[ext_resource type="PackedScene" uid="uid://bnv4k0it08oem" path="res://Scenes/UI/Settings/gameplay_settings_panel.tscn" id="8_fa2q1"]
 [ext_resource type="Texture2D" uid="uid://lgepjn8mvrkk" path="res://Assets/Art/UI Stuff/SettingsButton.png" id="9_6asrm"]
 [ext_resource type="Script" uid="uid://erqb3qxa8ao5" path="res://Scripts/UI/Main Menu/ambient_sound_scape.gd" id="9_cfcp5"]
 [ext_resource type="Texture2D" uid="uid://dlyk7770esm24" path="res://Assets/Art/UI Stuff/CreditsButton.png" id="10_1kc1o"]
@@ -117,29 +116,6 @@ icon_alignment = 1
 visible = false
 layout_mode = 1
 
-[node name="NewGameOverlay" type="ColorRect" parent="." unique_id=1113340241]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.6)
-
-[node name="CenterContainer" type="CenterContainer" parent="NewGameOverlay" unique_id=2082402726]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="GameplaySettingsPanel" parent="NewGameOverlay/CenterContainer" unique_id=434151753 instance=ExtResource("8_fa2q1")]
-layout_mode = 2
-new_game_mode = true
-
 [node name="AmbientSoundScape" type="Node" parent="." unique_id=1346028329]
 script = ExtResource("9_cfcp5")
 wind_sound = ExtResource("10_h21ai")
@@ -174,6 +150,7 @@ pitch_scale = 1.25
 bus = &"SFX"
 
 [node name="cat_adoption" parent="." unique_id=1409678526 instance=ExtResource("17_6asrm")]
+visible = false
 
 [connection signal="pressed" from="VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]

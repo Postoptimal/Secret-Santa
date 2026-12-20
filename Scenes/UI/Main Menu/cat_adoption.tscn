@@ -35,6 +35,14 @@ corner_radius_bottom_left = 5
 [node name="cat_adoption" type="CanvasLayer" unique_id=1409678526]
 script = ExtResource("1_0pbv1")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=730251477]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.61960787)
+
 [node name="Paper" type="TextureRect" parent="." unique_id=1042185282]
 anchors_preset = 8
 anchor_left = 0.5
@@ -231,4 +239,21 @@ custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vcpm1")
 
+[node name="Butts" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer" unique_id=1894386417]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.03, 0)
+offset_transform_visual_only = false
+alignment = 1
+
+[node name="Return" type="Button" parent="Paper/PaperMarg/PrimaContainer/Butts" unique_id=1148165784]
+layout_mode = 2
+text = "Back"
+
+[node name="Play" type="Button" parent="Paper/PaperMarg/PrimaContainer/Butts" unique_id=425200647]
+layout_mode = 2
+text = "Start Game"
+
 [connection signal="gui_input" from="Paper/PaperMarg/PrimaContainer/HBoxContainer/Panel" to="." method="_on_panel_gui_input"]
+[connection signal="pressed" from="Paper/PaperMarg/PrimaContainer/Butts/Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="Paper/PaperMarg/PrimaContainer/Butts/Play" to="." method="_on_play_pressed"]

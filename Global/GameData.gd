@@ -58,6 +58,7 @@ func save_game() -> void:
 	config_file.set_value("gameplay", "tutorials_enabled", tutorials_enabled)
 	config_file.set_value("gameplay", "cat_1_name", cat_1_name)
 	config_file.set_value("gameplay", "cat_2_name", cat_2_name)
+	config_file.set_value("gameplay", "adopted?", false)
 
 	config_file.set_value("display", "fullscreen", fullscreen)
 	config_file.set_value("progress", "current_level_scene", current_level_scene)
