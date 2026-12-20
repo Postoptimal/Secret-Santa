@@ -10,6 +10,10 @@ const PhantomController = preload("res://Scripts/Characters/Fisherman/phantom_br
 @export_range(0, 12, 1) var last_day: int = 5
 @export_range(-80.0, 12.0, 0.5) var daytime_volume_db: float = -12.0
 
+@export_group("Nighttime Music")
+@export var nighttime_track: AudioStream
+@export_range(-80.0, 12.0, 0.5) var nighttime_volume_db := -16.0
+
 @export_group("Branko")
 @export var fisherman: Fisherman
 @export var phantom_branko: PhantomController
@@ -72,7 +76,7 @@ func _process(delta: float) -> void:
 			active_track = null
 		return
 
-	var desired_track: AudioStream = daytime_track if should_play_daytime_music() else null
+	var desired_track := get_desired_background_track()
 
 	if active_track != null and active_track != desired_track:
 		MusicPlayer.stop_audio(active_track, active_motif == null, fade_out_duration)
@@ -101,7 +105,10 @@ func _process(delta: float) -> void:
 		else fade_in_duration
 	)
 
-	MusicPlayer.play(active_track, true, false, duration, true, daytime_volume_db, 0.0, false, true)
+	# Let the old background finish its fade instead of cutting it off
+	# with a single-play call. Clear any earlier instance of the new track.
+	MusicPlayer.stop_audio(active_track)
+	MusicPlayer.play(active_track, false, false, duration, true, get_background_volume(active_track), 0.0, false, true)
 
 
 func _on_branko_conversation(during_dinner: bool) -> void:
@@ -187,7 +194,7 @@ func finish_motif() -> void:
 	stop_motif()
 
 	if active_track != null:
-		MusicPlayer.resume_audio(active_track, daytime_volume_db, resume_fade_in_duration)
+		MusicPlayer.resume_audio(active_track, get_background_volume(active_track), resume_fade_in_duration)
 
 
 func stop_motif() -> void:
@@ -207,6 +214,17 @@ func can_play_music() -> bool:
 		and day_manager.game_state != Stats.GameState.DEAD
 		and day_manager.game_state != Stats.GameState.WON
 	)
+
+
+func get_desired_background_track() -> AudioStream:
+	if day_manager.is_regular_day and day_manager.is_night:
+		return nighttime_track
+
+	return daytime_track if should_play_daytime_music() else null
+
+
+func get_background_volume(track: AudioStream) -> float:
+	return nighttime_volume_db if track == nighttime_track else daytime_volume_db
 
 
 func should_play_daytime_music() -> bool:
@@ -238,3 +256,6 @@ func _exit_tree() -> void:
 
 	if daytime_track != null and daytime_track != active_track:
 		MusicPlayer.stop_audio(daytime_track)
+
+	if nighttime_track != null and nighttime_track != active_track:
+		MusicPlayer.stop_audio(nighttime_track)

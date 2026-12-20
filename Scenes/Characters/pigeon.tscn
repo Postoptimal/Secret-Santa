@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://c52grpu1k02vv"]
+
+[node name="Pigeon" type="CharacterBody2D" unique_id=974495750]

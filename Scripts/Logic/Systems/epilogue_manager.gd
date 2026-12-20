@@ -25,7 +25,8 @@ class_name EpilogueManager
 @export var ritual_ending_zoom := Vector2(1.0, 1.0)
 @export var ritual_music: AudioStream
 @export_range(-80.0, 12.0, 0.5) var ritual_music_volume_db := -12.0
-@export_range(0.0, 10.0, 0.1) var ritual_music_fade_in := 0.0
+@export_range(0.0, 10.0, 0.1) var ritual_music_fade_in := 3.0
+@export_range(0.0, 10.0, 0.1) var ritual_music_fade_out := 2.0
 
 @export_group("Background Fade")
 @export var background_fade_delay: float = 3.0
@@ -47,6 +48,7 @@ var background_fade_rect: ColorRect
 
 func _ready() -> void:
 	if is_instance_valid(ritual_altar):
+		ritual_altar.play_ritual_music = play_ritual_music_cue
 		ritual_altar.ritual_started.connect(_on_ritual_started)
 		ritual_altar.ritual_completed.connect(_on_ritual_completed)
 
@@ -241,14 +243,26 @@ func _on_ritual_started() -> void:
 	day_manager.pause_timer()
 	day_manager.game_state = Stats.GameState.WON
 
-	if ritual_music != null:
-		play_ending_track(
-			ritual_music, ritual_music_volume_db, ritual_music_fade_in
-		)
-	else:
-		play_ending_track(
-			ending_music, ending_music_volume_db, ending_music_fade_in
-		)
+
+func play_ritual_music_cue() -> void:
+	if day_manager.get_calendar().winter_day_offset <= 0:
+		return
+
+	if not day_manager.is_regular_day or epilogue_completed:
+		return
+
+	var track := ritual_music if ritual_music != null else ending_music
+	if track == null:
+		return
+
+	var volume_db := ritual_music_volume_db if ritual_music != null else ending_music_volume_db
+	var fade_duration := maxf(ritual_music_fade_in, 0.0)
+	play_ending_track(track, volume_db, fade_duration)
+
+	if fade_duration > 0.0:
+		await get_tree().create_timer(fade_duration).timeout
+		# MusicPlayer's fade tween may finish after the timer this frame.
+		await get_tree().process_frame
 
 
 func _on_ritual_completed() -> void:
@@ -257,6 +271,9 @@ func _on_ritual_completed() -> void:
 
 	if not day_manager.is_regular_day or not begin_ending(true):
 		return
+
+	# The altar emits ritual_completed immediately after the cough finishes.
+	fade_to_ending_music()
 
 	if not prepare_ending_camera():
 		SceneManager.go("win_screen", 0.0)
@@ -432,6 +449,29 @@ func play_ending_track(
 		track, true, false, fade_in, fade_in > 0.0,
 		volume_db, 0.0, false, false
 	)
+
+
+func fade_to_ending_music() -> void:
+	if active_ending_music == ending_music:
+		return
+
+	if active_ending_music != null:
+		var duration := maxf(ritual_music_fade_out, 0.0)
+		MusicPlayer.stop_audio(active_ending_music, duration > 0.0, duration)
+
+		if duration > 0.0:
+			await get_tree().create_timer(duration).timeout
+			# Let MusicPlayer finish its fade tween and stop the old stream.
+			await get_tree().process_frame
+
+		# Guarantee that the first track is completely stopped before
+		# starting the original ending song.
+		MusicPlayer.stop_audio(active_ending_music)
+		active_ending_music = null
+
+		await get_tree().process_frame
+
+	play_ending_track(ending_music, ending_music_volume_db, ending_music_fade_in)
 
 
 func _exit_tree() -> void:

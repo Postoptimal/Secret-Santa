@@ -133,6 +133,15 @@ func start_activity(animation_name: StringName) -> bool:
 	if not statistic_list.get_value_of("canmove"):
 		return false
 
+	# The interaction area's rotation remembers the last facing direction,
+	# even after Sophia has stopped moving.
+	if animation_name == &"fishing":
+		var facing := Vector2.RIGHT.rotated(nodes_to_rotate.rotation)
+		if facing.y > 0.0 and facing.y >= absf(facing.x) - 0.001:
+			var frames := animated_sprite_2d.sprite_frames
+			if frames.has_animation(&"frontfishing") and frames.get_frame_count(&"frontfishing") > 0:
+				animation_name = &"frontfishing"
+
 	activity_active = true
 	activity_animation = animation_name
 	velocity = Vector2.ZERO

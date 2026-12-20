@@ -1,10 +1,12 @@
-
 extends ReadableObject
 class_name ResponsibilityNote
+
+const StandingStones = preload("res://Scripts/Logic/Systems/rough_standing_stones.gd")
 
 @export_group("Responsibilities")
 @export var responsibility_manager: ResponsibilityManager
 @export var task_shortcut_enabled: bool = false
+@export var ritual_stones: StandingStones
 
 const SIMPLE_TASKS: Dictionary = {
 	"writing": "Responsibility_note_1",
@@ -106,6 +108,10 @@ func show_document(narrative, prose_ids: Array[String]) -> bool:
 	if responsibility_manager == null or day_manager == null:
 		return super.show_document(narrative, prose_ids)
 
+	if should_show_ritual_note():
+		var ritual_ids: Array[String] = ["Responsibility_ritual_1"]
+		return narrative.show_document(ritual_ids, "", 1)
+
 	if completion_day != day_manager.current_day:
 		completion_day = day_manager.current_day
 		completed_today.clear()
@@ -144,6 +150,31 @@ func show_document(narrative, prose_ids: Array[String]) -> bool:
 		document_columns,
 		completed_today,
 		hidden_ids
+	)
+
+
+func should_show_ritual_note() -> bool:
+	if day_manager == null or responsibility_manager == null or not is_instance_valid(ritual_stones):
+		return false
+
+	if not day_manager.is_regular_day:
+		return false
+
+	if day_manager.get_calendar().winter_day_offset <= 0:
+		return false
+
+	if day_manager.current_day < ritual_stones.first_day:
+		return false
+
+	var config := day_manager.get_day_config()
+	if config == null or config.isolated:
+		return false
+
+	var sanity := responsibility_manager.sanity_manager
+	return (
+		is_instance_valid(sanity)
+		and sanity.get_sanity() > 0.0
+		and sanity.get_sanity() <= sanity.get_config().critical_threshold
 	)
 
 
