@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bomut47gredwu"]
+
+[ext_resource type="Script" uid="uid://wwg86sowpiol" path="res://Scripts/Characters/pigeon/deer.gd" id="1_hfgp0"]
+[ext_resource type="Texture2D" uid="uid://comidfxo866um" path="res://Assets/Art/DedDeer.png" id="2_nc4jd"]
+[ext_resource type="Texture2D" uid="uid://deaka7p7ccdy" path="res://Assets/Art/Deer.png" id="3_jsjw2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jawjd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nc4jd")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jsjw2")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nc4jd"]
+
+[node name="Deer" type="Area2D" unique_id=142550025]
+script = ExtResource("1_hfgp0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1317510215]
+sprite_frames = SubResource("SpriteFrames_jawjd")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1948880149]
+shape = SubResource("RectangleShape2D_nc4jd")

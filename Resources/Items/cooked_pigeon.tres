@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/UniversalItemCode/item_resource.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://Assets/Art/Resources/cooked_food.png" id="2_food"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = &"cooked_pigeon"
+name = "Cooked Pigeon"
+category = 1
+texture = ExtResource("2_food")
+edible_by_sophia = true
+edible_by_cats = true
+sanity_on_eating = 10

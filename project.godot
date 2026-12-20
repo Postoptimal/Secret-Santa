@@ -19,7 +19,6 @@ boot_splash/image="uid://de5cbmy6qkrel"
 [audio]
 
 buses/default_bus_layout="uid://sjunu1x8gaes"
-general/default_playback_type.web=1
 driver/output_latency.web=120
 
 [autoload]

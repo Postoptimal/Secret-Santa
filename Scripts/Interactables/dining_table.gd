@@ -111,7 +111,7 @@ func _on_interact(inventory_node: Inventory) -> void:
 	if branko_meal.visible:
 		play_meal_steam(branko_steam)
 
-	if food.item_id in [&"cooked_fish", &"cooked_cat"]:
+	if food.item_id in [&"cooked_fish", &"cooked_cat", &"cooked_pigeon", &"cooked_deer"]:
 		apply_warm_food_effects()
 
 	food_eaten.emit(food)

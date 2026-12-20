@@ -1,3 +1,100 @@
 [gd_scene format=3 uid="uid://c52grpu1k02vv"]
 
-[node name="Pigeon" type="CharacterBody2D" unique_id=974495750]
+[ext_resource type="Script" uid="uid://b3sm85oc12eiq" path="res://Scripts/Characters/pigeon/pigeon.gd" id="1_hty6t"]
+[ext_resource type="Resource" uid="uid://dgpmep3rvj7gj" path="res://Resources/Items/raw_pigeon.tres" id="2_ktiqd"]
+[ext_resource type="AudioStream" uid="uid://bilea6v1ufsp1" path="res://Assets/Audio/SFX/Rabbit Death (Minecraft Sound) - Sound Effect for editing.mp3" id="3_ude8m"]
+[ext_resource type="Texture2D" uid="uid://cldvyv6q7n8fi" path="res://Assets/Art/Characters/pigeon.png" id="3_vbkut"]
+[ext_resource type="AudioStream" uid="uid://dr307j5ijtlmo" path="res://Assets/Audio/SFX/576114__raficacosta__pidgeon-interjection (1).ogg" id="4_j1u4o"]
+[ext_resource type="AudioStream" uid="uid://mawi2vt44xv7" path="res://Assets/Audio/SFX/cAtSSounds/flappingwing.ogg" id="5_t1sf5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwp00"]
+atlas = ExtResource("3_vbkut")
+region = Rect2(8, 16, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ude8m"]
+atlas = ExtResource("3_vbkut")
+region = Rect2(16, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1u4o"]
+atlas = ExtResource("3_vbkut")
+region = Rect2(0, 16, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1sf5"]
+atlas = ExtResource("3_vbkut")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tk5k"]
+atlas = ExtResource("3_vbkut")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2gjq"]
+atlas = ExtResource("3_vbkut")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qgv2"]
+atlas = ExtResource("3_vbkut")
+region = Rect2(0, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_803f8"]
+atlas = ExtResource("3_vbkut")
+region = Rect2(8, 8, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6tj61"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwp00")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ude8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j1u4o")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1sf5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tk5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2gjq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qgv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_803f8")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ktiqd"]
+
+[node name="Pigeon" type="Area2D" unique_id=1601090091]
+script = ExtResource("1_hty6t")
+corpse_item = ExtResource("2_ktiqd")
+art_faces_right = false
+hit_sound = ExtResource("3_ude8m")
+idle_sound = ExtResource("4_j1u4o")
+fly_in_sound = ExtResource("5_t1sf5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2035759775]
+sprite_frames = SubResource("SpriteFrames_6tj61")
+animation = &"idle"
+frame_progress = 0.62082845
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=118356513]
+shape = SubResource("RectangleShape2D_ktiqd")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bilea6v1ufsp1"
+path="res://.godot/imported/Rabbit Death (Minecraft Sound) - Sound Effect for editing.mp3-e232c84851e905faf05a30758684eb17.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Rabbit Death (Minecraft Sound) - Sound Effect for editing.mp3"
+dest_files=["res://.godot/imported/Rabbit Death (Minecraft Sound) - Sound Effect for editing.mp3-e232c84851e905faf05a30758684eb17.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

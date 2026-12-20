@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dr307j5ijtlmo"
+path="res://.godot/imported/576114__raficacosta__pidgeon-interjection (1).ogg-3ff94e6d58b167a51e98a3efbd4e5f6b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/576114__raficacosta__pidgeon-interjection (1).ogg"
+dest_files=["res://.godot/imported/576114__raficacosta__pidgeon-interjection (1).ogg-3ff94e6d58b167a51e98a3efbd4e5f6b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

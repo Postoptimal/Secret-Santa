@@ -130,9 +130,6 @@ text = "Press Space to close"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.47058824, 0.39215687, 0.3137255, 1)
 theme_override_font_sizes/font_size = 10
-text = "Would he appreciate it if I 
-took care of his 
-tools as well?"
 horizontal_alignment = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=761841377]
