@@ -21,8 +21,8 @@ extends Control
 @onready var credits_button: Button = $VBoxContainer/Load
 
 @onready var menu_buttons: VBoxContainer = $VBoxContainer
-@onready var new_game_overlay: ColorRect = $NewGameOverlay
-@onready var gameplay_panel: GameplaySettingsPanel = $NewGameOverlay/CenterContainer/GameplaySettingsPanel
+@onready var new_game_overlay: CanvasLayer = $cat_adoption
+#@onready var gameplay_panel: GameplaySettingsPanel = $NewGameOverlay/CenterContainer/GameplaySettingsPanel
 
 # Other menu visuals
 @onready var fire_light: PointLight2D = $firelight
@@ -59,8 +59,8 @@ func _ready() -> void:
 		new_game_button,
 		settings_button,
 		credits_button,
-		gameplay_panel.apply_button,
-		gameplay_panel.back_button
+		#gameplay_panel.apply_button,
+		#gameplay_panel.back_button
 	]
 
 	for button in buttons:
@@ -72,13 +72,13 @@ func _ready() -> void:
 			_on_button_unhovered.bind(button)
 		)
 
-	gameplay_panel.confirmed.connect(
-		_on_start_game_confirmed
-	)
-
-	gameplay_panel.cancelled.connect(
-		_on_new_game_cancelled
-	)
+	#gameplay_panel.confirmed.connect(
+	#	_on_start_game_confirmed
+	#)
+#
+	#gameplay_panel.cancelled.connect(
+	#	_on_new_game_cancelled
+	#)
 
 	new_game_overlay.hide()
 
@@ -91,10 +91,10 @@ func _on_new_game_button_pressed() -> void:
 
 	SfxPlayer.play(click_sound)
 
-	menu_buttons.hide()
+	#menu_buttons.hide()
 	new_game_overlay.show()
 
-	gameplay_panel.cat_1_name.grab_focus()
+	#gameplay_panel.cat_1_name.grab_focus()
 
 
 func _on_start_game_confirmed() -> void:
@@ -158,7 +158,7 @@ func _on_node_2d_mouse_exited() -> void:
 	Input.set_custom_mouse_cursor(cursor_shapea)
 
 
-func _on_node_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_node_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		arbitrate_cat()
 		

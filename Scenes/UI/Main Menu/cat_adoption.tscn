@@ -1,0 +1,259 @@
+[gd_scene format=3 uid="uid://bl5aoe53golsm"]
+
+[ext_resource type="Script" uid="uid://b80pudpnuddip" path="res://Scenes/UI/Main Menu/cat_adoption.gd" id="1_0pbv1"]
+[ext_resource type="Texture2D" uid="uid://cx01weatog7sx" path="res://Assets/Art/UI Stuff/BlankPage1.png" id="1_my0f0"]
+[ext_resource type="Texture2D" uid="uid://chgip1uwsoi4s" path="res://Assets/Art/Characters/cat_concept2.png" id="2_6r5ch"]
+[ext_resource type="Texture2D" uid="uid://uckwi0plabn0" path="res://Assets/Art/Characters/cat_concept1.png" id="3_ok1dp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ok1dp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0pbv1"]
+bg_color = Color(0.4392157, 0.45882353, 0.45882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.21960784, 0.23137255, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4x4fu"]
+bg_color = Color(1, 1, 1, 0)
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vcpm1"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="cat_adoption" type="CanvasLayer" unique_id=1409678526]
+script = ExtResource("1_0pbv1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=730251477]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.61960787)
+
+[node name="Paper" type="TextureRect" parent="." unique_id=1042185282]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -149.99983
+offset_top = -150.0
+offset_right = 150.00018
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_my0f0")
+
+[node name="PaperMarg" type="MarginContainer" parent="Paper" unique_id=489463931]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 33
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 10
+
+[node name="PrimaContainer" type="VBoxContainer" parent="Paper/PaperMarg" unique_id=1202485466]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Paper/PaperMarg/PrimaContainer" unique_id=200602116]
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.05, 0.58)
+offset_transform_rotation = 0.017453292
+offset_transform_visual_only = false
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Cat Adoption Form"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Paper/PaperMarg/PrimaContainer" unique_id=1792947495]
+layout_mode = 2
+theme_override_constants/separation = 26
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ok1dp")
+
+[node name="CatContainer01" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer" unique_id=1911543371]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Panel" type="Panel" parent="Paper/PaperMarg/PrimaContainer/CatContainer01" unique_id=792973727]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0pbv1")
+
+[node name="TextureRect" type="TextureRect" parent="Paper/PaperMarg/PrimaContainer/CatContainer01/Panel" unique_id=524663136]
+custom_minimum_size = Vector2(70, 60)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6r5ch")
+
+[node name="CatStats" type="VBoxContainer" parent="Paper/PaperMarg/PrimaContainer/CatContainer01" unique_id=62550733]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Government Name" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer/CatContainer01/CatStats" unique_id=719545999]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Paper/PaperMarg/PrimaContainer/CatContainer01/CatStats/Government Name" unique_id=196674286]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "NAME: "
+
+[node name="NameEdit" type="LineEdit" parent="Paper/PaperMarg/PrimaContainer/CatContainer01/CatStats/Government Name" unique_id=423738803]
+custom_minimum_size = Vector2(90, 15)
+custom_maximum_size = Vector2(90, 15)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(1, 0, 0, 1)
+theme_override_colors/caret_color = Color(0.41215235, 0.41215238, 0.41215336, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_4x4fu")
+placeholder_text = "Insert Name"
+max_length = 15
+caret_blink = true
+
+[node name="Time on Earth" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer/CatContainer01/CatStats" unique_id=1916306987]
+layout_mode = 2
+
+[node name="AgeLabel" type="Label" parent="Paper/PaperMarg/PrimaContainer/CatContainer01/CatStats/Time on Earth" unique_id=1173204441]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "AGE:  3 Years"
+
+[node name="Intelligence" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer/CatContainer01/CatStats" unique_id=388210992]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Paper/PaperMarg/PrimaContainer/CatContainer01/CatStats/Intelligence" unique_id=1449968766]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "BRAIN CELLS:  1x"
+
+[node name="CatContainer02" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer" unique_id=1370682162]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Panel" type="Panel" parent="Paper/PaperMarg/PrimaContainer/CatContainer02" unique_id=1354495926]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0pbv1")
+
+[node name="TextureRect" type="TextureRect" parent="Paper/PaperMarg/PrimaContainer/CatContainer02/Panel" unique_id=64854894]
+custom_minimum_size = Vector2(70, 60)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ok1dp")
+
+[node name="CatStats" type="VBoxContainer" parent="Paper/PaperMarg/PrimaContainer/CatContainer02" unique_id=1820442786]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Government Name" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer/CatContainer02/CatStats" unique_id=1962482713]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NameLabel" type="Label" parent="Paper/PaperMarg/PrimaContainer/CatContainer02/CatStats/Government Name" unique_id=688263130]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "NAME: "
+vertical_alignment = 1
+
+[node name="NameEdit" type="LineEdit" parent="Paper/PaperMarg/PrimaContainer/CatContainer02/CatStats/Government Name" unique_id=2063741161]
+custom_minimum_size = Vector2(90, 15)
+custom_maximum_size = Vector2(90, 15)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(1, 0, 0, 1)
+theme_override_colors/caret_color = Color(0.41215235, 0.41215238, 0.41215336, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_4x4fu")
+placeholder_text = "Insert Name"
+max_length = 15
+caret_blink = true
+
+[node name="Time on Earth" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer/CatContainer02/CatStats" unique_id=715971172]
+layout_mode = 2
+
+[node name="AgeLabel" type="Label" parent="Paper/PaperMarg/PrimaContainer/CatContainer02/CatStats/Time on Earth" unique_id=1325031321]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "AGE:  2 Years"
+
+[node name="Intelligence" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer/CatContainer02/CatStats" unique_id=1100563968]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Paper/PaperMarg/PrimaContainer/CatContainer02/CatStats/Intelligence" unique_id=281360242]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "BRAIN CELLS:  900x"
+
+[node name="Racism" type="HSeparator" parent="Paper/PaperMarg/PrimaContainer" unique_id=1029560082]
+custom_maximum_size = Vector2(210, -1)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer" unique_id=1191049458]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Paper/PaperMarg/PrimaContainer/HBoxContainer" unique_id=261005392]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Show tutorial hints?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Paper/PaperMarg/PrimaContainer/HBoxContainer" unique_id=1073355416]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vcpm1")
+
+[node name="Butts" type="HBoxContainer" parent="Paper/PaperMarg/PrimaContainer" unique_id=1894386417]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.03, 0)
+offset_transform_visual_only = false
+alignment = 1
+
+[node name="Return" type="Button" parent="Paper/PaperMarg/PrimaContainer/Butts" unique_id=1148165784]
+layout_mode = 2
+text = "Back"
+
+[node name="Play" type="Button" parent="Paper/PaperMarg/PrimaContainer/Butts" unique_id=425200647]
+layout_mode = 2
+text = "Start Game"
+
+[connection signal="gui_input" from="Paper/PaperMarg/PrimaContainer/HBoxContainer/Panel" to="." method="_on_panel_gui_input"]
+[connection signal="pressed" from="Paper/PaperMarg/PrimaContainer/Butts/Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="Paper/PaperMarg/PrimaContainer/Butts/Play" to="." method="_on_play_pressed"]
