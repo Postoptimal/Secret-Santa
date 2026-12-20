@@ -50,6 +50,7 @@
 [ext_resource type="AudioStream" uid="uid://dx6de07kwlupg" path="res://Assets/Audio/SFX/Steps/Steps Snow 04 TEST.wav" id="37_eqp42"]
 [ext_resource type="AudioStream" uid="uid://drqgrkmkclakc" path="res://Assets/Audio/SFX/Steps/Steps Snow 05 TEST.wav" id="38_b2j2k"]
 [ext_resource type="Script" uid="uid://ce5qwm47wopqa" path="res://Scripts/Characters/MainCharacter/reaction_indicator.gd" id="44_pcs70"]
+[ext_resource type="Script" uid="uid://bl0mi2cimgsqe" path="res://Scripts/Logic/InteractionArea/interaction_outline.gd" id="45_outln"]
 [ext_resource type="Texture2D" uid="uid://c755wt0u50xcs" path="res://Assets/Art/Characters/Emotions/QuestionMark.png" id="45_7ki77"]
 [ext_resource type="Texture2D" uid="uid://c0hxhe725mjgg" path="res://Assets/Art/Characters/Emotions/ThreeDots.png" id="45_ehqey"]
 [ext_resource type="Texture2D" uid="uid://mogq4xumfb5q" path="res://Assets/Art/Characters/Emotions/ExclamationMark.png" id="46_ehqey"]
@@ -747,6 +748,8 @@ scale_amount_max = 0.5
 color_ramp = SubResource("Gradient_eqp42")
 script = ExtResource("57_b2j2k")
 
+[node name="InteractionOutline" type="Node" parent="." unique_id=1952099019]
+script = ExtResource("45_outln")
 [node name="InventoryCanvas" type="CanvasLayer" parent="." unique_id=371199300]
 layer = 5
 

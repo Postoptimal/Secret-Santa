@@ -128,6 +128,12 @@ func create_tree_source(trunk_cell: Vector2i) -> void:
 
 	source.output_point.position = Vector2(0, -6)
 
+	source.outline_tile_layer = tree_layer
+	source.outline_tile_cells.clear()
+
+	for offset: Vector2i in TREE_TILES:
+		source.outline_tile_cells.append(trunk_cell + offset)
+
 	source.resource_generated.connect(
 		_on_tree_chopped.bind(trunk_cell, source)
 	)
