@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://yqmdrok4usu4" path="res://Assets/Art/UI Stuff/Credits PP/Bubbles_gun_pfp.png" id="17_d7rb6"]
 [ext_resource type="Texture2D" uid="uid://dhiv7ghxw0y4n" path="res://Assets/Art/UI Stuff/Credits PP/Screenshot_2026-12-19_at_12.22.59_PM.png" id="17_ddw07"]
 [ext_resource type="Texture2D" uid="uid://bpdpfru6ehpq5" path="res://Assets/Art/UI Stuff/Credits PP/843d8355564d698ba93be84e38d2d3de.png" id="19_ptc7m"]
+[ext_resource type="Texture2D" uid="uid://tvmhjpyxtn4d" path="res://Assets/Art/UI Stuff/Credits PP/flynn.png" id="20_m83qi"]
 
 [sub_resource type="Animation" id="Animation_nrxth"]
 length = 1.8666667
@@ -299,6 +300,15 @@ card_description = "Art"
 title_font_size = 30
 description_font_size = 18
 picture_texture = ExtResource("19_ptc7m")
+
+[node name="Person_18" parent="scroll/Row_10" unique_id=1923039932 instance=ExtResource("2_nrxth")]
+layout_mode = 2
+mouse_filter = 1
+card_title = "Flynn \"Distorted\" Mac"
+card_description = "Music"
+title_font_size = 30
+description_font_size = 18
+picture_texture = ExtResource("20_m83qi")
 
 [node name="Label" type="Label" parent="." unique_id=1276462474]
 layout_mode = 1
