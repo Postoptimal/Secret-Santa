@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dftd0y3hwmq5q"
-path="res://.godot/imported/Suitcase.png-a419280b111b5d1854a46f62a3078b23.ctex"
+path="res://.godot/imported/suitcase.png-efdc4a3ea954cb4bbb3a8c092b09c50d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Items/Suitcase.png"
-dest_files=["res://.godot/imported/Suitcase.png-a419280b111b5d1854a46f62a3078b23.ctex"]
+source_file="res://Assets/Art/Items/suitcase.png"
+dest_files=["res://.godot/imported/suitcase.png-efdc4a3ea954cb4bbb3a8c092b09c50d.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
