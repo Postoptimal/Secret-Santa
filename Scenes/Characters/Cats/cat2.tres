@@ -1,28 +1,15 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bbejb2gc6j0xt"]
 
-[ext_resource type="Texture2D" uid="uid://dmk7oinmbd73l" path="res://Assets/Art/Characters/orange_cat_sheet.png" id="1_y2wdy"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u6gog"]
-atlas = ExtResource("1_y2wdy")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4j6tl"]
-atlas = ExtResource("1_y2wdy")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4dplh"]
-atlas = ExtResource("1_y2wdy")
-region = Rect2(32, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_52hgs"]
-atlas = ExtResource("1_y2wdy")
-region = Rect2(48, 0, 16, 16)
+[ext_resource type="Texture2D" uid="uid://b4cuqha8xotml" path="res://Assets/Art/Characters/brown_death.png" id="1_4dplh"]
+[ext_resource type="Texture2D" uid="uid://fi0yctnqr8wl" path="res://Assets/Art/Characters/brown_idle.png" id="2_52hgs"]
+[ext_resource type="Texture2D" uid="uid://dbrcdy0egcvg0" path="res://Assets/Art/Characters/brown_sleep.png" id="3_cga46"]
+[ext_resource type="Texture2D" uid="uid://qiltbbb83svw" path="res://Assets/Art/Characters/brown_walking.png" id="4_f726x"]
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_u6gog")
+"texture": ExtResource("1_4dplh")
 }],
 "loop": 1,
 "name": &"dead",
@@ -30,7 +17,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4j6tl")
+"texture": ExtResource("2_52hgs")
 }],
 "loop": 1,
 "name": &"idle",
@@ -38,7 +25,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4dplh")
+"texture": ExtResource("3_cga46")
 }],
 "loop": 1,
 "name": &"sleep",
@@ -46,7 +33,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_52hgs")
+"texture": ExtResource("4_f726x")
 }],
 "loop": 1,
 "name": &"walk",

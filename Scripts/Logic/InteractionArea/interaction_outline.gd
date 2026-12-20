@@ -30,7 +30,8 @@ func _process(_delta: float) -> void:
 		target = interaction_area.get_interaction_target()
 
 	if not is_instance_valid(target):
-		clear_outline()
+		if is_instance_valid(current_target) or not outlined_visuals.is_empty() or not outlined_layers.is_empty():
+			clear_outline()
 		return
 
 	if not is_instance_valid(current_target) or target != current_target:
@@ -69,6 +70,12 @@ func clear_outline() -> void:
 			continue
 
 		var visual: CanvasItem = entry["visual"]
+		if visual is AnimatedSprite2D:
+			if visual.frame_changed.is_connected(update_visual_regions):
+				visual.frame_changed.disconnect(update_visual_regions)
+
+			if visual.animation_changed.is_connected(update_visual_regions):
+				visual.animation_changed.disconnect(update_visual_regions)
 		var material: ShaderMaterial = entry["material"]
 
 		if entry["owned"]:
@@ -145,19 +152,31 @@ func outline_visual(visual: CanvasItem) -> void:
 	material.set_shader_parameter("outline_colour", outline_colour)
 	material.set_shader_parameter("outline_diagonal", diagonal_outline)
 	material.set_shader_parameter("outline_fill_edges", true)
-	material.set_shader_parameter("outline_region", get_visual_region(visual))
+	var region := get_visual_region(visual)
+	material.set_shader_parameter("outline_region", region)
 
 	outlined_visuals.append({
 		"visual": visual,
 		"material": material,
-		"owned": owned
+		"owned": owned,
+		"region": region
 	})
+	
+	if visual is AnimatedSprite2D:
+		visual.frame_changed.connect(update_visual_regions)
+		visual.animation_changed.connect(update_visual_regions)
 
 
 func update_visual_regions() -> void:
 	for entry in outlined_visuals:
-		if is_instance_valid(entry["visual"]):
-			entry["material"].set_shader_parameter("outline_region", get_visual_region(entry["visual"]))
+		if not is_instance_valid(entry["visual"]):
+			continue
+
+		var region := get_visual_region(entry["visual"])
+
+		if region != entry["region"]:
+			entry["material"].set_shader_parameter("outline_region", region)
+			entry["region"] = region
 
 
 func has_outline_uniform(material: ShaderMaterial) -> bool:
@@ -250,7 +269,8 @@ func get_tile_material(layer: TileMapLayer, cell: Vector2i) -> ShaderMaterial:
 	if not source.has_tile(atlas):
 		return null
 
-	var region := source.get_tile_texture_region(atlas)
+	# The rendered atlas may have runtime padding around its tiles.
+	var region := source.get_runtime_tile_texture_region(atlas, 0)
 	var key := "%d:%s:%s" % [source.get_instance_id(), region, outline_colour]
 
 	if tile_materials.has(key):

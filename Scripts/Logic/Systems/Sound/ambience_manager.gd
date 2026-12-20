@@ -56,6 +56,11 @@ class_name AmbienceManager
 @export var drip_cluster_interval := Vector2(12.0, 30.0)
 @export var drip_gap_interval := Vector2(0.20, 0.85)
 
+@export_group("Cottage Skitters")
+@export var skitter_sounds: Array[AudioStream] = []
+@export var skitter_volume_db := -26.0
+@export var skitter_interval := Vector2(20.0, 45.0)
+
 @export_group("Wildlife Panning")
 @export var ambient_pan_distance := Vector2(45.0, 150.0)
 @export_range(0.0, 3.0, 0.1) var ambient_panning_strength := 1.8
@@ -95,6 +100,7 @@ var bushes := AmbientCue.new()
 var crickets := AmbientCue.new()
 var ghost_meows := AmbientCue.new()
 var drips := AmbientCue.new()
+var skitters := AmbientCue.new()
 var drips_remaining := 0
 var current_background: AudioStream
 
@@ -102,7 +108,7 @@ var current_background: AudioStream
 func _ready() -> void:
 	setup_wind()
 
-	for cue in [birds, bushes, crickets, ghost_meows, drips]:
+	for cue in [birds, bushes, crickets, ghost_meows, drips, skitters]:
 		cue.audio = AudioStreamPlayer2D.new()
 		cue.audio.bus = &"SFX"
 		cue.audio.attenuation = 0.0
@@ -122,6 +128,7 @@ func _process(delta: float) -> void:
 	update_outdoor_ambience(delta)
 	update_ghost_meows(delta)
 	update_drips(delta)
+	update_skitters(delta)
 
 
 func _exit_tree() -> void:
@@ -185,12 +192,13 @@ func update_ghost_meows(delta: float) -> void:
 func update_outdoor_ambience(delta: float) -> void:
 	var outdoors := can_play_outdoors()
 	var day := day_manager.current_day
+	var winter_day := day_manager.get_calendar().get_winter_day(day)
 	var night := day_manager.is_night
 	var storm := current_wind_mode in [WindMode.EARLY, WindMode.HEAVY]
 
 	update_cue(
 		birds, bird_sounds,
-		outdoors and birds_enabled and day >= first_bird_day and day <= last_bird_day and not night,
+		outdoors and birds_enabled and day >= first_bird_day and winter_day <= last_bird_day and not night,
 		Vector2(minimum_bird_interval, maximum_bird_interval),
 		bird_volume_db, delta
 	)
@@ -203,7 +211,7 @@ func update_outdoor_ambience(delta: float) -> void:
 
 	update_cue(
 		crickets, cricket_sounds,
-		outdoors and day >= 0 and day <= last_cricket_day and night and not storm,
+		outdoors and day >= 0 and winter_day <= last_cricket_day and night and not storm,
 		cricket_interval, cricket_volume_db, delta
 	)
 
@@ -214,7 +222,7 @@ func update_outdoor_ambience(delta: float) -> void:
 		if storm:
 			background = heavy_outdoor_sound
 			background_volume = heavy_outdoor_volume_db
-		elif day >= 0 and day <= last_calm_day:
+		elif day >= 0 and winter_day <= last_calm_day:
 			background = calm_outdoor_sound
 
 	update_background(background, background_volume)
@@ -280,14 +288,24 @@ func play_cue(
 
 # COTTAGE DRIPS
 
-func update_drips(delta: float) -> void:
-	var allowed := (
+func can_play_indoors() -> bool:
+	return (
 		can_play_ambience()
 		and day_manager.current_day >= 0
 		and warmth_manager.current_location == WarmthManager.Location.COTTAGE
 	)
 
-	if not allowed or drip_sounds.is_empty():
+
+func update_skitters(delta: float) -> void:
+	update_cue(
+		skitters, skitter_sounds,
+		can_play_indoors(),
+		skitter_interval, skitter_volume_db, delta
+	)
+
+
+func update_drips(delta: float) -> void:
+	if not can_play_indoors() or drip_sounds.is_empty():
 		stop_cue(drips)
 		drips_remaining = 0
 		return
@@ -392,7 +410,7 @@ func get_wind_mode() -> WindMode:
 	if not wind_enabled or not day_manager.timer_running:
 		return WindMode.NONE
 
-	var day := day_manager.current_day
+	var day := day_manager.get_calendar().get_winter_day(day_manager.current_day)
 
 	if day < 5:
 		return WindMode.NONE

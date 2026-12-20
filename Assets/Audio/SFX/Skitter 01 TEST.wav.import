@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://y4eascqkry67"
+path="res://.godot/imported/Skitter 01 TEST.wav-ee29cc2c858e3dc8073c0302ace1aaad.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Skitter 01 TEST.wav"
+dest_files=["res://.godot/imported/Skitter 01 TEST.wav-ee29cc2c858e3dc8073c0302ace1aaad.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

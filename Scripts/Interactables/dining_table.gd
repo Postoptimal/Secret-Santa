@@ -118,7 +118,7 @@ func _on_interact(inventory_node: Inventory) -> void:
 
 	if branko_meal.visible and day_manager.is_night:
 		if not fisherman.get_regular_dialogue_id().is_empty():
-			fisherman.call_deferred("talk")
+			fisherman.call_deferred("talk", true)
 
 
 func apply_warm_food_effects() -> void:

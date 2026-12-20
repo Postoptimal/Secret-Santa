@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dh30x8qablnr4"
+path="res://.godot/imported/Fisherman motif (new).ogg-7546e5874b81ee741323b0bef3c9557a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/OST/Fisherman motif (new).ogg"
+dest_files=["res://.godot/imported/Fisherman motif (new).ogg-7546e5874b81ee741323b0bef3c9557a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

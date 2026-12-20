@@ -9,6 +9,77 @@ region = Rect2(0, 112, 32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_715ky"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quuru"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.1882353, 0.15294118, 0.12156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bp1vr"]
+bg_color = Color(0.6313726, 0.5137255, 0.3647059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uj86s"]
+bg_color = Color(0.5019608, 0.39607844, 0.28235295, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pwm50"]
+bg_color = Color(0.34901962, 0.27450982, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pxve0"]
+bg_color = Color(0.1882353, 0.15294118, 0.12156863, 1)
+expand_margin_top = 24.0
+
+[sub_resource type="Theme" id="Theme_iq4ag"]
+AcceptDialog/styles/panel = SubResource("StyleBoxFlat_quuru")
+Button/colors/font_color = Color(0.9490196, 0.8980392, 0.8, 1)
+Button/colors/font_disabled_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0.9490196, 0.8980392, 0.8, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.9490196, 0.8980392, 0.8, 1)
+Button/colors/icon_disabled_color = Color(0, 0, 0, 1)
+Button/colors/icon_focus_color = Color(0, 0, 0, 1)
+Button/colors/icon_hover_color = Color(0, 0, 0, 1)
+Button/colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/icon_normal_color = Color(0, 0, 0, 1)
+Button/colors/icon_pressed_color = Color(0, 0, 0, 1)
+Button/constants/align_to_largest_stylebox = 1
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/line_spacing = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 16
+Button/fonts/font = null
+Button/icons/icon = null
+Button/styles/disabled = null
+Button/styles/disabled_mirrored = null
+Button/styles/focus = null
+Button/styles/hover = SubResource("StyleBoxFlat_bp1vr")
+Button/styles/hover_mirrored = null
+Button/styles/hover_pressed = null
+Button/styles/hover_pressed_mirrored = null
+Button/styles/normal = SubResource("StyleBoxFlat_uj86s")
+Button/styles/normal_mirrored = null
+Button/styles/pressed = SubResource("StyleBoxFlat_pwm50")
+Button/styles/pressed_mirrored = null
+Label/colors/font_color = Color(0.9490196, 0.8980392, 0.8, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/line_spacing = 0
+Label/constants/outline_size = 0
+Label/constants/paragraph_spacing = 0
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 0
+Label/constants/shadow_outline_size = 0
+Label/font_sizes/font_size = 16
+Label/fonts/font = null
+Label/styles/focus = null
+Label/styles/normal = null
+Window/colors/title_color = Color(0.9529412, 0.8235294, 0.5568628, 1)
+Window/constants/title_height = 24
+Window/styles/embedded_border = SubResource("StyleBoxFlat_pxve0")
+
 [node name="Bed" type="Area2D" unique_id=177940112]
 script = ExtResource("1_fc4x2")
 
@@ -17,3 +88,7 @@ texture = SubResource("AtlasTexture_86tac")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1849794602]
 shape = SubResource("RectangleShape2D_715ky")
+
+[node name="SleepConfirmation" type="ConfirmationDialog" parent="." unique_id=136385804]
+oversampling_override = 1.0
+theme = SubResource("Theme_iq4ag")

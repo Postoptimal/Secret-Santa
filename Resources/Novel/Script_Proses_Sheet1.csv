@@ -15,15 +15,26 @@ Letter_from_Graz_7,"Respectfully,",Letter_from_Graz_8
 Letter_from_Graz_8,The Editorial Board.,
 Responsibility_note_1,WRITING: Set aside enough time to work on your novel every day. Surely you didn't come all this way to leave it unfinished!,Responsibility_note_2
 Responsibility_note_2,MEALS: Make time for a meal at the dining table each day. Cook fresh fish at the stove. Tinned food needs no preparation.,Responsibility_note_3
-Responsibility_note_3,"FEEDING THE CATS: Give each cat fresh fish, cooked food or tinned food every day. Avoid spoiled food. ",Responsibility_note_5
+Responsibility_note_3,"FEEDING THE CATS: Give each cat fresh fish, cooked food or tinned food once every day. Try and avoid spoiled food. ",Responsibility_note_5
 Responsibility_note_5,THE HEARTH: One log should keep the fire burning until the following morning.,Responsibility_note_8
 Responsibility_note_9,PROVISIONS: Use the axe to collect firewood.,Responsibility_note_12
 Responsibility_note_8,FISHING: Take the fishing rod down to the lake to catch fresh fish.,Responsibility_note_9
-Responsibility_note_12,"COMFORT: Give both cats some affection every day. A good meal, a warm fire and a purring cat can do wonders for one's spirits.",
+Responsibility_note_12,"COMFORT: Give both cats some affection every day. A good meal, a warm fire and a purring cat can do wonders for one's spirits.",Responsibility_note_14
+Responsibility_note_14,"REMINDER: Bring your tools and provisions indoors before retiring for the night.",
 Responsibility_note_13,BRANKO: Remember to stroke his hair. He so enjoys the company.,
-Newspaper_1,"SEVERE WINTER EXPECTED: With temperatures expected to fall sharply in the coming days, residents are advised to lay in provisions and firewood. Lakes may freeze entirely, and outlying households risk being cut off by heavy snowfall.",
+Newspaper_1,"SEVERE WINTER EXPECTED: With temperatures expected to fall sharply in the coming days, residents are advised to lay in provisions and firewood. Lakes may freeze entirely, and outlying households risk being cut off by heavy snowfall.",Newspaper_2
+Newspaper_2,"A CURIOUS THEORY ON HONEY: A caretaker by the name of Bill maintains that unless the worms are given a cup of honey, the trees will begin to grow eyes. Local beekeepers remain unconvinced.
+
+A CHRISTMAS CONCERT: The Ljutomer choir will perform a selection of carols on Sunday evening, weather permitting. A collection will be taken for families unable to afford firewood.",Newspaper_3
+Newspaper_3,"THE ALPS FIND A RIVAL: European travellers returning from the Appalachian Mountains speak favourably of the region's forests and secluded trails. One traveller, Miss Sharon, attributes its particular charm to the humble wooden cabins scattered throughout the mountains.",Newspaper_4
+Newspaper_4,"MUSIC GUIDES LOST TRAVELLER: A mountaineer separated from his companions in thick fog reportedly found his way back by singing a familiar melody. His companions answered in harmony, allowing him to follow their voices to safety.",
 Folklore_book_1,"For centuries, the Alpine peoples have cherished the twelve nights between Christmas and Epiphany as the Rauhnächte, a wondrous time when the veil between our world and that of the spirits grows thin.",Folklore_book_2
-Folklore_book_2,"Among the spirits wandering beneath the winter stars is Frau Perchta, a gracious visitor to those who tend their homes and loved ones with devotion, though less forgiving of those who neglect them.",
+Folklore_book_2,"Among the spirits wandering beneath the winter stars is Frau Perchta, a gracious visitor to those who tend their homes and loved ones with devotion, though less forgiving of those who neglect them.",Folklore_book_3
+Folklore_book_3,"Not all traditions speak of Death as a solitary figure. Some hold that the gathering of souls is a duty entrusted to many reapers. Yet little is said of what awaits those who neglect their own sacred charge.",Folklore_book_4
+Folklore_book_4,"Though the fearsome processions of the Perchten have often met with the disapproval of ecclesiastical authorities, the old customs endure in secluded Alpine settlements. There, the people have not forgotten Frau Perchta, nor the price of falling from her favour.",Folklore_book_5
+Folklore_book_5,"Some describe Frau Perchta as a woman of radiant beauty, whilst others speak of a withered old crone. Be not deceived by either appearance, for the hand that bestows good fortune is the very hand that administers punishment.",Folklore_book_6
+Folklore_book_6,"In certain valleys, milk and little cakes are set aside for the visitors of the winter nights. Even those of modest means endeavour to leave something, for a household is judged not merely by its orderliness, but also by its hospitality.",Folklore_book_7
+Folklore_book_7,"In some villages, bells are rung to drive the spirits of winter from the settlement. Yet on the journey home, the bells must remain silent, lest that which has been driven away should follow the villagers back to their doors.",
 Folklore_punishment_1,"Woe to those whom Perchta finds wanting, for she shall cleave open their bellies, tear out their entrails and stuff their hollow bodies with straw and stones, leaving them as wretched effigies of their own neglect.",
 Day_1_opening_1,A routine of her own.,
 Novel_day_1_1,The young woman had always longed to meet someone in the most unexpected of places and be swept off her feet.,

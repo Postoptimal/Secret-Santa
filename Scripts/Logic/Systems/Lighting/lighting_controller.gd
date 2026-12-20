@@ -139,7 +139,7 @@ func _update_lighting(delta: float, force: bool) -> void:
 		WarmthManager.Location.COTTAGE:
 			multiplier = lerpf(cottage_day_multiplier, cottage_night_multiplier, darkness)
 
-			if day <= last_cozy_day and not day_manager.is_epilogue:
+			if day_manager.get_calendar().get_winter_day(day) <= last_cozy_day and not day_manager.is_epilogue:
 				var cozy_colour := cozy_day_colour.lerp(cozy_night_colour, darkness)
 				colour = colour.lerp(cozy_colour, cozy_strength)
 		WarmthManager.Location.SHED:
@@ -163,12 +163,13 @@ func _get_cycle() -> Dictionary:
 	var daylight := act_one_daylight
 	var dusk := act_one_dusk
 	var night := act_one_night
-	if day_manager.current_day >= 9:
+	var winter_day := day_manager.get_calendar().get_winter_day(day_manager.current_day)
+	if winter_day >= 9:
 		sunrise = act_three_sunrise
 		daylight = act_three_daylight
 		dusk = act_three_dusk
 		night = act_three_night
-	elif day_manager.current_day >= 5:
+	elif winter_day >= 5:
 		sunrise = act_two_sunrise
 		daylight = act_two_daylight
 		dusk = act_two_dusk
@@ -180,7 +181,7 @@ func _get_cycle() -> Dictionary:
 	var nighttime_length := normal - daylight_length
 	var night_start := opening + daylight_length
 	var special := day_manager.current_day == 10
-	var cozy := day_manager.current_day <= last_cozy_day and not special
+	var cozy := winter_day <= last_cozy_day and not special
 	var morning_colour_fraction := (
 		maxf(morning_fraction, cozy_morning_fraction) if cozy else morning_fraction
 	)
@@ -398,7 +399,7 @@ func _update_sunlight_dust(delta: float) -> void:
 	var active := (
 		indoors
 		and day_manager.current_day >= 1
-		and day_manager.current_day <= last_cozy_day
+		and day_manager.get_calendar().get_winter_day(day_manager.current_day) <= last_cozy_day
 		and not day_manager.is_night
 	)
 

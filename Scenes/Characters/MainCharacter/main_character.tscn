@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://crdfsvmtfj3mh" path="res://Assets/Art/Characters/SophieEat.png" id="11_73vlm"]
 [ext_resource type="Texture2D" uid="uid://chfjl8388jg14" path="res://Assets/Art/Characters/SophieFish.png" id="11_atqc7"]
 [ext_resource type="PackedScene" uid="uid://c614161gddjcp" path="res://Scenes/Objects/Template_Object.tscn" id="11_dropitm"]
+[ext_resource type="Texture2D" uid="uid://cemlk0yg02vd3" path="res://Assets/Art/Characters/SophieCoughing.png" id="11_wre0x"]
+[ext_resource type="Texture2D" uid="uid://dlduw3y68ay2u" path="res://Assets/Art/Characters/SophieDead.png" id="12_vmpgg"]
 [ext_resource type="Texture2D" uid="uid://hicrd4ry8u81" path="res://Assets/Art/Characters/SophieHungry.png" id="13_6a5b7"]
 [ext_resource type="Texture2D" uid="uid://cm23i3fom4png" path="res://Assets/Art/Characters/SophieIdle.png" id="13_n2wmt"]
 [ext_resource type="Texture2D" uid="uid://c71sk6ak0mg61" path="res://Assets/Art/Characters/SophieInteract.png" id="14_bbcvs"]
@@ -50,9 +52,9 @@
 [ext_resource type="AudioStream" uid="uid://dx6de07kwlupg" path="res://Assets/Audio/SFX/Steps/Steps Snow 04 TEST.wav" id="37_eqp42"]
 [ext_resource type="AudioStream" uid="uid://drqgrkmkclakc" path="res://Assets/Audio/SFX/Steps/Steps Snow 05 TEST.wav" id="38_b2j2k"]
 [ext_resource type="Script" uid="uid://ce5qwm47wopqa" path="res://Scripts/Characters/MainCharacter/reaction_indicator.gd" id="44_pcs70"]
-[ext_resource type="Script" uid="uid://bl0mi2cimgsqe" path="res://Scripts/Logic/InteractionArea/interaction_outline.gd" id="45_outln"]
 [ext_resource type="Texture2D" uid="uid://c755wt0u50xcs" path="res://Assets/Art/Characters/Emotions/QuestionMark.png" id="45_7ki77"]
 [ext_resource type="Texture2D" uid="uid://c0hxhe725mjgg" path="res://Assets/Art/Characters/Emotions/ThreeDots.png" id="45_ehqey"]
+[ext_resource type="Script" uid="uid://bl0mi2cimgsqe" path="res://Scripts/Logic/InteractionArea/interaction_outline.gd" id="45_outln"]
 [ext_resource type="Texture2D" uid="uid://mogq4xumfb5q" path="res://Assets/Art/Characters/Emotions/ExclamationMark.png" id="46_ehqey"]
 [ext_resource type="Texture2D" uid="uid://lp2f3bek0xf7" path="res://Assets/Art/Characters/Emotions/Heart.png" id="47_qj465"]
 [ext_resource type="PackedScene" uid="uid://bphyjvrekvpwj" path="res://Scenes/Characters/Cold_breath.tscn" id="49_qj465"]
@@ -82,6 +84,82 @@ region = Rect2(32, 32, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_pamrf"]
 atlas = ExtResource("10_regmt")
 region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hckjq"]
+atlas = ExtResource("11_wre0x")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_if28h"]
+atlas = ExtResource("11_wre0x")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13gyu"]
+atlas = ExtResource("11_wre0x")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yi3e"]
+atlas = ExtResource("11_wre0x")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xus0v"]
+atlas = ExtResource("11_wre0x")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ry4sp"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpapp"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itutb"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etf3o"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndnlo"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgm1e"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3teb"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewkf4"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2vso"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43o55"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bk1o3"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n880w"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4hio"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hfdk"]
+atlas = ExtResource("12_vmpgg")
+region = Rect2(32, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vn14q"]
 atlas = ExtResource("11_73vlm")
@@ -278,6 +356,73 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_hckjq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_if28h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13gyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4yi3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xus0v")
+}],
+"loop": 1,
+"name": &"cough",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ry4sp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpapp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itutb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etf3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndnlo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgm1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3teb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewkf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2vso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43o55")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bk1o3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n880w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4hio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hfdk")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_vn14q")
 }, {
 "duration": 1.0,
@@ -382,6 +527,11 @@ animations = [{
 "loop": 1,
 "name": &"interact",
 "speed": 3.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -589,22 +739,17 @@ metadata/_custom_type_script = "uid://m8clerky6nmt"
 
 [node name="Inventory" type="Node" parent="." unique_id=157927435]
 script = ExtResource("2_rxqa4")
-held_item_scale = null
-held_item_gap = null
 default_item_scene = ExtResource("11_dropitm")
 metadata/_custom_type_script = "uid://btpvsalbso710"
 
 [node name="HeldItemReader" type="Node" parent="Inventory" unique_id=733929860]
 script = ExtResource("9_s6jhf")
 
-[node name="HoldingPoint" type="Node2D" parent="." unique_id=1384867733]
-position = Vector2(0, -15)
-
 [node name="NodesToFlip" type="Node2D" parent="." unique_id=1465840822]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NodesToFlip" unique_id=1982432910]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"walking"
+animation = &"idle_no_eyes"
 flip_h = true
 
 [node name="Neck" type="Node2D" parent="." unique_id=1537329447]
@@ -706,6 +851,11 @@ current = true
 script = ExtResource("10_apu14")
 inventory = NodePath("../../Inventory")
 affection_hearts = NodePath("../../PettingHearts")
+interaction_duration = null
+cooking_duration = null
+eating_duration = null
+drop_distance = null
+drop_warning_duration = null
 metadata/_custom_type_script = "uid://dhk5im0ror16r"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NodesToRotate/InteractionArea" unique_id=836212353]
@@ -750,6 +900,7 @@ script = ExtResource("57_b2j2k")
 
 [node name="InteractionOutline" type="Node" parent="." unique_id=1952099019]
 script = ExtResource("45_outln")
+
 [node name="InventoryCanvas" type="CanvasLayer" parent="." unique_id=371199300]
 layer = 5
 
@@ -762,7 +913,6 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ff26i")
 script = ExtResource("7_pqrnd")
 inventory_node = NodePath("../../Inventory")
-idle_delay = 1.0
 fade_in_duration = 0.51
 fade_out_duration = 0.51
 

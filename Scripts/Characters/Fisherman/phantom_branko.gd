@@ -1,5 +1,7 @@
 extends AnimatedSprite2D
 
+signal phantom_vanished(is_fishing: bool)
+
 @export_group("References")
 @export var fisherman_sprite: AnimatedSprite2D
 @export var exterior_navigation: NavigationRegion2D
@@ -520,6 +522,7 @@ func update_phantoms(
 				sprite.hide()
 				sprite.queue_free()
 				phantoms.remove_at(i)
+				phantom_vanished.emit(sprite.animation == fishing_animation)
 
 				continue
 

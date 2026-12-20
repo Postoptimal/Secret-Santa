@@ -15,6 +15,7 @@ signal head_petted
 var has_been_examined: bool = false
 var is_being_petted: bool = false
 var last_petted_day: int = -1
+var pettings_today: int = 0
 
 
 func _ready() -> void:
@@ -87,15 +88,20 @@ func pet_head(inventory_node: Inventory) -> void:
 	).timeout
 
 	if day_manager.current_day == petting_day:
-		last_petted_day = petting_day
+		if last_petted_day != petting_day:
+			pettings_today = 0
 
-		sanity_manager.change_sanity(
-			GameBalance.get_active().cats.petting_sanity_gain
-		)
+		last_petted_day = petting_day
+		pettings_today += 1
+
+		var config := GameBalance.get_active().cats
+
+		if pettings_today <= config.daily_petting_reward_limit:
+			sanity_manager.change_sanity(
+				config.petting_sanity_gain
+			)
 
 		head_petted.emit()
-
-		print("Branko's head was petted.")
 
 	is_being_petted = false
 	player.finish_activity()

@@ -4,6 +4,8 @@ class_name ResourceSource
 
 signal resource_generated(item: ItemNode)
 
+const ROTTEN_FISH: ItemResource = preload("res://Resources/Items/rotten_food.tres")
+
 enum Availability {
 	ALWAYS,
 	UNTIL_LAKE_FROZEN,
@@ -97,18 +99,30 @@ func _on_interact(inventory_node: Inventory) -> void:
 		generate_resource(inventory_node)
 
 
-func get_output_scene(inventory_node: Inventory) -> PackedScene:
-	if output_item.world_scene != null:
-		return output_item.world_scene
+func get_output_scene(inventory_node: Inventory, resource: ItemResource = null) -> PackedScene:
+	if resource == null:
+		resource = output_item
+	if resource.world_scene != null:
+		return resource.world_scene
 
 	return inventory_node.default_item_scene
+
+
+func roll_output_item() -> ItemResource:
+	if required_item_id == &"fishing_rod" and output_item != null and output_item.item_id == &"raw_fish":
+		if randf() < GameBalance.get_active().rotten_fish_chance:
+			return ROTTEN_FISH
+	return output_item
 
 
 func generate_resource(inventory_node: Inventory) -> bool:
 	if not can_interact(inventory_node):
 		return false
 
-	var scene := get_output_scene(inventory_node)
+	var resource := roll_output_item()
+	var scene := get_output_scene(inventory_node, resource)
+	if scene == null:
+		return false
 	var spawned := scene.instantiate()
 
 	if not spawned is ItemNode:
@@ -117,8 +131,8 @@ func generate_resource(inventory_node: Inventory) -> bool:
 		return false
 
 	var item := spawned as ItemNode
-	item.item_resource = output_item
-	item.item_instance = ItemInstance.new(output_item)
+	item.item_resource = resource
+	item.item_instance = ItemInstance.new(resource)
 	item.item_instance.mark_moved()
 
 	var parent := output_parent

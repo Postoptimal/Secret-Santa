@@ -15,15 +15,11 @@ extends Sprite2D
 
 @onready var player = get_parent()
 @onready var interaction_area: InteractionArea = $"../NodesToRotate/InteractionArea"
-@onready var inventory: Inventory = $"../Inventory"
 
 var current_reaction: int = InteractionArea.Reaction.NONE
 var current_target_id: int = 0
 var appearance_tween: Tween
 var disappearing: bool = false
-
-var held_visual_hidden: bool = false
-var previous_held_alpha: float = 1.0
 
 
 func _ready() -> void:
@@ -56,7 +52,6 @@ func _process(_delta: float) -> void:
 			reaction_texture
 		)
 
-	update_held_item_visibility()
 
 
 func show_reaction(
@@ -76,7 +71,6 @@ func show_reaction(
 	self_modulate.a = 1.0
 
 	show()
-	update_held_item_visibility()
 
 	appearance_tween = create_tween()
 
@@ -119,24 +113,20 @@ func fade_out_reaction() -> void:
 
 
 func finish_disappearance() -> void:
-	disappearing = false
-	current_reaction = InteractionArea.Reaction.NONE
-	current_target_id = 0
 	appearance_tween = null
-
-	hide()
-	restore_held_item()
+	reset_reaction()
 
 
 func clear_reaction_immediately() -> void:
 	cancel_tween()
+	reset_reaction()
 
+
+func reset_reaction() -> void:
 	disappearing = false
 	current_reaction = InteractionArea.Reaction.NONE
 	current_target_id = 0
-
 	hide()
-	restore_held_item()
 
 
 func cancel_tween() -> void:
@@ -160,34 +150,6 @@ func get_reaction_texture(reaction: int) -> Texture2D:
 			return heart_texture
 
 	return null
-
-
-func update_held_item_visibility() -> void:
-	if not is_instance_valid(inventory.held_items_anchor):
-		return
-
-	if inventory.is_empty():
-		restore_held_item()
-		return
-
-	var anchor := inventory.held_items_anchor
-
-	if not held_visual_hidden:
-		previous_held_alpha = anchor.modulate.a
-		held_visual_hidden = true
-
-	anchor.modulate.a = 0.0
-
-
-func restore_held_item() -> void:
-	if not held_visual_hidden:
-		return
-
-	if is_instance_valid(inventory):
-		if is_instance_valid(inventory.held_items_anchor):
-			inventory.held_items_anchor.modulate.a = previous_held_alpha
-
-	held_visual_hidden = false
 
 
 func can_show_reaction() -> bool:
@@ -236,7 +198,3 @@ func can_show_reaction() -> bool:
 		return true
 
 	return day_manager.timer_running
-
-
-func _exit_tree() -> void:
-	restore_held_item()
