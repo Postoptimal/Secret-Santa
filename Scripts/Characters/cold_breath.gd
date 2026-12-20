@@ -1,4 +1,3 @@
-
 extends CPUParticles2D
 class_name ColdBreath
 
@@ -14,13 +13,34 @@ class_name ColdBreath
 @onready var actor: Node2D = get_parent() as Node2D
 
 var breath_delay: float = 0.0
+var cinematic_breath_remaining: float = 0.0
 
 
 func _ready() -> void:
 	emitting = false
 
 
+func play_cinematic_breath() -> void:
+	cinematic_breath_remaining = maxf(
+		lifetime + 0.05,
+		0.01
+	)
+
+	restart()
+	emitting = true
+
+
 func _process(delta: float) -> void:
+	# Allow the cinematic particle effect to finish,
+	# regardless of temperature or game state.
+	if cinematic_breath_remaining > 0.0:
+		cinematic_breath_remaining = maxf(
+			0.0,
+			cinematic_breath_remaining - delta
+		)
+
+		return
+
 	if not is_exposed_to_cold():
 		breath_delay = 0.0
 		emitting = false
